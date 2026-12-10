@@ -1,0 +1,11 @@
+{
+  "name": "hospitality_vs_suspicion",
+  "shade": "eidolon",
+  "layer": 10,
+  "description": "Xenia / Hospitality (ξενία) vs. Suspicion",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.1121,
+  "residual_rms": 7.1253,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__hospitality_vs_suspicion__L10.pt"
+}

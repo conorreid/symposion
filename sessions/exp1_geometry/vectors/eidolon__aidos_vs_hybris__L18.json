@@ -1,0 +1,11 @@
+{
+  "name": "aidos_vs_hybris",
+  "shade": "eidolon",
+  "layer": 18,
+  "description": "Aidos / Measure (αἰδώς) vs. Hybris (ὕβρις)",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.186,
+  "residual_rms": 11.6686,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__aidos_vs_hybris__L18.pt"
+}

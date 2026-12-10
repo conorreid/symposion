@@ -1,0 +1,11 @@
+{
+  "name": "concrete_vs_abstract",
+  "shade": "zhaohun",
+  "layer": 14,
+  "description": "Embodied Life vs. Abstract Metaphysics",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.5644,
+  "residual_rms": 6.0949,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__concrete_vs_abstract__L14.pt"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mencian_vs_legalist",
+  "shade": "zhaohun",
+  "layer": 22,
+  "description": "Mencian Dialogue vs. Legalist (韓非/商君)",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.182,
+  "residual_rms": 9.54,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__mencian_vs_legalist__L22.pt"
+}

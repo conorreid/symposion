@@ -1,0 +1,11 @@
+{
+  "name": "tragedy_vs_forensic",
+  "shade": "eidolon",
+  "layer": 12,
+  "description": "Tragic Lament vs. Forensic Speech",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.5996,
+  "residual_rms": 8.3294,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__tragedy_vs_forensic__L12.pt"
+}

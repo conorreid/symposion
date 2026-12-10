@@ -1,0 +1,11 @@
+{
+  "name": "truth_vs_flattery",
+  "shade": "eidolon",
+  "layer": 22,
+  "description": "Parrhesia / Candor (παρρησία) vs. Flattery",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.0797,
+  "residual_rms": 13.9633,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__truth_vs_flattery__L22.pt"
+}

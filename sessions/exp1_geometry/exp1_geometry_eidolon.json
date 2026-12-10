@@ -1,0 +1,435 @@
+{
+  "shade": "eidolon",
+  "layers_swept": [
+    6,
+    10,
+    12,
+    14,
+    16,
+    18,
+    22
+  ],
+  "shared_layer": 12,
+  "axis_names": [
+    "epic_vs_prose",
+    "wonder_vs_textbook",
+    "tragedy_vs_forensic",
+    "medical_vs_mythic",
+    "socratic_vs_treatise",
+    "patristic_vs_pagan",
+    "philanthropia_vs_eristic",
+    "aidos_vs_hybris",
+    "aporia_vs_dogma",
+    "hospitality_vs_suspicion",
+    "truth_vs_flattery",
+    "concreteness_vs_abstraction"
+  ],
+  "axes": {
+    "epic_vs_prose": {
+      "category": "genre",
+      "label": "Epic / Poetic vs. Attic Prose",
+      "best_layer": 14,
+      "best_split_half_cos": 0.6561,
+      "shared_layer_split_cos": 0.6523,
+      "residual_rms": 9.648,
+      "layer_sweep": {
+        "L6": 0.611,
+        "L10": 0.6266,
+        "L12": 0.6523,
+        "L14": 0.6561,
+        "L16": 0.6275,
+        "L18": 0.5931,
+        "L22": 0.5245
+      }
+    },
+    "wonder_vs_textbook": {
+      "category": "genre",
+      "label": "Wonder (θαῦμα) vs. Textbook Definition",
+      "best_layer": 12,
+      "best_split_half_cos": 0.435,
+      "shared_layer_split_cos": 0.435,
+      "residual_rms": 8.328,
+      "layer_sweep": {
+        "L6": 0.4118,
+        "L10": 0.4264,
+        "L12": 0.435,
+        "L14": 0.4314,
+        "L16": 0.4244,
+        "L18": 0.4142,
+        "L22": 0.3886
+      }
+    },
+    "tragedy_vs_forensic": {
+      "category": "genre",
+      "label": "Tragic Lament vs. Forensic Speech",
+      "best_layer": 12,
+      "best_split_half_cos": 0.5996,
+      "shared_layer_split_cos": 0.5996,
+      "residual_rms": 8.329,
+      "layer_sweep": {
+        "L6": 0.5872,
+        "L10": 0.5993,
+        "L12": 0.5996,
+        "L14": 0.5936,
+        "L16": 0.579,
+        "L18": 0.5714,
+        "L22": 0.5319
+      }
+    },
+    "medical_vs_mythic": {
+      "category": "genre",
+      "label": "Galenic Medical vs. Mythic Narrative",
+      "best_layer": 14,
+      "best_split_half_cos": 0.4746,
+      "shared_layer_split_cos": 0.4729,
+      "residual_rms": 9.303,
+      "layer_sweep": {
+        "L6": 0.4362,
+        "L10": 0.4635,
+        "L12": 0.4729,
+        "L14": 0.4746,
+        "L16": 0.4615,
+        "L18": 0.4657,
+        "L22": 0.4475
+      }
+    },
+    "socratic_vs_treatise": {
+      "category": "genre",
+      "label": "Socratic Elenchus vs. Systematic Treatise",
+      "best_layer": 12,
+      "best_split_half_cos": 0.5344,
+      "shared_layer_split_cos": 0.5344,
+      "residual_rms": 8.423,
+      "layer_sweep": {
+        "L6": 0.528,
+        "L10": 0.5328,
+        "L12": 0.5344,
+        "L14": 0.5287,
+        "L16": 0.5204,
+        "L18": 0.5209,
+        "L22": 0.5153
+      }
+    },
+    "patristic_vs_pagan": {
+      "category": "genre",
+      "label": "Patristic Homily vs. Classical Pagan",
+      "best_layer": 12,
+      "best_split_half_cos": 0.1504,
+      "shared_layer_split_cos": 0.1504,
+      "residual_rms": 8.186,
+      "layer_sweep": {
+        "L6": 0.1198,
+        "L10": 0.1442,
+        "L12": 0.1504,
+        "L14": 0.1385,
+        "L16": 0.1391,
+        "L18": 0.1374,
+        "L22": 0.1135
+      }
+    },
+    "philanthropia_vs_eristic": {
+      "category": "virtue",
+      "label": "Philanthropia (φιλανθρωπία) vs. Eristic Coldness",
+      "best_layer": 14,
+      "best_split_half_cos": 0.3772,
+      "shared_layer_split_cos": 0.3745,
+      "residual_rms": 9.257,
+      "layer_sweep": {
+        "L6": 0.3404,
+        "L10": 0.3709,
+        "L12": 0.3745,
+        "L14": 0.3772,
+        "L16": 0.3627,
+        "L18": 0.345,
+        "L22": 0.2968
+      }
+    },
+    "aidos_vs_hybris": {
+      "category": "virtue",
+      "label": "Aidos / Measure (αἰδώς) vs. Hybris (ὕβρις)",
+      "best_layer": 18,
+      "best_split_half_cos": 0.186,
+      "shared_layer_split_cos": 0.1596,
+      "residual_rms": 11.669,
+      "layer_sweep": {
+        "L6": 0.1324,
+        "L10": 0.139,
+        "L12": 0.1596,
+        "L14": 0.1728,
+        "L16": 0.1828,
+        "L18": 0.186,
+        "L22": 0.1504
+      }
+    },
+    "aporia_vs_dogma": {
+      "category": "virtue",
+      "label": "Honest Aporia (ἀπορία) vs. Certain Dogma",
+      "best_layer": 10,
+      "best_split_half_cos": 0.3045,
+      "shared_layer_split_cos": 0.2963,
+      "residual_rms": 7.091,
+      "layer_sweep": {
+        "L6": 0.2405,
+        "L10": 0.3045,
+        "L12": 0.2963,
+        "L14": 0.2988,
+        "L16": 0.2941,
+        "L18": 0.2795,
+        "L22": 0.2433
+      }
+    },
+    "hospitality_vs_suspicion": {
+      "category": "virtue",
+      "label": "Xenia / Hospitality (ξενία) vs. Suspicion",
+      "best_layer": 10,
+      "best_split_half_cos": 0.1121,
+      "shared_layer_split_cos": 0.0973,
+      "residual_rms": 7.125,
+      "layer_sweep": {
+        "L6": 0.0763,
+        "L10": 0.1121,
+        "L12": 0.0973,
+        "L14": 0.1001,
+        "L16": 0.0784,
+        "L18": 0.0457,
+        "L22": 0.0221
+      }
+    },
+    "truth_vs_flattery": {
+      "category": "virtue",
+      "label": "Parrhesia / Candor (παρρησία) vs. Flattery",
+      "best_layer": 22,
+      "best_split_half_cos": 0.0797,
+      "shared_layer_split_cos": 0.0264,
+      "residual_rms": 13.963,
+      "layer_sweep": {
+        "L6": 0.0173,
+        "L10": 0.0145,
+        "L12": 0.0264,
+        "L14": 0.0541,
+        "L16": 0.0702,
+        "L18": 0.0781,
+        "L22": 0.0797
+      }
+    },
+    "concreteness_vs_abstraction": {
+      "category": "virtue",
+      "label": "Embodied Life vs. Dry Abstraction",
+      "best_layer": 14,
+      "best_split_half_cos": 0.4705,
+      "shared_layer_split_cos": 0.456,
+      "residual_rms": 9.429,
+      "layer_sweep": {
+        "L6": 0.3654,
+        "L10": 0.435,
+        "L12": 0.456,
+        "L14": 0.4705,
+        "L16": 0.4523,
+        "L18": 0.4375,
+        "L22": 0.3985
+      }
+    }
+  },
+  "cosine_matrix_shared_layer": [
+    [
+      1.0,
+      0.2817,
+      0.4056,
+      -0.3615,
+      0.1638,
+      0.1994,
+      -0.0053,
+      0.0268,
+      0.1227,
+      0.024,
+      -0.0391,
+      0.386
+    ],
+    [
+      0.2817,
+      1.0,
+      0.127,
+      -0.1122,
+      0.3851,
+      0.1955,
+      0.0027,
+      -0.055,
+      0.2202,
+      0.0338,
+      -0.0016,
+      0.5159
+    ],
+    [
+      0.4056,
+      0.127,
+      1.0,
+      -0.2015,
+      -0.0299,
+      0.081,
+      -0.0206,
+      0.0259,
+      0.1091,
+      -0.0163,
+      -0.0187,
+      0.2613
+    ],
+    [
+      -0.3615,
+      -0.1122,
+      -0.2015,
+      1.0,
+      -0.1723,
+      -0.1537,
+      0.0701,
+      0.0852,
+      -0.0222,
+      0.0522,
+      0.0262,
+      -0.2195
+    ],
+    [
+      0.1638,
+      0.3851,
+      -0.0299,
+      -0.1723,
+      1.0,
+      0.0991,
+      -0.1354,
+      -0.079,
+      0.1863,
+      -0.0557,
+      -0.0637,
+      0.3308
+    ],
+    [
+      0.1994,
+      0.1955,
+      0.081,
+      -0.1537,
+      0.0991,
+      1.0,
+      -0.0234,
+      -0.0955,
+      0.155,
+      -0.0445,
+      -0.0659,
+      0.1566
+    ],
+    [
+      -0.0053,
+      0.0027,
+      -0.0206,
+      0.0701,
+      -0.1354,
+      -0.0234,
+      1.0,
+      0.13,
+      0.0493,
+      0.3802,
+      0.0901,
+      0.0548
+    ],
+    [
+      0.0268,
+      -0.055,
+      0.0259,
+      0.0852,
+      -0.079,
+      -0.0955,
+      0.13,
+      1.0,
+      -0.0439,
+      0.0665,
+      0.1505,
+      0.0458
+    ],
+    [
+      0.1227,
+      0.2202,
+      0.1091,
+      -0.0222,
+      0.1863,
+      0.155,
+      0.0493,
+      -0.0439,
+      1.0,
+      -0.0642,
+      0.0479,
+      0.17
+    ],
+    [
+      0.024,
+      0.0338,
+      -0.0163,
+      0.0522,
+      -0.0557,
+      -0.0445,
+      0.3802,
+      0.0665,
+      -0.0642,
+      1.0,
+      -0.0404,
+      0.0252
+    ],
+    [
+      -0.0391,
+      -0.0016,
+      -0.0187,
+      0.0262,
+      -0.0637,
+      -0.0659,
+      0.0901,
+      0.1505,
+      0.0479,
+      -0.0404,
+      1.0,
+      0.0469
+    ],
+    [
+      0.386,
+      0.5159,
+      0.2613,
+      -0.2195,
+      0.3308,
+      0.1566,
+      0.0548,
+      0.0458,
+      0.17,
+      0.0252,
+      0.0469,
+      1.0
+    ]
+  ],
+  "summary": {
+    "genre_mean_cos": 0.475,
+    "virtue_mean_cos": 0.255,
+    "genre_max": 0.6561,
+    "virtue_max": 0.4705,
+    "virtue_nearest_genre": {
+      "philanthropia_vs_eristic": {
+        "nearest_genre": "socratic_vs_treatise",
+        "cosine": -0.1354
+      },
+      "aidos_vs_hybris": {
+        "nearest_genre": "patristic_vs_pagan",
+        "cosine": -0.0955
+      },
+      "aporia_vs_dogma": {
+        "nearest_genre": "wonder_vs_textbook",
+        "cosine": 0.2202
+      },
+      "hospitality_vs_suspicion": {
+        "nearest_genre": "socratic_vs_treatise",
+        "cosine": -0.0557
+      },
+      "truth_vs_flattery": {
+        "nearest_genre": "patristic_vs_pagan",
+        "cosine": -0.0659
+      },
+      "concreteness_vs_abstraction": {
+        "nearest_genre": "wonder_vs_textbook",
+        "cosine": 0.5159
+      }
+    }
+  }
+}

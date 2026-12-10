@@ -1,0 +1,11 @@
+{
+  "name": "sincerity_vs_guile",
+  "shade": "zhaohun",
+  "layer": 24,
+  "description": "Cheng / Sincerity (誠) vs. Calculation (機巧)",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.2738,
+  "residual_rms": 10.3318,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__sincerity_vs_guile__L24.pt"
+}

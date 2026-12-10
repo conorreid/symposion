@@ -1,0 +1,11 @@
+{
+  "name": "chan_vs_scholastic",
+  "shade": "zhaohun",
+  "layer": 10,
+  "description": "Song Chan (禪機) vs. Neo-Confucian Scholastic",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.5057,
+  "residual_rms": 4.7238,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__chan_vs_scholastic__L10.pt"
+}

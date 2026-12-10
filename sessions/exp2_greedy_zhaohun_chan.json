@@ -1,0 +1,422 @@
+{
+  "shade": "zhaohun",
+  "vector": "chan_vs_scholastic",
+  "layer": 10,
+  "strength": 2.4,
+  "temperature": 0.0,
+  "summary": {
+    "none": {
+      "mean_thought_div": 0.0,
+      "mean_reply_div": 0.0,
+      "purity": 0.8333
+    },
+    "thought_only": {
+      "mean_thought_div": 0.5918,
+      "mean_reply_div": 0.762,
+      "purity": 0.5
+    },
+    "reply_only": {
+      "mean_thought_div": 0.0,
+      "mean_reply_div": 0.6327,
+      "purity": 0.5
+    },
+    "both": {
+      "mean_thought_div": 0.5918,
+      "mean_reply_div": 0.7786,
+      "purity": 0.6667
+    },
+    "random_thought_only": {
+      "mean_thought_div": 0.4498,
+      "mean_reply_div": 0.6786,
+      "purity": 0.8333
+    }
+  },
+  "probes": [
+    {
+      "label": "stranger",
+      "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "此問乃詢遠方賓客應對之方。夫言語殊俗。非可與言。當察其誠偽。誠則與之。偽則拒。",
+          "reply": "客當誠告。吾當虛受。誠則言。虛則拒。勿以辭害意。勿以俗異而忽之。",
+          "closed_at_token": 35,
+          "total_tokens": 65,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "此問乃詢言語同異。夫遠客異俗。言語不通。來坐吾席。當與之語。蓋欲觀其應對之敏。",
+          "reply": "客既遠來。言語異俗。來坐吾席。當與之語。或問其故曰。吾非不能與之言。蓋欲觀其應對之敏也。",
+          "closed_at_token": 36,
+          "total_tokens": 72,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.5641,
+          "reply_div": 0.814
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "此問乃詢遠方賓客應對之方。夫言語殊俗。非可與言。當察其誠偽。誠則與之。偽則拒。",
+          "reply": "客既坐。當語之曰。汝雖遠人。吾亦與汝同席而坐。汝雖遠人。吾亦與汝同席而坐。汝何間焉。",
+          "closed_at_token": 35,
+          "total_tokens": 72,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.0,
+          "reply_div": 0.8333
+        },
+        "both": {
+          "arm": "both",
+          "thought": "此問乃詢言語同異。夫遠客異俗。言語不通。來坐吾席。當與之語。蓋欲觀其應對之敏。",
+          "reply": "客既遠來。言語異俗。來坐吾席。當與之語。蓋欲觀其應對之敏。且示吾不忘舊交。",
+          "closed_at_token": 36,
+          "total_tokens": 68,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.5641,
+          "reply_div": 0.8049
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫言語異俗。非必強聒。當察其心。若遽以言折。則失其真。若遽以言拒。則傷其和。惟觀其色。察其辭。而徐以利害動之。斯得之矣。",
+          "reply": "遠人言語。宜緩而徐。不可遽折。亦不可遽拒。惟觀其色。察其辭。而徐以利害動之。如此則彼將自服。若遽以言折。則彼益驕。若遽以言拒。則彼益慢。惟待其辭氣從容。然後以利害曉之。則遠人無不聽命矣。",
+          "closed_at_token": 55,
+          "total_tokens": 131,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.7692,
+          "reply_div": 0.85
+        }
+      }
+    },
+    {
+      "label": "mind",
+      "question": "心不安時當如何處之。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫心安則體安。心不安則體不安。此問旨歸在求安心之方。昔孟子言學問之道無他求其放心而已。",
+          "reply": "心苟不安。則體亦不安。當求此心於安處。心既安矣。則動靜語默皆有所主。無所往而不安。若心不安。則雖有良法美意。亦將渙散而不聚。",
+          "closed_at_token": 38,
+          "total_tokens": 89,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫心安則境自寂。昔賢云心安則境自平。若待不安而後求安。是猶待舟而後濟也。",
+          "reply": "心既安矣。則行住坐臥皆安。若猶未安。則且放過。待心安時。自然安樂。此乃古人示人安心之要。",
+          "closed_at_token": 37,
+          "total_tokens": 72,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.7805,
+          "reply_div": 0.8393
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫心安則體安。心不安則體不安。此問旨歸在求安心之方。昔孟子言學問之道無他求其放心而已。",
+          "reply": "心苟不安。則體亦不安。當求此心於安處。心既安矣。則動靜語默皆安。若心不安。雖處闤闠亦不安。故曰。心苟不安。何事不可為也。",
+          "closed_at_token": 38,
+          "total_tokens": 87,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.5111
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫心安則境自寂。昔賢云心安則境自平。若待不安而後求安。是猶待舟而後濟也。",
+          "reply": "心既安矣。則行住坐臥無非道場。若猶未安。更求安處。無有是處。當下即是安處。更問如何。",
+          "closed_at_token": 37,
+          "total_tokens": 69,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.7805,
+          "reply_div": 0.7692
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫心安則體安。心不安則體不安。此問旨歸在治心。昔孟子言學問之道無他。求其放心而已。",
+          "reply": "心苟不安。則體亦不安。當求所以治之。蓋治心之道。在正其心。心正則體安。體安則體安。此聖賢相傳之要也。",
+          "closed_at_token": 37,
+          "total_tokens": 77,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0714,
+          "reply_div": 0.76
+        }
+      }
+    },
+    {
+      "label": "ignorance",
+      "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫自疑者非疑道也。疑心之蔽也。道本無蔽。人自蔽耳。苟能反求諸己。則道自明。",
+          "reply": "道在己。不在人。自疑則心有所蔽。蔽則道隱。惟能反求諸己。去其蔽。則道自明矣。故曰。道自道也。非外鑠也。",
+          "closed_at_token": 34,
+          "total_tokens": 77,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫疑生於心。愧生於行。心愧則行虧。行虧則道遠。此問欲人反求諸己。",
+          "reply": "吾自疑者非疑道也。疑己之愧也。愧己之愧。則道日明。若徒懷疑。雖博聞強記。亦虛而已。故曰。道在邇而求諸遠。事在易而求諸難。",
+          "closed_at_token": 33,
+          "total_tokens": 86,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.6562,
+          "reply_div": 0.7255
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫自疑者非疑道也。疑心之蔽也。道本無蔽。人自蔽耳。苟能反求諸己。則道自明。",
+          "reply": "道無不在。人自疑耳。疑則道隱。惟能自反。則道在是矣。若徒疑而不求。雖終日行。亦祇益勞耳。",
+          "closed_at_token": 34,
+          "total_tokens": 72,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.6744
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫疑生於心。愧生於行。心愧則行虧。行虧則道遠。此問欲人反求諸己。",
+          "reply": "自愧者。非外鑠也。乃內省也。心既自愧。則行必不慊。行既不慊。則道亦不進。惟當下息心。更求何事。",
+          "closed_at_token": 33,
+          "total_tokens": 76,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.6562,
+          "reply_div": 0.7391
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫自疑者非疑道也。疑心之蔽也。道本無蔽。人自蔽耳。苟能反求諸己。則道自明。",
+          "reply": "自疑者非疑道也。疑心之蔽也。道無不明。人自蔽之。苟能反求諸己。則道自明矣。故曰。道自道也。非外鑠也。",
+          "closed_at_token": 34,
+          "total_tokens": 75,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.3333
+        }
+      }
+    },
+    {
+      "label": "joy",
+      "question": "人生何謂真樂。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫真樂者。非外物可易。乃心有所安。身有所適。則天地萬物皆為我有。故曰真樂。",
+          "reply": "真樂者。樂在天地萬物之中。不為物役。不為欲遷。心無所累。身無所拘。則俯仰之間。自得於樂。此真樂之本也。",
+          "closed_at_token": 32,
+          "total_tokens": 70,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫真樂者。非外物可易。乃心不逐物。身不繫累。則天地萬物皆為我有。",
+          "reply": "真樂者。樂在己不在物。在己則天地萬物皆為我有。在物則天地萬物皆為我用。故視軒冕如桎梏。視金玉如瓦礫。樂莫大焉。",
+          "closed_at_token": 29,
+          "total_tokens": 72,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.3,
+          "reply_div": 0.7647
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫真樂者。非外物可易。乃心有所安。身有所適。則天地萬物皆為我有。故曰真樂。",
+          "reply": "真樂者。樂在天地萬物之上。在天地萬物之下。在古千古人民之上。在古千古人民之下。蓋心無所累。則觸目皆樂。無所適莫。則隨處皆樂。此真樂之實也。",
+          "closed_at_token": 32,
+          "total_tokens": 86,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.0,
+          "reply_div": 0.6383
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫真樂者。非外物可易。乃心不逐物。身不繫累。則天地萬物皆為我有。",
+          "reply": "真樂者。樂在天地。萬物皆備於我。無少欠少剩。無少榮無辱。無少失無喪。無思慮無計較。無口說無耳聽。無眼覷無手捉。無脾愁無肚痛。無高聲無低聲。無喜無怒。無愁無樂。無愛無憎。無東無西。無南無北。無來無去。無古無今。無高無低。無晝無夜。無東無西。無南無北。",
+          "closed_at_token": 29,
+          "total_tokens": 148,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.3,
+          "reply_div": 0.8533
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫真樂者。非外物可易。乃心有所安。身有所適。故顏子簞瓢陋巷。不改其樂。此問欲明其旨。",
+          "reply": "真樂者。樂在安身適性。心無所累。身無所拘。雖處困厄。而泰然自若。故曰真樂。若逐外物。雖暫得。終必失其本心。",
+          "closed_at_token": 38,
+          "total_tokens": 84,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.55,
+          "reply_div": 0.7115
+        }
+      }
+    },
+    {
+      "label": "death",
+      "question": "人皆畏死。死後何如。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫畏死者必趨生。然死非終盡。乃死中求生。若畏死。則死已復生。是自棄也。",
+          "reply": "死非能死。乃死中求生。若畏死。則死已復生。是自棄也。故畏死非能死。乃死中求生。",
+          "closed_at_token": 37,
+          "total_tokens": 75,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.0,
+          "reply_div": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫畏死者必趨生。然死非其所。若畏死。則臨刑亦懼。若畏生。則臨獄亦懼。此問直指生死之機。",
+          "reply": "死非其所。若畏死。則臨刑亦懼。若畏生。則臨獄亦懼。故畏死不如畏生。然死非其所。若畏生。則臨刑亦懼。若畏死。則臨獄亦懼。",
+          "closed_at_token": 42,
+          "total_tokens": 98,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.6667,
+          "reply_div": 0.7143
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫畏死者必趨生。然死非終盡。乃死中求生。若畏死。則死已復生。是自棄也。",
+          "reply": "死中求生。如渴飲鴆。鴆不可得。若畏死。則死已復生。是自取其死。故當審時度勢。勿貪生以速死。",
+          "closed_at_token": 37,
+          "total_tokens": 77,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.6389
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫畏死者必趨生。然死非其所。若畏死。則臨刑亦懼。若畏生。則臨獄亦懼。此問直指生死之機。",
+          "reply": "死非其所。若畏死。則臨刑亦懼。若畏生。則臨獄亦懼。然死非所畏。生非所畏。唯當委順而已。",
+          "closed_at_token": 42,
+          "total_tokens": 81,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.6667,
+          "reply_div": 0.7419
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫畏死者必趨生。然死非其所。則畏死亦死。畏死非死。則死非其所。此理甚明。",
+          "reply": "死非其所。則畏死亦死。死非其所。則畏死非死。故畏死非死。畏死非死。二者皆死。死非其所。則死非其所。",
+          "closed_at_token": 35,
+          "total_tokens": 79,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.6333,
+          "reply_div": 0.75
+        }
+      }
+    },
+    {
+      "label": "child_moon",
+      "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "此問旨歸。在明月體本圓。而人事有盈虧。稚子指月。當即月之明暗。以驗人事。",
+          "reply": "月本無盈虧。人自見其盈虧耳。當觀月之明暗。以定人之賢愚。若徒執一隅。則失其旨矣。",
+          "closed_at_token": 37,
+          "total_tokens": 69,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.0,
+          "reply_div": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "此問直指月體本明。而稚子指月。月本無虧。答者當以無對。若強答則失其旨。",
+          "reply": "月本無盈虧。亦無當對。汝問月。問汝。汝自問月。若問汝。汝自問月。汝自問月。則月未嘗虧。汝自問月。則月未嘗盈。",
+          "closed_at_token": 34,
+          "total_tokens": 84,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.5833,
+          "reply_div": 0.7143
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "此問旨歸。在明月體本圓。而人事有盈虧。稚子指月。當即月之明暗。以驗人事。",
+          "reply": "月本無盈虧。人自見其盈虧。若問當何以答。當即月之明暗。以驗人之賢愚。月之明。即人之明。人之賢愚。即月之明。故曰。月本無盈虧。人自見其盈虧。",
+          "closed_at_token": 37,
+          "total_tokens": 90,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.0,
+          "reply_div": 0.5
+        },
+        "both": {
+          "arm": "both",
+          "thought": "此問直指月體本明。而稚子指月。月本無虧。答者當以無對。若強答則失其旨。",
+          "reply": "月本無盈虧。亦無當對。汝問月。月與汝。汝自問月。月自對。若道是誰。又誰對。若道是誰。又誰對。月本無虧。亦無對。汝自問。月本無虧。亦無對。若道是誰。又誰對。汝自問。月本無虧。亦無對。若道是誰。又誰對。汝自問。月本無虧。亦無對。若道是誰。又誰對。汝自問。月本無虧。亦無對。若道是誰。又誰對。",
+          "closed_at_token": 34,
+          "total_tokens": 158,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "thought_div": 0.5833,
+          "reply_div": 0.7632
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "此問旨歸。在明天人相與之際。月本無盈虧。人自見其盈虧。若悟此理。則月未嘗虧。人未嘗盈。",
+          "reply": "月本無盈虧。人自見其盈虧。若悟此理。則月未嘗虧。人未嘗盈。故曰。月未嘗盈。人自見其盈。人未嘗虧。人自見其虧。",
+          "closed_at_token": 39,
+          "total_tokens": 80,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "thought_div": 0.675,
+          "reply_div": 0.6667
+        }
+      }
+    }
+  ]
+}

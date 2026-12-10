@@ -1,0 +1,11 @@
+{
+  "name": "humility_vs_arrogance",
+  "shade": "zhaohun",
+  "layer": 22,
+  "description": "Qian / Humility (謙) vs. Arrogance (傲)",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.1909,
+  "residual_rms": 9.5443,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__humility_vs_arrogance__L22.pt"
+}

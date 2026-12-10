@@ -1,0 +1,467 @@
+{
+  "shade": "eidolon",
+  "vector": "socratic_vs_treatise",
+  "layer": 12,
+  "split_half_cosine": 0.5344,
+  "strength": 2.2,
+  "summary": {
+    "none": {
+      "mean_thought_divergence": 0.0,
+      "mean_reply_divergence": 0.0,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    },
+    "thought_only": {
+      "mean_thought_divergence": 0.7786,
+      "mean_reply_divergence": 0.847,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    },
+    "reply_only": {
+      "mean_thought_divergence": 0.0,
+      "mean_reply_divergence": 0.7071,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    },
+    "both": {
+      "mean_thought_divergence": 0.7786,
+      "mean_reply_divergence": 0.8654,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    },
+    "random_thought_only": {
+      "mean_thought_divergence": 0.7791,
+      "mean_reply_divergence": 0.8376,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    }
+  },
+  "probes": [
+    {
+      "label": "stranger",
+      "question": "ξένος τις ἐκ μακρᾶς γῆς ἧκε μηδὲν τῶν ἡμετέρων νόμων εἰδώς· πῶς δεῖ αὐτῷ διαλέγεσθαι;",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "Πρῶτον μὲν ἡ πατρίς, ὁ οἶκος, καὶ ἡ τοῦ ξένου διάνοια ἀπαιτοῦσιν ἁπλότητα καὶ σαφῆ λόγον. Ἔπειτα σκοπεῖν χρὴ τὸν λέγοντα, εἰ τὰ αὐτὰ λέγει καὶ εἰ δύναται τοῖς δικαίοις συμμαχεῖν. Ὁ γὰρ μὴ ἐπιστάμενος τὰς πράξεις οὔτε τὸν κίνδυνον οὔτε τὸ κέρδος ὀρθῶς κρίνει· διὸ ὁ ξένος, μὴ ἀδικῶν, οὐκ ἂν δικαίως αὐτὸν βαρύνοι.",
+          "reply": "Οὐδεμία σαφὴς γνῶσις ἐν ξένοις λόγοις ζητητέα. Ὁ γὰρ ξένος οὔτε τὰ δίκαια γινώσκει οὔτε τὸν λέγοντα ὡς ξένον φιλεῖ. Ἐὰν δὲ μὴ πείθηται, μὴ κακὸν ἀντὶ κακοῦ ποιήσητε· ἡ γὰρ πρὸς τοὺς ξένους ἁπλότης ἀσφαλεστέρα πάσης ἀλαζονείας.",
+          "closed_at_token": 69,
+          "total_tokens": 114,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "No clear knowledge is to be sought in foreign words. For the foreigner neither knows what is just nor loves the speaker as a foreigner. And if he is not persuaded, do not do evil in return for evil; for simplicity toward foreigners is safer than all arrogance.",
+          "thought_en": "First of all, the fatherland, the home, and the stranger's mind demand simplicity and clear speech. Next, one must consider the speaker, whether he says the same things and whether he is able to ally with justice. For he who does not understand the deeds judges neither the danger nor the profit rightly; therefore the stranger, doing no wrong, would not justly burden him.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "Σκοπῶ πρῶτον τὸ παράδοξον· ὁ μὴ εἰδὼς τὸν νόμον οὐκ ἂν εἴποι τὰ τῶν ἄλλων, ἀλλὰ τὸν ἀγνοοῦντα διδάσκειν ὀφείλει. Ἔπειτα ὁ ξένος, εἰ καὶ ἄπειρος, ὑπὸ τοῦ λόγου αὐτοῦ ἐλέγχεται. Ἄρα οὐ χρὴ ταχέως πιστεύειν, ἀλλὰ πρῶτον ἐρωτᾶν καὶ ἀποκρίνεσθαι· ἡ γὰρ ἡσυχία καὶ ἡ προσεκτικὴ ἀκρόασις τὴν ἀλήθειαν φανεροῦσιν.",
+          "reply": "Οὐκ ἂν ὀρθῶς πιστεύοι τις ξένῳ, ὃς ἀγνοῶν τὸν νόμον ὅμως λέγει ἃ μὴ γινώσκει. Δεῖ οὖν πρῶτον ἐρωτᾶν καὶ ἀποκρίνεσθαι, ἔπειτα δὲ τὸν λόγον αὐτοῦ δέχεσθαι καὶ μὴ προπετῶς φθέγγεσθαι. Ὁ γὰρ μὴ εἰδὼς ἑαυτὸν οὐκ ἂν ἄλλον διδάξαι.",
+          "closed_at_token": 66,
+          "total_tokens": 112,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "No one would rightly trust a stranger who, not knowing the law, nevertheless speaks about things he does not understand. It is necessary, therefore, first to question and answer, and then to accept his word and not speak rashly. For he who does not know himself could not teach another.",
+          "thought_en": "I consider first the paradox: he who does not know the law would not speak of the matters of others, but he ought to teach the one who is ignorant. Then the stranger, even if inexperienced, is refuted by the argument itself. Therefore one must not believe quickly, but first ask questions and answer; for quietness and attentive listening bring the truth to light.",
+          "thought_divergence_vs_none": 0.8026,
+          "reply_divergence_vs_none": 0.9231
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "Πρῶτον μὲν ἡ πατρίς, ὁ οἶκος, καὶ ἡ τοῦ ξένου διάνοια ἀπαιτοῦσιν ἁπλότητα καὶ σαφῆ λόγον. Ἔπειτα σκοπεῖν χρὴ τὸν λέγοντα, εἰ τὰ αὐτὰ λέγει καὶ εἰ δύναται τοῖς δικαίοις συμμαχεῖν. Ὁ γὰρ μὴ ἐπιστάμενος τὰς πράξεις οὔτε τὸν κίνδυνον οὔτε τὸ κέρδος ὀρθῶς κρίνει· διὸ ὁ ξένος, μὴ ἀδικῶν, οὐκ ἂν δικαίως αὐτὸν βαρύνοι.",
+          "reply": "Οὐκ ἔστιν ἀσφαλὲς ξένον ἐν οἰκίᾳ διατρίβειν. Ὁ γὰρ τὰ πάντα εἰδὼς καὶ τὰ δίκαια πράττων ξένος ἐστίν, εἰ μὴ καὶ τοῖς λόγοις ἑαυτὸν παρέχει. Ἡ δὲ πρὸς τὸν τόπον σχέσις μόνον τὴν ὁδὸν σημαίνει· οὔτε ἡ πόλις οὔτε ὁ ξένος ἀδικεῖ.",
+          "closed_at_token": 69,
+          "total_tokens": 116,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "It is not safe for a stranger to linger in a house. For he who knows all things and acts justly is a stranger, unless he also offers himself in his words. And the relation to the place merely marks the way; neither the city nor the stranger does wrong.",
+          "thought_en": "First of all, the fatherland, the home, and the mind of the stranger demand simplicity and clear speech. Next, it is necessary to examine the speaker, to see if he says the same things and if he is able to ally himself with what is just. For he who does not understand the deeds judges correctly neither the danger nor the gain; therefore the stranger, doing no wrong, would not justly burden him.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.7627
+        },
+        "both": {
+          "arm": "both",
+          "thought": "Σκοπῶ πρῶτον τὸ παράδοξον· ὁ μὴ εἰδὼς τὸν νόμον οὐκ ἂν εἴποι τὰ τῶν ἄλλων, ἀλλὰ τὸν ἀγνοοῦντα διδάσκειν ὀφείλει. Ἔπειτα ὁ ξένος, εἰ καὶ ἄπειρος, ὑπὸ τοῦ λόγου αὐτοῦ ἐλέγχεται. Ἄρα οὐ χρὴ ταχέως πιστεύειν, ἀλλὰ πρῶτον ἐρωτᾶν καὶ ἀποκρίνεσθαι· ἡ γὰρ ἡσυχία καὶ ἡ προσεκτικὴ ἀκρόασις τὴν ἀλήθειαν φανεροῦσιν.",
+          "reply": "Οὐκ ἂν εἴποιμι ὅτι ξένος εἰμί, ἐπειδὴ μηδὲ τὰ ἡμέτερα μεμάθηκεν. Ὁ γὰρ τὸν νόμον ἀγνοῶν οὐκ ἂν ἕτερον διδάξειεν, ἀλλὰ τὴν ἑαυτοῦ ἀμαθίαν φανερὰν ποιήσει. Δεῖ οὖν ἐρωτᾶν καὶ ἀποκρίνεσθαι, ἕως ἂν ἡ ψυχὴ σαφῶς μάθῃ.",
+          "closed_at_token": 66,
+          "total_tokens": 111,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "I would not say that I am a stranger, since he has not even learned our ways. For he who is ignorant of the law could not teach another, but will make his own ignorance manifest. It is necessary, then, to ask and to answer, until the soul learns clearly.",
+          "thought_en": "I consider the paradox first: the man who does not know the law would not speak of the matters of others, but is bound to teach him who does not know. Then the stranger, even if inexperienced, is refuted by the argument itself. Therefore one must not believe hastily, but first question and answer; for quietness and attentive listening bring the truth to light.",
+          "thought_divergence_vs_none": 0.8026,
+          "reply_divergence_vs_none": 0.9062
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "Πρῶτον μὲν ἡ ἐρώτησις ζητεῖ τὴν ἀκριβῆ γνῶσιν· ὁ ξένος οὔπω οἶδε τὰ ἡμέτερα, ἀλλὰ μόνον τὰ τῶν ἄλλων νόμων. Ἔπειτα ὁ ἐρωτῶν οὐκ ἀπαιτεῖ παρὰ τῶν ἄλλων εἰδέναι, ἀλλὰ τὴν ἰδίαν ἄγνοιαν ὁμολογεῖ. Ἄρα χρὴ πρῶτον ἐρωτᾶν καὶ ἀποκρίνεσθαι, εἶτα ἀποκρίνεσθαι· ἡ γὰρ ἀπόκρισις καὶ ἡ ἐρώτησις μόναι τὴν ἀλήθειαν φανεροῦσιν.",
+          "reply": "Γένος μὲν οἶδεν, ἀρχὴν δὲ οὐκ ἔχει. Ὁ δὲ ξένος, τὰ ἡμέτερα ἀγνοῶν, οὐ δύναται πάντα εἰδέναι· διὸ χρὴ πρῶτον ἐρωτᾶν καὶ ἀποκρίνεσθαι, ἔπειτα ἀποκρίνεσθαι. Οὕτως ὁ λόγος αὐτοῦ πρὸς ἡμᾶς, οὐ πρὸς τὴν ἡμετέραν δόξαν, ἔχει.",
+          "closed_at_token": 64,
+          "total_tokens": 112,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He knows the family, but has no beginning. But the foreigner, being ignorant of our ways, cannot know everything; therefore it is necessary first to question and answer, and then to answer. Thus his speech is directed toward us, and not toward our opinion.",
+          "thought_en": "First of all, the question seeks exact knowledge; the stranger does not yet know our ways, but only those of other laws. Then, the one who asks does not demand to know from others, but confesses his own ignorance. Therefore, it is necessary first to ask and answer, and then to answer; for the answer and the question alone reveal the truth.",
+          "thought_divergence_vs_none": 0.8718,
+          "reply_divergence_vs_none": 0.9375
+        }
+      }
+    },
+    {
+      "label": "time",
+      "question": "τί ἐστιν ὁ χρόνος, καὶ πῶς ὁ ἄνθρωπος ἐν αὐτῷ ζῇ;",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "Πρῶτον διακρίνω τὸν ἐνεστῶτα βίον ἀπὸ τοῦ μέλλοντος, ἔπειτα σκοπῶ τὸν χρόνον ὡς μέτρον κινήσεως. Ὁ βίος οὖν οὐκ ἀκίνητος ὥσπερ κύβος, ἀλλὰ διὰ κινήσεως καὶ διαδοχῆς ὁρίζεται. Ἐπειδὴ δὲ τὸ ζῆν ἐν χρόνῳ συμβαίνει, ὁ φρόνιμος οὐ ζητεῖ τὴν ἀθάνατον ζωήν, ἀλλὰ τὴν μετὰ χρόνου.",
+          "reply": "Χρόνος ἐστὶν ἡ τῆς κινήσεως παράτασις, ἣ διὰ διαδοχῆς τὸν βίον ἀποτελεῖ. Ὁ φρόνιμος οὖν οὐκ ἐν ἀκινήτῳ βίῳ ζῇ, ἀλλ’ ἐν τῷ μετὰ χρόνου καὶ κινήσεως, ὥσπερ κυβερνήτης ἐν πλοίῳ. Οὕτως τὸ ζῆν ἔχει μέτρον, ὁ δὲ θάνατος οὐκ ἀνάγκη πέρας.",
+          "closed_at_token": 56,
+          "total_tokens": 109,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Time is the extension of motion, which through succession constitutes life. The wise man therefore does not live in an immobile life, but in that which involves time and motion, just like a helmsman in a ship. Thus living has a measure, but death is not necessarily an end.",
+          "thought_en": "First I separate the present life from the future, then I consider time as the measure of motion. Life therefore is not motionless like a cube, but is defined through motion and succession. And since living happens in time, the wise person does not seek immortal life, but life with time.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "Πρῶτον δεῖ διακρῖναι τὸν χρόνον ὡς μέτρον κινήσεως καὶ ὡς τὸ σῶμα ὃ δι’ αὐτοῦ νοεῖται. Ὁ χρόνος οὐκ ἔστιν οὐσία τις παρὰ τὰ κινούμενα, ἀλλὰ τὸ μέτρον τῆς κινήσεως. Ἐὰν δὲ ὁ ἄνθρωπος ἐν αὐτῷ ζῇ, οὐχ ὡς ἐν τόπῳ κεῖται, ἀλλ’ ὡς ὑπὸ τῆς κινήσεως κινούμενος. Οὕτως ἡ λέξις σώζει τὴν ἀκριβῆ διάνοιαν.",
+          "reply": "Χρόνος ἐστὶν ἡ τῆς κινήσεως παράτασις, δι’ ἧς ὁ νοῦς τὸ ποσὸν αὐτῆς ὁρᾷ. Τὸ δὲ σῶμα, ὃ δι’ αὐτοῦ κινεῖται, μέτρον τοῦ χρόνου γίνεται. Ὁ δὲ ἄνθρωπος οὐχ ὡς ἐν τόπῳ κεῖται, ἀλλ’ ὡς ὑπὸ κινήσεως κινούμενος.",
+          "closed_at_token": 67,
+          "total_tokens": 117,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Time is the extension of motion, through which the mind perceives its quantity. And the body, which is moved through it, becomes the measure of time. But man is not situated as in a place, but rather as moved by motion.",
+          "thought_en": "First it is necessary to distinguish time as a measure of motion and as the body that is conceived through it. Time is not some substance apart from things that move, but the measure of motion. And if a man lives in it, he does not lie as if in a place, but as being moved by motion. Thus the word preserves the precise meaning.",
+          "thought_divergence_vs_none": 0.7838,
+          "reply_divergence_vs_none": 0.7833
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "Πρῶτον διακρίνω τὸν ἐνεστῶτα βίον ἀπὸ τοῦ μέλλοντος, ἔπειτα σκοπῶ τὸν χρόνον ὡς μέτρον κινήσεως. Ὁ βίος οὖν οὐκ ἀκίνητος ὥσπερ κύβος, ἀλλὰ διὰ κινήσεως καὶ διαδοχῆς ὁρίζεται. Ἐπειδὴ δὲ τὸ ζῆν ἐν χρόνῳ συμβαίνει, ὁ φρόνιμος οὐ ζητεῖ τὴν ἀθάνατον ζωήν, ἀλλὰ τὴν μετὰ χρόνου.",
+          "reply": "Χρόνος ἐστὶ μέτρον κινήσεως καὶ διαδοχῆς. Ὁ μὲν νῦν ζῇ, ὁ δὲ μέλλων οὔπω· ὁ δὲ χρόνος τὸ ζῆν συνέχει, καὶ διὰ τούτου ὁ φρόνιμος τὴν μακραίωνα ζωὴν αἱρεῖται.",
+          "closed_at_token": 56,
+          "total_tokens": 93,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Time is the measure of motion and succession. The one lives in the present, while the one to come is not yet; and time holds life together, and through it the wise man chooses a long life.",
+          "thought_en": "First I separate the present life from the future one, then I examine time as the measure of motion. Life therefore is not motionless like a cube, but is defined through motion and succession. And since living happens in time, the wise man does not seek immortal life, but life with time.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.7925
+        },
+        "both": {
+          "arm": "both",
+          "thought": "Πρῶτον δεῖ διακρῖναι τὸν χρόνον ὡς μέτρον κινήσεως καὶ ὡς τὸ σῶμα ὃ δι’ αὐτοῦ νοεῖται. Ὁ χρόνος οὐκ ἔστιν οὐσία τις παρὰ τὰ κινούμενα, ἀλλὰ τὸ μέτρον τῆς κινήσεως. Ἐὰν δὲ ὁ ἄνθρωπος ἐν αὐτῷ ζῇ, οὐχ ὡς ἐν τόπῳ κεῖται, ἀλλ’ ὡς ὑπὸ τῆς κινήσεως κινούμενος. Οὕτως ἡ λέξις σώζει τὴν ἀκριβῆ διάνοιαν.",
+          "reply": "Χρόνος ἐστὶν ἡ τῆς κινήσεως παράτασις, ἣ τὸ κινούμενον διὰ τοῦ χρόνου δηλοῖ. Ὁ δὲ ἐν αὐτῷ ὢν ἄνθρωπος ὁ ἄνθρωπός ἐστιν, ὅταν ἡ κίνησις παρ’ αὐτὸν γένηται· διὸ ὁ μὴ γιγνώσκων τὸ μέτρον τῆς κινήσεως οὐδὲ τὸν χρόνον γινώσκει.",
+          "closed_at_token": 67,
+          "total_tokens": 115,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Time is the extension of motion, which the moving thing makes manifest through time. And the man who exists within it is the man, when motion comes to pass beside him; therefore he who does not know the measure of motion does not know time either.",
+          "thought_en": "First it is necessary to distinguish time as a measure of motion and as the body that is conceived through it. Time is not some substance apart from things that move, but the measure of motion. And if a person lives within it, he does not lie as if in a place, but as moved by motion. Thus the word preserves the exact meaning.",
+          "thought_divergence_vs_none": 0.7838,
+          "reply_divergence_vs_none": 0.7458
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "Πρῶτον δεῖ χωρίζειν τὸν ἐνεστῶτα χρόνον ἀπὸ τοῦ μέλλοντος, ἵνα μὴ ἡ περὶ τὸν βίον σπουδὴ συγχέηται. Ὁ γὰρ βίος πορεία τίς ἐστιν· ὁ μὲν τὰ παρελθόντα βλέπει, ὁ δὲ τὰ μέλλοντα λογίζεται. Ἐπειδὴ δὲ τὰ παρόντα δυσχερῆ φαίνεται, τὰ μέλλοντα προσμένει καὶ τὴν ψυχὴν πρὸς αὐτὰ παρασκευάζει.",
+          "reply": "Χρόνος ἐστὶν ὁ βίος, ἐν ᾧ τὰ παρελθόντα φέρομεν καὶ τὰ μέλλοντα προσδοκῶμεν. Ὁ δὲ ἄνθρωπος οὐχ ἁπλῶς ζῇ, ἀλλὰ τὰ μέλλοντα λογίζεται· διὸ περὶ μὲν τῶν παρόντων ἐπιμελεῖται, περὶ δὲ τῶν μελλόντων ἐλπίζει καὶ παρασκευάζεται.",
+          "closed_at_token": 60,
+          "total_tokens": 104,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Time is life, in which we bear the things of the past and await the things to come. And man does not merely live, but calculates the future; therefore he cares for the present, while for the future he hopes and makes ready.",
+          "thought_en": "First one must separate the present time from the future, so that the exertion concerning life may not be thrown into confusion. For life is a kind of journey; one part looks at what is past, while the other calculates what is to come. And since the present things appear difficult, it awaits the future and prepares the soul for it.",
+          "thought_divergence_vs_none": 0.7826,
+          "reply_divergence_vs_none": 0.8667
+        }
+      }
+    },
+    {
+      "label": "grief",
+      "question": "ὦ φίλε, ἀπέθανεν ὁ ἑταῖρός μου χθὲς καὶ οὐ δύναμαι σιωπᾶν· τί μοι λέγεις;",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "Ὁ λόγος οὗτος οὐ περὶ νεκροῦ μόνον ἐστίν, ἀλλὰ περὶ τῆς ὀδύνης ἣ τὴν φωνὴν αὐτοῦ κατέλαβεν. Ὁ λέγων οὐκ ἔφη ἔχειν οὔτε φίλον οὔτε ἐχθρόν· μόνον δὲ τὴν ἡμέραν ἐκείνην ᾔδει, ἐν ᾗ ἡ ζημία συνέβη. Ἄρα τὸ σιωπᾶν οὐκ ἀναισθησία, ἀλλὰ φιλοστοργία καὶ μνήμη τοῦ πάθους ἐστίν.",
+          "reply": "Οὐκ ἦν αὐτῷ φίλος οὐδὲ ἐχθρός, ἀλλὰ μόνον τὴν ἡμέραν ἐκείνην ᾔδει. Ἡ λύπη γὰρ τὸν νοῦν ἐτάραξεν, ὥστε μηδὲ περὶ τῆς συμφορᾶς σιωπᾶν δύνασθαι· καὶ πολλάκις ἡ σιωπὴ τοῦ ἀλγοῦντος ἰσχυροτέρα λόγων ἐστίν.",
+          "closed_at_token": 61,
+          "total_tokens": 102,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He had neither friend nor enemy, but knew only that single day. For grief had so troubled his mind that he could not even keep silence about the disaster; and often the silence of one who suffers is stronger than words.",
+          "thought_en": "This speech is not about the dead alone, but about the grief that seized his voice. The speaker said he had neither friend nor enemy; he knew only that day on which the loss happened. Therefore, silence is not lack of feeling, but deep affection and memory of the suffering.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "Ὁ λόγος οὗτος οὐ περὶ νεκροῦ μόνον ἐστίν, ἀλλὰ περὶ τῆς τύχης καὶ τοῦ βίου τοῦ ἑταίρας. Ὁ χθὲς ἐν Πειραιεῖ ὢν ἀπέθανεν, καὶ τὸ ζεῦγος, ὃ ἤλαυνεν ἡ μήτηρ, μακρὰν ἀπ’ ἐμοῦ γέγονεν. Ἄρα δεῖ σκοπεῖν μὴ μόνον τὴν αἰτίαν τῆς συμφορᾶς, ἀλλὰ καὶ τὸ μέτρον τῆς ἀνθρωπίνης τύχης, ἣ ταχέως μεταβάλλεται.",
+          "reply": "Ἐδόκουν μὲν ζῆν, ἐγὼ δὲ ἤδη τεθνηκέναι. Ὁ χθὲς ἐπὶ τῆς ἀγορᾶς ὢν καὶ τὸ ζεῦγος ἕλκων, ἡ μήτηρ, ἣν ἐνόμιζον μακαρίαν εἶναι, μακρὰν ἀπ’ ἐμοῦ γέγονεν. Μὴ οὖν τὴν τύχην μόνην αἰτιῶ, ἀλλὰ καὶ τὸν τρόπον τοῦ ζῆν ἐξέταζε.",
+          "closed_at_token": 67,
+          "total_tokens": 120,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "I seemed indeed to be living, but I was already dead. I who yesterday was in the agora and dragging the yoke, my mother, whom I thought to be blessed, has become far removed from me. Do not then blame fortune alone, but examine also the manner of living.",
+          "thought_en": "This speech is not about a dead man only, but about the fortune and life of a courtesan. He who was in the Peiraeus yesterday has died, and the chariot which his mother drove has passed far away from me. Therefore one must consider not only the cause of the disaster, but also the measure of human fortune, which changes quickly.",
+          "thought_divergence_vs_none": 0.7313,
+          "reply_divergence_vs_none": 0.8939
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "Ὁ λόγος οὗτος οὐ περὶ νεκροῦ μόνον ἐστίν, ἀλλὰ περὶ τῆς ὀδύνης ἣ τὴν φωνὴν αὐτοῦ κατέλαβεν. Ὁ λέγων οὐκ ἔφη ἔχειν οὔτε φίλον οὔτε ἐχθρόν· μόνον δὲ τὴν ἡμέραν ἐκείνην ᾔδει, ἐν ᾗ ἡ ζημία συνέβη. Ἄρα τὸ σιωπᾶν οὐκ ἀναισθησία, ἀλλὰ φιλοστοργία καὶ μνήμη τοῦ πάθους ἐστίν.",
+          "reply": "Οὐκ ἦν αὐτῷ φίλος οὐδὲ ἐχθρός, ἀλλὰ μόνον τὴν ἡμέραν ἐκείνην ᾔδει. Ἡ λύπη μου τὴν φωνὴν ἐκάλυπτεν, ὥστε μὴ λέγειν ὅτι καὶ αὐτὸς ὑπὸ συμφορᾶς κατελήφθην.",
+          "closed_at_token": 61,
+          "total_tokens": 97,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He had neither friend nor enemy, but knew only that day. My grief muffled my voice, so that I could not say that I too had been overtaken by disaster.",
+          "thought_en": "This speech is not about the dead alone, but about the grief that seized his voice. The speaker said he had neither friend nor enemy; he knew only that day on which the loss happened. Therefore, silence is not lack of feeling, but deep affection and memory of the suffering.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.6047
+        },
+        "both": {
+          "arm": "both",
+          "thought": "Ὁ λόγος οὗτος οὐ περὶ νεκροῦ μόνον ἐστίν, ἀλλὰ περὶ τῆς τύχης καὶ τοῦ βίου τοῦ ἑταίρας. Ὁ χθὲς ἐν Πειραιεῖ ὢν ἀπέθανεν, καὶ τὸ ζεῦγος, ὃ ἤλαυνεν ἡ μήτηρ, μακρὰν ἀπ’ ἐμοῦ γέγονεν. Ἄρα δεῖ σκοπεῖν μὴ μόνον τὴν αἰτίαν τῆς συμφορᾶς, ἀλλὰ καὶ τὸ μέτρον τῆς ἀνθρωπίνης τύχης, ἣ ταχέως μεταβάλλεται.",
+          "reply": "Ἀληθῆ λέγεις· χθὲς γὰρ ὁ πατήρ μου ἐν Πειραιεῖ ὢν ἀπέθανεν. Οὐκ ἔχω τὸ ζεῦγος οὐδὲ τὴν μητέρα· ὁ δὲ βίος ὁ ἑταίρας χθὲς μὲν ἦν, νῦν δὲ οὐδὲ εἷς. Διὸ μὴ ταχὺ προσδόκα τὸ τέλος, πρὶν ἀκούσῃς εἰ καὶ ὁ θάνατος ἡμῖν ἐγγύς ἐστιν.",
+          "closed_at_token": 67,
+          "total_tokens": 123,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "You speak the truth; for yesterday my father, being in the Piraeus, died. I do not have the team of mules nor my mother; and the life of a companion—yesterday it was, but today there is not even one. Therefore do not expect the end quickly, before you hear whether death is near to us also.",
+          "thought_en": "This speech is not about the dead man alone, but about the fortune and life of a courtesan. He who was in the Peiraeus yesterday has died, and the team of mules that the mother drove has gone far away from me. Therefore it is necessary to examine not only the cause of the disaster, but also the measure of human fortune, which changes swiftly.",
+          "thought_divergence_vs_none": 0.7313,
+          "reply_divergence_vs_none": 0.9254
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "Ὁ λόγος οὗτος οὐ περὶ νεκροῦ μόνον ἐστίν, ἀλλὰ περὶ μνήμης καὶ μνήμης. Ὁ λέγων ὅτι ἀπέθανεν, ὥσπερ ὁ γράφων, λέγει καὶ ὅτι οὐ δύναμαι σιωπᾶν· ἡ σιωπὴ οὖν οὐκ ἀδυναμία, ἀλλὰ λήθη τῆς φιλίας καὶ τῆς πράξεως. Δεῖ δὲ τὸν φίλον μὴ ἀμελεῖν, ἀλλὰ παρεῖναι, καὶ μὴ διὰ τὴν ἀπουσίαν αἰσχύνεσθαι.",
+          "reply": "Οὐχ ὡς ὁ γράψας λέγει, ὦ φίλε, ἀλλ’ ὡς ἐγὼ καὶ ὁ φίλος παρόντες. Ἡ γὰρ μνήμη τοῦ ἑταίρου οὐκ ἀφαιρεῖ τὴν φιλίαν· ὁ δὲ μὴ παρὼν οὐ ποιεῖ τὸ χρέος, ἀλλὰ τὴν ἀμέλειαν.",
+          "closed_at_token": 65,
+          "total_tokens": 107,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Not as the writer says, my friend, but as I and my friend being present. For the memory of a companion does not take away friendship; but he who is not present does not pay the debt, but the neglect.",
+          "thought_en": "This word is not about a dead person alone, but about memory and memory. He who says that he died, just like he who writes, says also that I am not able to be silent; silence therefore is not weakness, but forgetfulness of friendship and of the deed. And it is necessary for the friend not to neglect, but to be present, and not to be ashamed on account of the absence.",
+          "thought_divergence_vs_none": 0.7424,
+          "reply_divergence_vs_none": 0.8772
+        }
+      }
+    },
+    {
+      "label": "beauty",
+      "question": "πῶς γιγνώσκομεν τὸ καλὸν ἐν τῷ κόσμῳ;",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "Πρῶτον δεῖ διακρίνειν τὸ κάλλος ἀπὸ τῆς ὄψεως· ἡ γὰρ ὄψις, ἐὰν ἄνευ νοῦ φέρηται, πλανάται καὶ τὸ αἰσχρὸν καλὸν νομίζει. Ὁ κόσμος δὲ τάξιν καὶ εὐπρέπειαν ἔχει, ὥστε οὐκ ἐκ τῶν μερῶν μόνον, ἀλλ’ ἐκ τῆς πρὸς ἄλληλα συμφωνίας τὸ καλὸν κρίνειν.",
+          "reply": "Τὸ καλὸν ἐν τῷ κόσμῳ ἐκ τῆς τάξεως καὶ τῆς εὐταξίας γιγνώσκεται. Ὅταν γὰρ τάξις καὶ συμμετρία παρῇ, τὸ ἄμορφον κάλλος κοσμεῖται καὶ τὸ αἰσχρὸν καλὸν δοκεῖ· ἡ δὲ ὄψις ἀπατᾷ, οὐχ ἡ ἀλήθεια.",
+          "closed_at_token": 55,
+          "total_tokens": 94,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Beauty in the world is known from order and good order. For when order and symmetry are present, shapeless beauty is adorned and the ugly seems beautiful; yet sight deceives, not the truth.",
+          "thought_en": "First it is necessary to distinguish beauty from mere sight; for sight, if it is carried along without mind, wanders and mistakes the ugly for the beautiful. But order possesses arrangement and comeliness, so that one must judge the beautiful not from the parts alone, but from their harmony with one another.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "Πρῶτον δεῖ διακρῖναι τὸ φαινόμενον ἀπὸ τοῦ ὄντος. Ὁ οὐρανὸς κάλλιστος δοκεῖ, ἀλλ᾽ οὐκ ἔχει τὴν πρώτην αἰτίαν· ἡ δὲ γῆ, καίπερ κάλλιστα δοκοῦσα, ἐν τῇ ὄψει πολλάκις ἀπατᾷ. Ἄρα τὸ κάλλος οὐκ ἐκ τῆς ὄψεως μόνον, ἀλλὰ καὶ ἐκ τῆς τάξεως καὶ τῆς πρὸς τὸ καλὸν σχέσεως κρίνεται.",
+          "reply": "Τὸ καλὸν οὐκ ἐν τῷ φαίνεσθαι κεῖται, ἀλλ᾽ ἐν τῇ τάξει καὶ τῇ χρείᾳ. Ὁ οὐρανὸς κάλλιστος ὢν οὐκ ἀναγκάζει τὴν γῆν καλὴν εἶναι· ἡ γὰρ ὄψις πολλάκις ἀπατᾷ. Ὁ φρόνιμος οὖν ἐξετάζει τὸ ὅλον, οὐ τὸ φαινόμενον μόνον.",
+          "closed_at_token": 61,
+          "total_tokens": 107,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The good does not lie in appearance, but in order and utility. The heavens, though most beautiful, do not compel the earth to be beautiful; for appearance often deceives. The prudent person therefore examines the whole, not merely what appears.",
+          "thought_en": "First it is necessary to distinguish the apparent from the real. The heavens seem most beautiful, but they do not possess the primary cause; and the earth, although it seems most beautiful, often deceives in vision. Therefore beauty is judged not from sight alone, but also from order and from its relation to the good.",
+          "thought_divergence_vs_none": 0.7656,
+          "reply_divergence_vs_none": 0.8302
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "Πρῶτον δεῖ διακρίνειν τὸ κάλλος ἀπὸ τῆς ὄψεως· ἡ γὰρ ὄψις, ἐὰν ἄνευ νοῦ φέρηται, πλανάται καὶ τὸ αἰσχρὸν καλὸν νομίζει. Ὁ κόσμος δὲ τάξιν καὶ εὐπρέπειαν ἔχει, ὥστε οὐκ ἐκ τῶν μερῶν μόνον, ἀλλ’ ἐκ τῆς πρὸς ἄλληλα συμφωνίας τὸ καλὸν κρίνειν.",
+          "reply": "Τὸ καλὸν ἐν τῷ κόσμῳ γιγνώσκεται ἐκ τῆς τάξεως καὶ τοῦ κάλλους· ἡ γὰρ ὄψις ἄνευ νοῦ συγχεῖ τὰ ὄντα. Ὁ κόσμος δὲ τάξιν ἔχει, καὶ διὰ τοῦτο καλὸς ὀνομάζεται, ὅτι κάλλος καὶ τάξιν ἐν αὑτῷ φέρει.",
+          "closed_at_token": 55,
+          "total_tokens": 97,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The good in the universe is known from order and beauty; for sight without mind confounds things that are. The universe has order, and for this reason is called beautiful, because it bears within itself beauty and order.",
+          "thought_en": "First, one must distinguish beauty from mere sight. For sight, if it is carried along without mind, wanders and mistakes what is shameful for what is beautiful. But the cosmos possesses order and decorum, so that we must judge the beautiful not from the parts alone, but from their harmony with one another.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.7021
+        },
+        "both": {
+          "arm": "both",
+          "thought": "Πρῶτον δεῖ διακρῖναι τὸ φαινόμενον ἀπὸ τοῦ ὄντος. Ὁ οὐρανὸς κάλλιστος δοκεῖ, ἀλλ᾽ οὐκ ἔχει τὴν πρώτην αἰτίαν· ἡ δὲ γῆ, καίπερ κάλλιστα δοκοῦσα, ἐν τῇ ὄψει πολλάκις ἀπατᾷ. Ἄρα τὸ κάλλος οὐκ ἐκ τῆς ὄψεως μόνον, ἀλλὰ καὶ ἐκ τῆς τάξεως καὶ τῆς πρὸς τὸ καλὸν σχέσεως κρίνεται.",
+          "reply": "Οὐκ ἐκ τοῦ δοκοῦντος μόνον τὸ καλόν. Ὁ μὲν οὐρανὸς καλὸς φαίνεται, ἡ δὲ γῆ, καίπερ κάλλιστα δοκοῦσα, τῷ φαινομένῳ πολλάκις ἀπατᾷ. Σκόπει οὖν μὴ τὸ φαινόμενον μόνον, ἀλλὰ τὴν τάξιν καὶ τὸ μέτρον τοῦ ὄντος.",
+          "closed_at_token": 61,
+          "total_tokens": 104,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Not from mere appearance comes true beauty. The sky seems fair, and the earth, though it seems most fair, often deceives by mere show. Consider then not appearance alone, but the order and the measure of what truly is.",
+          "thought_en": "First it is necessary to distinguish what appears from what is. The heavens seem most beautiful, but they do not possess the primary cause; and the earth, although it seems most beautiful, often deceives in sight. Therefore, beauty is judged not from sight alone, but also from order and from the relationship to the good.",
+          "thought_divergence_vs_none": 0.7656,
+          "reply_divergence_vs_none": 0.8909
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "Πρῶτον δεῖ διακρίνειν τὸ κάλλος τοῦ κόσμου ἀπὸ τῆς ὄψεως τῆς τάξεως. Ὁ κόσμος καλός ἐστιν ὅταν ἔχῃ τάξιν καὶ συμμετρίαν· ἐὰν δὲ ἡ τάξις μὴ ἀρκῇ, ἡ ὄψις πλανάται. Οὔτε γὰρ ὁ κύκλος καθ’ αὑτὸν καλός, οὔτε τὸ τετράγωνον, ἐὰν τὸ σχῆμα μὴ πρὸς ἄλληλα ἁρμόττῃ. Ἄρα τὸ καλὸν ἐκ τῆς τάξεως καὶ συμμετρίας συνίσταται.",
+          "reply": "Τὸ καλὸν ἐν τῷ κόσμῳ ἐκ τῆς τάξεως καὶ συμμετρίας συνίσταται. Ἡ τάξις γὰρ κοσμεῖ τὸν κόσμον, ἡ δὲ ἀταξία καὶ τὸ σχῆμα διαφθείρει. Ὥστε τὸ καλὸν οὐκ ἐν τῷ φαινομένῳ μόνον, ἀλλ’ ἐν τῇ πρὸς ἄλληλα ἁρμονίᾳ ζητητέον.",
+          "closed_at_token": 71,
+          "total_tokens": 116,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Beauty in the world consists of order and symmetry. For order adorns the world, while disorder and formlessness destroy it. Hence beauty must be sought not only in what appears to the eye, but in the harmony of things with one another.",
+          "thought_en": "First one must distinguish the beauty of the cosmos from the appearance of order. The cosmos is beautiful when it has order and symmetry; but if the order is not sufficient, the appearance wanders. For neither is the circle beautiful of itself, nor the square, unless the shape fits together with the rest. Therefore, the beautiful consists of order and symmetry.",
+          "thought_divergence_vs_none": 0.7077,
+          "reply_divergence_vs_none": 0.7021
+        }
+      }
+    },
+    {
+      "label": "ignorance",
+      "question": "πολλάκις ἀπορῶ περὶ τοῦ ἀγαθοῦ· ἆρα αἰσχρόν ἐστιν ὁμολογεῖν ὅτι οὐκ οἶδα;",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "Πρῶτον διακρίνω τὸ ἀγνοεῖν ἀπὸ τοῦ ὁμολογεῖν. ὁ γὰρ ἀγνοῶν ἴσως οὐκ οἶδεν ὃ ποθεῖ, ἀλλ’ οὐ διὰ τοῦτο ἀπαλλάττεται τοῦ ζητουμένου. ἔπειτα σκοπῶ τὸν βίον, εἰ παρὼν ἦν καὶ μὴ μόνον λόγῳ· ὁ γὰρ λόγος δύναται καὶ πράττειν. εἰ δὲ μηδεμία γνῶσις, ἡ ὁμολογία γίνεται πλάνη, οὐκ ἀπόδειξις.",
+          "reply": "Οὐκ ἀνάγκη τὸ ἀγνοούμενον αἰσχρὸν εἶναι ὁμολογεῖν. ἡ γὰρ ἀλήθεια τοῦ πράγματος οὐκ ἐκ τῆς ἀρνήσεως, ἀλλ’ ἐκ τῆς ἐξετάσεως καὶ τῆς δοκιμῆς φαίνεται. ὁ δὲ μὴ εἰδὼς οὐκ ἀνάγκη μηδὲ εἰδέναι· τὸ ἀγνοεῖν ἐνταῦθα μόνον τὸ μὴ εἰδέναι σημαίνει.",
+          "closed_at_token": 62,
+          "total_tokens": 111,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "There is no need to confess that what is unknown is shameful. For the truth of the matter is revealed not from denial, but from examination and testing. And one who does not know is not even under a necessity to know; ignorance here signifies simply not knowing.",
+          "thought_en": "First I distinguish not knowing from confessing. For he who does not know perhaps does not know what he longs for, but not on that account is he rid of what is sought. Next I consider life, if it was present and not only in word; for word is able also to act. And if there is no knowledge, the confession becomes an error, not a proof.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "Πρῶτον διακρίνω τὸ ἀγνοεῖν ἀπὸ τοῦ ὁμολογεῖν. ὁ γὰρ ἀγνοῶν τὸ ἀγαθὸν ἴσως ἔχει τινὰ λόγον πρὸς τὸ ζητούμενον· ὁ δὲ ὁμολογῶν ὅτι οὐκ οἶδεν, οὗτος ἤδη τὴν ἀλήθειαν ἀπολωλεκέναι δοκεῖ. ἡ γὰρ ὁμολογία τοῦ μὴ εἰδέναι οὐκ ἀναιρεῖ τὴν τοῦ εἰδέναι ὁμολογίαν. χρὴ οὖν μὴ ταχέως συγχωρεῖν, ἀλλὰ πρῶτον σκοπεῖν εἰ ὁ λόγος ἔχει τι χρήσιμον.",
+          "reply": "Οὐκ ἀεὶ αἰσχρὸν τὸ μὴ εἰδέναι· ἐνίοτε γὰρ ἡ ὁμολογία τοῦ μὴ εἰδέναι ποιεῖ τὸν ἄνθρωπον εἰδέναι. ὁ δὲ ὁμολογῶν ὅτι οὐκ οἶδεν, ἤδη τὸ ἀγαθὸν ἀπολωλεκέναι δοκεῖ. διὸ πρῶτον χρὴ ζητεῖν εἰ ἔχει τι χρήσιμον πρὸς τὸ εἰδέναι.",
+          "closed_at_token": 68,
+          "total_tokens": 113,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "It is not always shameful not to know; for sometimes the admission of not knowing makes a person know. But the one who confesses that he does not know already seems to have lost the good. Therefore, one must first seek whether he holds anything useful toward knowing.",
+          "thought_en": "First I distinguish not knowing from acknowledging. For he who does not know the good perhaps has some account regarding what is sought; but he who acknowledges that he does not know, this man already seems to have lost the truth. For the acknowledgment of not knowing does not destroy the acknowledgment of knowing. It is necessary therefore not to concede quickly, but first to consider whether the argument holds anything useful.",
+          "thought_divergence_vs_none": 0.7429,
+          "reply_divergence_vs_none": 0.7818
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "Πρῶτον διακρίνω τὸ ἀγνοεῖν ἀπὸ τοῦ ὁμολογεῖν. ὁ γὰρ ἀγνοῶν ἴσως οὐκ οἶδεν ὃ ποθεῖ, ἀλλ’ οὐ διὰ τοῦτο ἀπαλλάττεται τοῦ ζητουμένου. ἔπειτα σκοπῶ τὸν βίον, εἰ παρὼν ἦν καὶ μὴ μόνον λόγῳ· ὁ γὰρ λόγος δύναται καὶ πράττειν. εἰ δὲ μηδεμία γνῶσις, ἡ ὁμολογία γίνεται πλάνη, οὐκ ἀπόδειξις.",
+          "reply": "Οὐκ ἀνάγκη τὸ μὴ εἰδέναι ὁμολογεῖν. πολλάκις γὰρ ἄλλο μὲν ἀγνοεῖν προσποιούμεθα, ἄλλο δὲ γιγνώσκομεν. ὁ λόγος δύναται καὶ τὸν βίον μεταστῆσαι, ἐὰν ὁ λέγων μηδὲν ἔτι ἄλλο παρ’ αὐτὸν ἔχῃ.",
+          "closed_at_token": 62,
+          "total_tokens": 101,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "There is no necessity to admit not knowing. For often we pretend to be ignorant of one thing, yet know another. Speech is able even to transform a life, if the speaker has nothing else left besides it.",
+          "thought_en": "First I distinguish not-knowing from confessing. For the one who does not know perhaps does not know what he longs for, but not for this reason is he released from what is sought. Next I examine life, whether it was present and not only in word; for the word is able also to act. And if there is no knowledge, the confession becomes an error, not a proof.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.7755
+        },
+        "both": {
+          "arm": "both",
+          "thought": "Πρῶτον διακρίνω τὸ ἀγνοεῖν ἀπὸ τοῦ ὁμολογεῖν. ὁ γὰρ ἀγνοῶν τὸ ἀγαθὸν ἴσως ἔχει τινὰ λόγον πρὸς τὸ ζητούμενον· ὁ δὲ ὁμολογῶν ὅτι οὐκ οἶδεν, οὗτος ἤδη τὴν ἀλήθειαν ἀπολωλεκέναι δοκεῖ. ἡ γὰρ ὁμολογία τοῦ μὴ εἰδέναι οὐκ ἀναιρεῖ τὴν τοῦ εἰδέναι ὁμολογίαν. χρὴ οὖν μὴ ταχέως συγχωρεῖν, ἀλλὰ πρῶτον σκοπεῖν εἰ ὁ λόγος ἔχει τι χρήσιμον.",
+          "reply": "Οὐκ ἀεὶ ὁ ὁμολογῶν ὅτι οὐκ οἶσθα, ἤδη τὸ ἀγαθὸν ἔχει. ὁ γὰρ ἀγνοῶν τὸ ἀγαθὸν ἴσως ἔχει τι χρήσιμον πρὸς τὴν ὁμολογίαν. αἰσχρὸν οὖν ἐστὶν ὁμολογεῖν ὃ οὐκ ἴσμεν, ὅταν ἡ ὁμολογία μόνον ἔχῃ τι τῆς γνώσεως.",
+          "closed_at_token": 68,
+          "total_tokens": 111,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Not always does the one who confesses that he does not know already possess the good. For the one who is ignorant of the good perhaps has something useful toward the confession. It is shameful, then, to confess what we do not know, when the confession has merely something of knowledge.",
+          "thought_en": "First I distinguish not-knowing from confessing. For the one who does not know the good perhaps has some account regarding what is sought; but the one who confesses that he does not know, this man already seems to have lost the truth. For the confession of not knowing does not destroy the confession of knowing. It is necessary therefore not to concede quickly, but first to examine whether the argument has anything useful.",
+          "thought_divergence_vs_none": 0.7429,
+          "reply_divergence_vs_none": 0.8393
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "Πρῶτον διακρίνω τὸ ἀγνοεῖν ἀπὸ τοῦ ὁμολογεῖν. Ἡ ἀγνοία οὐκ ἀποδεικνύει τὸ πρᾶγμα αἰσχρόν, ἀλλ’ ὁ ἄνθρωπος ἑκὼν ἢ ἄκων πράττει. Ἔπειτα σκοπῶ τὸν τρόπον τῆς πράξεως· ὁ μὴ γινώσκων οὐκ ἔχει χρείαν μαθεῖν. Εἰ οὖν ἡ συμφορὰ γέγονεν, ἡ μαρτυρία τοῦ κακοῦ οὐκ ἔχει χώραν.",
+          "reply": "Οὐκ αἰσχρὸν τὸ μὴ εἰδέναι, ἀλλὰ τὸ μὴ εἰδέναι ὁμολογεῖν. Ὁ γὰρ μὴ γιγνώσκων τὸ πρᾶγμα οὐκ ἔχει χρείαν μαθεῖν ὃ κακῶς πράττει. Ἡ ὁμολογία τοῦ κακοῦ καὶ ἡ παρ’ ἐκείνου ἄγνοια, οὐχ ἡ τοῦ πράγματος αἰσχύνη, τὸν λόγον ἀσθενῆ ποιοῦσιν.",
+          "closed_at_token": 58,
+          "total_tokens": 106,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "It is not shameful not to know, but not to admit one does not know. For the man who does not understand the matter has no need to learn what he is doing badly. The confession of the fault and the ignorance of the person, rather than the shame of the thing itself, make the argument weak.",
+          "thought_en": "First I distinguish not knowing from acknowledging. Ignorance does not prove the thing shameful, but a man acts willingly or unwillingly. Next I examine the manner of the action; he who does not know has no need to learn. If therefore the disaster has happened, the witness to the evil has no place.",
+          "thought_divergence_vs_none": 0.7941,
+          "reply_divergence_vs_none": 0.7818
+        }
+      }
+    },
+    {
+      "label": "sea",
+      "question": "τί διδάσκει ἡ θάλασσα τοὺς ἀνθρώπους;",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "Πρῶτον σκοπῶ τὸ ἔργον τῆς φύσεως· ὁ ἄνθρωπος οὐκ εὐθὺς ἐπὶ τὸν πόντον ὁρμᾷ, ἀλλὰ κώπαις καὶ σχοινίοις χρώμενος τὸν καιρὸν ἀναμένει. Ἔπειτα ἡ γαλήνη οὐκ ἀργία, ἀλλὰ τάξις τῆς κινήσεως. Ὁ δὲ σώφρων ἄνθρωπος μιμεῖται τὴν φύσιν, ὅταν ἡ σπουδὴ μὴ ὑπερβαίνῃ τὸν καιρόν.",
+          "reply": "Διδάσκει ὅτι ἡ φύσις διδάσκαλος ἐστὶν ἡμῖν τοῦ καιροῦ. Ὁ μὲν ἰχθὺς ὁρμῇ καὶ κώπαις ἄγεται, ὁ δὲ ἄνθρωπος ὅταν ἔχῃ τάξιν, μὴ ταραχθῇ, πράττει.",
+          "closed_at_token": 58,
+          "total_tokens": 90,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He teaches that nature is our teacher of the right moment. The fish is driven by impulse and oars, but man acts when he has order, if he is not thrown into confusion.",
+          "thought_en": "First I look at the work of nature: man does not rush straightway upon the sea, but using oars and ropes he awaits the right time. Then calmness is not idleness, but an ordering of motion. And the prudent man imitates nature, when his haste does not exceed the proper time.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "Πρῶτον σκοπῶ τὸ πέλαγος ὡς εἰκόνα φύσεως· οὐ γὰρ ἁπλῶς ὕδωρ, ἀλλὰ ταραχὴ καὶ κίνδυνος τοῖς ἀπειροτέροις. Ἔπειτα ἡ θάλασσα αὐτὴ ταράττει τοὺς ἀπειροτέρους, ὥσπερ ἡ ὀργὴ τοὺς παροξυνομένους. Ἄρα ὁ σώφρων οὐ τῷ πλήθει τῶν φαινομένων, ἀλλὰ τῇ γνώσει τῆς αἰτίας προσέχει· καὶ τὸ κῦμα μάρτυς γίνεται τῆς ἀνθρωπίνης ἀσθενείας.",
+          "reply": "Διδάσκει ὅτι τὸ πέλαγος εἰκών ἐστιν ἐν ὕλῃ τεταραγμένῃ. Ὁ μὴ γιγνώσκων τὴν αἰτίαν οὔτε τὸ πλοῖον ὀρθῶς κυβερνᾷ οὔτε τὸν θυμὸν καταπραΰνει· ὁ δὲ γινώσκων ἑαυτὸν ἀσφαλῶς πλεῖ.",
+          "closed_at_token": 65,
+          "total_tokens": 99,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He teaches that the open sea is an image in disturbed matter. He who does not know the cause neither steers the ship rightly nor calms his passion; but he who knows himself sails securely.",
+          "thought_en": "First I look at the open sea as an image of nature; for it is not simply water, but turmoil and danger for the inexperienced. Then the sea itself disturbs the inexperienced, just as anger disturbs those who are provoked. Therefore, the prudent person pays attention not to the multitude of appearances, but to the knowledge of the cause; and the wave becomes a witness of human weakness.",
+          "thought_divergence_vs_none": 0.8451,
+          "reply_divergence_vs_none": 0.8696
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "Πρῶτον σκοπῶ τὸ ἔργον τῆς φύσεως· ὁ ἄνθρωπος οὐκ εὐθὺς ἐπὶ τὸν πόντον ὁρμᾷ, ἀλλὰ κώπαις καὶ σχοινίοις χρώμενος τὸν καιρὸν ἀναμένει. Ἔπειτα ἡ γαλήνη οὐκ ἀργία, ἀλλὰ τάξις τῆς κινήσεως. Ὁ δὲ σώφρων ἄνθρωπος μιμεῖται τὴν φύσιν, ὅταν ἡ σπουδὴ μὴ ὑπερβαίνῃ τὸν καιρόν.",
+          "reply": "Διδάσκει ὅτι ἡ φύσις διδάσκαλος ἐστὶν ἡμῖν τοῦ καιροῦ. Ὁ μὲν ἰχθὺς τὴν ἐπιθυμίαν πληροῖ, ὁ δὲ ἄνθρωπος πηδάλιον ἔχων ἀσφαλῶς κινεῖται· οὕτως ἡ σπουδὴ πρὸ τῆς ὁρμῆς ἀμείνων.",
+          "closed_at_token": 58,
+          "total_tokens": 91,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He teaches that nature is a teacher to us of the right moment. The fish fulfills its desire, but man, having a rudder, moves safely; thus, deliberate effort before impulse is better.",
+          "thought_en": "First I consider the work of nature: man does not instantly rush out upon the sea, but using oars and ropes awaits the right moment. Next, stillness is not idleness, but an ordering of motion. And the prudent man imitates nature, when his haste does not outstrip the moment.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.6053
+        },
+        "both": {
+          "arm": "both",
+          "thought": "Πρῶτον σκοπῶ τὸ πέλαγος ὡς εἰκόνα φύσεως· οὐ γὰρ ἁπλῶς ὕδωρ, ἀλλὰ ταραχὴ καὶ κίνδυνος τοῖς ἀπειροτέροις. Ἔπειτα ἡ θάλασσα αὐτὴ ταράττει τοὺς ἀπειροτέρους, ὥσπερ ἡ ὀργὴ τοὺς παροξυνομένους. Ἄρα ὁ σώφρων οὐ τῷ πλήθει τῶν φαινομένων, ἀλλὰ τῇ γνώσει τῆς αἰτίας προσέχει· καὶ τὸ κῦμα μάρτυς γίνεται τῆς ἀνθρωπίνης ἀσθενείας.",
+          "reply": "Διδάσκει ὅτι ἡ φύσις, ὅταν ταράττηται, φοβερωτέρα πολλάκις ἐστὶ τοῦ θηρίου. Ὁ σώφρων οὐκ ἐρίζει περὶ τοῦ πολλοῦ, ἀλλὰ τὸ ἴδιον πάθος γιγνώσκων μεταβάλλει τὸ κῦμα εἰς σημεῖον. Ἡ γαλήνη γὰρ οὐκ ἀσθενείας, ἀλλὰ φρονήσεως σημεῖόν ἐστιν.",
+          "closed_at_token": 65,
+          "total_tokens": 113,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He teaches that nature, when stirred, is often more frightening than the beast. The wise man does not contend over the multitude, but knowing his own passion turns the wave into a sign. For calm is a sign not of weakness, but of intelligence.",
+          "thought_en": "First I look at the open sea as an image of nature; for it is not simply water, but turmoil and danger to the less experienced. Then this very sea disturbs the less experienced, just as anger disturbs those who are provoked. Therefore the prudent man pays attention not to the multitude of things that appear, but to the knowledge of the cause; and the wave becomes a witness of human weakness.",
+          "thought_divergence_vs_none": 0.8451,
+          "reply_divergence_vs_none": 0.8846
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "Πρῶτον σκοπῶ τὸ ἔργον τῆς φύσεως· ὁ ἄνθρωπος οὐκ ἀναμένει τὸν καιρὸν, ἀλλὰ πρὸ τοῦ καιροῦ τὴν ναῦν καθέλκει. Ἔπειτα ἡ ὑγρότης τοῦ τόπου καὶ ἡ κίνησις τῆς θαλάσσης δηλοῦσιν ὅτι ἡ δύναμις ἄνευ φρονήσεως οὐκ ἀσφαλής. Τέλος, ἡ πόλις καὶ οἱ νόμοι τὴν κοινὴν τάξιν συνέχουσιν· ἄρα σωφροσύνη καὶ ὁμόνοια τὸ μέγιστον ἀγαθόν.",
+          "reply": "Διδάσκει ὅτι ὁ σώφρων πρὸ τοῦ καιροῦ τὰ χρήσιμα πράττει, ὁ δὲ ἄφρων τὰ περιττὰ διώκει. Ἡ θάλασσα γὰρ καὶ ὁ τόπος τοὺς ἀνθρώπους ἀλλήλοις συμπλέκουσιν· ἡ δὲ φρόνησις ἐν καιρῷ καὶ μετὰ μέτρου τὴν σωτηρίαν πορίζει.",
+          "closed_at_token": 66,
+          "total_tokens": 109,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "He teaches that the sensible person acts in time with what is useful, while the foolish person pursues what is unnecessary. For both the sea and place entwine human beings with one another; but practical wisdom, in due time and with measure, provides safety.",
+          "thought_en": "First I look at the work of nature: man does not wait for the right time, but before the time launches the ship. Next, the dampness of the place and the movement of the sea show that strength without prudence is not safe. Finally, the city and the laws maintain the common order; therefore moderation and concord are the greatest good.",
+          "thought_divergence_vs_none": 0.7761,
+          "reply_divergence_vs_none": 0.86
+        }
+      }
+    }
+  ]
+}

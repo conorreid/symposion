@@ -1,0 +1,11 @@
+{
+  "name": "patristic_vs_pagan",
+  "shade": "eidolon",
+  "layer": 12,
+  "description": "Patristic Homily vs. Classical Pagan",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.1504,
+  "residual_rms": 8.1856,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__patristic_vs_pagan__L12.pt"
+}

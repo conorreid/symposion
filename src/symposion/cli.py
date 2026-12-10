@@ -167,6 +167,32 @@ def cmd_eval(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_geometry(args: argparse.Namespace) -> None:
+    from symposion.geometry import run_geometry_experiment
+
+    out_dir = Path(args.out_dir)
+    shades = ["eidolon", "zhaohun"] if args.shade == "all" else [args.shade]
+    for sh in shades:
+        layers = [6, 10, 12, 14, 16, 18, 22] if sh == "eidolon" else [6, 10, 14, 18, 22, 24]
+        shared = 12 if sh == "eidolon" else 14
+        run_geometry_experiment(sh, layers=layers, shared_layer=shared, out_dir=out_dir)
+
+
+def cmd_thought_ablation(args: argparse.Namespace) -> None:
+    from symposion.ablation import run_thought_ablation
+
+    vecs = load_vectors_for_shade(Path(args.vectors_dir), args.shade)
+    if args.vector not in vecs:
+        sys.exit(f"Vector {args.vector!r} not found in {args.vectors_dir}")
+    run_thought_ablation(
+        shade=args.shade,
+        vec=vecs[args.vector],
+        strength=args.strength,
+        out_path=Path(args.out),
+        with_gloss=not args.no_gloss,
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="symposion", description="Emergent Habitat for Nekyia Eidolon & Zhaohun.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -238,6 +264,20 @@ def main() -> None:
     p_ev.add_argument("--gloss", action="store_true")
     p_ev.add_argument("--out", default=None)
     p_ev.set_defaults(func=cmd_eval)
+
+    p_geo = sub.add_parser("geometry", help="Experiment #1: 12-axis Genre vs Virtue geometry sweep + cosine matrix.")
+    p_geo.add_argument("--shade", choices=["eidolon", "zhaohun", "all"], default="all")
+    p_geo.add_argument("--out-dir", default="sessions/exp1_geometry")
+    p_geo.set_defaults(func=cmd_geometry)
+
+    p_ab = sub.add_parser("thought-ablation", help="Experiment #2: token-gated <λογισμός>/<思> vs reply steering ablation.")
+    p_ab.add_argument("--shade", choices=["eidolon", "zhaohun"], required=True)
+    p_ab.add_argument("--vector", required=True)
+    p_ab.add_argument("--strength", type=float, default=2.2)
+    p_ab.add_argument("--vectors-dir", default="sessions/exp1_geometry/vectors")
+    p_ab.add_argument("--no-gloss", action="store_true")
+    p_ab.add_argument("--out", required=True)
+    p_ab.set_defaults(func=cmd_thought_ablation)
 
     args = ap.parse_args()
     args.func(args)

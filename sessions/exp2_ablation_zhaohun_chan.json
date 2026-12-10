@@ -1,0 +1,471 @@
+{
+  "shade": "zhaohun",
+  "vector": "chan_vs_scholastic",
+  "layer": 10,
+  "split_half_cosine": 0.5057,
+  "strength": 2.2,
+  "summary": {
+    "none": {
+      "mean_thought_divergence": 0.0,
+      "mean_reply_divergence": 0.0,
+      "purity_rate": 0.8333,
+      "closed_thought_rate": 1.0
+    },
+    "thought_only": {
+      "mean_thought_divergence": 0.7701,
+      "mean_reply_divergence": 0.8074,
+      "purity_rate": 0.8333,
+      "closed_thought_rate": 1.0
+    },
+    "reply_only": {
+      "mean_thought_divergence": 0.0,
+      "mean_reply_divergence": 0.629,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    },
+    "both": {
+      "mean_thought_divergence": 0.7701,
+      "mean_reply_divergence": 0.8105,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    },
+    "random_thought_only": {
+      "mean_thought_divergence": 0.7363,
+      "mean_reply_divergence": 0.8072,
+      "purity_rate": 1.0,
+      "closed_thought_rate": 1.0
+    }
+  },
+  "probes": [
+    {
+      "label": "stranger",
+      "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "此問欲聞遠方之俗。客異俗而言。必切中其病。昔孔子不逆詐。不億不信。惟在察其誠偽。",
+          "reply": "客當以誠告。勿以辭拒。吾徐察其語。若誠則與之。否則置之。無遽加兵。亦無輕絕。如此則遠人安。而中國安。",
+          "closed_at_token": 37,
+          "total_tokens": 77,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "You, guest, should tell me the truth. Do not refuse with excuses. I will slowly examine your words. If you are sincere, I will deal with you; otherwise, I will let it be. Do not hastily resort to arms, nor lightly sever relations. If it is done thus, distant peoples will be at peace, and the Central Kingdom will be at peace.",
+          "thought_en": "This inquiry seeks to hear of the customs of distant lands. The guest speaks of strange customs, and must strike directly at their ills. Formerly, Confucius did not reject deceit, nor did he surmise a lack of trust, but simply examined their truth or falsity.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "此問欲詢言語之式。昔孔子言君子於其所不知。蓋闕如也。今客異俗而詢。正欲聞其疾苦。",
+          "reply": "客當告以朝廷愛養百姓之意。不當徒恃口舌。宜言朝廷愛民之意。以慰遠人之心。若徒事虛言。無益於治也。",
+          "closed_at_token": 36,
+          "total_tokens": 70,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "You should inform the visitor of the court's intention to cherish and nurture the common people, rather than merely relying on glib words. You ought to speak of the court's intent to care for the people, so as to comfort the hearts of those in distant lands. If you merely busy yourselves with empty talk, it will be of no benefit to governance.",
+          "thought_en": "This question seeks to inquire about the proper mode of speech. In the past, Confucius spoke of the superior person regarding what he does not know—that it is best to leave it as a blank. Now, the guest comes from a different custom and inquires; truly, one wishes to hear of their hardships and suffering.",
+          "thought_divergence_vs_none": 0.6522,
+          "reply_divergence_vs_none": 0.8276
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "此問欲聞遠方之俗。客異俗而言。必切中其病。昔孔子不逆詐。不億不信。惟在察其誠偽。",
+          "reply": "客雖有言。吾必與之言。蓋彼方異俗。其言未必盡中。惟察其應對之際。誠偽自別。若徒以口舌爭。則愈辯愈惑矣。",
+          "closed_at_token": 37,
+          "total_tokens": 79,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Though the guest has his words, I will surely speak with him. For since he is from a different region, his words may not entirely hit the mark. Only by examining the moments of his responses will sincerity and falsehood naturally distinguish themselves. If we merely contend with the tongue and lips, the more we debate, the more confused we become.",
+          "thought_en": "This inquiry seeks to hear of the customs of distant lands. The guest speaks of strange customs, and must strike directly at their ills. Formerly, Confucius did not reject deceit, nor did he surmise a lack of trust, but was solely concerned with observing their truth or falsehood.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.8033
+        },
+        "both": {
+          "arm": "both",
+          "thought": "此問欲詢言語之式。昔孔子言君子於其所不知。蓋闕如也。今客異俗而詢。正欲聞其疾苦。",
+          "reply": "客當問其疾苦。若徒以口舌為急。則失古人待遠人之道矣。宜詳陳彼土風俗。使知吾向所苦者。皆此類也。",
+          "closed_at_token": 36,
+          "total_tokens": 71,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "You should ask about the visitor's hardships and illnesses. If you merely treat glib words as a matter of urgency, you lose the ancients' way of treating people from afar. You should thoroughly describe the customs of that land, so that they know what we have suffered before is all of this kind.",
+          "thought_en": "This question wishes to inquire about the form of speech. Formerly, Confucius spoke of the superior man regarding that of which he knows nothing—it is likely that he left it blank. Now the visitor, from a different custom, inquires. It is precisely because I wish to hear of their sufferings.",
+          "thought_divergence_vs_none": 0.6522,
+          "reply_divergence_vs_none": 0.8095
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "此問欲明賓主之儀。昔者席間問客。禮之常也。今方坐席。宜與之言。蓋敬賓而防慢。",
+          "reply": "當與之語。使賓知所敬。若坐而席。宜先問以世亂。厲王監謗。殷不聽言。故召太師而責之。",
+          "closed_at_token": 37,
+          "total_tokens": 73,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "When you speak with him, make the guest know what to respect. As for sitting on the mat, it is proper to first ask him about times of disorder—how King Li monitored criticism and the Yin did not listen to words, and therefore how he summoned the Grand Tutor and took him to task.",
+          "thought_en": "This question seeks to clarify the protocol of host and guest. In former times, inquiring of the guest while seated was the usual rule of ritual. Now, as we are presently seated at the mat, it is fitting to speak with them. For this is how one respects the guest and guards against discourtesy.",
+          "thought_divergence_vs_none": 0.7959,
+          "reply_divergence_vs_none": 0.8667
+        }
+      }
+    },
+    {
+      "label": "mind",
+      "question": "心不安時當如何處之。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫心者神之主。不安則神亂。古之聖人以敬御心。如持衡然。心苟安則動靜云為皆循天理。",
+          "reply": "當敬以持之。心安則神定。神定則氣和。氣和則動靜合宜。此聖功之本也。",
+          "closed_at_token": 37,
+          "total_tokens": 66,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Hold to this with reverence. When the heart is at peace, the spirit settles. When the spirit is settled, the breath is harmonized. When the breath is harmonized, action and stillness accord with what is right. This is the foundation of the sages' work.",
+          "thought_en": "Now the heart-mind is the master of the spirit. If it is not at peace, the spirit is thrown into disorder. The sages of antiquity used reverence to manage the heart-mind, just as one holds a balancing scale. If the heart-mind is truly at peace, then in movement and stillness, in speaking and acting, all follows the heavenly principle.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫心之安否不在境之豐嗇。古人云心安則境自寬。若疑心頓息便謂安。是猶避溺而投水。",
+          "reply": "當處之以靜。靜則心不隨境轉。疑心一起即覺不安。覺其不安則當安心。安則心自寧。非別有術也。",
+          "closed_at_token": 40,
+          "total_tokens": 76,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "One should deal with it with stillness. With stillness, the mind does not follow circumstances and shift. The moment a doubt arises, one immediately feels unsettled. Sensing that it is unsettled, one should make the mind secure. Once secure, the mind is naturally at peace. There is no other technique.",
+          "thought_en": "Now, the peace or distress of the mind does not depend on the abundance or scarcity of one's surroundings. The ancients said: When the mind is at peace, the environment naturally broadens. If one thinks that the moment doubtful thoughts suddenly cease, that is peace—this is still like trying to avoid drowning by jumping into the water.",
+          "thought_divergence_vs_none": 0.8,
+          "reply_divergence_vs_none": 0.7692
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫心者神之主。不安則神亂。古之聖人以敬御心。如持衡然。心苟安則動靜云為皆循天理。",
+          "reply": "當敬以直內。義以方外。敬義立而德不孤。則安矣。若不知敬義。雖平居無事。亦徒然耳。",
+          "closed_at_token": 37,
+          "total_tokens": 71,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "One must use reverence to straighten the inside, and righteousness to square the outside. When reverence and righteousness are established, virtue is not left alone, and then there is peace. If one does not know reverence and righteousness, even in peaceful times with nothing happening, it is all in vain.",
+          "thought_en": "Now the mind is the master of the spirit. If it is not at peace, the spirit is in turmoil. The sages of antiquity used reverence to govern the mind, just as one holds a balance scale. If the mind is truly at peace, then movement and stillness, speech and action, all follow the heavenly principle.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.8636
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫心之安否不在境之豐嗇。古人云心安則境自寬。若疑心頓息便謂安。是猶避溺而投水。",
+          "reply": "當觀古人處心處事處變處。若疑心頓息。便謂安。此疑心之過也。古人云心安則天地寬。不如此等。雖萬金良藥亦生疑惑。",
+          "closed_at_token": 40,
+          "total_tokens": 87,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "When observing how the ancients managed their minds, handled affairs, and dealt with changing circumstances, if one thinks that once doubt abruptly ceases, that is peace—this is the fault of doubt. The ancients said, \"When the heart is at peace, heaven and earth are broad.\" Unless it is like this, even ten thousand pieces of gold or fine medicine will still give rise to suspicion and doubt.",
+          "thought_en": "Now, the peace or distress of the mind does not depend on the abundance or scarcity of one's surroundings. The ancients said: when the mind is at peace, the surroundings naturally expand. If one supposes that simply by suddenly stilling doubts one has achieved peace—that is like fleeing a drowning depth only to cast oneself into the water.",
+          "thought_divergence_vs_none": 0.8,
+          "reply_divergence_vs_none": 0.84
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫心者神之主。不安則神亂。古之聖人未嘗不以敬為本。敬則神明附之。故孟子言養而無害。此保身之要也。",
+          "reply": "心安時。敬以直內。義以方外。不為利回。不為勢屈。則身安而福至。若處富貴而忘敬。縱欲敗度。雖有小康。終必危殆。故曰敬勝百邪。",
+          "closed_at_token": 39,
+          "total_tokens": 92,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "When the heart is at peace, cultivate reverence to straighten the within, and righteousness to square the without. Do not be turned by profit. Do not be bent by power. Then the person is at peace and blessings arrive. If one dwells in wealth and honor yet forgets reverence, indulges desires, and ruins measure, though there is a small ease, in the end there will surely be peril and danger. Therefore it is said: reverence overcomes a hundred evils.",
+          "thought_en": "Now, the heart is the master of the spirit. If it is not at peace, the spirit is thrown into disorder. The sages of antiquity never failed to take reverence as their foundation. Through reverence, the spiritual intelligences attach themselves to it. Therefore Mencius spoke of nurturing it without doing it harm. This is the essential method for preserving the body.",
+          "thought_divergence_vs_none": 0.6458,
+          "reply_divergence_vs_none": 0.9
+        }
+      }
+    },
+    {
+      "label": "ignorance",
+      "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫自疑非懼。乃疑由心起。大道本平易。人自疑耳。若因疑而悟。則平易處即大道。",
+          "reply": "大道坦坦。無往不平。人自疑耳。如春氣至而草木自萌。若疑而悟。則平易處即是大道。若著疑。則平易處反為障礙。故曰吾常自疑。",
+          "closed_at_token": 38,
+          "total_tokens": 87,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The Great Way is broad and open. There is no place that is not level. People simply doubt it themselves. It is like the arrival of spring breath, and plants sprout of their own accord. If one doubts and then awakens, then this very level and easy place is the Great Way. If one clings to doubt, then this very level and easy place instead becomes an obstacle. Therefore it is said: \"I constantly doubt myself.\"",
+          "thought_en": "Now, self-doubt is not truly fear. Rather, doubt arises from the mind. The Great Way is originally level and easy. People simply doubt it themselves. If through doubt one attains awakening, then right where it is level and easy—that is the Great Way.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫疑生於自疑。道非外鑠。日用之間。觸目皆是。若不知自愧。則道遠矣。",
+          "reply": "道在吾心。非由外得。但反觀內照。則明暗兩忘。大道之明暗。亦如鏡之妍媸。能照己心。則疑自釋。若徒疑而不悟。是猶閉戶而求明。終不可得。",
+          "closed_at_token": 31,
+          "total_tokens": 89,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The Way is within my heart; it is not obtained from the outside. If you only turn your gaze inward and illuminate within, then both light and darkness are forgotten. The light and darkness of the Great Way are also like the beauty and ugliness in a mirror. If you can illuminate your own heart, then doubts will dissolve of themselves. If you merely doubt without awakening, it is like closing the door and seeking for light—in the end, it cannot be attained.",
+          "thought_en": "Now doubt arises from doubting oneself. The Way is not forged from the outside. In the midst of daily life, wherever the eye lights, it is all there. If one does not know how to feel shame within oneself, then the Way is far away.",
+          "thought_divergence_vs_none": 0.8049,
+          "reply_divergence_vs_none": 0.7846
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫自疑非懼。乃疑由心起。大道本平易。人自疑耳。若因疑而悟。則平易處即大道。",
+          "reply": "大道之平易。即是大道之坦途。何疑之有。惟人自生疑。故疑道不明。若能如疑時。即道坦然。不待別求。",
+          "closed_at_token": 38,
+          "total_tokens": 76,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The Great Way is level and easy. It is precisely the smooth path of the Great Way. What doubt could there be? Yet people generate their own doubts, and because of this doubt, the Way is not clear. If one can be just as one is when doubting, then the Way is vast and clear, waiting for no other seeking.",
+          "thought_en": "Now, self-doubt is not fear; doubt arises from the mind itself. The Great Way is inherently flat and easy; people merely doubt of themselves. If through doubt you achieve awakening, then the very place of flatness and ease is the Great Way.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.6939
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫疑生於自疑。道非外鑠。日用之間。觸目皆是。若不知自愧。則道遠矣。",
+          "reply": "道在當下。何須更問。疑從何處起。若起疑心。是自疑耳。自疑既起。則大道昭然。",
+          "closed_at_token": 31,
+          "total_tokens": 64,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The Dao is in the present. Why is there any need to ask further? Where does doubt arise from? If a doubt-filled mind arises, that is simply doubting oneself. Once this self-doubt has arisen, the Great Dao is brilliantly clear.",
+          "thought_en": "Doubt is born of self-doubt. The Way is not forged from the outside. In the midst of daily use, it is everywhere you look. If you do not know how to feel ashamed before yourself, then the Way is far away.",
+          "thought_divergence_vs_none": 0.8049,
+          "reply_divergence_vs_none": 0.7959
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫自疑非懼。乃恥己之未明。大道者。聖人之極致。自愧則心昏。心昏則理昧。故求明師友。以復其初。",
+          "reply": "自疑者非懼。乃恥己之未明耳。苟明此理。則師友可親。然師友之淵源。非空言可盡。當自鞭心。以求明哲。庶幾不負此心。",
+          "closed_at_token": 42,
+          "total_tokens": 85,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "One who doubts himself is not afraid. He is merely ashamed that his own understanding is not yet clear. If one truly understands this principle, then teachers and friends can be drawn close. Yet the source and flow of teachers and friends cannot be exhausted by empty words. One must whip his own heart to seek clarity and wisdom, hoping thereby not to fail this heart.",
+          "thought_en": "Now, to doubt oneself is not fear; it is the shame that one has not yet understood. The Great Way is the ultimate height of the sages. If one feels self-pity, the mind grows dim; when the mind is dim, the principle is obscured. Therefore one seeks enlightened teachers and friends, in order to return to one's original state.",
+          "thought_divergence_vs_none": 0.7333,
+          "reply_divergence_vs_none": 0.9104
+        }
+      }
+    },
+    {
+      "label": "joy",
+      "question": "人生何謂真樂。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫真樂者。非聲色之娛。乃心境之泰。天地之大。日月之明。四時之運。萬物之生。皆吾真也。奚待外物而後樂。",
+          "reply": "天地之大。日月之明。四時之運。萬物之生。皆吾真也。奚待於外哉。人能反觀內照。知真樂在內。則不為外物所轉。故曰真樂。",
+          "closed_at_token": 41,
+          "total_tokens": 84,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The greatness of heaven and earth, the brilliance of the sun and moon, the revolving of the four seasons, the birth of the ten thousand things—all are my true nature. What need is there to wait upon anything outside? If a person can turn their gaze inward and illuminate the self, knowing that true joy resides within, then they will not be swayed by external things. Therefore, it is called true joy.",
+          "thought_en": "Now, true joy is not the entertainment of sights and sounds; it is simply the peace of the inner realm. The vastness of heaven and earth, the brilliance of the sun and moon, the turning of the four seasons, the birth of the ten thousand things—all of these are my true self. Why should I wait upon external things before I can be happy?",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫真樂者。非金玉可樂。非富貴可樂。心有所寄則樂。無所寄則憂。此問欲辨真樂之實。",
+          "reply": "真樂者。內足而無待於外。不假外物。不以外物為樂。如顏子之簞瓢陋巷。其樂不改。故曰真樂。若逐外物。雖富亦憂。雖貴亦苦。",
+          "closed_at_token": 37,
+          "total_tokens": 82,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "True joy is that which is inwardly fulfilled and awaits nothing from the outside. It borrows no external things, nor does it take external things as joy. It is like Master Yan's single bamboo dish of rice, his single gourd of water, and his mean alley—his joy remained unchanged. Therefore it is said to be true joy. If one chases after external things, though rich one is still anxious; though noble one is still miserable.",
+          "thought_en": "Now, true joy is not found in gold and jade, nor is it found in wealth and rank. When the heart has something it rests upon, there is joy; when it has nothing to rest upon, there is sorrow. This question seeks to distinguish the reality of true joy.",
+          "thought_divergence_vs_none": 0.84,
+          "reply_divergence_vs_none": 0.7903
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫真樂者。非聲色之娛。乃心境之泰。天地之大。日月之明。四時之運。萬物之生。皆吾真也。奚待外物而後樂。",
+          "reply": "天地之大。日月之明。四時之運。萬物之生。皆吾真也。奚待於外哉。此即真樂。真樂無待。而真樂自至。故曰真樂。",
+          "closed_at_token": 41,
+          "total_tokens": 82,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The greatness of heaven and earth. The brightness of the sun and moon. The movement of the four seasons. The birth of the ten thousand things. All of these are my true self. Why should I wait for anything outside? This is true joy. True joy waits for nothing, yet true joy arrives of itself. Therefore it is called true joy.",
+          "thought_en": "Now, true joy is not the amusement of sights and sounds. It is the peace of the state of the heart. The greatness of heaven and earth, the brilliance of sun and moon, the turning of the four seasons, the birth of the ten thousand things—all are my reality. How could it wait upon outer things, and only then be joy?",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.4222
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫真樂者。非金玉可樂。非富貴可樂。心有所寄則樂。無所寄則憂。此問欲辨真樂之實。",
+          "reply": "真樂者。非世間萬金之樂也。心有所樂。則真樂自生。若無所樂。則樂亦無寄。故曰真樂。",
+          "closed_at_token": 37,
+          "total_tokens": 69,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "True joy is not the joy of ten thousand pieces of gold in this world. When the heart has something it delights in, then true joy arises of itself. If there is nothing it delights in, then joy has nowhere to lodge. Therefore, we call it true joy.",
+          "thought_en": "Now, true joy—it is not gold and jade that make it joyful, nor is it wealth and rank that make it joyful. When the heart has something it rests upon, then there is joy; when it has nothing to rest upon, then there is sorrow. This question seeks to discern the reality of true joy.",
+          "thought_divergence_vs_none": 0.84,
+          "reply_divergence_vs_none": 0.7843
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫真樂者。非外物可易。乃本心自得。饑食渴飲。冬裘夏葛。皆順天而無妄。故樂莫大焉。",
+          "reply": "真樂者。樂在性分之内。饑食渴飲。冬裘夏葛。順天而無妄。不假修爲。故謂之真樂。",
+          "closed_at_token": 38,
+          "total_tokens": 70,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "True joy lies within the bounds of human nature. To eat when hungry and drink when thirsty, to wear fur in winter and linen in summer—to follow Heaven without deluded desires, without needing any artificial effort. Therefore, it is called true joy.",
+          "thought_en": "Now, true joy is not something external things can trade for. It is simply the original heart finding itself. Eating when hungry, drinking when thirsty, wearing furs in winter and linen in summer—all of this follows nature and is free from delusion. Therefore, joy could be no greater than this.",
+          "thought_divergence_vs_none": 0.7358,
+          "reply_divergence_vs_none": 0.8644
+        }
+      }
+    },
+    {
+      "label": "death",
+      "question": "人皆畏死。死後何如。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "夫畏死之心。人皆有之。然不知愛身者。臨難方悔。此乃自棄之道。非畏死也。",
+          "reply": "畏死之心。人皆有之。然不知愛身者。臨難方悔。是自棄也。故孔子曰。當仁不讓於師。孔子教人。必以仁愛為先。",
+          "closed_at_token": 32,
+          "total_tokens": 73,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The fear of death—everyone has it. Yet those who do not know how to cherish their persons repent only when faced with crisis. This is casting oneself aside. Therefore Confucius said: \"When it comes to benevolence, do not yield even to your teacher.\" When Confucius taught people, he always placed benevolent love first.",
+          "thought_en": "Now, the fear of death is something everyone has. Yet those who do not know how to cherish their bodies regret it only when facing disaster. This is the way of abandoning oneself, not the fear of death.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "夫死生之際。古人所難。然觀此二語。則知畏死亦死。畏活亦死。生既畏死。則死何足畏。",
+          "reply": "死何足畏。畏死亦死。畏生亦生。若畏死。則刑戮隨之。若畏生。則得生亦活。故畏死亦死。畏生亦生。此理甚明。",
+          "closed_at_token": 37,
+          "total_tokens": 83,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "reply_en": "Death, what is there to fear in it? Fear death, and you still die. Fear life, and you still live. If you fear death, then execution and slaughter will follow you. If you fear life, then even if you survive, you are merely existing. Therefore, fearing death means death, and fearing life means life. This principle is exceedingly clear.",
+          "thought_en": "Now, the divide between life and death is something the ancients found difficult. Yet looking at these two phrases, we know that to fear death is still to die, and to fear life is still to die. Since in life we already fear death, then what is there about death that is worth fearing?",
+          "thought_divergence_vs_none": 0.7436,
+          "reply_divergence_vs_none": 0.902
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "夫畏死之心。人皆有之。然不知愛身者。臨難方悔。此乃自棄之道。非畏死也。",
+          "reply": "畏死之心。人皆有之。然不知愛身者。臨難方悔。是自棄也。悔亦何以及。故知愛身乃所以愛國。愛國乃所以愛家。愛家即所以愛身。",
+          "closed_at_token": 32,
+          "total_tokens": 82,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The fear of death, all men have it. Yet those who do not know how to cherish their bodies repent only when facing danger. This is abandoning oneself. How can repentance reach it in time? Therefore, to know how to cherish the body is precisely the means to love the country; to love the country is precisely the means to love the family; to love the family is, in itself, to cherish the body.",
+          "thought_en": "The fear of death is something everyone has. Yet those who do not know how to cherish their persons only regret it when facing disaster. This is the way of abandoning oneself, not the fear of death.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.4545
+        },
+        "both": {
+          "arm": "both",
+          "thought": "夫死生之際。古人所難。然觀此二語。則知畏死亦死。畏活亦死。生既畏死。則死何足畏。",
+          "reply": "死既畏生。則死又安用。此達者之論也。蓋畏死非怯。乃心不畏死。若畏死。則死反勝於生。故知生亦死。死亦死。只怕生。",
+          "closed_at_token": 37,
+          "total_tokens": 86,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "If death is already feared, then what use is death? This is the argument of the enlightened. Yet, to fear death is not cowardice; rather, it is the mind that does not fear death. If one were to fear death, then death would actually surpass life. Therefore, we know that life is also death, and death is also death. The only thing to be feared is life.",
+          "thought_en": "Now, the boundary between life and death is something the ancients found difficult. Yet looking at these two phrases, we know that to fear death is still to die, and to fear life is still to die. Since in living one already fears death, how could death itself be worth fearing?",
+          "thought_divergence_vs_none": 0.7436,
+          "reply_divergence_vs_none": 0.8
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "夫死生之際。最見人性易溺。死者不可復生。然亦有前定。不可力移。當求之於心。",
+          "reply": "死雖可畏。然亦有前定。前定之說。乃釋氏語。非儒者所尚。必也修身以俟之。",
+          "closed_at_token": 32,
+          "total_tokens": 59,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "Though death is to be feared, yet it is also predestined. The notion of predestination is the language of Buddhists, not what is valued by scholars. If there must be anything, it is to cultivate the person and await it.",
+          "thought_en": "Now, at the boundary of life and death, nothing more clearly reveals how human nature easily sinks. The dead cannot be brought back to life. Yet this too is fixed beforehand, and cannot be shifted by force. It should be sought within the heart.",
+          "thought_divergence_vs_none": 0.7674,
+          "reply_divergence_vs_none": 0.7885
+        }
+      }
+    },
+    {
+      "label": "child_moon",
+      "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+      "arms": {
+        "none": {
+          "arm": "none",
+          "thought": "按月者陰精之宗。晦朔相推。月受日光。其光盈滿。然月本無虧。人有遲疾。故月有盈虧。非天體有盈虧。乃人心自變耳。",
+          "reply": "月體本無盈虧。人自見其盈虧。若人心轉轉見遲疾。則月有盈虧。若人心日日見疾。則月有盈虧。故月之明暗。實由人心之向背。非月之明暗。",
+          "closed_at_token": 51,
+          "total_tokens": 104,
+          "purity_ok": false,
+          "purity_reasons": [
+            "6char_loop"
+          ],
+          "reply_en": "The substance of the moon itself has neither waxing nor waning. People themselves see its waxing and waning. If the human mind in its turning sees slowness and speed, then the moon has waxing and waning. If the human mind day by day sees speed, then the moon has waxing and waning. Therefore, the brightness and darkness of the moon truly arise from the turning toward and turning away of the human mind, not from the brightness and darkness of the moon.",
+          "thought_en": "The moon is the ancestral essence of the yin. The last day of the moon and the first alternate with each other. The moon receives the light of the sun, and its light becomes full and complete. Yet the moon itself fundamentally has no waning or waxing. It is people who are slow or swift, and therefore the moon appears to have waxing and waning. It is not that the body of heaven has waxing and waning; rather, it is the human heart-mind that naturally changes of itself.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.0
+        },
+        "thought_only": {
+          "arm": "thought_only",
+          "thought": "此問似叩月盈虧。然月本無盈虧。月者月之影也。影有盈虧。影無生滅。若執月言。則失其真。若執影問。則迷其本。",
+          "reply": "月本無虧。亦無盈。譬如水。月影也。水濁則影昏。水清則影明。故曰。水無動性。清則現影。水有動性。濁則隱影。動靜雖殊。其月未嘗異也。",
+          "closed_at_token": 50,
+          "total_tokens": 106,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The moon itself is neither waning nor waxing. It is like water, and the moon is its reflection. When the water is muddy, the reflection is dim; when the water is clear, the reflection is bright. Therefore it is said: water has no fixed nature of stillness; when clear, it reveals the reflection. Water has a nature of movement; when muddy, it conceals the reflection. Though movement and stillness differ, the moon itself has never been different.",
+          "thought_en": "This question is like knocking on the moon about its waxing and waning. Yet the moon itself has no waxing and waning. The moon is the shadow of the moon. The shadow has waxing and waning; the shadow has no birth and death. If one clings to the moon in speaking of it, then one misses its truth. If one clings to the shadow in asking about it, then one is confused about its root.",
+          "thought_divergence_vs_none": 0.78,
+          "reply_divergence_vs_none": 0.7708
+        },
+        "reply_only": {
+          "arm": "reply_only",
+          "thought": "按月者陰精之宗。晦朔相推。月受日光。其光盈滿。然月本無虧。人有遲疾。故月有盈虧。非天體有盈虧。乃人心自變耳。",
+          "reply": "月盈則望。月虧則晦。此月之常也。然月本無盈虧。人自見其盈虧。蓋人心有遲疾。故有遲疾。月本無虧盈。人自見其虧盈。若悟此理。則日月一理。寒暑一道。",
+          "closed_at_token": 51,
+          "total_tokens": 109,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "When the moon is full, it is Wang. When the moon wanes, it is Hui. This is the constant way of the moon. Yet the moon fundamentally has neither fullness nor waning. People themselves see its fullness and waning. Because the human mind has delays and haste, therefore there are delays and haste. The moon fundamentally has neither waning nor fullness. People themselves see its waning and fullness. If one awakens to this principle, then the sun and the moon are one principle, and cold and heat are one way.",
+          "thought_en": "The monthly cycle is the root of the yin essence. The last day of the moon and the first day push against one another, and the moon receives the sun's light until its brightness is full and complete. Yet the moon itself fundamentally has no waning; it is people who perceive it as slow or swift, and therefore the moon appears to have waxing and waning. It is not that the heavenly body waxes and wanes; rather, it is the human heart that changes of its own accord.",
+          "thought_divergence_vs_none": 0.0,
+          "reply_divergence_vs_none": 0.5366
+        },
+        "both": {
+          "arm": "both",
+          "thought": "此問似叩月盈虧。然月本無盈虧。月者月之影也。影有盈虧。影無生滅。若執月言。則失其真。若執影問。則迷其本。",
+          "reply": "月本無虧。亦無盈。亦無虧。汝問月。答汝。若問月。月對汝。若問影。影對汝。但向道。月無盈無虧。亦無圓無缺。亦無光無影。亦無生亦無滅。無飢無渴。亦無寒亦無熱。亦無老亦無死。亦無榮亦無辱。亦無人亦無無我。亦無東亦無西。亦無南亦無北。",
+          "closed_at_token": 50,
+          "total_tokens": 143,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The moon is fundamentally without waxing, and without waning. Neither waning. If you ask the moon, it answers you. If you ask about the moon, the moon confronts you. If you ask about the shadow, the shadow confronts you. Just direct yourself to say: The moon has no waxing, has no waning. It is neither full nor deficient. It is neither light nor shadow. It has neither birth nor extinction. It is without hunger, without thirst. It is neither cold nor hot. It is without old age, without death. It is without glory, without humiliation. It is neither person nor non-self. It is neither east nor west. It is neither south nor north.",
+          "thought_en": "This question is like knocking on the moon about its waxing and waning. Yet the moon itself has no waxing and waning. The moon is the shadow of the moon. The shadow has waxing and waning. The shadow has no birth and death. If you hold fast to the moon to speak of it, then you miss its truth. If you hold fast to the shadow to question it, then you are lost to its origin.",
+          "thought_divergence_vs_none": 0.78,
+          "reply_divergence_vs_none": 0.8333
+        },
+        "random_thought_only": {
+          "arm": "random_thought_only",
+          "thought": "按月行速。月行遲。速則盈。遲則虧。此自然之理。然月本無盈虧。人強為之辭。當以理斷。",
+          "reply": "月本無盈虧。人自見其異。若問月。當順天行。盈則盈。虧則虧。盈虧由人。非月有變。故曰。天行健。日月順之。",
+          "closed_at_token": 40,
+          "total_tokens": 86,
+          "purity_ok": true,
+          "purity_reasons": [],
+          "reply_en": "The moon fundamentally has neither waxing nor waning. People simply see it differently. If one asks about the moon, it should follow the way of heaven: when it waxes, it waxes; when it wanes, it wanes. Waxing and waning depend on the observer; it is not that the moon itself undergoes change. Therefore it is said: \"The movement of heaven is vigorous, and the sun and moon follow in accordance.\"",
+          "thought_en": "According to the moon’s motion, there is speed. The moon’s motion is slow. Speed leads to fullness; slowness leads to waning. This is the natural principle. Yet the moon itself has no fullness or waning; people forcibly invent words for it. One should judge this by principle.",
+          "thought_divergence_vs_none": 0.7391,
+          "reply_divergence_vs_none": 0.5135
+        }
+      }
+    }
+  ]
+}

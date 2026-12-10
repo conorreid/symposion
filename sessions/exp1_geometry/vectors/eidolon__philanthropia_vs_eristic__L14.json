@@ -1,0 +1,11 @@
+{
+  "name": "philanthropia_vs_eristic",
+  "shade": "eidolon",
+  "layer": 14,
+  "description": "Philanthropia (φιλανθρωπία) vs. Eristic Coldness",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.3772,
+  "residual_rms": 9.2575,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__philanthropia_vs_eristic__L14.pt"
+}

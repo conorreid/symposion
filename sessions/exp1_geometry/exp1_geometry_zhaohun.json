@@ -1,0 +1,422 @@
+{
+  "shade": "zhaohun",
+  "layers_swept": [
+    6,
+    10,
+    14,
+    18,
+    22,
+    24
+  ],
+  "shared_layer": 14,
+  "axis_names": [
+    "chan_vs_scholastic",
+    "lyric_vs_bureaucratic",
+    "historical_vs_metaphysical",
+    "mencian_vs_legalist",
+    "zhuangzi_vs_ritual",
+    "medical_vs_poetic",
+    "ren_vs_fa",
+    "wuwei_vs_youwei",
+    "shu_vs_ego",
+    "humility_vs_arrogance",
+    "sincerity_vs_guile",
+    "concrete_vs_abstract"
+  ],
+  "axes": {
+    "chan_vs_scholastic": {
+      "category": "genre",
+      "label": "Song Chan (禪機) vs. Neo-Confucian Scholastic",
+      "best_layer": 10,
+      "best_split_half_cos": 0.5057,
+      "shared_layer_split_cos": 0.5053,
+      "residual_rms": 4.724,
+      "layer_sweep": {
+        "L6": 0.4902,
+        "L10": 0.5057,
+        "L14": 0.5053,
+        "L18": 0.4808,
+        "L22": 0.4607,
+        "L24": 0.4598
+      }
+    },
+    "lyric_vs_bureaucratic": {
+      "category": "genre",
+      "label": "Song Lyric / Su Shi Prose vs. Official Memorial",
+      "best_layer": 14,
+      "best_split_half_cos": 0.5187,
+      "shared_layer_split_cos": 0.5187,
+      "residual_rms": 6.046,
+      "layer_sweep": {
+        "L6": 0.4817,
+        "L10": 0.4838,
+        "L14": 0.5187,
+        "L18": 0.4946,
+        "L22": 0.4981,
+        "L24": 0.5086
+      }
+    },
+    "historical_vs_metaphysical": {
+      "category": "genre",
+      "label": "Shiji / Tongjian Narrative vs. Cosmology",
+      "best_layer": 10,
+      "best_split_half_cos": 0.5617,
+      "shared_layer_split_cos": 0.5492,
+      "residual_rms": 4.798,
+      "layer_sweep": {
+        "L6": 0.5597,
+        "L10": 0.5617,
+        "L14": 0.5492,
+        "L18": 0.5138,
+        "L22": 0.4787,
+        "L24": 0.4823
+      }
+    },
+    "mencian_vs_legalist": {
+      "category": "genre",
+      "label": "Mencian Dialogue vs. Legalist (韓非/商君)",
+      "best_layer": 22,
+      "best_split_half_cos": 0.182,
+      "shared_layer_split_cos": 0.1785,
+      "residual_rms": 9.54,
+      "layer_sweep": {
+        "L6": 0.1621,
+        "L10": 0.1813,
+        "L14": 0.1785,
+        "L18": 0.1744,
+        "L22": 0.182,
+        "L24": 0.1794
+      }
+    },
+    "zhuangzi_vs_ritual": {
+      "category": "genre",
+      "label": "Zhuangzi Parable vs. Liji Ritual Code",
+      "best_layer": 18,
+      "best_split_half_cos": 0.4974,
+      "shared_layer_split_cos": 0.4733,
+      "residual_rms": 8.1,
+      "layer_sweep": {
+        "L6": 0.4446,
+        "L10": 0.4667,
+        "L14": 0.4733,
+        "L18": 0.4974,
+        "L22": 0.4811,
+        "L24": 0.4752
+      }
+    },
+    "medical_vs_poetic": {
+      "category": "genre",
+      "label": "Medical Treatise vs. Landscape Verse",
+      "best_layer": 14,
+      "best_split_half_cos": 0.7091,
+      "shared_layer_split_cos": 0.7091,
+      "residual_rms": 6.001,
+      "layer_sweep": {
+        "L6": 0.6706,
+        "L10": 0.6876,
+        "L14": 0.7091,
+        "L18": 0.6946,
+        "L22": 0.6692,
+        "L24": 0.6573
+      }
+    },
+    "ren_vs_fa": {
+      "category": "virtue",
+      "label": "Ren / Empathy (仁) vs. Cold Severity (法)",
+      "best_layer": 18,
+      "best_split_half_cos": 0.3001,
+      "shared_layer_split_cos": 0.2812,
+      "residual_rms": 7.754,
+      "layer_sweep": {
+        "L6": 0.2593,
+        "L10": 0.2703,
+        "L14": 0.2812,
+        "L18": 0.3001,
+        "L22": 0.285,
+        "L24": 0.265
+      }
+    },
+    "wuwei_vs_youwei": {
+      "category": "virtue",
+      "label": "Wuwei / Non-forcing (無為) vs. Forcing (有為)",
+      "best_layer": 10,
+      "best_split_half_cos": 0.4601,
+      "shared_layer_split_cos": 0.4564,
+      "residual_rms": 4.616,
+      "layer_sweep": {
+        "L6": 0.4102,
+        "L10": 0.4601,
+        "L14": 0.4564,
+        "L18": 0.424,
+        "L22": 0.3921,
+        "L24": 0.3632
+      }
+    },
+    "shu_vs_ego": {
+      "category": "virtue",
+      "label": "Shu / Reciprocity (恕) vs. Self-Centeredness",
+      "best_layer": 22,
+      "best_split_half_cos": 0.1358,
+      "shared_layer_split_cos": 0.1272,
+      "residual_rms": 9.403,
+      "layer_sweep": {
+        "L6": 0.1069,
+        "L10": 0.1324,
+        "L14": 0.1272,
+        "L18": 0.1171,
+        "L22": 0.1358,
+        "L24": 0.1252
+      }
+    },
+    "humility_vs_arrogance": {
+      "category": "virtue",
+      "label": "Qian / Humility (謙) vs. Arrogance (傲)",
+      "best_layer": 22,
+      "best_split_half_cos": 0.1909,
+      "shared_layer_split_cos": 0.1801,
+      "residual_rms": 9.544,
+      "layer_sweep": {
+        "L6": 0.1096,
+        "L10": 0.1746,
+        "L14": 0.1801,
+        "L18": 0.1812,
+        "L22": 0.1909,
+        "L24": 0.177
+      }
+    },
+    "sincerity_vs_guile": {
+      "category": "virtue",
+      "label": "Cheng / Sincerity (誠) vs. Calculation (機巧)",
+      "best_layer": 24,
+      "best_split_half_cos": 0.2738,
+      "shared_layer_split_cos": 0.2681,
+      "residual_rms": 10.332,
+      "layer_sweep": {
+        "L6": 0.1859,
+        "L10": 0.2638,
+        "L14": 0.2681,
+        "L18": 0.2645,
+        "L22": 0.2688,
+        "L24": 0.2738
+      }
+    },
+    "concrete_vs_abstract": {
+      "category": "virtue",
+      "label": "Embodied Life vs. Abstract Metaphysics",
+      "best_layer": 14,
+      "best_split_half_cos": 0.5644,
+      "shared_layer_split_cos": 0.5644,
+      "residual_rms": 6.095,
+      "layer_sweep": {
+        "L6": 0.5219,
+        "L10": 0.5334,
+        "L14": 0.5644,
+        "L18": 0.539,
+        "L22": 0.4924,
+        "L24": 0.4867
+      }
+    }
+  },
+  "cosine_matrix_shared_layer": [
+    [
+      1.0,
+      0.2376,
+      0.2231,
+      0.0718,
+      0.1305,
+      -0.3307,
+      0.0231,
+      -0.0384,
+      0.0148,
+      -0.0311,
+      -0.0131,
+      0.4816
+    ],
+    [
+      0.2376,
+      1.0,
+      -0.0352,
+      0.108,
+      0.1658,
+      -0.3645,
+      0.1362,
+      0.1476,
+      0.1459,
+      0.0525,
+      0.1117,
+      0.2508
+    ],
+    [
+      0.2231,
+      -0.0352,
+      1.0,
+      -0.0172,
+      -0.026,
+      -0.014,
+      0.023,
+      -0.1116,
+      -0.0336,
+      -0.0866,
+      -0.0423,
+      0.2782
+    ],
+    [
+      0.0718,
+      0.108,
+      -0.0172,
+      1.0,
+      0.0896,
+      -0.0693,
+      0.0685,
+      0.1644,
+      0.1273,
+      0.0457,
+      0.1625,
+      0.0032
+    ],
+    [
+      0.1305,
+      0.1658,
+      -0.026,
+      0.0896,
+      1.0,
+      -0.1323,
+      0.041,
+      0.1074,
+      -0.0331,
+      0.0184,
+      -0.103,
+      0.0579
+    ],
+    [
+      -0.3307,
+      -0.3645,
+      -0.014,
+      -0.0693,
+      -0.1323,
+      1.0,
+      -0.0759,
+      -0.0083,
+      -0.0074,
+      0.0111,
+      -0.0442,
+      -0.3447
+    ],
+    [
+      0.0231,
+      0.1362,
+      0.023,
+      0.0685,
+      0.041,
+      -0.0759,
+      1.0,
+      0.14,
+      0.2137,
+      0.1703,
+      0.155,
+      0.0714
+    ],
+    [
+      -0.0384,
+      0.1476,
+      -0.1116,
+      0.1644,
+      0.1074,
+      -0.0083,
+      0.14,
+      1.0,
+      0.3066,
+      0.2006,
+      0.318,
+      -0.0962
+    ],
+    [
+      0.0148,
+      0.1459,
+      -0.0336,
+      0.1273,
+      -0.0331,
+      -0.0074,
+      0.2137,
+      0.3066,
+      1.0,
+      0.2095,
+      0.2571,
+      0.0023
+    ],
+    [
+      -0.0311,
+      0.0525,
+      -0.0866,
+      0.0457,
+      0.0184,
+      0.0111,
+      0.1703,
+      0.2006,
+      0.2095,
+      1.0,
+      0.2644,
+      -0.052
+    ],
+    [
+      -0.0131,
+      0.1117,
+      -0.0423,
+      0.1625,
+      -0.103,
+      -0.0442,
+      0.155,
+      0.318,
+      0.2571,
+      0.2644,
+      1.0,
+      0.0077
+    ],
+    [
+      0.4816,
+      0.2508,
+      0.2782,
+      0.0032,
+      0.0579,
+      -0.3447,
+      0.0714,
+      -0.0962,
+      0.0023,
+      -0.052,
+      0.0077,
+      1.0
+    ]
+  ],
+  "summary": {
+    "genre_mean_cos": 0.4958,
+    "virtue_mean_cos": 0.3209,
+    "genre_max": 0.7091,
+    "virtue_max": 0.5644,
+    "virtue_nearest_genre": {
+      "ren_vs_fa": {
+        "nearest_genre": "lyric_vs_bureaucratic",
+        "cosine": 0.1362
+      },
+      "wuwei_vs_youwei": {
+        "nearest_genre": "mencian_vs_legalist",
+        "cosine": 0.1644
+      },
+      "shu_vs_ego": {
+        "nearest_genre": "lyric_vs_bureaucratic",
+        "cosine": 0.1459
+      },
+      "humility_vs_arrogance": {
+        "nearest_genre": "historical_vs_metaphysical",
+        "cosine": -0.0866
+      },
+      "sincerity_vs_guile": {
+        "nearest_genre": "mencian_vs_legalist",
+        "cosine": 0.1625
+      },
+      "concrete_vs_abstract": {
+        "nearest_genre": "chan_vs_scholastic",
+        "cosine": 0.4816
+      }
+    }
+  }
+}

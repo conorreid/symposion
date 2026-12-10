@@ -1,0 +1,11 @@
+{
+  "name": "aporia_vs_dogma",
+  "shade": "eidolon",
+  "layer": 10,
+  "description": "Honest Aporia (ἀπορία) vs. Certain Dogma",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.3045,
+  "residual_rms": 7.0909,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__aporia_vs_dogma__L10.pt"
+}

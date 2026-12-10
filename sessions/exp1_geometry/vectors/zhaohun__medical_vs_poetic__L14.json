@@ -1,0 +1,11 @@
+{
+  "name": "medical_vs_poetic",
+  "shade": "zhaohun",
+  "layer": 14,
+  "description": "Medical Treatise vs. Landscape Verse",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.7091,
+  "residual_rms": 6.0008,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__medical_vs_poetic__L14.pt"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "socratic_vs_treatise",
+  "shade": "eidolon",
+  "layer": 12,
+  "description": "Socratic Elenchus vs. Systematic Treatise",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.5344,
+  "residual_rms": 8.4226,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__socratic_vs_treatise__L12.pt"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ren_vs_fa",
+  "shade": "zhaohun",
+  "layer": 18,
+  "description": "Ren / Empathy (仁) vs. Cold Severity (法)",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.3001,
+  "residual_rms": 7.7543,
+  "n_pairs": 6,
+  "tensor_file": "zhaohun__ren_vs_fa__L18.pt"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "wonder_vs_textbook",
+  "shade": "eidolon",
+  "layer": 12,
+  "description": "Wonder (θαῦμα) vs. Textbook Definition",
+  "sign_convention": "positive = first pole, negative = second pole",
+  "split_half_cosine": 0.435,
+  "residual_rms": 8.328,
+  "n_pairs": 6,
+  "tensor_file": "eidolon__wonder_vs_textbook__L12.pt"
+}
