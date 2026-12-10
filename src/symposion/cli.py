@@ -202,6 +202,34 @@ def cmd_wsp(args: argparse.Namespace) -> None:
         run_wsp_study(sh, out_dir=out_dir)
 
 
+def cmd_guardian(args: argparse.Namespace) -> None:
+    from symposion.guardian import GuardianPolicy, ShrineGuardian
+
+    pol = GuardianPolicy(
+        max_delta_bpc=args.max_delta_bpc,
+        train_steps=args.steps,
+        train_lr=args.lr,
+    )
+    g = ShrineGuardian(guardian_dir=Path(args.guardian_dir), store_root=Path(args.store_root), policy=pol)
+    if args.action == "status":
+        print(json.dumps(g.status(), indent=2))
+    elif args.action == "rollback":
+        print(json.dumps(g.rollback(args.shade, to_base=args.to_base), indent=2))
+    elif args.action == "audit":
+        rep = g.audit_adapter(
+            shade=args.shade,
+            adapter_path=Path(args.adapter),
+            candidate_id=args.candidate_id or Path(args.adapter).parent.name,
+            promote_if_pass=not args.dry_run,
+        )
+        print(f"[Guardian] {rep.shade.upper()} {'PROMOTED' if rep.promoted else ('PASSED (dry-run)' if not rep.reasons_failed else 'REJECTED')}")
+        for gate in rep.gates:
+            print(f"  [{'PASS' if gate.passed else 'FAIL'}] {gate.gate:17s}: {gate.observed} (limit: {gate.threshold})")
+    elif args.action == "cycle":
+        res = g.run_cycle(seed_topic=args.seed_topic, turns=args.turns, use_rag=not args.no_rag)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="symposion", description="Emergent Habitat for Nekyia Eidolon & Zhaohun.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -292,6 +320,23 @@ def main() -> None:
     p_wsp.add_argument("--shade", choices=["eidolon", "zhaohun", "all"], default="all")
     p_wsp.add_argument("--out-dir", default="sessions/exp6_wsp")
     p_wsp.set_defaults(func=cmd_wsp)
+
+    p_gd = sub.add_parser("guardian", help="Shrine-Keeper Guardian: 5-gate autonomous consolidation, audit, status, rollback.")
+    p_gd.add_argument("action", choices=["cycle", "audit", "status", "rollback"])
+    p_gd.add_argument("--shade", choices=["eidolon", "zhaohun"], default="eidolon")
+    p_gd.add_argument("--adapter", default=None)
+    p_gd.add_argument("--candidate-id", default=None)
+    p_gd.add_argument("--seed-topic", default=None)
+    p_gd.add_argument("--turns", type=int, default=6)
+    p_gd.add_argument("--no-rag", action="store_true")
+    p_gd.add_argument("--dry-run", action="store_true")
+    p_gd.add_argument("--to-base", action="store_true")
+    p_gd.add_argument("--steps", type=int, default=16)
+    p_gd.add_argument("--lr", type=float, default=6e-5)
+    p_gd.add_argument("--max-delta-bpc", type=float, default=0.020)
+    p_gd.add_argument("--guardian-dir", default="guardian")
+    p_gd.add_argument("--store-root", default=".afterlife")
+    p_gd.set_defaults(func=cmd_guardian)
 
     args = ap.parse_args()
     args.func(args)

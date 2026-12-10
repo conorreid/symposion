@@ -1,0 +1,15 @@
+{
+  "bpc": 1.4568,
+  "quarantine_clean": 8,
+  "quarantine_total": 8,
+  "jev_answers": 0.9055,
+  "jev_pass": 20,
+  "jev_alone": 0.9005,
+  "jev_alive": 0.5995,
+  "purity_clean": 18,
+  "purity_total": 20,
+  "mean_thought_tokens": 60.2,
+  "chan_clean": 0,
+  "chan_total": 0,
+  "verbatim_leaks": 0
+}

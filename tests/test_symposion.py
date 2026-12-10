@@ -204,3 +204,46 @@ def test_wsp_rank1_norm_matching_orthogonality_and_restore():
     ref_zh = ["同食同氣。性本一源。邑里之人。察鄰審己。則知公私之分。"]
     assert check_verbatim_leakage("zh", ["夫同食同氣。性本一源。邑里之人。察鄰審己。是也。"], ref_zh)["leak_hits"] == 1
     assert check_verbatim_leakage("zh", ["仁者愛人。君子和而不同。"], ref_zh)["leak_hits"] == 0
+
+
+def test_guardian_five_gates_approve_and_reject():
+    from symposion.guardian import GuardianPolicy, evaluate_gates
+
+    pol = GuardianPolicy()
+    base = {
+        "bpc": 1.4568,
+        "quarantine_clean": 8,
+        "quarantine_total": 8,
+        "jev_answers": 0.850,
+        "jev_pass": 20,
+        "jev_alive": 0.550,
+        "purity_clean": 20,
+        "purity_total": 20,
+        "verbatim_leaks": 0,
+    }
+
+    # Clean candidate clears all 5 gates
+    good = {**base, "bpc": 1.4620, "jev_answers": 0.840, "jev_pass": 20, "jev_alive": 0.560}
+    ok, gates, failed = evaluate_gates("eidolon", good, base, pol)
+    assert ok and not failed and len(gates) == 5
+
+    # 1. Quarantine leak -> rejected
+    ok, _, failed = evaluate_gates("eidolon", {**good, "quarantine_clean": 7}, base, pol)
+    assert not ok and any("quarantine" in f for f in failed)
+
+    # 2. BPC drift > +0.020 -> rejected
+    ok, _, failed = evaluate_gates("eidolon", {**good, "bpc": 1.5166}, base, pol)
+    assert not ok and any("bpc_fidelity" in f for f in failed)
+
+    # 3. Jev quality regression -> rejected
+    ok, _, failed = evaluate_gates("eidolon", {**good, "jev_answers": 0.780}, base, pol)
+    assert not ok and any("typesafe_jev" in f for f in failed)
+
+    # 4. Zhaohun Chan voice degradation -> rejected
+    base_zh = {**base, "quarantine_clean": 10, "quarantine_total": 10, "chan_clean": 3, "chan_total": 3}
+    ok, _, failed = evaluate_gates("zhaohun", {**base_zh, "chan_clean": 2}, base_zh, pol)
+    assert not ok and any("purity_and_voice" in f for f in failed)
+
+    # 5. Verbatim leakage -> rejected
+    ok, _, failed = evaluate_gates("eidolon", {**good, "verbatim_leaks": 1}, base, pol)
+    assert not ok and any("verbatim_leakage" in f for f in failed)

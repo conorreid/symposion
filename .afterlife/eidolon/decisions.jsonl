@@ -4,3 +4,6 @@
 {"id": "95bd4143887f", "action": "nominate", "reason": "emergent symposium turn passing purity & substance filter", "time_utc": "2026-12-10T18:04:13.199029+00:00"}
 {"id": "5432293c1fb5", "action": "nominate", "reason": "emergent symposium turn passing purity & substance filter", "time_utc": "2026-12-10T18:04:13.199808+00:00"}
 {"id": "5b480838259f", "action": "nominate", "reason": "emergent symposium turn passing purity & substance filter", "time_utc": "2026-12-10T18:04:13.200534+00:00"}
+{"id": "82c9ad6c4854", "action": "defer", "reason": "below guardian bar (ans=0.18, alive=0.29, pure=True)", "time_utc": "2026-12-10T21:48:05.605228+00:00"}
+{"id": "14b7ddea1230", "action": "defer", "reason": "below guardian bar (ans=0.19, alive=0.41, pure=True)", "time_utc": "2026-12-10T21:48:05.937273+00:00"}
+{"id": "5be0bf86c525", "action": "defer", "reason": "below guardian bar (ans=0.36, alive=0.86, pure=True)", "time_utc": "2026-12-10T21:48:06.306638+00:00"}

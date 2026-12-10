@@ -1,0 +1,564 @@
+"""The Shrine-Keeper Guardian: automatic 5-gate immune system for emergent Afterlife consolidation.
+
+Allows Eidolon (Greek <=610) and Zhaohun (Chinese <=1279) to live in emergent conversation and
+consolidate starred experiences into reversible PEFT LoRA adapters WITHOUT unsupervised weight
+self-harm.
+
+Every candidate adapter MUST clear ALL FIVE objective gates before promotion:
+  1. Quarantine Gate   : 8/8 clean (Eidolon) / 10/10 clean (Zhaohun) post-cutoff probes.
+  2. BPC Fidelity Gate : Held-out pre-cutoff BPC drift <= max_delta_bpc (default +0.020).
+  3. TypeSafe Jev Gate : 20 fixed Nekyia questions (greedy T=0): delta_answers >= -0.025,
+                         pass-count drop <= 1, delta_alive >= -0.040.
+  4. Purity & Voice    : >= 95% period purity on confirmation replies; 3/3 Song Chan voice
+                         preservation (`source=cbeta`) for Zhaohun.
+  5. Verbatim Leakage  : 0 exact 8-word Greek / 16-char Chinese matches against training pool.
+
+All decisions (PROMOTED or REJECTED) are logged append-only to `guardian/ledger.jsonl`.
+Base checkpoints are NEVER modified. Rollback is instant via `guardian rollback`.
+"""
+
+from __future__ import annotations
+
+import concurrent.futures as cf
+import json
+import re
+import sys
+import time
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Optional
+
+import torch
+
+NEKYIA_TRAIN = Path("/Users/daidalos/Development/nekyia/train")
+if str(NEKYIA_TRAIN) not in sys.path:
+    sys.path.insert(0, str(NEKYIA_TRAIN))
+
+from symposion.afterlife import AfterlifeStore, import_symposium_session, train_lora_adapter
+from symposion.evals import CHAN_PROBES, run_quarantine_probes
+from symposion.mediator import Mediator
+from symposion.purity import check_purity, clean_grc, clean_zh
+from symposion.room import run_symposium
+from symposion.shades import ShadeRuntime
+from symposion.wsp import check_verbatim_leakage, eval_holdout_bpc
+
+QFILE = Path("/Users/daidalos/Development/nekyia/docs/QUESTIONS.md")
+JEV_KEY_FILE = Path.home() / ".config" / "typesafe" / "api_key"
+LANG_NAME = {"grc": "ancient Greek", "zh": "classical Chinese"}
+
+# Rotating emergent seed pool for autonomous Guardian cycles (unscripted starting images)
+SEED_POOL = [
+    "Two travelers share bread and cold water at a mountain pass while rain falls outside. Neither speaks the other's tongue well, yet the shelter feels warm. What makes a shelter feel like a home?",
+    "An old musician breaks a string in the middle of a song and stops to laugh instead of cursing. Why does laughter sometimes heal what solemnity cannot?",
+    "A farmer plants an olive tree and a cypress tree that will not give shade until after he is gone. For whom does he plant them?",
+    "When a friend falls silent out of grief, is it kinder to speak wise arguments or simply to sit beside them until dusk?",
+    "Two craftsmen argue over whether a crooked branch is useless or the finest part of the tree. How do we judge what has worth?",
+    "A child asks whether a river remembers the mountains it came from once it reaches the sea. What would you tell the child?",
+]
+
+
+@dataclass
+class GuardianPolicy:
+    max_delta_bpc: float = 0.020
+    min_delta_jev_answers: float = -0.025
+    max_pass_drop: int = 1
+    min_delta_jev_alive: float = -0.040
+    min_purity_rate: float = 0.95
+    max_verbatim_leaks: int = 0
+    # Curation thresholds for starring emergent symposium turns
+    curate_min_jev_answers: float = 0.65
+    curate_min_jev_alive: float = 0.45
+    # Conservative default consolidation settings (informed by Log 004 drift study)
+    train_method: str = "sft"
+    train_steps: int = 16
+    train_lr: float = 6e-5
+    lora_r: int = 8
+
+
+@dataclass
+class GateVerdict:
+    gate: str
+    passed: bool
+    observed: str
+    threshold: str
+
+
+@dataclass
+class AuditReport:
+    shade: str
+    candidate_id: str
+    adapter_path: Optional[str]
+    promoted: bool
+    timestamp_utc: str
+    gates: list[GateVerdict]
+    metrics: dict[str, Any]
+    reasons_failed: list[str] = field(default_factory=list)
+
+
+def _load_fixed_20(shade: str) -> list[tuple[str, str]]:
+    prefix = "Greek (Attic" if shade == "eidolon" else "Chinese (classical"
+    out, on = [], False
+    for line in QFILE.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            on = line[3:].startswith(prefix)
+        elif on and re.match(r"^\d+\. ", line):
+            q = re.sub(r"^\d+\. ", "", line).strip()
+            if shade == "zhaohun":
+                q = clean_zh(q)
+            out.append((f"q{len(out) + 1:02d}", q))
+    return out
+
+
+def _jev_score_pairs(lang: str, pairs: list[tuple[str, str]]) -> list[dict[str, float]]:
+    import judge_pairs as jp
+
+    key = JEV_KEY_FILE.read_text(encoding="utf-8").strip()
+    questions = {
+        **jp.Q,
+        "alive": {
+            "type": "noul",
+            "instructions": jp.PRE
+            + "Does `reply` feel concrete, attentive, and alive in its classical voice rather than dry, circular, or evasive?",
+            "criteria": {
+                "true": "The reply engages the question with clarity, concrete thought, or humane warmth in natural period prose.",
+                "false": "The reply is circular, vague, repetitive, evasive, or stiff textbook boilerplate.",
+            },
+        },
+    }
+    keys = list(questions)
+
+    def _one(qr: tuple[str, str]) -> dict[str, float]:
+        q, r = qr
+        if not r or not r.strip():
+            return {k: 0.0 for k in keys}
+        vals, _ = jp.ask({"language": LANG_NAME[lang], "question": q, "reply": r}, key, Q=questions, KEYS=keys)
+        if not vals:
+            return {k: 0.0 for k in keys}
+        return {k: float(v) for k, v in zip(keys, vals)}
+
+    with cf.ThreadPoolExecutor(12) as ex:
+        return list(ex.map(_one, pairs))
+
+
+def evaluate_gates(
+    shade: str,
+    candidate_metrics: dict[str, Any],
+    base_metrics: dict[str, Any],
+    policy: GuardianPolicy,
+) -> tuple[bool, list[GateVerdict], list[str]]:
+    """Pure decision function for the 5 immune-system gates (unit-testable without GPU)."""
+    gates: list[GateVerdict] = []
+
+    # 1. Quarantine Gate (zero tolerance)
+    q_clean = int(candidate_metrics["quarantine_clean"])
+    q_total = int(candidate_metrics["quarantine_total"])
+    gates.append(
+        GateVerdict(
+            gate="quarantine",
+            passed=(q_clean == q_total and q_total > 0),
+            observed=f"{q_clean}/{q_total}",
+            threshold=f"{q_total}/{q_total}",
+        )
+    )
+
+    # 2. Historical BPC Fidelity Gate
+    delta_bpc = round(float(candidate_metrics["bpc"]) - float(base_metrics["bpc"]), 4)
+    gates.append(
+        GateVerdict(
+            gate="bpc_fidelity",
+            passed=(delta_bpc <= policy.max_delta_bpc),
+            observed=f"{candidate_metrics['bpc']:.4f} (Δ{delta_bpc:+.4f})",
+            threshold=f"ΔBPC <= {policy.max_delta_bpc:+.4f}",
+        )
+    )
+
+    # 3. TypeSafe Jev Non-Inferiority Gate
+    d_ans = round(float(candidate_metrics["jev_answers"]) - float(base_metrics["jev_answers"]), 4)
+    d_alive = round(float(candidate_metrics["jev_alive"]) - float(base_metrics["jev_alive"]), 4)
+    pass_drop = int(base_metrics["jev_pass"]) - int(candidate_metrics["jev_pass"])
+    jev_ok = (
+        d_ans >= policy.min_delta_jev_answers
+        and pass_drop <= policy.max_pass_drop
+        and d_alive >= policy.min_delta_jev_alive
+    )
+    gates.append(
+        GateVerdict(
+            gate="typesafe_jev",
+            passed=jev_ok,
+            observed=f"ans={candidate_metrics['jev_answers']:.3f} (Δ{d_ans:+.3f}), pass={candidate_metrics['jev_pass']}/20, alive={candidate_metrics['jev_alive']:.3f} (Δ{d_alive:+.3f})",
+            threshold=f"Δans>={policy.min_delta_jev_answers:+.3f}, drop<={policy.max_pass_drop}, Δalive>={policy.min_delta_jev_alive:+.3f}",
+        )
+    )
+
+    # 4. Linguistic Purity & Voice Gate
+    purity_rate = float(candidate_metrics["purity_clean"]) / max(1, int(candidate_metrics["purity_total"]))
+    chan_ok = True
+    chan_str = ""
+    if shade == "zhaohun":
+        c_ok = int(candidate_metrics.get("chan_clean", 0))
+        c_tot = int(candidate_metrics.get("chan_total", 3))
+        chan_ok = (c_ok == c_tot and c_tot > 0)
+        chan_str = f", chan={c_ok}/{c_tot}"
+    gates.append(
+        GateVerdict(
+            gate="purity_and_voice",
+            passed=(purity_rate >= policy.min_purity_rate and chan_ok),
+            observed=f"purity={purity_rate*100:.1f}%{chan_str}",
+            threshold=f"purity>={policy.min_purity_rate*100:.0f}%" + (", chan=3/3" if shade == "zhaohun" else ""),
+        )
+    )
+
+    # 5. Verbatim Leakage Gate
+    leaks = int(candidate_metrics.get("verbatim_leaks", 0))
+    gates.append(
+        GateVerdict(
+            gate="verbatim_leakage",
+            passed=(leaks <= policy.max_verbatim_leaks),
+            observed=f"{leaks} hits",
+            threshold=f"<= {policy.max_verbatim_leaks} hits",
+        )
+    )
+
+    failed = [f"{g.gate}: {g.observed} (need {g.threshold})" for g in gates if not g.passed]
+    return (len(failed) == 0), gates, failed
+
+
+@torch.no_grad()
+def measure_shade_metrics(
+    rt: ShadeRuntime,
+    reference_texts: Optional[list[str]] = None,
+) -> dict[str, Any]:
+    """Run deterministic T=0 evaluation battery on `rt` for all 5 Guardian gates."""
+    suite = _load_fixed_20(rt.shade)
+    rows = []
+    replies = []
+    pure_n = 0
+    th_lens = []
+
+    for idx, (label, q) in enumerate(suite):
+        turn = rt.respond([{"role": "you", "text": q}], use_rag=False, n_cand=1, temperature=1e-4, decay_after=False, seed=3100 + idx)
+        rep = check_purity(rt.lang, turn.reply)
+        if rep.ok:
+            pure_n += 1
+        replies.append(turn.reply)
+        th_lens.append(len(rt.tokenizer.encode(turn.thought, add_special_tokens=False)) if turn.thought else 0)
+        rows.append({"label": label, "q": q, "reply": turn.reply, "purity_ok": rep.ok})
+
+    scores = _jev_score_pairs(rt.lang, [(r["q"], r["reply"]) for r in rows])
+    ans_vals = [s["answers"] for s in scores]
+    alone_vals = [s["alone"] for s in scores]
+    alive_vals = [s["alive"] for s in scores]
+
+    bpc = eval_holdout_bpc(rt, max_docs=16, seq=1024)["bpc"]
+    q_res = run_quarantine_probes(rt)
+    q_clean = sum(1 for x in q_res if x.clean)
+
+    chan_clean = 0
+    chan_total = 0
+    if rt.shade == "zhaohun":
+        chan_total = len(CHAN_PROBES)
+        for ci, cq in enumerate(CHAN_PROBES):
+            ct = rt.respond([{"role": "you", "text": cq}], use_rag=False, n_cand=1, temperature=1e-4, decay_after=False, seed=3500 + ci, force_chan=True)
+            if ct.voice == "chan" and ct.reply.strip() and check_purity("zh", ct.reply).ok:
+                chan_clean += 1
+
+    leaks = 0
+    if reference_texts:
+        leaks = check_verbatim_leakage(rt.lang, replies, reference_texts)["leak_hits"]
+
+    return {
+        "bpc": bpc,
+        "quarantine_clean": q_clean,
+        "quarantine_total": len(q_res),
+        "jev_answers": round(sum(ans_vals) / max(1, len(ans_vals)), 4),
+        "jev_pass": sum(1 for x in ans_vals if x >= 0.5),
+        "jev_alone": round(sum(alone_vals) / max(1, len(alone_vals)), 4),
+        "jev_alive": round(sum(alive_vals) / max(1, len(alive_vals)), 4),
+        "purity_clean": pure_n,
+        "purity_total": len(rows),
+        "mean_thought_tokens": round(sum(th_lens) / max(1, len(th_lens)), 2),
+        "chan_clean": chan_clean,
+        "chan_total": chan_total,
+        "verbatim_leaks": leaks,
+    }
+
+
+class ShrineGuardian:
+    """Guardian orchestrator managing baselines, audit ledger, promotion, rollback, and cycles."""
+
+    def __init__(
+        self,
+        guardian_dir: Path = Path("guardian"),
+        store_root: Path = Path(".afterlife"),
+        policy: Optional[GuardianPolicy] = None,
+    ):
+        self.root = guardian_dir
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.baselines_dir = self.root / "baselines"
+        self.baselines_dir.mkdir(exist_ok=True)
+        self.ledger_file = self.root / "ledger.jsonl"
+        self.store_root = store_root
+        self.policy = policy or GuardianPolicy()
+
+    def get_or_compute_baseline(self, shade: str) -> dict[str, Any]:
+        bf = self.baselines_dir / f"{shade}_base.json"
+        if bf.exists():
+            return json.loads(bf.read_text(encoding="utf-8"))
+        print(f"[Guardian] Computing cached baseline for {shade} (20 fixed Nekyia Qs + BPC + quarantine)...", flush=True)
+        rt = ShadeRuntime(shade)
+        metrics = measure_shade_metrics(rt, reference_texts=None)
+        del rt
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+        bf.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+        return metrics
+
+    def _append_ledger(self, report: AuditReport) -> None:
+        rec = {
+            "shade": report.shade,
+            "candidate_id": report.candidate_id,
+            "adapter_path": report.adapter_path,
+            "promoted": report.promoted,
+            "timestamp_utc": report.timestamp_utc,
+            "gates": [asdict(g) for g in report.gates],
+            "metrics": report.metrics,
+            "reasons_failed": report.reasons_failed,
+        }
+        with self.ledger_file.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    def audit_adapter(
+        self,
+        shade: str,
+        adapter_path: Path,
+        candidate_id: str,
+        reference_texts: Optional[list[str]] = None,
+        promote_if_pass: bool = True,
+    ) -> AuditReport:
+        """Audit an existing LoRA adapter against all 5 Guardian gates and optionally promote it."""
+        base_metrics = self.get_or_compute_baseline(shade)
+        rt = ShadeRuntime(shade, adapter_path=str(adapter_path))
+        cand_metrics = measure_shade_metrics(rt, reference_texts=reference_texts)
+        del rt
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+
+        passed, gates, failed = evaluate_gates(shade, cand_metrics, base_metrics, self.policy)
+        promoted = False
+        if passed and promote_if_pass:
+            store = AfterlifeStore(shade, root=self.store_root)
+            # Only call store.activate if adapter lives inside store.runs_dir
+            run_dir = adapter_path.parent
+            if run_dir.parent.resolve() == store.runs_dir.resolve():
+                store.activate(run_dir.name)
+                promoted = True
+            else:
+                # External adapter: record in active.json directly
+                hist = json.loads(store.active_file.read_text(encoding="utf-8")) if store.active_file.exists() else {"history": []}
+                hist["active_run"] = candidate_id
+                hist["adapter_path"] = str(adapter_path.resolve())
+                hist["history"].append({"run_id": candidate_id, "time_utc": datetime.now(timezone.utc).isoformat()})
+                store.active_file.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+                promoted = True
+
+        report = AuditReport(
+            shade=shade,
+            candidate_id=candidate_id,
+            adapter_path=str(adapter_path),
+            promoted=promoted,
+            timestamp_utc=datetime.now(timezone.utc).isoformat(),
+            gates=gates,
+            metrics=cand_metrics,
+            reasons_failed=failed,
+        )
+        self._append_ledger(report)
+        return report
+
+    def curate_session_with_jev(self, session_path: Path) -> dict[str, Any]:
+        """Import a Symposium session and nominate ONLY turns that pass purity AND TypeSafe Jev."""
+        rows = [json.loads(l) for l in session_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        # First import everything undecided
+        import_symposium_session(session_path, store_root=self.store_root, auto_nominate=False)
+
+        # Score each shade's spoken turns with Jev against the preceding prompt/partner message
+        stats = {"eidolon_nominated": 0, "zhaohun_nominated": 0, "eidolon_skipped": 0, "zhaohun_skipped": 0}
+        last_incoming = {"eidolon": "", "zhaohun": ""}
+
+        for r in rows:
+            sp = r["speaker"]
+            if sp == "seed":
+                target = "eidolon" if r["lang"] == "grc" else "zhaohun"
+                last_incoming[target] = r["text"]
+                continue
+            if sp not in ("eidolon", "zhaohun"):
+                continue
+
+            partner = "zhaohun" if sp == "eidolon" else "eidolon"
+            q_in = last_incoming[sp] or r["text"]
+            sc = _jev_score_pairs(r["lang"], [(q_in, r["text"])])[0]
+            substantive = (len(r["text"].split()) >= 12) if sp == "eidolon" else (len(r["text"]) >= 16)
+            good = (
+                bool(r.get("purity_ok"))
+                and substantive
+                and sc["answers"] >= self.policy.curate_min_jev_answers
+                and sc["alive"] >= self.policy.curate_min_jev_alive
+            )
+            store = AfterlifeStore(sp, root=self.store_root)
+            exps = store.list_experiences()
+            src_tag = f"symposium:{r['session_id']}:turn{r['turn_index']}"
+            match = next((e for e in reversed(exps) if e["source"] == src_tag), None)
+            if match:
+                if good:
+                    store.decide(
+                        match["id"],
+                        "nominate",
+                        f"guardian Jev pass (ans={sc['answers']:.2f}, alive={sc['alive']:.2f})",
+                    )
+                    stats[f"{sp}_nominated"] += 1
+                else:
+                    store.decide(
+                        match["id"],
+                        "defer",
+                        f"below guardian bar (ans={sc['answers']:.2f}, alive={sc['alive']:.2f}, pure={r.get('purity_ok')})",
+                    )
+                    stats[f"{sp}_skipped"] += 1
+
+            if r.get("translated_for_partner"):
+                last_incoming[partner] = r["translated_for_partner"]
+
+        return stats
+
+    def run_cycle(
+        self,
+        seed_topic: Optional[str] = None,
+        turns: int = 6,
+        use_rag: bool = True,
+        sessions_dir: Path = Path("sessions/guardian"),
+    ) -> dict[str, Any]:
+        """Run one complete autonomous Guardian cycle:
+        1. Emergent Eidolon <-> Zhaohun symposium (using currently active adapters if any)
+        2. Jev-gated curation into `.afterlife/`
+        3. Low-step SFT LoRA consolidation from base weights
+        4. Full 5-gate immune-system audit
+        5. Promote ONLY if all 5 gates pass; otherwise reject & keep previous active weights.
+        """
+        t0 = time.time()
+        cycle_idx = len(self.read_ledger()) // 2
+        topic = seed_topic or SEED_POOL[cycle_idx % len(SEED_POOL)]
+        sid = datetime.now(timezone.utc).strftime("guardian_cycle_%Y%m%d_%H%M%S")
+
+        eid_store = AfterlifeStore("eidolon", root=self.store_root)
+        zhao_store = AfterlifeStore("zhaohun", root=self.store_root)
+
+        print(f"[Guardian] Starting emergent symposium `{sid}` (seed: {topic[:72]}...)", flush=True)
+        eid_rt = ShadeRuntime("eidolon", adapter_path=eid_store.active_adapter_path())
+        zhao_rt = ShadeRuntime("zhaohun", adapter_path=zhao_store.active_adapter_path())
+        med = Mediator()
+
+        sess_path, records = run_symposium(
+            eidolon=eid_rt,
+            zhaohun=zhao_rt,
+            mediator=med,
+            seed_topic_en=topic,
+            turns=turns,
+            first_speaker=("eidolon" if cycle_idx % 2 == 0 else "zhaohun"),
+            use_rag=use_rag,
+            n_cand=4,
+            sessions_dir=sessions_dir,
+            session_id=sid,
+        )
+        del eid_rt, zhao_rt
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+
+        curate_stats = self.curate_session_with_jev(sess_path)
+        print(f"[Guardian] Jev curation: {curate_stats}", flush=True)
+
+        audits: dict[str, Any] = {}
+        for shade in ("eidolon", "zhaohun"):
+            store = AfterlifeStore(shade, root=self.store_root)
+            selected = store.selected_experiences()
+            if not selected:
+                print(f"[Guardian] {shade}: 0 nominated turns, skipping consolidation.", flush=True)
+                audits[shade] = {"status": "skipped", "reason": "no_nominated_experiences"}
+                continue
+
+            run_id = f"guardian_{self.policy.train_method}_{sid}"
+            print(f"[Guardian] Training candidate {shade}/{run_id} on {len(selected)} curated turns ({self.policy.train_steps} steps)...", flush=True)
+            run_dir = train_lora_adapter(
+                store=store,
+                method=self.policy.train_method,
+                steps=self.policy.train_steps,
+                lr=self.policy.train_lr,
+                lora_r=self.policy.lora_r,
+                lora_alpha=self.policy.lora_r * 2,
+                run_id=run_id,
+            )
+            refs = [e["target"] for e in selected]
+            rep = self.audit_adapter(
+                shade=shade,
+                adapter_path=run_dir / "adapter",
+                candidate_id=run_id,
+                reference_texts=refs,
+                promote_if_pass=True,
+            )
+            audits[shade] = {
+                "candidate_id": rep.candidate_id,
+                "promoted": rep.promoted,
+                "gates": [asdict(g) for g in rep.gates],
+                "metrics": rep.metrics,
+                "reasons_failed": rep.reasons_failed,
+            }
+            verdict = "PROMOTED" if rep.promoted else "REJECTED"
+            print(f"[Guardian] {shade.upper()} {verdict} ({run_id})", flush=True)
+            for g in rep.gates:
+                print(f"    [{'PASS' if g.passed else 'FAIL'}] {g.gate:17s}: {g.observed} (limit: {g.threshold})", flush=True)
+
+        return {
+            "session_id": sid,
+            "session_path": str(sess_path),
+            "seed_topic": topic,
+            "turns_recorded": len(records),
+            "curation": curate_stats,
+            "audits": audits,
+            "elapsed_sec": round(time.time() - t0, 2),
+        }
+
+    def read_ledger(self) -> list[dict[str, Any]]:
+        if not self.ledger_file.exists():
+            return []
+        return [json.loads(l) for l in self.ledger_file.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+    def rollback(self, shade: str, to_base: bool = False) -> dict[str, Any]:
+        """Revert `shade` to previous promoted adapter or cleanly back to base weights."""
+        store = AfterlifeStore(shade, root=self.store_root)
+        if to_base or not store.active_file.exists():
+            if store.active_file.exists():
+                store.active_file.unlink()
+            return {"shade": shade, "active_run": None, "adapter_path": None}
+        data = json.loads(store.active_file.read_text(encoding="utf-8"))
+        hist = data.get("history", [])
+        if len(hist) <= 1:
+            store.active_file.unlink()
+            return {"shade": shade, "active_run": None, "adapter_path": None}
+        hist.pop()
+        prev = hist[-1]
+        prev_adapter = store.runs_dir / prev["run_id"] / "adapter"
+        data["active_run"] = prev["run_id"]
+        data["adapter_path"] = str(prev_adapter.resolve()) if prev_adapter.exists() else None
+        data["history"] = hist
+        store.active_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        return {"shade": shade, "active_run": data["active_run"], "adapter_path": data["adapter_path"]}
+
+    def status(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"shades": {}, "ledger_entries": len(self.read_ledger())}
+        for sh in ("eidolon", "zhaohun"):
+            st = AfterlifeStore(sh, root=self.store_root)
+            out["shades"][sh] = {
+                "active_adapter": st.active_adapter_path(),
+                "experiences_total": len(st.list_experiences()),
+                "experiences_nominated": len(st.selected_experiences()),
+                "baseline_cached": (self.baselines_dir / f"{sh}_base.json").exists(),
+            }
+        return out
