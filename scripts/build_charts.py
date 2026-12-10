@@ -52,7 +52,7 @@ def build_genre_vs_virtue_svg() -> Path:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Split-half cosine reliability across 12 Genre vs Virtue axes for Eidolon and Zhaohun">',
         "<style>",
         "  text { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; fill: #0a0a0a; }",
-        "  .title { font-family: 'Archivo Narrow', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 18px; }",
+        "  .title { font-family: 'Archivo Narrow', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 14.5px; }",
         "  .sub { font-size: 11px; fill: #4f4f4c; }",
         "  .lbl { font-size: 11.5px; font-weight: 500; }",
         "  .val { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; }",
@@ -69,8 +69,8 @@ def build_genre_vs_virtue_svg() -> Path:
     ]
 
     for col_idx, (d, title, x0) in enumerate([
-        (eid, f"Eidolon (Greek ≤610, 975M) — Genre μ={eid['summary']['genre_mean_cos']:.3f} vs Virtue μ={eid['summary']['virtue_mean_cos']:.3f}", 20),
-        (zhao, f"Zhaohun (Chinese ≤1279, 1.36B) — Genre μ={zhao['summary']['genre_mean_cos']:.3f} vs Virtue μ={zhao['summary']['virtue_mean_cos']:.3f}", 475),
+        (eid, f"Eidolon (Greek ≤610) — Genre μ={eid['summary']['genre_mean_cos']:.3f} vs Virtue μ={eid['summary']['virtue_mean_cos']:.3f}", 20),
+        (zhao, f"Zhaohun (Chinese ≤1279) — Genre μ={zhao['summary']['genre_mean_cos']:.3f} vs Virtue μ={zhao['summary']['virtue_mean_cos']:.3f}", 475),
     ]):
         lines.append(f'<text x="{x0}" y="58" class="title">{title}</text>')
         lines.append(f'<line x1="{x0}" y1="66" x2="{x0 + 425}" y2="66" stroke="#0a0a0a" stroke-width="2"/>')

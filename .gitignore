@@ -6,7 +6,7 @@ __pycache__/
 dist/
 build/
 .DS_Store
-data/cache/
+*.pt
 vectors/*.pt
 .afterlife/*/runs/*/adapter/*.safetensors
 .afterlife/*/runs/*/adapter/*.bin
