@@ -37,8 +37,8 @@ def build_overthinking_svg() -> Path:
     ]
 
     for d, title, px in [
-        (eid, "A. Eidolon (Greek ≤610, 6 layers) — <λογισμός> token change (%)", 66),
-        (zhao, "B. Zhaohun (Chinese ≤1279, 7 layers) — <思> token change (%)", 530),
+        (eid, "A. Eidolon (Greek ≤610, 6 layers) — &lt;λογισμός&gt; token change (%)", 66),
+        (zhao, "B. Zhaohun (Chinese ≤1279, 7 layers) — &lt;思&gt; token change (%)", 530),
     ]:
         py, pw, ph = 74, 345, 226
         lines.append(f'<text x="{px - 42}" y="56" class="title">{title}</text>')
