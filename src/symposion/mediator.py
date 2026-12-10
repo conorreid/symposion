@@ -42,15 +42,32 @@ class MediatorError(RuntimeError):
 class Mediator:
     """Faithful Attic <-> Wenyan hermēneus / 通事 backed by OpenRouter."""
 
-    def __init__(self, model: Optional[str] = None, api_key: Optional[str] = None):
+    DEFAULT_GUEST_MODEL = os.environ.get("SYMPOSION_GUEST_MODEL", "google/gemini-4-neon")
+
+    def __init__(
+        self,
+        model: Optional[str] = None,
+        guest_model: Optional[str] = None,
+        api_key: Optional[str] = None,
+    ):
         self.model = model or DEFAULT_MODEL
+        self.guest_model = guest_model or self.DEFAULT_GUEST_MODEL
         self.api_key = api_key or load_openrouter_key()
         if not self.api_key:
             raise MediatorError("OPENROUTER_API_KEY not found in environment or ~/.config/tata-tonga/env")
 
-    def _chat(self, system: str, user: str, temperature: float = 0.25, max_tokens: int = 420) -> str:
-        payload = {
-            "model": self.model,
+    def _chat(
+        self,
+        system: str,
+        user: str,
+        temperature: float = 0.25,
+        max_tokens: int = 420,
+        model_override: Optional[str] = None,
+        reasoning_effort: Optional[str] = None,
+    ) -> str:
+        chosen = model_override or self.model
+        payload: dict = {
+            "model": chosen,
             "temperature": temperature,
             "max_tokens": max_tokens,
             "messages": [
@@ -58,6 +75,8 @@ class Mediator:
                 {"role": "user", "content": user},
             ],
         }
+        if reasoning_effort:
+            payload["reasoning"] = {"effort": reasoning_effort}
         req = urllib.request.Request(
             OPENROUTER_URL,
             data=json.dumps(payload).encode("utf-8"),
@@ -77,7 +96,8 @@ class Mediator:
             raise MediatorError(f"OpenRouter HTTP {e.code}: {body}") from e
         except Exception as e:
             raise MediatorError(f"OpenRouter request failed: {e}") from e
-        return data["choices"][0]["message"]["content"].strip()
+        content = data["choices"][0]["message"].get("content") or ""
+        return content.strip()
 
     def grc_to_zh(self, greek_text: str) -> str:
         """Render an Ancient Greek turn directly into pre-1279 Classical Chinese (traditional, 。-only judou)."""
@@ -182,8 +202,27 @@ class Mediator:
             "humility, and curiosity (仁 / φιλανθρωπία).\n"
             f"Write ONLY in {target_name}. No speaker labels, no English, no modern anachronisms, single line."
         )
-        raw = self._chat(system, f"Recent exchange:\n{summary}", temperature=0.55, max_tokens=220)
+        raw = self._chat(
+            system,
+            f"Recent exchange:\n{summary}",
+            temperature=0.55,
+            max_tokens=1400,
+            model_override=self.guest_model,
+            reasoning_effort="low",
+        )
         joined = (" " if target_lang == "grc" else "").join(line.strip() for line in raw.splitlines() if line.strip())
         period = clean_grc(joined) if target_lang == "grc" else clean_zh(joined)
+        rep = check_purity(target_lang, period)
+        if not rep.ok:
+            retry = self._chat(
+                system + f"\nFix purity strictly ({', '.join(rep.reasons)}).",
+                f"Recent exchange:\n{summary}",
+                temperature=0.35,
+                max_tokens=1400,
+                model_override=self.guest_model,
+                reasoning_effort="low",
+            )
+            joined2 = (" " if target_lang == "grc" else "").join(line.strip() for line in retry.splitlines() if line.strip())
+            period = clean_grc(joined2) if target_lang == "grc" else clean_zh(joined2)
         gloss = self.to_english(target_lang, period)
         return period, gloss

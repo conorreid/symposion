@@ -226,7 +226,13 @@ def cmd_guardian(args: argparse.Namespace) -> None:
         for gate in rep.gates:
             print(f"  [{'PASS' if gate.passed else 'FAIL'}] {gate.gate:17s}: {gate.observed} (limit: {gate.threshold})")
     elif args.action == "cycle":
-        res = g.run_cycle(seed_topic=args.seed_topic, turns=args.turns, use_rag=not args.no_rag)
+        res = g.run_cycle(
+            seed_topic=args.seed_topic,
+            turns=args.turns,
+            use_rag=not args.no_rag,
+            with_guest_every=args.with_guest_every,
+            guest_model=args.guest_model,
+        )
         print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
@@ -329,6 +335,8 @@ def main() -> None:
     p_gd.add_argument("--seed-topic", default=None)
     p_gd.add_argument("--turns", type=int, default=6)
     p_gd.add_argument("--no-rag", action="store_true")
+    p_gd.add_argument("--with-guest-every", type=int, default=3)
+    p_gd.add_argument("--guest-model", default=None)
     p_gd.add_argument("--dry-run", action="store_true")
     p_gd.add_argument("--to-base", action="store_true")
     p_gd.add_argument("--steps", type=int, default=16)

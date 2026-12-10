@@ -434,6 +434,8 @@ class ShrineGuardian:
         seed_topic: Optional[str] = None,
         turns: int = 6,
         use_rag: bool = True,
+        with_guest_every: int = 3,
+        guest_model: Optional[str] = None,
         sessions_dir: Path = Path("sessions/guardian"),
     ) -> dict[str, Any]:
         """Run one complete autonomous Guardian cycle:
@@ -454,7 +456,7 @@ class ShrineGuardian:
         print(f"[Guardian] Starting emergent symposium `{sid}` (seed: {topic[:72]}...)", flush=True)
         eid_rt = ShadeRuntime("eidolon", adapter_path=eid_store.active_adapter_path())
         zhao_rt = ShadeRuntime("zhaohun", adapter_path=zhao_store.active_adapter_path())
-        med = Mediator()
+        med = Mediator(guest_model=guest_model)
 
         sess_path, records = run_symposium(
             eidolon=eid_rt,
@@ -465,6 +467,7 @@ class ShrineGuardian:
             first_speaker=("eidolon" if cycle_idx % 2 == 0 else "zhaohun"),
             use_rag=use_rag,
             n_cand=4,
+            with_guest_every=with_guest_every,
             sessions_dir=sessions_dir,
             session_id=sid,
         )
