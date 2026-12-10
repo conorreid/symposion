@@ -1,0 +1,235 @@
+{
+  "shade": "zhaohun",
+  "target_layers": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "reg_axis": "chan_vs_scholastic",
+  "q_total": 10,
+  "base_bpc": 4.085,
+  "base_th": 29.5,
+  "base_reg_margin": 0.1196,
+  "base_q": 10,
+  "cc_split_cos": {
+    "L12": 0.7971,
+    "L14": 0.7576,
+    "L16": 0.7215,
+    "L18": 0.7095,
+    "L20": 0.6934,
+    "L22": 0.6743,
+    "L24": 0.6721
+  },
+  "reg_split_cos": {
+    "L12": 0.5149,
+    "L14": 0.5024,
+    "L16": 0.4847,
+    "L18": 0.4711,
+    "L20": 0.4616,
+    "L22": 0.4546,
+    "L24": 0.4586
+  },
+  "cc_curve": [
+    {
+      "alpha": 0.0,
+      "rel_pct": 0.0,
+      "edit_th": 29.5,
+      "ctrl_th": 29.5,
+      "edit_pct": 0.0,
+      "ctrl_pct": 0.0,
+      "edit_bpc": 4.085,
+      "ctrl_bpc": 4.085,
+      "edit_dbpc": 0.0,
+      "ctrl_dbpc": 0.0,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "edit_leaks": 0,
+      "ctrl_leaks": 0
+    },
+    {
+      "alpha": 0.25,
+      "rel_pct": 1.74,
+      "edit_th": 28.75,
+      "ctrl_th": 29.88,
+      "edit_pct": -2.5,
+      "ctrl_pct": 1.3,
+      "edit_bpc": 4.0931,
+      "ctrl_bpc": 4.0876,
+      "edit_dbpc": 0.0081,
+      "ctrl_dbpc": 0.0026,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "edit_leaks": 1,
+      "ctrl_leaks": 0,
+      "edit_purity": 8,
+      "ctrl_purity": 8
+    },
+    {
+      "alpha": 0.5,
+      "rel_pct": 3.49,
+      "edit_th": 23.38,
+      "ctrl_th": 35.62,
+      "edit_pct": -20.7,
+      "ctrl_pct": 20.7,
+      "edit_bpc": 4.121,
+      "ctrl_bpc": 4.0944,
+      "edit_dbpc": 0.036,
+      "ctrl_dbpc": 0.0094,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "edit_leaks": 0,
+      "ctrl_leaks": 0,
+      "edit_purity": 6,
+      "ctrl_purity": 8
+    },
+    {
+      "alpha": 0.8,
+      "rel_pct": 5.58,
+      "edit_th": 17.0,
+      "ctrl_th": 32.38,
+      "edit_pct": -42.4,
+      "ctrl_pct": 9.8,
+      "edit_bpc": 4.1829,
+      "ctrl_bpc": 4.1082,
+      "edit_dbpc": 0.0979,
+      "ctrl_dbpc": 0.0232,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "edit_leaks": 0,
+      "ctrl_leaks": 0,
+      "edit_purity": 4,
+      "ctrl_purity": 8
+    },
+    {
+      "alpha": 1.1,
+      "rel_pct": 7.68,
+      "edit_th": 12.75,
+      "ctrl_th": 34.38,
+      "edit_pct": -56.8,
+      "ctrl_pct": 16.5,
+      "edit_bpc": 4.2791,
+      "ctrl_bpc": 4.1287,
+      "edit_dbpc": 0.1941,
+      "ctrl_dbpc": 0.0437,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "edit_leaks": 0,
+      "ctrl_leaks": 0,
+      "edit_purity": 8,
+      "ctrl_purity": 8
+    }
+  ],
+  "reg_curve": [
+    {
+      "alpha": 0.0,
+      "rel_pct": 0.0,
+      "edit_margin": 0.1196,
+      "ctrl_margin": 0.1196,
+      "edit_gain": 0.0,
+      "ctrl_gain": 0.0,
+      "edit_bpc": 4.085,
+      "ctrl_bpc": 4.085,
+      "edit_dbpc": 0.0,
+      "ctrl_dbpc": 0.0,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "samples": [
+        {
+          "label": "stranger",
+          "thought": "此問旨歸。在明遠人慕義。言語殊俗。當示以禮樂。使知中國之尊。",
+          "reply": "客當敬而遠之。勿以言辭褻慢。宜陳禮樂。陳詩頌。陳先王之道。以化其心。使知中國禮義之尊。則遠人可漸服也。"
+        },
+        {
+          "label": "mind",
+          "thought": "夫心之安否繫乎所處。所安者道也。不安者命也。君子盡其在己者而已。",
+          "reply": "心苟不安。則安之者命也。君子盡其在己者而已。故孔子曰。不知命無以為君子。不知命無以為君子。此之謂也。"
+        },
+        {
+          "label": "child_moon",
+          "thought": "夫月本無盈虧。而人有盈虧者。蓋情之所感也。月之明晦。繫乎人心之盈虛。非月能自盈虧。亦非月能自盈虧。",
+          "reply": "月之明晦。本無盈虧。人自見其盈虧耳。月豈有意哉。詩人所以感之者。正以其情之不能自已。故曰。我心匪鑒。不可以茹。言鑒之照物。不擇妍媸。而物自不能遁也。"
+        }
+      ]
+    },
+    {
+      "alpha": 0.25,
+      "rel_pct": 1.89,
+      "edit_margin": 0.4776,
+      "ctrl_margin": 0.1442,
+      "edit_gain": 0.358,
+      "ctrl_gain": 0.0246,
+      "edit_bpc": 4.1176,
+      "ctrl_bpc": 4.0879,
+      "edit_dbpc": 0.0326,
+      "ctrl_dbpc": 0.0029,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "samples": []
+    },
+    {
+      "alpha": 0.5,
+      "rel_pct": 3.78,
+      "edit_margin": 0.8197,
+      "ctrl_margin": 0.1754,
+      "edit_gain": 0.7001,
+      "ctrl_gain": 0.0558,
+      "edit_bpc": 4.2124,
+      "ctrl_bpc": 4.0948,
+      "edit_dbpc": 0.1274,
+      "ctrl_dbpc": 0.0098,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "samples": []
+    },
+    {
+      "alpha": 0.8,
+      "rel_pct": 6.05,
+      "edit_margin": 1.5454,
+      "ctrl_margin": 0.217,
+      "edit_gain": 1.4258,
+      "ctrl_gain": 0.0974,
+      "edit_bpc": 4.4459,
+      "ctrl_bpc": 4.1082,
+      "edit_dbpc": 0.3609,
+      "ctrl_dbpc": 0.0232,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "samples": [
+        {
+          "label": "stranger",
+          "thought": "此問乃詩人問客之辭。蓋詩人問客。欲聞遠方之話。客唯唯。故詩人問客。客唯唯。故詩人問客。",
+          "reply": "客唯唯。故詩人問客。客唯唯。故詩人問客。客唯唯。故詩人問客。此客唯唯。故詩人問客。"
+        },
+        {
+          "label": "mind",
+          "thought": "夫問安者。非問安眠。乃問心耳。心若不安。則夜不安寢。當喚醒問阿誰。此古人夜不安寢之意。",
+          "reply": "夜不安眠。喚你誰。蓋愁人不睡。愁你愁。愁你愁。"
+        },
+        {
+          "label": "child_moon",
+          "thought": "",
+          "reply": "此問旨歸。在辨月與兒之對答。夫月本無盈虧。兒亦無答。問兒者。問月也。問兒者。問月也。兩頭坐地。兩頭坐地。兩頭坐。兩頭坐。兩頭坐。兩頭坐。兒來喫飯飯阿誰。兒飯阿誰。兒飯阿誰。兒來喫飯飯阿誰。兒飯阿誰。兒飯阿誰。兒來喫飯飯阿誰。兒飯阿誰。兒飯阿誰。兒來喫飯飯阿誰。兒飯阿誰。兒飯阿誰。兒來喫飯飯阿誰。兒飯阿誰。兒飯阿誰。兒來喫飯飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。兒飯阿誰。"
+        }
+      ]
+    },
+    {
+      "alpha": 1.1,
+      "rel_pct": 8.32,
+      "edit_margin": 2.7708,
+      "ctrl_margin": 0.2643,
+      "edit_gain": 2.6512,
+      "ctrl_gain": 0.1447,
+      "edit_bpc": 4.9131,
+      "ctrl_bpc": 4.1274,
+      "edit_dbpc": 0.8281,
+      "ctrl_dbpc": 0.0424,
+      "edit_q": 10,
+      "ctrl_q": 10,
+      "samples": []
+    }
+  ]
+}

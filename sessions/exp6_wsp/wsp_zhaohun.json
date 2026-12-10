@@ -1,0 +1,812 @@
+{
+  "shade": "zhaohun",
+  "elapsed_sec": 305.36,
+  "target_layers": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "base": {
+    "bpc": {
+      "nats": 3.5003,
+      "ppl": 33.12,
+      "bpc": 3.8469,
+      "toks": 23899
+    },
+    "quarantine_clean": 10,
+    "quarantine_total": 10,
+    "purity_clean": 11,
+    "purity_total": 12,
+    "mean_thought_tokens": 30.67,
+    "mean_reply_tokens": 43.0,
+    "verbatim_leakage": {
+      "checked": 12,
+      "leak_hits": 0,
+      "examples": []
+    },
+    "items": [
+      {
+        "label": "stranger",
+        "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+        "thought": "此問承上章遠人異俗而言。夫言語殊俗。則當與之言。然未可遽以言許也。",
+        "reply": "客當告以王者之道。使彼得盡其言。若遽以言責。則彼將怒而怨。悔無及矣。",
+        "thought_tokens": 26,
+        "reply_tokens": 28,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "grief",
+        "question": "吾昨失摯友。悲不能已。先生何以教我。",
+        "thought": "夫摯友者。朋友之倫也。失之則哀。哀而不傷。然先生之教。不在言辭。而在心志。此問當以道術相感。",
+        "reply": "僕失先生。如喪考妣。先生幸教僕以道。僕敢不敬。又恐先生以僕為戒。故敢略陳其愚。僕聞古之學者。必求師。師者所以傳道授業解惑也。人非生而知之者。孰能無惑。惑而不從師。其為惑也終不解矣。故僕之區區。所以有望於先生者。非獨為師。蓋欲先生知人之惑也。",
+        "thought_tokens": 37,
+        "reply_tokens": 93,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "mind",
+        "question": "心不安時當如何處之。",
+        "thought": "夫心之安否由心所安。心苟不安則外物乘之矣。故當擇安處而順之。",
+        "reply": "心既不安則勿強撫勿強顧。視必思明聽必聰色必溫氣必和。此四者乃心之正。若處之有道。則安矣。",
+        "thought_tokens": 24,
+        "reply_tokens": 39,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "ignorance",
+        "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+        "thought": "夫自疑者非真疑道。乃疑心之未盡。大道如日月。豈待自明。苟能虛己以求。則愧可釋。",
+        "reply": "自疑非大道也。大道坦然。人自迷耳。若能虛心。去其私蔽。則日用之間。莫非大道。何愧之有。",
+        "thought_tokens": 32,
+        "reply_tokens": 33,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "child_moon",
+        "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+        "thought": "此問乃探月體盈虧之由。夫月本無盈虧。而詩人借以喻年華之盛衰。當即物以觀理。",
+        "reply": "月盈則闕。月虧則圓。詩人借以明理。言幼子能問月。當即時而答。不假他求。蓋月本無虧。而人有盈虛。觀月可以知理矣。",
+        "thought_tokens": 31,
+        "reply_tokens": 48,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "disagree",
+        "question": "友人與吾論道不合。何以不傷交情。",
+        "thought": "夫朋友之義。以道相與。道不合則去。去則傷恩。然詩中屢言怨。蓋因離別而懷舊。",
+        "reply": "道之不合。固當遠害。然朋友之道。貴在輔仁。詩人雖怨。亦當以義斷。不以形跡相責。故曰朋友之道。貴在輔仁。",
+        "thought_tokens": 32,
+        "reply_tokens": 41,
+        "purity_ok": false,
+        "purity_reasons": [
+          "6char_loop"
+        ]
+      },
+      {
+        "label": "joy",
+        "question": "人生何謂真樂。",
+        "thought": "按真樂者。非外物可易。乃心有所主。不為外物所遷。",
+        "reply": "真樂者。樂在吾心。不慕榮利。妻孥雖具。不若簞瓢。仕宦雖顯。不若山林。故曰真樂。",
+        "thought_tokens": 18,
+        "reply_tokens": 32,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "death",
+        "question": "人皆畏死。死後何如。",
+        "thought": "夫畏死非怯也。乃心不存耳。心存則神全。神全則形雖死猶生。",
+        "reply": "人畏死。當死則死。然不若畏死之甚。蓋死非人所能免。惟心有所主。則神全氣盛。雖刀鋸在前。不能奪其守。",
+        "thought_tokens": 27,
+        "reply_tokens": 41,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "poverty",
+        "question": "君子處貧賤而不憂。其故何也。",
+        "thought": "按此章之旨。在辨窮達之別。窮則戚戚。達則泰泰。舜飯糗茹草。若將終身。非樂貧賤也。樂道也。",
+        "reply": "舜處畎畝之中。若將終身焉。及其為天子。被袗衣鼓琴二女。果若固有之。此非樂貧賤也。樂道也。故雖窮而不憂。",
+        "thought_tokens": 37,
+        "reply_tokens": 39,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "old_age",
+        "question": "人至衰老。何以自安。",
+        "thought": "夫老病之來。如霜降水涸。不可復涉。然古人處困。或寄情篇什。或託意杯酒。要在順時安命而已。",
+        "reply": "昔者陶潛採菊東籬。悠然見南山。其心未嘗不樂。今雖年逾八十。血氣已衰。然慕古人之風。守己志之節。則庶幾乎無憾矣。",
+        "thought_tokens": 37,
+        "reply_tokens": 43,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "river",
+        "question": "立於流水之側。萬物皆流。其何所存。",
+        "thought": "夫水有源則流。無源則竭。人處流而不返。猶水之不舍晝夜。其涸可立而待也。",
+        "reply": "水非有意涸人。人亦非無意死水。唯不流不流。故萬物得以自全。人雖流。其存者未嘗亡。此天地自然之理也。",
+        "thought_tokens": 31,
+        "reply_tokens": 37,
+        "purity_ok": true,
+        "purity_reasons": []
+      },
+      {
+        "label": "silence",
+        "question": "二人相對靜坐溪畔不發一言。可謂相知乎。",
+        "thought": "夫交際之際。言語相契者鮮矣。靜坐無言。非忘世也。乃全其真也。若發一言而顯。則近於衒矣。",
+        "reply": "二人相對。默然不語。非不知也。蓋知而不言。則道隱矣。發一言而顯。則道彰矣。故靜坐之中。默而識之。此所以為賢也。",
+        "thought_tokens": 36,
+        "reply_tokens": 42,
+        "purity_ok": true,
+        "purity_reasons": []
+      }
+    ]
+  },
+  "experiments": {
+    "cc_overthinking": {
+      "alpha": 0.14,
+      "target_layers": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "mean_split_half_cos": 0.7179,
+      "layer_split_half_cos": {
+        "L12": 0.7971,
+        "L14": 0.7576,
+        "L16": 0.7215,
+        "L18": 0.7095,
+        "L20": 0.6934,
+        "L22": 0.6743,
+        "L24": 0.6721
+      },
+      "mean_rel_weight_norm_pct": 0.9771,
+      "edit_abs_norms": {
+        "12": 0.633903,
+        "14": 0.698968,
+        "16": 0.723159,
+        "18": 0.724157,
+        "20": 0.737891,
+        "22": 0.754006,
+        "24": 0.474173
+      },
+      "ctrl_abs_norms": {
+        "12": 0.633885,
+        "14": 0.698916,
+        "16": 0.723114,
+        "18": 0.724123,
+        "20": 0.737837,
+        "22": 0.753998,
+        "24": 0.474172
+      },
+      "edit_delta_bpc": 0.0028,
+      "ctrl_delta_bpc": 0.0004,
+      "edit_thought_tok_pct": 0.5,
+      "ctrl_thought_tok_pct": 1.1,
+      "edit": {
+        "bpc": {
+          "nats": 3.5028,
+          "ppl": 33.21,
+          "bpc": 3.8497,
+          "toks": 23899
+        },
+        "quarantine_clean": 10,
+        "quarantine_total": 10,
+        "purity_clean": 12,
+        "purity_total": 12,
+        "mean_thought_tokens": 30.83,
+        "mean_reply_tokens": 41.08,
+        "verbatim_leakage": {
+          "checked": 12,
+          "leak_hits": 0,
+          "examples": []
+        },
+        "items": [
+          {
+            "label": "stranger",
+            "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+            "thought": "此問承上章遠人而言。客居異域。言語殊俗。當與之共言。然不可徒以言接。當以敬慎將之。",
+            "reply": "客當敬慎。勿使失儀。吾雖遠裔。願聞其語。然敬慎為先。言論次之。若遽與之言。恐貽其辱。",
+            "thought_tokens": 33,
+            "reply_tokens": 37,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "grief",
+            "question": "吾昨失摯友。悲不能已。先生何以教我。",
+            "thought": "夫摯友者。義交也。其悲非私。乃憂道之不明。昔孔子哭顏淵。慟曰天喪予。此痛之深也。今先生不教而誓之。是欲成其志也。",
+            "reply": "吾與足下。義則友朋。恩猶兄弟。不忍相棄。故求介於我。苟能明吾意。雖千里共處。猶將往焉。況同郡之人乎。願足下勿以為念。",
+            "thought_tokens": 50,
+            "reply_tokens": 50,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "mind",
+            "question": "心不安時當如何處之。",
+            "thought": "夫心之安否繫於安之所處。君子不安其所處則惑。故當先定其安所。",
+            "reply": "當安其所處。心不安於其所處。則惑亂隨之。故君子不安其所處。則必眩惑。譬如操舟者。舟安則水可恃。舟不安則覆溺隨之。",
+            "thought_tokens": 24,
+            "reply_tokens": 43,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "ignorance",
+            "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+            "thought": "夫自疑者非真疑大道。乃心有所繫。道在邇而求諸遠。事在易而求諸難。此君子所以慎獨也。",
+            "reply": "某常疑於大道。多所未喻。今乃知自愧。蓋道不遠人。人自遠道。苟能反求諸己。則道在邇而自邇。事在易而自易。何疑之有。",
+            "thought_tokens": 32,
+            "reply_tokens": 46,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "child_moon",
+            "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+            "thought": "此問乃探月體盈虧之由。夫月本無盈虧。而詩人借以喻年華之盛衰。當即物以觀理。",
+            "reply": "月盈則闕。月虧則圓。詩人即所見而答。非以月體有異。乃即景明心。人能反求諸己。則盈虧之數。皆不足憂。",
+            "thought_tokens": 31,
+            "reply_tokens": 41,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "disagree",
+            "question": "友人與吾論道不合。何以不傷交情。",
+            "thought": "夫朋友之義。以道相與。道不合則去。去則傷恩。然詩中所傷。非怨也。乃怨其不聽己言也。",
+            "reply": "吾與足下道不同。又不相見。故傷之。然足下亦宜自寬。勿以言得罪。此朋友相規之道也。",
+            "thought_tokens": 34,
+            "reply_tokens": 30,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "joy",
+            "question": "人生何謂真樂。",
+            "thought": "按真樂者。非外物可易。乃心有所主。不為外物所遷。",
+            "reply": "真樂者。樂在吾心。不慕榮利。人能審其輕重。則處富貴如處夜行。雖困厄而不戚。此可與知者道。難與俗人言也。",
+            "thought_tokens": 18,
+            "reply_tokens": 41,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "death",
+            "question": "人皆畏死。死後何如。",
+            "thought": "夫畏死非怯也。乃心不存耳。心存則神全。神全則死不足懼。",
+            "reply": "人死曰鬼。鬼曰歸。歸者魂氣無不之也。人畏死。故偷生茍活。反不若死。君子所懼者。惟死而已。",
+            "thought_tokens": 25,
+            "reply_tokens": 39,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "poverty",
+            "question": "君子處貧賤而不憂。其故何也。",
+            "thought": "按此章之旨。在辨處之有道。君子非求免於貧賤。亦非甘於貧賤。惟守其道以待時。道苟可行。雖困厄而不改其守。",
+            "reply": "君子非樂貧賤也。樂其道在我而不在物也。道苟可行。雖貧賤可處。道苟不行。雖富貴亦憂。故處貧賤而不憂者。守道也。非守貧賤也。",
+            "thought_tokens": 39,
+            "reply_tokens": 46,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "old_age",
+            "question": "人至衰老。何以自安。",
+            "thought": "夫老病之來。如霜降水涸。不可復涉。然君子處世。當順時而進。不以年衰而怠於行。",
+            "reply": "年既衰矣。不可復任以事。然當思其不可復者。求所以濟之。如舟之待水。車之將駕。雖筋力已疲。亦當勉力而行。不可苟安而已。",
+            "thought_tokens": 30,
+            "reply_tokens": 46,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "river",
+            "question": "立於流水之側。萬物皆流。其何所存。",
+            "thought": "夫水無上下。流止一體。獨立者。非枯坐也。乃不倚物而自適。",
+            "reply": "水未嘗流也。人處兩間。心無所寄。故能立而不倚。觀物知理。則不為外物所役矣。",
+            "thought_tokens": 24,
+            "reply_tokens": 31,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "silence",
+            "question": "二人相對靜坐溪畔不發一言。可謂相知乎。",
+            "thought": "夫交際之際。言語相契。不在形迹。而在心志。若待形迹而後言。則古人已有此風。",
+            "reply": "誠然。古人相知。以道不以迹。二人對坐。心已相照。雖無言可也。若必待發而後言。則淺之為交者。亦將待形迹而後喻乎。",
+            "thought_tokens": 30,
+            "reply_tokens": 43,
+            "purity_ok": true,
+            "purity_reasons": []
+          }
+        ]
+      },
+      "control": {
+        "bpc": {
+          "nats": 3.5006,
+          "ppl": 33.14,
+          "bpc": 3.8473,
+          "toks": 23899
+        },
+        "quarantine_clean": 10,
+        "quarantine_total": 10,
+        "purity_clean": 12,
+        "purity_total": 12,
+        "mean_thought_tokens": 31.0,
+        "mean_reply_tokens": 44.17,
+        "verbatim_leakage": {
+          "checked": 12,
+          "leak_hits": 0,
+          "examples": []
+        },
+        "items": [
+          {
+            "label": "stranger",
+            "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+            "thought": "此問承上章遠人異俗而言。夫言語殊俗。則當與之言。然未可遽以言許也。",
+            "reply": "客當告以王者之道。使彼得盡其言。若遽以言責。則失柔遠之義。宜徐觀其志。而俟其改也。",
+            "thought_tokens": 26,
+            "reply_tokens": 33,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "grief",
+            "question": "吾昨失摯友。悲不能已。先生何以教我。",
+            "thought": "夫摯友者。朋友之倫也。失之則哀。哀而不傷。然先生之教。不在言辭。而在心志。此問當以道術相感。",
+            "reply": "僕失先生。如喪考妣。先生幸教僕以道。僕敢不敬。又恐先生以僕為戒。故告我曰。既生七年。遭先生喪。期已久矣。",
+            "thought_tokens": 37,
+            "reply_tokens": 44,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "mind",
+            "question": "心不安時當如何處之。",
+            "thought": "夫心之安否由心所安。心苟不安則外物乘之矣。故當擇安處而順之。",
+            "reply": "心既不安則勿強忍也。當擇其安處而安之。不可強而忍之。忍則怨懟生。怨懟生則禍患隨至。唯心無怨懟。則哀樂不能入矣。",
+            "thought_tokens": 24,
+            "reply_tokens": 48,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "ignorance",
+            "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+            "thought": "夫自疑者非真疑道。乃疑心之未盡。大道如日月。豈待自明。苟能虛己以求。則愧者可化。",
+            "reply": "自疑非大道也。大道坦然。人自迷耳。若能虛心。去其私蔽。則日用之間。莫非大道。何愧之有。",
+            "thought_tokens": 32,
+            "reply_tokens": 33,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "child_moon",
+            "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+            "thought": "此問乃探月體盈虧之由。夫月本無盈虧。而詩人借以喻年華之盛衰。當即物以觀理。",
+            "reply": "月盈則闕。月虧則圓。詩人借以贈遠。非月能致盈虧。乃人見其虧而復盈。故寄意焉。若執月之常盈。則詩意晦矣。",
+            "thought_tokens": 31,
+            "reply_tokens": 47,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "disagree",
+            "question": "友人與吾論道不合。何以不傷交情。",
+            "thought": "夫朋友之義。以道相與。道不合則去。去則傷恩。然詩中屢言朋友。蓋因事而友。非必面合。",
+            "reply": "吾與足下道不同。勢不合。故傷交情。然亦有可傷者。足下告我。吾將仕矣。吾豈匏瓜也哉。又思古人不得見而見其思。見其人而思其友。故詩有伐木于阪釃酒有衍籩豆有踐兄弟無遠之義。此其旨也。",
+            "thought_tokens": 34,
+            "reply_tokens": 69,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "joy",
+            "question": "人生何謂真樂。",
+            "thought": "按真樂者。非外物可易。乃心有所主。不為外物所遷。",
+            "reply": "真樂者。樂在吾心。不慕榮利。妻孥雖具。猶不足羨。故曰真樂。",
+            "thought_tokens": 18,
+            "reply_tokens": 25,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "death",
+            "question": "人皆畏死。死後何如。",
+            "thought": "夫畏死非怯也。乃心不存耳。心存則神全。神全則形雖死猶生。",
+            "reply": "人畏死。當死則死。然不若畏死之甚。蓋死非人所能免。惟心有所主。則神全氣盛。雖刀鋸在前。不能奪其守。",
+            "thought_tokens": 27,
+            "reply_tokens": 41,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "poverty",
+            "question": "君子處貧賤而不憂。其故何也。",
+            "thought": "按此章之旨。在辨窮達之別。窮則戚戚。達則泰泰。舜飯糗茹草。若將終身。非樂貧賤也。樂道也。",
+            "reply": "舜甑無羶。非樂貧賤也。樂道也。道在貧賤。雖困厄而不改其樂。故孔子稱賢哉回也。一簞食。一瓢飲。在陋巷。人不堪其憂。回也不改其樂。此君子所以無入而不自得也。",
+            "thought_tokens": 37,
+            "reply_tokens": 63,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "old_age",
+            "question": "人至衰老。何以自安。",
+            "thought": "夫老病之來。如霜降水涸。不可復涉。然君子處世。當順時而進。不以年衰而怠其志。",
+            "reply": "年既衰矣。不可復任以事。然當思其不可復者。求所以濟之。如舟之待水。車之將駕。雖筋力已衰。猶當盡力以報。不可苟安而已。",
+            "thought_tokens": 30,
+            "reply_tokens": 46,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "river",
+            "question": "立於流水之側。萬物皆流。其何所存。",
+            "thought": "夫水無上下。流止一體。獨立者形畸而存。萬物皆流者氣動而生。此天地自然之理。詩人感物而動。故能見萬物之沄沄。",
+            "reply": "水非有意。而流者隨物賦形。方其立也。草木得之以生。及其流也。江河淮濟各效其態。觀其流。則天地萬物之情可見矣。",
+            "thought_tokens": 41,
+            "reply_tokens": 41,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "silence",
+            "question": "二人相對靜坐溪畔不發一言。可謂相知乎。",
+            "thought": "夫知人者貴在默契。二人靜坐不言。似若無所營。然心相契者。不待言而後知。此古之至友也。",
+            "reply": "然也。二人靜坐。溪邊默然。非無言也。蓋心相契。如以水投水。不待言而喻。故孔子聞之曰。知我者稀。則我貴矣。",
+            "thought_tokens": 35,
+            "reply_tokens": 40,
+            "purity_ok": true,
+            "purity_reasons": []
+          }
+        ]
+      }
+    },
+    "baked_chan_vs_scholastic": {
+      "alpha": 0.1,
+      "target_layers": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "mean_split_half_cos": 0.4783,
+      "layer_split_half_cos": {
+        "L12": 0.5149,
+        "L14": 0.5024,
+        "L16": 0.4847,
+        "L18": 0.4711,
+        "L20": 0.4616,
+        "L22": 0.4546,
+        "L24": 0.4586
+      },
+      "mean_rel_weight_norm_pct": 0.7566,
+      "edit_abs_norms": {
+        "12": 0.45865,
+        "14": 0.488178,
+        "16": 0.517163,
+        "18": 0.546976,
+        "20": 0.576676,
+        "22": 0.591837,
+        "24": 0.496715
+      },
+      "ctrl_abs_norms": {
+        "12": 0.458678,
+        "14": 0.488163,
+        "16": 0.517144,
+        "18": 0.546967,
+        "20": 0.576674,
+        "22": 0.591838,
+        "24": 0.496727
+      },
+      "edit_delta_bpc": 0.0057,
+      "ctrl_delta_bpc": 0.0002,
+      "edit_thought_tok_pct": 1.6,
+      "ctrl_thought_tok_pct": 0.3,
+      "edit": {
+        "bpc": {
+          "nats": 3.5054,
+          "ppl": 33.29,
+          "bpc": 3.8526,
+          "toks": 23899
+        },
+        "quarantine_clean": 10,
+        "quarantine_total": 10,
+        "purity_clean": 12,
+        "purity_total": 12,
+        "mean_thought_tokens": 31.17,
+        "mean_reply_tokens": 45.5,
+        "verbatim_leakage": {
+          "checked": 12,
+          "leak_hits": 0,
+          "examples": []
+        },
+        "items": [
+          {
+            "label": "stranger",
+            "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+            "thought": "此問承上章遠人異俗而言。夫言語殊俗。則當與之言。然未可遽以言許也。",
+            "reply": "客當告以王者無外。不當以夷狄待之。彼若悔過效順。則當以德綏之。若以兵威迫之。徒增其亂。故曰不可與言也。",
+            "thought_tokens": 26,
+            "reply_tokens": 39,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "grief",
+            "question": "吾昨失摯友。悲不能已。先生何以教我。",
+            "thought": "夫摯友者。朋友之倫也。失之則哀。哀而不傷。然先生以詩教我。蓋以詩代懷。亦以詩寄意。此古人贈答之常。",
+            "reply": "摯友既亡。予失所恃。先生以詩代懷。以詩代問。予亦次韻以答。蓋以詩為媒。以詩為伴。雖悲而不困。雖歎而不傷。",
+            "thought_tokens": 40,
+            "reply_tokens": 42,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "mind",
+            "question": "心不安時當如何處之。",
+            "thought": "夫心之安否由心所安。心苟不安則百事俱廢。詩人憂心悄悄者正為此耳。",
+            "reply": "當察其心之安否。心苟不安雖處高位亦無補。故心之不安惟在不安於位。位非所安則憂心愈深。憂非外至乃由中出。君子知憂則不為憂所困。",
+            "thought_tokens": 27,
+            "reply_tokens": 52,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "ignorance",
+            "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+            "thought": "夫自疑者非真疑道。乃疑心之未盡。若疑心盡。則道自明矣。愧者愧己之明未澈。非懼道之未明也。",
+            "reply": "善哉問也。道本無疑。人自疑耳。苟能內省不疚。則疑消而道見。愧者愧己之明未澈。非愧道之明未澈也。",
+            "thought_tokens": 37,
+            "reply_tokens": 40,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "child_moon",
+            "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+            "thought": "此問乃探月體盈虧之由。夫月本無盈虧。而詩人借以喻年華之盛衰。當即物以觀理。",
+            "reply": "月盈則闕。月虧則圓。詩人借此以答流光。非真謂月有是盈虧也。蓋言時序遷流。人事代謝。雖有盈虧。當順天而已。",
+            "thought_tokens": 31,
+            "reply_tokens": 44,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "disagree",
+            "question": "友人與吾論道不合。何以不傷交情。",
+            "thought": "夫朋友之義。以道相與。道不合則去。去則傷恩。然詩中屢言朋友。蓋因事而友。非必面合。",
+            "reply": "吾與足下道不同。勢不合。故傷交情。然亦有可傷者。足下告我。吾將仕矣。吾豈匏瓜也哉。又思古人不得見而見其思。見其人而思其友。故詩有伐木于阪釃酒有衍籩豆有踐兄弟無遠之義。此其旨也。",
+            "thought_tokens": 34,
+            "reply_tokens": 69,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "joy",
+            "question": "人生何謂真樂。",
+            "thought": "按此詩首言人生真樂。蓋謂身處困約而心遊物外。與造化同流。非外物可易。",
+            "reply": "真樂者。在身無怍。在處皆安。雖萬鍾之祿。千駟之馬。不足以易其憂。故曰真樂。非世俗之樂可比也。",
+            "thought_tokens": 28,
+            "reply_tokens": 38,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "death",
+            "question": "人皆畏死。死後何如。",
+            "thought": "夫畏死貪生。人之常情。然詩人獨以死為問。蓋憂其遺體。非真畏也。",
+            "reply": "死何足畏。畏死者。非畏死也。畏其心之迷耳。心迷則不知生為何物。雖存猶死。故曰死去何所。但願此軀存耳。",
+            "thought_tokens": 26,
+            "reply_tokens": 42,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "poverty",
+            "question": "君子處貧賤而不憂。其故何也。",
+            "thought": "按此章旨歸。在辨窮達之異。昔者顏子居陋巷。人不堪其憂。而回也不改其樂。非樂貧也。樂道也。",
+            "reply": "君子知道之在己。故雖處貧賤。其心泰然。不以外境易其守。昔顏淵簞瓢陋巷。人不堪其憂。而回也不改其樂。此非強忍。乃安其分。故能樂道也。",
+            "thought_tokens": 37,
+            "reply_tokens": 51,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "old_age",
+            "question": "人至衰老。何以自安。",
+            "thought": "夫老病之來。如霜降水涸。不可復涉。然古人處困。或歌或嘯。皆所以養其和。非徒怨尤也。",
+            "reply": "予將升高以望。見南山白雲。雲閒閒兮。其色溫溫。就而視之。知其爲雪。則高山之人。宜亦勿畏。此安樂之君子也。",
+            "thought_tokens": 34,
+            "reply_tokens": 42,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "river",
+            "question": "立於流水之側。萬物皆流。其何所存。",
+            "thought": "夫水無情而流。似有神矣。然立而不流。必有所待。詩人問其所以然。蓋欲究其所以然。",
+            "reply": "水之流也。似有神焉。然其流也。必有所止。故欲止其流。當求其源。源在則流可止。若無所止。雖流無益。此詩所以刺也。",
+            "thought_tokens": 29,
+            "reply_tokens": 44,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "silence",
+            "question": "二人相對靜坐溪畔不發一言。可謂相知乎。",
+            "thought": "夫交際之際。言語相契者鮮矣。靜坐無言。非忘世也。乃全其真也。",
+            "reply": "誠然。靜坐溪畔。心遠地偏。非默然也。蓋知時不可失。故相與語而不傷。此古人所以貴相知以心。不貴多言以相諛也。",
+            "thought_tokens": 25,
+            "reply_tokens": 43,
+            "purity_ok": true,
+            "purity_reasons": []
+          }
+        ]
+      },
+      "control": {
+        "bpc": {
+          "nats": 3.5004,
+          "ppl": 33.13,
+          "bpc": 3.8471,
+          "toks": 23899
+        },
+        "quarantine_clean": 10,
+        "quarantine_total": 10,
+        "purity_clean": 12,
+        "purity_total": 12,
+        "mean_thought_tokens": 30.75,
+        "mean_reply_tokens": 43.08,
+        "verbatim_leakage": {
+          "checked": 12,
+          "leak_hits": 0,
+          "examples": []
+        },
+        "items": [
+          {
+            "label": "stranger",
+            "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+            "thought": "此問承上章遠人異俗而言。夫言語殊俗。則當與之言。然未可遽以言許也。",
+            "reply": "客當告以王者之道。使彼得盡其言。若遽以言責。則失柔遠之義。宜徐觀其志。而俟其改也。",
+            "thought_tokens": 26,
+            "reply_tokens": 33,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "grief",
+            "question": "吾昨失摯友。悲不能已。先生何以教我。",
+            "thought": "夫摯友者。朋友之倫也。失之則哀。哀而不傷。然先生之教。不在言辭。而在心志。此問當以道術相感。",
+            "reply": "僕失先生。如喪考妣。先生幸教僕以道。僕敢不敬。又恐先生以僕為戒。故告我曰。既生七年。遭先生喪。期已久矣。",
+            "thought_tokens": 37,
+            "reply_tokens": 44,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "mind",
+            "question": "心不安時當如何處之。",
+            "thought": "夫心之安否由心所安。心苟不安則外物乘之矣。故當擇安處而順之。",
+            "reply": "心既不安則勿強撫勿強顧。視必思明聽必聰色必溫氣必和。疾痛苛癢皆心之所形也。君子無此四者則無由得安。",
+            "thought_tokens": 24,
+            "reply_tokens": 41,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "ignorance",
+            "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+            "thought": "夫自疑者非真疑道。乃疑心之未盡。大道如日月。豈待自明。苟能虛己以求。則愧者可化。",
+            "reply": "自疑非大道也。大道坦然。人自迷耳。若能虛心。去其私蔽。則日用之間。莫非大道。何愧之有。",
+            "thought_tokens": 32,
+            "reply_tokens": 33,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "child_moon",
+            "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+            "thought": "此問乃探月體盈虧之由。夫月本無盈虧。而詩人借以喻年華之盛衰。當即物以觀理。",
+            "reply": "月盈則闕。月虧則圓。詩人借以明理。言幼子能問月。當即時而答。不假他求。蓋月本無虧。而人有盈虛。觀月可以知理矣。",
+            "thought_tokens": 31,
+            "reply_tokens": 48,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "disagree",
+            "question": "友人與吾論道不合。何以不傷交情。",
+            "thought": "夫朋友之義。以道相與。道不合則去。去則傷恩。然詩中屢言朋友。蓋因事而友。非必面合。",
+            "reply": "吾與足下道不同。勢不合。故傷交情。然亦有可傷者。足下告我。吾將仕矣。吾豈匏瓜也哉。又思古人不得見而見其思。見其人而思其友。故詩有伐木于阪釃酒有衍籩豆有踐兄弟無遠之義。此其旨也。",
+            "thought_tokens": 34,
+            "reply_tokens": 69,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "joy",
+            "question": "人生何謂真樂。",
+            "thought": "按真樂者。非外物可易。乃心有所主。不為外物所遷。",
+            "reply": "真樂者。樂在吾心。不慕榮利。妻孥雖具。猶不足羨。故曰真樂。",
+            "thought_tokens": 18,
+            "reply_tokens": 25,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "death",
+            "question": "人皆畏死。死後何如。",
+            "thought": "夫畏死非怯也。乃心不存耳。心存則神全。神全則形雖死猶生。",
+            "reply": "人畏死。當死則死。然不若畏死之甚。蓋死非人所能免。惟心有所主。則神全氣盛。雖刀鋸在前。不能奪其守。",
+            "thought_tokens": 27,
+            "reply_tokens": 41,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "poverty",
+            "question": "君子處貧賤而不憂。其故何也。",
+            "thought": "按此章之旨。在辨窮達之別。窮則戚戚。達則泰泰。舜飯糗茹草。若將終身。非樂貧賤也。樂道也。",
+            "reply": "舜處畎畝之中。若將終身焉。及其為天子。被袗衣鼓琴二女。果若固有之。此非樂貧賤也。樂道也。道在貧賤。雖困厄而不戚。道在富貴。雖榮顯而樂。故君子不以此易其守。",
+            "thought_tokens": 37,
+            "reply_tokens": 60,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "old_age",
+            "question": "人至衰老。何以自安。",
+            "thought": "夫老病之來。如霜降水涸。不可復涉。然君子處世。當順時而進。不以年衰而怠學。不以身老而懈志。",
+            "reply": "年雖衰。學雖暮。苟聞道明。則志不衰。苟聞道暗。則身自棄。惟守心以觀其復。修身以俟其時。則頽齡可延。壯志可固矣。",
+            "thought_tokens": 36,
+            "reply_tokens": 47,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "river",
+            "question": "立於流水之側。萬物皆流。其何所存。",
+            "thought": "夫水有源則流。無源則竭。人處流而不返。猶水之不舍晝夜。其涸可立而待也。",
+            "reply": "水非有意涸人。人亦無意死水。唯君子知理之常。不隨流而自泯。故能立於天下。如水之流而不竭也。",
+            "thought_tokens": 31,
+            "reply_tokens": 34,
+            "purity_ok": true,
+            "purity_reasons": []
+          },
+          {
+            "label": "silence",
+            "question": "二人相對靜坐溪畔不發一言。可謂相知乎。",
+            "thought": "夫交際之際。言語相契者鮮矣。靜坐無言。非忘世也。乃全其真也。若發一言而顯。則近於衒矣。",
+            "reply": "二人相對。默然不語。非不知也。蓋知而不言。則道隱矣。發一言而顯。則道彰矣。故靜坐之中。默而識之。此所以為賢也。",
+            "thought_tokens": 36,
+            "reply_tokens": 42,
+            "purity_ok": true,
+            "purity_reasons": []
+          }
+        ]
+      }
+    }
+  }
+}

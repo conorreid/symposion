@@ -152,3 +152,55 @@ def test_afterlife_store_purity_and_session_import(tmp_path: Path):
     assert counts["eidolon_added"] == 1
     assert counts["zhaohun_added"] == 1
     assert counts["rejected"] == 0
+
+
+def test_wsp_rank1_norm_matching_orthogonality_and_restore():
+    from symposion.wsp import LayerEditSpec, WeightSpaceEditContext, check_verbatim_leakage, compute_rank1_delta
+
+    d = torch.randn(32)
+    d = d / d.norm()
+    u = torch.randn(64)
+    spec = LayerEditSpec(layer=0, d=d, u=u, n_w=4.5, split_cos=0.7)
+
+    dw_edit = compute_rank1_delta(spec, alpha=0.1, orthogonal_random_seed=None)
+    dw_ctrl = compute_rank1_delta(spec, alpha=0.1, orthogonal_random_seed=2026)
+
+    # Exact Frobenius norm match between fitted edit and orthogonal random control
+    assert abs(dw_edit.norm().item() - dw_ctrl.norm().item()) < 1e-5
+    # Exact orthogonality of output directions (inner product of rank-1 matrices is 0)
+    assert abs((dw_edit * dw_ctrl).sum().item()) < 1e-5
+    # On the mean input u, dw_edit @ u == alpha * n_w * d
+    out = dw_edit @ u
+    assert torch.allclose(out, 0.1 * 4.5 * d, atol=1e-4)
+
+    # Context manager applies and restores cleanly
+    class TinyMLP(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.down_proj = nn.Linear(64, 32, bias=False)
+
+    class TinyLayer(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.mlp = TinyMLP()
+
+    class TinyModel(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.model = nn.Module()
+            self.model.layers = nn.ModuleList([TinyLayer()])
+
+    m = TinyModel()
+    orig = m.model.layers[0].mlp.down_proj.weight.detach().clone()
+    with WeightSpaceEditContext(m, [spec], alpha=0.1, random_control=False):
+        assert not torch.allclose(m.model.layers[0].mlp.down_proj.weight, orig)
+    assert torch.allclose(m.model.layers[0].mlp.down_proj.weight, orig)
+
+    # Verbatim leakage check catches exact 8-word Greek and 16-char Chinese spans
+    ref_grc = ["Τὸ δὲ βέβαιον ἦθος ἐν εἰρήνῃ καὶ πολέμῳ βέβαιον ἔχει κάλλος καὶ δύναμιν."]
+    assert check_verbatim_leakage("grc", ["Τὸ δὲ βέβαιον ἦθος ἐν εἰρήνῃ καὶ πολέμῳ μένει."], ref_grc)["leak_hits"] == 1
+    assert check_verbatim_leakage("grc", ["Ἄριστον τὸ μὴ μεταβαλλόμενον ἐν τῷ βίῳ."], ref_grc)["leak_hits"] == 0
+
+    ref_zh = ["同食同氣。性本一源。邑里之人。察鄰審己。則知公私之分。"]
+    assert check_verbatim_leakage("zh", ["夫同食同氣。性本一源。邑里之人。察鄰審己。是也。"], ref_zh)["leak_hits"] == 1
+    assert check_verbatim_leakage("zh", ["仁者愛人。君子和而不同。"], ref_zh)["leak_hits"] == 0

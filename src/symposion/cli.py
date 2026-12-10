@@ -193,6 +193,15 @@ def cmd_thought_ablation(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_wsp(args: argparse.Namespace) -> None:
+    from symposion.wsp import run_wsp_study
+
+    shades = ["eidolon", "zhaohun"] if args.shade == "all" else [args.shade]
+    out_dir = Path(args.out_dir)
+    for sh in shades:
+        run_wsp_study(sh, out_dir=out_dir)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="symposion", description="Emergent Habitat for Nekyia Eidolon & Zhaohun.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -278,6 +287,11 @@ def main() -> None:
     p_ab.add_argument("--no-gloss", action="store_true")
     p_ab.add_argument("--out", required=True)
     p_ab.set_defaults(func=cmd_thought_ablation)
+
+    p_wsp = sub.add_parser("wsp", help="Gradient-free Weight-Space Programming (down_proj rank-1 edit + norm-matched control).")
+    p_wsp.add_argument("--shade", choices=["eidolon", "zhaohun", "all"], default="all")
+    p_wsp.add_argument("--out-dir", default="sessions/exp6_wsp")
+    p_wsp.set_defaults(func=cmd_wsp)
 
     args = ap.parse_args()
     args.func(args)
