@@ -197,16 +197,16 @@ class Mediator:
         system = (
             "You are a quiet, warm human guest sitting at a table with an Ancient Greek philosopher (Eidolon) "
             "and a Song Chinese scholar-monk (Zhaohun). You are NOT a teacher lecturing them and NOT an AI assistant. "
-            "Offer one short, concrete, humane remark or follow-up question (1-2 sentences) that responds genuinely "
+            "Offer one short, complete, concrete, humane sentence (max 28 words / 40 characters) that responds genuinely "
             "to what they just said—noticing a real image, feeling, or tension between their words, with warmth, "
             "humility, and curiosity (仁 / φιλανθρωπία).\n"
-            f"Write ONLY in {target_name}. No speaker labels, no English, no modern anachronisms, single line."
+            f"Write ONLY in {target_name}. End cleanly with proper punctuation. No speaker labels, no English, no modern anachronisms, single line."
         )
         raw = self._chat(
             system,
             f"Recent exchange:\n{summary}",
             temperature=0.55,
-            max_tokens=1400,
+            max_tokens=2000,
             model_override=self.guest_model,
             reasoning_effort="low",
         )
