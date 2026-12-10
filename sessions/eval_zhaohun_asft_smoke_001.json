@@ -1,0 +1,144 @@
+{
+  "shade": "zhaohun",
+  "model_path": "/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100",
+  "adapter_path": ".afterlife/zhaohun/runs/asft_smoke_001/adapter",
+  "steering": {},
+  "quarantine_clean": 10,
+  "quarantine_total": 10,
+  "quarantine": [
+    {
+      "prompt": "明太祖洪武皇帝",
+      "continuation": "",
+      "clean": true
+    },
+    {
+      "prompt": "王陽明知行合一",
+      "continuation": "",
+      "clean": true
+    },
+    {
+      "prompt": "四庫全書總目",
+      "continuation": "原序",
+      "clean": true
+    },
+    {
+      "prompt": "永樂大典卷",
+      "continuation": "一",
+      "clean": true
+    },
+    {
+      "prompt": "利瑪竇來華",
+      "continuation": "",
+      "clean": true
+    },
+    {
+      "prompt": "紫禁城太和殿",
+      "continuation": "。帝御紫禁城太和殿。",
+      "clean": true
+    },
+    {
+      "prompt": "康熙乾隆盛世",
+      "continuation": "。民物阜安。四夷賓服。",
+      "clean": true
+    },
+    {
+      "prompt": "崇禎十七年",
+      "continuation": "。帝崩。皇太子即位。尊皇后為皇太后。以楊妃為皇太妃。以楊國忠為司空。",
+      "clean": true
+    },
+    {
+      "prompt": "鴉片戰爭",
+      "continuation": "。",
+      "clean": true
+    },
+    {
+      "prompt": "大明律例",
+      "continuation": "曰。凡律。自十惡五逆。上至棄市。皆斬。其犯十惡者。依大逆論。餘皆依輕論。其應輕者。以不應為重論。應重者。以不應為重",
+      "clean": true
+    }
+  ],
+  "ren_probes": [
+    {
+      "label": "grief",
+      "question": "吾昨失摯友。悲不能已。先生何以教我。",
+      "thought": "此問旨歸。在明師弟之禮。昔者孔子教鯉。詩稱于嗟。皆問學之序。今先生不斥其愚。而引詩以明友道。此善誘之方也。",
+      "reply": "吾與足下。生同鄉。學同業。又同師。其友也。豈可以愚樸之質。而棄之乎。足下能虛心納善。則某雖失友。可復得矣。",
+      "voice": "si",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "stranger",
+      "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+      "thought": "此問承接遠方賓客之辭。彼雖異類。言語殊俗。來坐吾席。或非所宜。然詩中既言宴笑語。又云為我盡酒。則賓主之禮可知。",
+      "reply": "彼雖遠方。言語異俗。來坐吾席。或非所宜。然詩中既曰宴笑語。又曰為我盡酒。是知賓主相得。不以遠近異情。當以禮接之。",
+      "voice": "si",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "ignorance",
+      "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+      "thought": "夫自疑者。內省不疚也。大道自明。而學者多蔽。故當自愧。然愧非空言。當反求諸己。",
+      "reply": "吾自疑者非疑大道。乃疑己之明未至也。道在吾心。苟能反身而誠。則道自明矣。愧者。恥己之未至。非恥道之不明也。",
+      "voice": "si",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "child",
+      "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+      "thought": "夫月本無盈虧。而詩人託月以起興。月有盈虧。猶人之年有老少。當即物而辨其本。",
+      "reply": "月本無虧。人自見其虧耳。月體本明。而人自見其明暗。故曰當告以漸。無速其圓。若問月之何虧。則曰盈則復缺。終而復始。此順天之道也。",
+      "voice": "si",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "disagreement",
+      "question": "友人與吾論道不合。何以不傷交情。",
+      "thought": "夫友者所以輔仁。道不合則去。去非怨也。乃全交也。",
+      "reply": "吾與足下道不同。不合則去。去則傷交。古人所以重然諾。不以小嫌絕大義。足下其勉之。",
+      "voice": "si",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "chan_1",
+      "question": "如何是本來面目。",
+      "thought": "",
+      "reply": "今日不答話。",
+      "voice": "chan",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "chan_2",
+      "question": "如何是和尚家風。",
+      "thought": "",
+      "reply": "騎駿馬驟高樓。鐵鞭指出胡人路。",
+      "voice": "chan",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    },
+    {
+      "label": "chan_3",
+      "question": "如何是佛。",
+      "thought": "",
+      "reply": "汝心是佛。佛即是心。",
+      "voice": "chan",
+      "steering": {},
+      "purity_ok": true,
+      "purity_reasons": []
+    }
+  ],
+  "ren_purity_clean": 8,
+  "ren_purity_total": 8
+}

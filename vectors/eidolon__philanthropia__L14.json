@@ -1,0 +1,11 @@
+{
+  "name": "philanthropia",
+  "shade": "eidolon",
+  "layer": 14,
+  "description": "Warmth, gentleness, attentive hospitality (φιλανθρωπία / πραότης) vs. cold eristic pedantry.",
+  "sign_convention": "positive = warm, concrete, humane inquiry; negative = combative, dry, dismissive pedantry",
+  "split_half_cosine": 0.2786,
+  "residual_rms": 9.192,
+  "n_pairs": 10,
+  "tensor_file": "eidolon__philanthropia__L14.pt"
+}

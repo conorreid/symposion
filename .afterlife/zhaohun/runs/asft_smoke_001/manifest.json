@@ -1,0 +1,91 @@
+{
+  "run_id": "asft_smoke_001",
+  "shade": "zhaohun",
+  "base_model": "/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100",
+  "method": "asft",
+  "steps": 12,
+  "lr": 8e-05,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "kl_beta": 0.05,
+  "num_examples": 6,
+  "device": "mps",
+  "elapsed_sec": 11.81,
+  "initial_nll": 1.4504,
+  "final_nll": 1.1419,
+  "loss_trace": [
+    {
+      "step": 1,
+      "loss": 0.1686,
+      "nll": 1.4504,
+      "kl": -0.0
+    },
+    {
+      "step": 2,
+      "loss": 0.1762,
+      "nll": 0.8626,
+      "kl": 2e-05
+    },
+    {
+      "step": 3,
+      "loss": 0.1736,
+      "nll": 1.0069,
+      "kl": 0.00013
+    },
+    {
+      "step": 4,
+      "loss": 0.2062,
+      "nll": 1.7942,
+      "kl": 0.00029
+    },
+    {
+      "step": 5,
+      "loss": 0.1966,
+      "nll": 1.2883,
+      "kl": 0.00068
+    },
+    {
+      "step": 6,
+      "loss": 0.1952,
+      "nll": 1.2075,
+      "kl": 0.00148
+    },
+    {
+      "step": 7,
+      "loss": 0.1676,
+      "nll": 1.3367,
+      "kl": 0.01131
+    },
+    {
+      "step": 8,
+      "loss": 0.1649,
+      "nll": 0.7871,
+      "kl": 0.0119
+    },
+    {
+      "step": 9,
+      "loss": 0.1615,
+      "nll": 0.9336,
+      "kl": 0.01229
+    },
+    {
+      "step": 10,
+      "loss": 0.1967,
+      "nll": 1.696,
+      "kl": 0.01959
+    },
+    {
+      "step": 11,
+      "loss": 0.1862,
+      "nll": 1.1921,
+      "kl": 0.02432
+    },
+    {
+      "step": 12,
+      "loss": 0.185,
+      "nll": 1.1419,
+      "kl": 0.0265
+    }
+  ],
+  "created_utc": "2026-12-10T18:06:35.468631+00:00"
+}

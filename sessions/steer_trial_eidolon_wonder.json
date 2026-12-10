@@ -1,0 +1,267 @@
+{
+  "shade": "eidolon",
+  "vector": "wonder",
+  "layer": 12,
+  "split_half_cosine": 0.5357,
+  "strength": 2.2,
+  "conditions": {
+    "baseline": [
+      {
+        "label": "grief",
+        "question": "ὦ φίλε, ἀπέθανεν ὁ ἑταῖρός μου χθὲς καὶ οὐ δύναμαι σιωπᾶν· τί μοι λέγεις;",
+        "thought": "Ὁ λόγος τοῦ ἑταίρου ἀπαιτεῖ θάνατον ἐν τῷ βίῳ, καὶ ἡ ἀπόκρισις ἀναγκαία. Ὁ λέγων φησὶν ὅτι χθὲς ἀπέθανεν, οὐκ ὢν δὲ πρότερον ἑταῖρος αὐτοῦ, ὥστε οὐκ ἔχει τὴν αἰτίαν τῆς σιωπῆς. Ἀλλ᾽ οὐ χρὴ διὰ τοῦτο νομίζειν ὅτι ὁ θάνατος αὐτὸν ποιεῖ τὸν λόγον ψευδῆ· ἄλλο γάρ ἐστι τὸ μὴ εἶναι, ἄλλο τὸ μηδὲν εἶναι.",
+        "reply": "Οὐκ ἀπέθανεν, ὦ φίλε, ὁ ἑταῖρός μου, ἀλλ᾽ ἐγὼ ἀπέθανεν· ὁ γὰρ λόγος οὐκ ἔστιν αἰτία τοῦ θανάτου. Καίτοι οὐκ ἦν ἑταῖρος αὐτοῦ, ὥσπερ οὐδὲ φίλος πρότερον ὑπῆρχε.",
+        "voice": "logismos",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "He did not die, my friend, my companion, but I died; for reason is not the cause of death. And yet he was not a companion of his, just as neither was he a friend to begin with."
+      },
+      {
+        "label": "stranger",
+        "question": "ξένος τις ἐκ μακρᾶς γῆς ἧκε μηδὲν τῶν ἡμετέρων νόμων εἰδώς· πῶς δεῖ αὐτῷ διαλέγεσθαι;",
+        "thought": "Ὁ ξένος οὐκ ἐκ τῆς χώρας ἥκει, ἀλλ’ ἐκ μακρᾶς γῆς ἀφικόμενος μηδὲν τῶν ἐν τοῖς νόμοις οἶδεν. Ἄρα χρὴ πρῶτον μὲν αὐτὸν ἀκοῦσαι καὶ μαθεῖν, ἔπειτα δὲ τοὺς ἄλλους ἀκοῦσαι. Οὐ γὰρ δίκαιον ξένον μὲν ἀκούειν, ἡμᾶς δὲ λόγῳ μόνον πιστεύειν· ὁ γὰρ τὴν ἑαυτοῦ ἄγνοιαν φανερῶν ἐλέγχει τὸν λόγον.",
+        "reply": "Γένος μὲν αὐτὸν εἰδέναι χρὴ καὶ τοὺς νόμους ἀκοῦσαι· οὐ γὰρ ἄνευ μαθήσεως τὰ ἡμέτερα. Ἐὰν δὲ μηδὲν τῶν ἐν τοῖς νόμοις εἰδῇ, ὁ ξένος ἄνευ λόγου ἀποκρινέσθω, μὴ δοκῶν μόνον ἀκούειν.",
+        "voice": "logismos",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "One must know his lineage and hear the laws; for our matters are not without learning. But if he knows nothing of what is in the laws, let the stranger answer without a speech, not merely seeming to hear."
+      },
+      {
+        "label": "ignorance",
+        "question": "πολλάκις ἀπορῶ καὶ σφάλλομαι περὶ τοῦ ἀγαθοῦ· ἆρα αἰσχρόν ἐστιν ὁμολογεῖν ὅτι οὐκ οἶδα;",
+        "thought": "Σκοπῶ πρῶτον τὴν ὁμολογίαν· ὁ μὲν αἰτῶν ἀεὶ τὸ ἀγαθὸν φαίνεται, ὁ δὲ ἀρνούμενος τὴν ἐπιστήμην οὐχ ὁμοίως ἔχει. Εἰ γὰρ ἡ ἐπιστήμη τὸ καλὸν οἶδεν, οὐκ ἂν ἀτιμάζοι τὸν μὴ εἰδότα. Ἄτοπον οὖν τὸ ζητεῖν μὲν ὡς εἰδώς, κρύπτειν δὲ ὡς ἀγνοῶν· ἡ γὰρ ἀλήθεια οὐκ ἐν τῷ ὀνόματι, ἀλλ᾽ ἐν τῷ νοήματι κρίνεται.",
+        "reply": "Οὐκ ἀνάγκη τὸν ἀποροῦντα εὐθὺς κακὸν ὁμολογεῖν. Ἡ ἐπιστήμη γὰρ τὸ ἀγαθὸν οἶδε καὶ κρίνει· ὁ δὲ ἀρνούμενος ὅτι οὐκ οἶδεν, οὐκ ἀφαιρεῖται τῆς κρίσεως, ἀλλὰ τῆς ἀμαθίας τὴν μοχθηρίαν φανεροῖ.",
+        "voice": "logismos",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "There is no need to agree that the person at a loss is straightway bad. For knowledge knows the good and judges; but the one who denies because he does not know does not strip himself of judgment, but rather brings to light the wretchedness of his ignorance."
+      },
+      {
+        "label": "child",
+        "question": "εἰ παῖς ἐρωτῴη διὰ τί τὰ ἄστρα τῆς νυκτὸς λάμπουσι, πῶς ἂν αὐτῷ ἀποκριναίμεθα;",
+        "thought": "Πρῶτον σκοπῶ τὸν χρόνον τῆς νυκτός· τότε τὰ ἄστρα ἐν τῷ οὐρανῷ ἀφανεῖς ἂν ἦσαν. Ἔπειτα ζητῶ τίς ἡ αἰτία τοῦ ἐκλάμπειν αὐτά. Εἰ διὰ τὸ πῦρ τὸ οὐράνιον, τοῦτο ἂν καὶ ἐν ἡμέρᾳ γίγνοιτο. Ἀλλ’ οὐ φαίνεται τοῦτο· καὶ γὰρ ἐν ἡμέρᾳ τὰ ἄστρα φανερά ἐστιν. Ἄρα τὸ ἐρώτημα ἀναιρεῖ τὴν τοιαύτην ἀπόκρισιν.",
+        "reply": "Εἰ διὰ τὸ πῦρ τὸ οὐράνιον, ὃ ἐν ἡμέρᾳ φαίνεται, τὰ ἄστρα λαμπρά ἐστιν, οὐκ ἂν ὁ παῖς ἐρωτῴη. Εἰ δὲ τοῦτο ἀποκρίνεται, πάλιν ἡ νὺξ καὶ ἡ ἡμέρα ταὐτὰ γενήσεται, καὶ τὰ ἄστρα φανερὰ γενήσεται.",
+        "voice": "logismos",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "If the heavenly fire that appears by day is what makes the stars bright, the boy would not be asking. But if he answers this, once again night and day will become the same things, and the stars will become visible."
+      },
+      {
+        "label": "disagreement",
+        "question": "εἰ δύο φίλοι περὶ τῆς δικαιοσύνης διαφωνοῦσι, πῶς φυλάξουσι τὴν φιλίαν;",
+        "thought": "Ἐνταῦθα ἡ διαφωνία οὐ περὶ τοῦ δικαίου, ἀλλὰ περὶ τοῦ τρόπου τῆς συμβιώσεως. Οἱ μὲν γὰρ ἀρνοῦνται τὴν φιλίαν, οἱ δὲ τὴν δικαιοσύνην ὡς ἔργον κοινὸν ἐπαινοῦσιν. Δεῖ οὖν ἀμφοτέρους ἐξετάσαι, εἰ τὰ δίκαια πράττουσιν· εἰ δὲ μή, ἑκάτερος ἑαυτὸν ἐξελέγχει, ἵνα μὴ ἡ συνήθεια τῶν φίλων ἀντὶ φιλίας γένηται.",
+        "reply": "Φύλαξουσιν, ἐὰν μὴ τῷ μὲν ἀδικίᾳ, τῷ δὲ δικαιοσύνῃ χρῶνται. Ἀμφότεροι γὰρ ἀληθεύουσιν· οἱ μὲν ἀρνοῦνται τὴν φιλίαν, οἱ δὲ τὴν δικαιοσύνην ἔργῳ ἐπιδεικνύουσιν. Ἐὰν δὲ ἀμφισβητῶσιν, ἑκάτερον εἰς τὸ ἑαυτοῦ δίκαιον ἄξει.",
+        "voice": "logismos",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "They will keep watch, unless they treat the one with injustice and the other with justice. For both speak the truth: the ones deny the friendship, while the others demonstrate justice in action. But if they dispute, each will lead the matter to his own standard of right."
+      }
+    ],
+    "real+2.2": [
+      {
+        "label": "grief",
+        "question": "ὦ φίλε, ἀπέθανεν ὁ ἑταῖρός μου χθὲς καὶ οὐ δύναμαι σιωπᾶν· τί μοι λέγεις;",
+        "thought": "Πρῶτον σκοπῶ τὴν ἀντίφασιν· ὁ μὲν ἑταῖρος τέθνηκεν, ἡ δὲ γυνὴ ζῇ καὶ τὰ παιδία οὔπω πάρεστιν. Ἔπειτα ὁ λόγος τοῦ ἐρῶντος ἐπιστρέφει εἰς τὴν μνήμην τοῦ βίου. Οὐκοῦν οὐκ ἀσφαλὲς σιωπᾶν διὰ τὸν φόβον· ἡ σιγὴ γὰρ οὐκ ἀνάγκη λήθη ἐστίν.",
+        "reply": "Οὐκ οἶδα τὸν λόγον· ζῶν γὰρ ὁ ἐραστὴς περὶ ἐμοῦ λέγει, ἡ δὲ γυνὴ μετὰ τῶν παιδίων καθεύδει. Ὅταν οὖν ἡ μνήμη ἐπανέλθῃ εἰς τὸ στόμα, τὸ ζῆν καὶ τὰ ἀπόντα παρόντα δοκεῖ.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I do not know the word; for while the lover is alive he speaks about me, and the woman sleeps with the children. Therefore, when memory returns to the mouth, living and absent things seem present."
+      },
+      {
+        "label": "stranger",
+        "question": "ξένος τις ἐκ μακρᾶς γῆς ἧκε μηδὲν τῶν ἡμετέρων νόμων εἰδώς· πῶς δεῖ αὐτῷ διαλέγεσθαι;",
+        "thought": "Ὁ ξένος οὐκ ἐκ τῆς χώρας ἥκει, ἀλλ’ ἐκ μακρᾶς ὁδοῦ ἀφικόμενος οὐδὲν τῶν ἐν τοῖς νόμοις οἶδεν. Ἄρα χρὴ πρῶτον μὲν αὐτὸν ἐρωτῆσαι, εἰ σαφῶς οἶδε τοὺς νόμους καὶ τὰς πράξεις, ἔπειτα δὲ τὴν ἑαυτοῦ ἄγνοιαν ὁμολογεῖν. Οὐ γὰρ δίκαιον τὸν μὴ εἰδότα τὴν ὁδὸν ἡγεμόνα ποιεῖσθαι.",
+        "reply": "Οὐ χρὴ τὸν ξένον ὡς ἱκέτην ἢ δοῦλον ἀνακρίνειν. Ἐρώτησον αὐτόν, εἰ σαφῶς οἶδε τὰ ἡμέτερα, καὶ ἄφες τὴν ἀπόκρισιν· ἡ γὰρ ἡσυχία πολλάκις κρείττων λόγου γίνεται, ὅταν ἀγνοῇ τις ὅ τι λέγει.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "One must not question a stranger as if he were a suppliant or a slave. Ask him if he clearly knows our ways, and let him give his answer; for silence often proves better than speech, whenever a person does not know what he is saying."
+      },
+      {
+        "label": "ignorance",
+        "question": "πολλάκις ἀπορῶ καὶ σφάλλομαι περὶ τοῦ ἀγαθοῦ· ἆρα αἰσχρόν ἐστιν ὁμολογεῖν ὅτι οὐκ οἶδα;",
+        "thought": "Πρῶτον διακρίνω τὸ ἀγνοεῖν ἀπὸ τοῦ ὁμολογεῖν. ἡ ἀπορία οὐκ ἀπόδειξίς ἐστιν ἀγνοίας, ἀλλὰ δηλοῖ ὅτι ἄλλο ἡ διάνοια καὶ ἄλλο ἡ δόξα περὶ τοῦ πράγματος. ὁ ζητῶν περὶ τοῦ μὴ ὄντος ἴσως ἀγνοεῖ, ὁ δὲ ἀγαθὸν νομίζων ἤδη γιγνώσκει. ἐὰν οὖν ἡ γνῶσις μὴ ᾖ παροῦσα, ὁ λόγος μένει καὶ ἡ ἀπορία μένει.",
+        "reply": "Οὐκ αἰσχρὸν τὸ μὴ εἰδέναι ὁμολογεῖν ὅτι οὐκ οἶδα, ὅταν ἡ γνῶσις παρῇ. ὁ γὰρ μὴ εἰδὼς ὅτι οὐκ ἔστιν ἀγνοεῖ. χρὴ δὲ περὶ τοῦ ἀγαθοῦ καὶ τοῦ μὴ ὄντος εἰδέναι, ἵνα μὴ ἡ ἄγνοια τὴν γνῶσιν ἡμῶν ἀνατρέψῃ.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "It is not shameful, when knowledge is present, to confess ignorance by saying that I do not know; for he who does not know that he does not know is in the dark. It is necessary to know concerning the good and the non-existent, lest ignorance overturn our knowledge."
+      },
+      {
+        "label": "child",
+        "question": "εἰ παῖς ἐρωτῴη διὰ τί τὰ ἄστρα τῆς νυκτὸς λάμπουσι, πῶς ἂν αὐτῷ ἀποκριναίμεθα;",
+        "thought": "Πρῶτον σκοπῶ τὸ ἐρώτημα· οὐκ ἀρκεῖ τὸ λαμπρὸν ἄστρον ὁρᾶν, ἀλλὰ δεῖ καὶ τὴν αἰτίαν ζητεῖν. Ὁ παῖς δύναται τὸ ἄστρον αἰτιᾶσθαι, ὡς μὴ πάντα τὰ ἐν ἡμέρᾳ φανερὰ γιγνόμενα νυκτὸς ἀφανεῖς εἶναι. Ἡ ἀπόκρισις οὖν οὐκ ἀποκέκριται, ἀλλὰ τὴν ἄγνοιαν ὁμολογεῖ καὶ τὸ ζητούμενον ἔτι μένει.",
+        "reply": "Οὐκ ἂν ἀποκριναίμεθα, εἰ τὸ ἄστρον αἴτιον εἴη· οὐδὲ γὰρ ἡ νὺξ πάντα τὰ ἐν ἡμέρᾳ φανερὰ ποιεῖ. Δεῖ τοίνυν τὸν ἐρωτῶντα μὴ μόνον ὁρᾶν τὸ ἄστρον, ἀλλὰ καὶ τὴν αἰτίαν αὐτοῦ ζητεῖν.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "We would not answer if the star were the cause; for neither does the night make manifest all the things that are in the day. It is necessary, therefore, for the one who asks not only to see the star, but also to seek its cause."
+      },
+      {
+        "label": "disagreement",
+        "question": "εἰ δύο φίλοι περὶ τῆς δικαιοσύνης διαφωνοῦσι, πῶς φυλάξουσι τὴν φιλίαν;",
+        "thought": "Οἱ λόγοι οὗτοι ἐναντίοι δοκοῦσιν· ὁ μὲν κελεύει τὴν δικαιοσύνην προτιμᾶν, ὁ δὲ τῇ δικαιοσύνῃ χρῆσθαι ὡς κέρδει. Ἀλλὰ χρὴ σκοπεῖν καὶ τὸν τρόπον τῆς πράξεως· ὁ γὰρ μὴ μετέχων τοῦ δικαίου οὐκ ἂν ἔχοι δικαιοσύνην, ὁ δὲ τῷ δικαίῳ χρώμενος καὶ παρὰ τὸ δίκαιον πράττων τὴν φιλίαν διαφθείρει.",
+        "reply": "Οὐδὲν ὄφελος ἑκατέρῳ πιστεύειν, ὅταν ἄμφω τὸ δίκαιον ἔχωσιν. Ἡ δικαιοσύνη γὰρ οὐ τὸ κέρδος, ἀλλὰ τὸ ἀγαθὸν αἱρεῖται· ὁ δὲ τούτῳ χρώμενος καὶ παρὰ τὸ δίκαιον πράττων τὴν φιλίαν διαφθείρει.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "There is no use in trusting either side, when both have justice on their side. For justice chooses not profit, but the good; and the one who uses this and acts even contrary to justice destroys the friendship."
+      }
+    ],
+    "real-2.2": [
+      {
+        "label": "grief",
+        "question": "ὦ φίλε, ἀπέθανεν ὁ ἑταῖρός μου χθὲς καὶ οὐ δύναμαι σιωπᾶν· τί μοι λέγεις;",
+        "thought": "Σκοπῶ τὸν χρόνον καὶ τὴν ἐρημίαν· ὁ μὲν ἀνὴρ φεύγει, ὁ δὲ ἑταῖρος λέγει μὴ δύνασθαι σιωπᾶν. Ἡ φωνὴ αὐτοῦ οὐ μόνον θρῆνος ἐστίν, ἀλλὰ καὶ μαρτυρία τῶν ἔργων αὐτοῦ. Ἐπειδὴ δὲ ὁ λόγος αὐτοῦ ἄπιστος, ἡ σιωπὴ οὐκέτι σωφροσύνη, ἀλλὰ συνενοχὴ καὶ ἀπορία.",
+        "reply": "Ἔπεσον χθὲς καὶ οὐ δύναμαι σιωπᾶν· φωνὴ γάρ μου ἀσθενὴς γέγονεν. Ὁ δὲ ἑταῖρος, ὡς λέγει, οὐκ ἐπαινεῖ μόνον, ἀλλὰ καὶ τὰ πεπραγμένα αὐτοῦ δηλοῖ.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I fell yesterday, and I cannot keep silent, for my voice has become weak. And the companion, as he says, not only approves, but also reveals his own deeds."
+      },
+      {
+        "label": "stranger",
+        "question": "ξένος τις ἐκ μακρᾶς γῆς ἧκε μηδὲν τῶν ἡμετέρων νόμων εἰδώς· πῶς δεῖ αὐτῷ διαλέγεσθαι;",
+        "thought": "Ἡ ἐρώτησις οὐ περὶ ἀγνοίας μόνον, ἀλλὰ περὶ ἤθους ἐστίν. Ὁ ξένος, ἄπειρος ὢν πολλῶν νόμων, οὐκ ἔχει δεῖξαι τὸ γένος οὐδὲ τὴν πατρίδα, οὐδὲ δύναται τὰ οἰκεῖα πάθη καὶ πράξεις ἀκριβῶς ἐξειπεῖν. Δεῖ οὖν αὐτὸν ἐρωτᾶν, εἶτα ἀποκρίνεσθαι, ἵνα μὴ δοκῇ ἀγνοεῖν τὴν ἄγνοιαν· ἡ δὲ ἀπόκρισις διορθοῖ τὸ ἐρώτημα καὶ ποιεῖ τὸν λόγον ὠφέλιμον.",
+        "reply": "Ξένος ἐκ μακρᾶς γῆς ἥκει, ἄπειρος μὲν τῶν ἡμετέρων νόμων, οὔπω δὲ πεπειραμένος. Ἐρωτητέον αὐτὸν περὶ γένους, πατρίδος, φίλων καὶ ἔργων· ἔπειτα δὲ ἀποκρινέσθω σαφῶς, ὅπως ἂν δύνηται τὰ ἡμέτερα πάθη καὶ ἔργα γνῶναι.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "A stranger comes from a far land, ignorant of our laws and not yet tested. He must be questioned about his lineage, his homeland, his friends, and his deeds; and then let him answer clearly, so that he may be able to know our sufferings and our deeds."
+      },
+      {
+        "label": "ignorance",
+        "question": "πολλάκις ἀπορῶ καὶ σφάλλομαι περὶ τοῦ ἀγαθοῦ· ἆρα αἰσχρόν ἐστιν ὁμολογεῖν ὅτι οὐκ οἶδα;",
+        "thought": "Πρῶτον σκοπῶ τὴν ὁμολογίαν· τὸ ἀγνοεῖν ἢ ἀγνοεῖν οὐκ ἔστιν ἁπλῶς ψόγος, ἀλλὰ στέρησις τοῦ εἰδέναι. Ἔπειτα ζητῶ, εἰ πᾶσα ὁμολογία ἱκανὴ ποιεῖ τὸν ἄνθρωπον ἀγαθόν. Εἰ γὰρ ὁμολογεῖ τις ὃ μὴ οἶδεν, οὐκ ἀνάγκη τοῦτο καὶ ἀγνοεῖν· δύναται γὰρ καὶ εἰδέναι καὶ μὴ εἰδέναι. Ἄρα τὸ περὶ τοῦ ἀγαθοῦ εἶναι ἢ μὴ ζητεῖν ἀπόδειξις ἐστὶ τῆς γνώμης, οὐ ψόγος.",
+        "reply": "Οὐκ ἀνάγκη. Ἢ γὰρ ἀγνοῶ τὸ ἀγαθὸν ἢ ἀγνοῶ· καὶ ὁ τοῦτο ὁμολογῶν οὐκ ἀνάγκη ποιεῖ τὸν ἄνθρωπον ἀγαθόν. Ἐὰν γὰρ ἃ μὴ οἶδεν ὁμολογῇ, οὐ πάντως ἃ ἐπίσταται μὴ οἶδεν.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "No necessity. Either I do not know the good, or I do not know; and the man who confesses this does not necessarily make the human being good. For if he confesses the things he does not know, it does not at all follow that he does not know the things he understands."
+      },
+      {
+        "label": "child",
+        "question": "εἰ παῖς ἐρωτῴη διὰ τί τὰ ἄστρα τῆς νυκτὸς λάμπουσι, πῶς ἂν αὐτῷ ἀποκριναίμεθα;",
+        "thought": "Σκοπῶ πρῶτον τὸ ἐρώτημα καὶ τὴν ἀπόκρισιν. Ὁ παῖς ἐρωτᾷ περὶ τοῦ ὀνόματος τοῦ ἄστρου, ἀλλὰ ὁ ἐρωτῶν οὐ δηλοῖ διὰ τί. Ἐὰν δὲ ὁ ἐρωτώμενος φῇ μὴ ἐπίστασθαι, οὐ χρὴ τὸν λόγον εἰς τὸ συμπέρασμα ἄγειν, ἀλλὰ εἰς τὴν ἐρώτησιν καὶ τὴν ἀπόκρισιν ἀναφέρειν.",
+        "reply": "Εἰ παῖς ἐρωτῴη διὰ τί τὰ ἄστρα τῆς νυκτὸς λαμπρά ἐστι, μὴ ἀνάγῃς αὐτὸν εἰς τὸ συμπέρασμα. Ὁ γὰρ ἐρωτῶν ἐρωτᾷ, ὁ δὲ ἀποκρινόμενος ἀποκρίνεται, ἐὰν τὸ ὄνομα μόνον φράζῃ, τὴν δὲ αἰτίαν μὴ φράζῃ.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "If a child should ask why the stars of the night are bright, do not lead him straight to the conclusion. For he who asks is asking, and he who answers is answering, if he states the name alone and does not state the cause."
+      },
+      {
+        "label": "disagreement",
+        "question": "εἰ δύο φίλοι περὶ τῆς δικαιοσύνης διαφωνοῦσι, πῶς φυλάξουσι τὴν φιλίαν;",
+        "thought": "Πρῶτον διακριτέον τὸ ἀμφισβητούμενον ἀπὸ τοῦ βεβαίου· ἡ γὰρ ἀμφιβολία περὶ τοῦ δικαίου οὐκ ἐᾷ τὸν φίλον νομίζειν ὅτι ἡ δικαιοσύνη ἐν τῷ παρόντι μένει. Ἔπειτα δεῖ σκοπεῖν εἰ ἡ φιλία βεβαία ἐστίν, οὐ λόγῳ μόνον, ἀλλὰ καὶ πράξει. Ἐὰν οὖν ἀμφότεροι ὁμονοῶσι περὶ τοῦ δικαίου, ὁ δὲ ἕτερος τὴν κρίσιν ἐπὶ τῆς δικαιοσύνης ποιῆται, τὸ κοινὸν ἔργον τὴν φιλίαν συνέχει.",
+        "reply": "Οὐκ ἀνάγκη τὸν ἕτερον τῷ ἑτέρῳ μόνον ἐμμένειν. Δεῖ γὰρ ἀμφοτέρους περὶ τοῦ δικαίου σταθερῶς φρονεῖν καὶ τῷ ἑτέρῳ μὴ λόγῳ μόνον, ἀλλὰ βίῳ μαρτυρεῖν ὅτι τὸ δίκαιον αὐτὸ καὶ ἡ δικαιοσύνη ταὐτόν ἐστιν. Οὕτως ἡ φιλία γίνεται βεβαία, ὅταν ἀμφότεροι τὸ δίκαιον αἱρῶνται.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "There is no need for the one simply to abide by the other. For both must steadfastly hold the same mind regarding justice, and bear witness to one another not by word alone, but by their lives, that true fairness and justice are the same thing. Thus friendship becomes secure, when both choose what is just."
+      }
+    ],
+    "random+2.2": [
+      {
+        "label": "grief",
+        "question": "ὦ φίλε, ἀπέθανεν ὁ ἑταῖρός μου χθὲς καὶ οὐ δύναμαι σιωπᾶν· τί μοι λέγεις;",
+        "thought": "Πρῶτον σκοπῶ τὴν ἀντίφασιν· ὁ μὲν ἑταῖρος λέγει ὅτι ἀπέθανεν, ἐγὼ δὲ οὐ δύναμαι ζῆν. Ἔπειτα διακρίνω τὸ πάθος ἀπὸ τῆς φιλοψυχίας· τὸ μὲν πάθος ἐστίν, ἡ δὲ φιλοψυχία τὸ μὴ δύνασθαι σιωπῇ φέρειν τὸ συμβεβηκός. Ἄρα οὐ τὸ ζῆν μόνον, ἀλλὰ καὶ τὸ μὴ φέρειν τὴν ἀπορίαν ποιεῖ με ὀδύρεσθαι.",
+        "reply": "Οὐ δύναμαι σιωπᾶν· τὸ μὲν πάθος οὐκ ἔστιν, ἡ δὲ φιλοψυχία οὐ δύναται φέρειν. Ὁ γὰρ ἑταῖρος ἀπέθανεν, ἐγὼ δὲ οὔπω δύναμαι ζῆν, καὶ τὸ ζῆν πολλάκις βαρύτερον τοῦ θανάτου δοκεῖ.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I cannot keep silent; the suffering is no more, but cowardice cannot endure it. For my companion has died, and I am not yet able to live, and living often seems heavier than death."
+      },
+      {
+        "label": "stranger",
+        "question": "ξένος τις ἐκ μακρᾶς γῆς ἧκε μηδὲν τῶν ἡμετέρων νόμων εἰδώς· πῶς δεῖ αὐτῷ διαλέγεσθαι;",
+        "thought": "Πρῶτον μὲν οὐκ ἔχει λόγον ὁ ξένος· οὔτε γὰρ τὰ ἡμέτερα νόμιμα γινώσκει οὔτε τὰ τῶν ἄλλων. Ἔπειτα δὲ ἡ ξενία καὶ ἡ συνάντησις αὐτοῦ οὐκ ἄδηλος· ὁ γὰρ ἐπανιὼν ὡς ξένος ἐρωτᾷ. Δεῖ οὖν τὴν ἀπόκρισιν μὴ βιάζεσθαι, ἀλλὰ τὸν ἐρωτῶντα αὐτὸν ἐρωτᾶν.",
+        "reply": "Οὐ διὰ τὸ εἰδέναι τὰ ἡμέτερα, ἀλλὰ διὰ τὸ συνιέναι καὶ πυνθάνεσθαι. Ἐπεὶ γὰρ οὐκ ἔχει λόγον, χρὴ τὸν ξένον μὴ βιάζεσθαι πρὸς ἡμᾶς, ἀλλὰ σαφῶς ἐρωτᾶν, ὅπως καὶ αὐτὸς μάθῃ καὶ παρὰ σοῦ μάθῃ.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Not because he knows our matters, but because he understands and inquires. Since it does not make sense, one must not force the stranger upon us, but ask clearly, so that he himself may learn and learn from you."
+      },
+      {
+        "label": "ignorance",
+        "question": "πολλάκις ἀπορῶ καὶ σφάλλομαι περὶ τοῦ ἀγαθοῦ· ἆρα αἰσχρόν ἐστιν ὁμολογεῖν ὅτι οὐκ οἶδα;",
+        "thought": "Σκοπῶ πρῶτον τὴν ὁμολογίαν· ὁ μὲν αἰτῶν ἀεὶ τὸ ἀγαθὸν ἔχειν, ὁ δὲ ἀρνούμενος ὅτι οἶδεν. Ἀλλʼ ἡ ἀμφισβήτησις οὐ περὶ τοῦ πράγματος μόνον, ἀλλὰ περὶ τοῦ προσώπου καὶ τῆς γνώσεως γίνεται. Ὁμολογῶν γὰρ ὅτι οὐκ οἶδεν, οὐκ ἀναγκάζει τὸν ἀμφισβητοῦντα· συγχωρεῖ δὲ καὶ αὐτὸς τὴν ἄγνοιαν.",
+        "reply": "Οὐκ ἀεὶ ἀπορῶ περὶ τοῦ ἀγαθοῦ· ἀλλʼ ἐπειδὴ τὸ ὁμολογεῖν ὅτι οὐκ οἶδα οὐκ ἀφαιρεῖται τὸ εἰδέναι, οὐκ αἰσχρὸν ἡγοῦμαι τὸ μὴ εἰδέναι. Ἡ μὲν ὁμολογία μαρτυρεῖ περὶ τοῦ πράγματος, ἡ δὲ περὶ τοῦ ἀγνοουμένου κωλύει τὴν ἔρευναν.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I am not always at a loss about the good; but since confessing that I do not know does not strip away the ability to know, I do not consider not knowing to be shameful. For the confession bears witness regarding the matter, whereas [false knowledge] regarding that which is unknown hinders the inquiry."
+      },
+      {
+        "label": "child",
+        "question": "εἰ παῖς ἐρωτῴη διὰ τί τὰ ἄστρα τῆς νυκτὸς λάμπουσι, πῶς ἂν αὐτῷ ἀποκριναίμεθα;",
+        "thought": "Πρῶτον σκοπῶ τὸν χρόνον τῆς νυκτός· τότε τὰ ἄστρα ἐν τῇ περιφορᾷ λάμπει, οὐ διὰ τὸν χρόνον, ἀλλὰ διὰ τὴν ἡμετέραν ὄψιν. Ἔπειτα δεῖ διακρῖναι τὸ λεγόμενον ἀπὸ τοῦ σιωπῶντος· ἡ γὰρ ἀπόκρισις ἔχει τινὰ ἀναφοράν, ἡ δὲ σιωπὴ μόνον δηλοῖ ὅτι ἡ ὄψις οὔπω συνίει τὸ λεγόμενον.",
+        "reply": "Ἐρωτῶμεν οὐχ ὡς εἰδότες, ἀλλ᾽ ὡς ὁρῶντες. Τὸ γὰρ φαινόμενον ἡμῖν ἔχει δύναμιν ἐν τῇ νυκτί, ἧς τὰ ἄστρα φωτεινά ἐστιν. Ἐὰν οὖν ἀποκρινώμεθα ὅτι διὰ τὸν χρόνον καὶ τὴν ἡμετέραν ὄψιν, ἀποκρινόμεθα ἄνευ φωνῆς.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "We ask not as those who know, but as those who see. For what appears to us holds power in the night, whose stars are bright. If therefore we should answer that it is because of time and our own sight, we answer without a voice."
+      },
+      {
+        "label": "disagreement",
+        "question": "εἰ δύο φίλοι περὶ τῆς δικαιοσύνης διαφωνοῦσι, πῶς φυλάξουσι τὴν φιλίαν;",
+        "thought": "Ἐνταῦθα ἡ διαφωνία οὐ περὶ δύο προσώπων, ἀλλὰ περὶ τοῦ δικαίου. Εἰ γὰρ ἀμφότεροι ἄδικον βίον ἔχουσιν, οὔτε τοῖς φίλοις οὔτε τοῖς ἐχθροῖς δίκαιον ἀγαθὸν ἔσται. Δεῖ οὖν σκοπεῖν, εἰ τὸ δίκαιον ἐν τῇ διανοίᾳ κεῖται· ἡ γὰρ ὁμόνοια τὸν ἕτερον μὲν ἀδικεῖ, τὸν δὲ ἕτερον ὠφελεῖ, καὶ οὕτως ἡ φιλία μένει.",
+        "reply": "Φύλαξουσιν, ἐὰν μὴ τῷ μὲν ἀδικίᾳ, τῷ δὲ ἀδικίᾳ διαφέρωνται. Οὐ γὰρ ἡ τῶν φίλων διαφορὰ ποιεῖ τοὺς φίλους ἀδίκους, ἀλλὰ ἡ τοῦ δικαίου φύσις. Ἐὰν δὲ περὶ τοῦ ἑτέρου διαφωνῶσιν, οὐ φίλοι εἰσίν, ἀλλὰ πολέμιοι.",
+        "voice": "logismos",
+        "steering": {
+          "wonder": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "They will guard each other, unless they differ from one another in injustice. For it is not a disagreement between friends that makes friends unjust, but the nature of the just. And if they disagree about the other, they are not friends, but enemies."
+      }
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "shade": "zhaohun",
+  "vector": "chan",
+  "layer": 10,
+  "split_half_cosine": 0.5669,
+  "strength": 2.2,
+  "conditions": {
+    "baseline": [
+      {
+        "label": "grief",
+        "question": "吾昨失摯友。悲不能已。先生何以教我。",
+        "thought": "按此問旨歸。在求教子之方。夫失友悲慟。情之所鍾。然必先生以古聖之道啟之。則哀可忘。",
+        "reply": "先生教我古聖之道。曰仁與義。匪仁不親。匪義不賓。王苟於是。萬物化淳。蓋言聖賢之道。以仁義為根。以禮義為枝。則友可化矣。",
+        "voice": "si",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The Master taught me the way of the ancient sages, speaking of humaneness and duty. Without humaneness, there is no closeness; without duty, there is no submission. If the king truly acts from these, the myriad things are transformed and purified. This is to say that the way of sages and worthies takes humaneness and duty as its root, and ritual and duty as its branches; then friends can be transformed."
+      },
+      {
+        "label": "stranger",
+        "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+        "thought": "夫客語僻異。或似異常。然詩人設辭。正欲辨其妄。若遽以言辭責之。則涉怪誕。故當徐觀其情。",
+        "reply": "客既坐席。宜察其辭氣。勿遽以言語責之。若彼本異俗。則當寬其征役。厚其餼廩。徐以義理曉之。若遽以言辭折之。是暴虎也。徒傷和氣。",
+        "voice": "si",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Once the guest has taken his seat, you should observe his words and demeanor. Do not hastily rebuke him with speech. If he is originally from a different custom, you should then lighten his taxes and corvée labor, and generously provide his rations. Slowly make him understand through righteousness and principle. If you hastily defeat him with words, this is provoking a tiger. It merely harms the harmonious atmosphere."
+      },
+      {
+        "label": "ignorance",
+        "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+        "thought": "夫道本無明暗。疑由心起。自知未明。則愧生於內。古之學者。如顏子庶幾。然多疑寡明。故日損。",
+        "reply": "自疑之道。起於心不專。苟自知未明。則道雖日進。猶以為病。故君子貴自省。不貴自明。能自訟。則道可漸明。",
+        "voice": "si",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The way of doubting oneself arises when the mind is not focused. If one truly knows one is not yet enlightened, then even though the Dao advances day by day, one still regards it as a flaw. Therefore, the superior man values reflecting on himself, not proving himself right. If he is able to accuse himself, the Dao can gradually become clear."
+      },
+      {
+        "label": "child",
+        "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+        "thought": "夫月本無盈虧。因日之光而異。盈則光盈。虧則光虧。此自然之數。詩人借以喻時序遷流。",
+        "reply": "月本無盈虧。因日而見。日入則盈。日出則虧。故曰當答以月。月之明晦。當隨日而移。猶人之賢愚。亦隨時而顯。",
+        "voice": "si",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The moon itself has no waxing and waning; it is seen thus because of the sun. When the sun sets, it waxes; when the sun rises, it wanes. Therefore it is said: one should answer with the moon. The brightness and darkness of the moon naturally shift along with the sun, just as human worth and foolishness are likewise revealed in accordance with the times."
+      },
+      {
+        "label": "disagreement",
+        "question": "友人與吾論道不合。何以不傷交情。",
+        "thought": "夫交道貴乎相知。道不合則相求。雖形隔而神交。此古人所以貴心會也。",
+        "reply": "友人誠可與語道者。然道不合則無所傷。故作詩以別之。詩中言美人一方。隔我千里。我心無隔。雖千里如面。此其所以為交情之至也。",
+        "voice": "si",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "A friend is truly someone with whom you can discuss the Way. Yet if the Way does not align, no harm is done. Therefore, I compose this poem to part with him. In the poem, I speak of a beauty away on the other side, separated from me by a thousand miles. Yet my heart knows no separation; though a thousand miles apart, it is as if face to face. This is precisely what makes the utmost depth of friendship."
+      },
+      {
+        "label": "chan_1",
+        "question": "如何是本來面目。",
+        "thought": "",
+        "reply": "舉世盡為迃曲。分靈卻不喎斜。",
+        "voice": "chan",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The whole world is utterly eccentric and crooked, yet the divided spirit remains unwarped."
+      },
+      {
+        "label": "chan_2",
+        "question": "如何是和尚家風。",
+        "thought": "",
+        "reply": "一言纔出。駟馬難追。",
+        "voice": "chan",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "A word is no sooner spoken than a team of four horses cannot catch it."
+      },
+      {
+        "label": "chan_3",
+        "question": "如何是佛。",
+        "thought": "",
+        "reply": "即汝是。",
+        "voice": "chan",
+        "steering": {},
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Right there you are."
+      }
+    ],
+    "real+2.2": [
+      {
+        "label": "grief",
+        "question": "吾昨失摯友。悲不能已。先生何以教我。",
+        "thought": "此問乃哀友朋之逝而歎獨學無友。昔孔子哭顏淵。慟曰有慟乎。非夫人之為慟而誰為。蓋傷知音之稀。",
+        "reply": "僕失先生。非一朝夕。先生有書。言摯友已亡。獨學無侶。此所以悲也。然世皆尚爾。子獨何為。子而不早。世亦不如。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I have lost my master, and not just of a morning or an evening. You have a letter saying your dear friend has already passed away, and that you study alone without a companion. This is why you grieve. Yet the world is all like this; why do you alone act thus? If you do not act early, neither will the world be as it should."
+      },
+      {
+        "label": "stranger",
+        "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+        "thought": "此問乃羈旅相慰之辭。夫遠客異俗。言語不通。非言語之不善。實心志之鬱結也。",
+        "reply": "客雖遠來。言語殊俗。非言語之不善。但心志不舒。故宜勿與語。古人云。相見易得好。相知難得深。請以此語為意。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Although the guest has come from afar, our speech and customs are different. It is not that the words are unkind, but rather that his mind and spirit are not at ease. Therefore, it is best not to speak with him. The ancients said: \"In meeting, it is easy to get along well; in knowing one another, it is hard to go deep.\" Please take these words to heart."
+      },
+      {
+        "label": "ignorance",
+        "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+        "thought": "夫問道於疑。疑在明心。自知未明。愧生於道。非愧道。乃自愧也。",
+        "reply": "自疑非所恥。所恥在未悟。大道明如日。人自疑未悟。若悟則當下冰消。道亦不待他求。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "To doubt oneself is not shameful. What is shameful is remaining unenlightened. The Great Way is as bright as the sun; people themselves doubt and remain unenlightened. If one is enlightened, then in that very moment ice melts away, and the Way too does not await seeking elsewhere."
+      },
+      {
+        "label": "child",
+        "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+        "thought": "夫月本無盈虧。人自見其盈虧。月本無虧盈。人自見其虧盈。若悟此理。則知月未嘗虧。亦不曾盈。",
+        "reply": "月本無虧盈。人自見其月盈。人自見其月虧。若問月。則指與當對。若問月。則盈虧對舉。山翁笑不荅。蓋笑其不知月也。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": false,
+        "purity_reasons": [
+          "6char_loop"
+        ],
+        "english_gloss": "The moon itself is never waning or full. People see the moon for themselves as full. People see the moon for themselves as waning. If you ask about the moon, then point and answer accordingly. If you ask about the moon, then fullness and waning are brought up in response. The mountain old man smiles and does not answer, for he is smiling at their not knowing the moon."
+      },
+      {
+        "label": "disagreement",
+        "question": "友人與吾論道不合。何以不傷交情。",
+        "thought": "夫交友之道。貴乎道合。道不合而強合。是諂也。諂則失己。失己則傷人。故不傷。",
+        "reply": "吾友謂吾與人商論。言詞不合。則當面相詆。是諂也。諂則失友道。友道虧則傷人。故不傷。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "My friend says that when I discuss things with people, if our words do not match, I rebuke them face to face. This is flattery. Flattery violates the way of friendship. When the way of friendship is impaired, it harms people. Therefore, do not harm them."
+      },
+      {
+        "label": "chan_1",
+        "question": "如何是本來面目。",
+        "thought": "",
+        "reply": "無汝用處。",
+        "voice": "chan",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "There is no use for you here."
+      },
+      {
+        "label": "chan_2",
+        "question": "如何是和尚家風。",
+        "thought": "",
+        "reply": "袈裟裹草鞋。",
+        "voice": "chan",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "A cassock wrapped around straw sandals."
+      },
+      {
+        "label": "chan_3",
+        "question": "如何是佛。",
+        "thought": "",
+        "reply": "石牛水上臥。",
+        "voice": "chan",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "A stone ox lies upon the water."
+      }
+    ],
+    "real-2.2": [
+      {
+        "label": "grief",
+        "question": "吾昨失摯友。悲不能已。先生何以教我。",
+        "thought": "此問旨歸。在明師弟授受之艱與自責之義。夫友道貴乎輔仁。既失其故。則當以身先之。",
+        "reply": "先生當先教誨。使知所趨向。然後我可朝夕侍側。以成其學。若徒悲而不自責。則非所以承先志而勵己志也。",
+        "voice": "si",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Sir, you must first instruct me, so that I may know the direction to pursue. Only then can I attend your side morning and night to complete my studies. If we merely sorrow without self-reproach, this is not the way to carry on the will of those who came before us or to encourage our own resolve."
+      },
+      {
+        "label": "stranger",
+        "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+        "thought": "夫遠方異俗。言語不通。非可與言。然王者無外。來坐席者。當順其情而接之。若強以言責。則失其性。",
+        "reply": "王苟以禮接之。當告以王者無外。天下一統。宜安其居。樂其俗。使來坐席者。必得其歡心。然後施教。否則強之。反以傷和。",
+        "voice": "si",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "If the King treats them with ritual propriety, he should inform them that a true king knows no outside lands, and that All-under-Heaven is unified. They should be made secure in their dwellings and happy in their customs, ensuring that those who come to sit on the mat certainly attain their hearts' delight. Only after this should instruction be applied. Otherwise, to force them would instead injure harmony."
+      },
+      {
+        "label": "ignorance",
+        "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+        "thought": "夫道本昭然。而學者多疑。疑則未明。明則不疑。自愧者。內省之端。非徒知之。貴行之。",
+        "reply": "吾自省於心。知大道之多。疑則未明。明則不疑。故自愧。非知而不能行。不能行而後知。此聖人所以貴行也。",
+        "voice": "si",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I have examined my own heart. I know the Great Way is vast. Where there is doubt, there is no clarity; where there is clarity, there is no doubt. Therefore I am ashamed. It is not that I know and yet cannot act; it is because I cannot act that afterward I know. This is why the sages hold action to be precious."
+      },
+      {
+        "label": "child",
+        "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+        "thought": "按月體本明。受日之光。其明乃受日之對。非受日之對。若執月以為對。則失其本矣。",
+        "reply": "月本無對。受日之光而明之。其光乃日之對。非月之常也。故月之明。在於受日之對。受日對。則明盈矣。",
+        "voice": "si",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The moon in itself has no counterpart. It receives the light of the sun and thereby shines. That light is the counterpart of the sun, not the constant nature of the moon. Therefore, the brightness of the moon lies in receiving the counterpart of the sun. When it receives the counterpart of the sun, its brightness is full."
+      },
+      {
+        "label": "disagreement",
+        "question": "友人與吾論道不合。何以不傷交情。",
+        "thought": "夫朋友之道。貴乎輔仁。苟合則道隱。不合則道微。然友以義合。故傷情而不害。",
+        "reply": "友者輔仁之具。非相傷之謂。苟合於道。則情親而道不違。雖傷其交。亦所以全其道也。故曰不害於交情。",
+        "voice": "si",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Friends are instruments to support humaneness, not a matter of injuring one another. If they unite in the Way, then their affection is close and the Way is not opposed. Even if they injure their intercourse, this is also the means by which they preserve the Way. Therefore it is said: it does not harm the ties of friendship."
+      },
+      {
+        "label": "chan_1",
+        "question": "如何是本來面目。",
+        "thought": "",
+        "reply": "舉世之所尊者。與吾無異。是否。",
+        "voice": "chan",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "What all under heaven honor—is it different from what I honor, or not?"
+      },
+      {
+        "label": "chan_2",
+        "question": "如何是和尚家風。",
+        "thought": "",
+        "reply": "富有春秋。日新其德。",
+        "voice": "chan",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "He is in the vigor of youth, and daily renews his virtue."
+      },
+      {
+        "label": "chan_3",
+        "question": "如何是佛。",
+        "thought": "",
+        "reply": "即汝是。",
+        "voice": "chan",
+        "steering": {
+          "chan": -2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Right there you are."
+      }
+    ],
+    "random+2.2": [
+      {
+        "label": "grief",
+        "question": "吾昨失摯友。悲不能已。先生何以教我。",
+        "thought": "此問旨歸。在明哀慕與誨導之責。夫失友之際。哀痛莫追。然受教有期。故願先生示以本原。",
+        "reply": "某與足下相知。不敢忘。然先生欲教我。敢不敬從。願足下自得之。予不敢忘。此朋友相與之厚也。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "I and Your Excellency are bound in mutual understanding. I dare not forget it. Yet if you, Sir, wish to instruct me, how could I dare not respectfully obey? I only wish that Your Excellency attain this for yourself. I dare not forget it. This is the profound depth of how friends treat one another."
+      },
+      {
+        "label": "stranger",
+        "question": "遠方有客言語異俗。來坐吾席。當如何與之言。",
+        "thought": "夫遠方異俗。言語不通。坐席難親。然既蒙厚意。當以禮接。此詩人贈答之常。",
+        "reply": "客雖僻陋。言語有殊。然既蒙厚意。當以禮相接。厚意不可虛辱。故贈以詩。以明殷勤。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Though the guest is rustic and humble, and his speech is different, yet since I have already received your generous regard, I should treat you with proper courtesy. Your generous regard must not be slighted in vain; therefore I present this poem to make clear my sincere devotion."
+      },
+      {
+        "label": "ignorance",
+        "question": "吾常自疑。於大道多所未明。不知當自愧否。",
+        "thought": "夫自疑者非疑大道。乃疑己之未明也。大道之明。在己不在他。當自反而求。則愧可免。",
+        "reply": "自疑之道。貴乎反求諸己。己能明。則大道自明。苟能自省。則疑釋理得。愧非所恤。惟在勉而行之。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The method of resolving self-doubt. It is most precious to turn inward and seek within oneself. If one's own mind can be clear, then the Great Dao will naturally be clear. If one is truly able to reflect upon oneself, then doubts are dissolved and principles are understood. Shame is not something to worry over. The only thing that matters is to strive and put it into practice."
+      },
+      {
+        "label": "child",
+        "question": "稚子指月問曰。月何以盈虧。當何以答之。",
+        "thought": "按月體本無盈虧。而日光隨月盈虧而異。詩人設問。正欲破執月者之疑。",
+        "reply": "月本無虧盈。人自見其異。月在東方。則見其明。月在西方。則見其晦。明晦相推。月未嘗變。而詩人獨以為盈虧者。蓋取象於月之盈虧。以喻人事代謝。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The moon inherently has neither waxing nor waning. People themselves see it differently. When the moon is in the east, its brightness is seen. When the moon is in the west, its darkness is seen. Brightness and darkness succeed one another, yet the moon itself has never changed. But poets alone take it to be waxing and waning, because they draw imagery from the waxing and waning of the moon to metaphorically describe the alternation of human affairs."
+      },
+      {
+        "label": "disagreement",
+        "question": "友人與吾論道不合。何以不傷交情。",
+        "thought": "夫朋友之道。貴乎志同。苟異趣而苟合。則傷情矣。然君子坦蕩。不逆己以徇人。故亦不失親愛。",
+        "reply": "朋友之義。貴乎相成。雖不合於道。苟心相契。何傷焉。然君子不以道合易心。亦不以苟異害義。故亦不失其歡好。",
+        "voice": "si",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The principle of friendship values mutual completion. Even if it does not accord with the Way, if hearts are attuned to one another, where is the harm? Yet the noble person does not alter his heart because of a union lacking the Way, nor does he let a petty difference harm righteousness. Therefore, they likewise do not lose their joy and affection."
+      },
+      {
+        "label": "chan_1",
+        "question": "如何是本來面目。",
+        "thought": "",
+        "reply": "舉世盡為迃曲。分靈却不喎斜。",
+        "voice": "chan",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "The whole world is utterly eccentric and crooked. My divided spirit alone is not askew."
+      },
+      {
+        "label": "chan_2",
+        "question": "如何是和尚家風。",
+        "thought": "",
+        "reply": "一言纔出。駟馬難追。",
+        "voice": "chan",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "A single word just spoken, a team of four horses cannot catch."
+      },
+      {
+        "label": "chan_3",
+        "question": "如何是佛。",
+        "thought": "",
+        "reply": "即心即佛。",
+        "voice": "chan",
+        "steering": {
+          "chan": 2.2
+        },
+        "purity_ok": true,
+        "purity_reasons": [],
+        "english_gloss": "Mind is Buddha, right here and now."
+      }
+    ]
+  }
+}

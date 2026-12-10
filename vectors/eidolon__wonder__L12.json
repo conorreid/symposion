@@ -1,0 +1,11 @@
+{
+  "name": "wonder",
+  "shade": "eidolon",
+  "layer": 12,
+  "description": "Concrete poetic wonder & honest perplexity (θαῦμα / ἀπορία) vs. dry textbook syllogism.",
+  "sign_convention": "positive = vivid, concrete, wondering; negative = abstract, formulaic textbook definition",
+  "split_half_cosine": 0.5357,
+  "residual_rms": 8.2775,
+  "n_pairs": 8,
+  "tensor_file": "eidolon__wonder__L12.pt"
+}

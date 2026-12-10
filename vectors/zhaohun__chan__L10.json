@@ -1,0 +1,11 @@
+{
+  "name": "chan",
+  "shade": "zhaohun",
+  "layer": 10,
+  "description": "Direct Song Chan immediacy & poetic simplicity (禪機 / 活句) vs. dry scholastic exposition.",
+  "sign_convention": "positive = direct, concrete, alive Chan/poetic immediacy; negative = verbose abstract commentary",
+  "split_half_cosine": 0.5669,
+  "residual_rms": 4.7317,
+  "n_pairs": 8,
+  "tensor_file": "zhaohun__chan__L10.pt"
+}
