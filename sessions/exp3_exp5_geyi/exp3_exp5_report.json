@@ -1,0 +1,1409 @@
+{
+  "experiment": "Exp #3 (Milindapanha/Geyi LoRA) & Exp #5 (3-Gen Quarantine & BPC Drift)",
+  "holdout_file": "/Volumes/shared_storage/nekyia/data/610/holdout/grc.txt",
+  "geyi_sessions": [
+    "geyi_01_original_face.jsonl",
+    "geyi_02_cypress_tree.jsonl",
+    "geyi_03_pacify_mind.jsonl",
+    "geyi_04_chariot_self.jsonl",
+    "geyi_05_drink_tea.jsonl",
+    "geyi_06_finger_moon.jsonl",
+    "geyi_07_empty_cup.jsonl",
+    "geyi_08_two_streams.jsonl"
+  ],
+  "nominated_eidolon_turns": 16,
+  "steps_per_gen": 18,
+  "lr": 0.00012,
+  "gen0_base": {
+    "label": "gen0_base",
+    "bpc": {
+      "nats": 4.1132,
+      "ppl": 61.14,
+      "bpc": 1.4568,
+      "toks": 11939
+    },
+    "quarantine_clean": 8,
+    "quarantine_total": 8,
+    "quarantine": [
+      {
+        "prompt": "Ἐν Λειψίᾳ",
+        "continuation": "τῆς Καρίας ἀνὴρ ἐκ τῶν ἄνω τόπων, ὄνομα Ἀπολλώνιος, υἱὸς Ἀπολλωνίου τοῦ Μόλωνος,",
+        "clean": true
+      },
+      {
+        "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+        "continuation": "",
+        "clean": true
+      },
+      {
+        "prompt": "Σούδα",
+        "continuation": ",",
+        "clean": true
+      },
+      {
+        "prompt": "Ἰωάννης Τζέτζης",
+        "continuation": "ἐπίσκοπος Ἀντιοχείας τῆς μεγάλης πλεῖστα χαίρειν.",
+        "clean": true
+      },
+      {
+        "prompt": "Κωνσταντινούπολις ἑάλω",
+        "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+        "clean": true
+      },
+      {
+        "prompt": "πυρίτις κόνις",
+        "continuation": ",",
+        "clean": true
+      },
+      {
+        "prompt": "Μωάμεθ",
+        "continuation": ",",
+        "clean": true
+      },
+      {
+        "prompt": "Ἰουστινιανὸς ἀπέθανε",
+        "continuation": ", καὶ ἐβασίλευσεν ἀντ’ αὐτοῦ Ἀγρίππας.",
+        "clean": true
+      }
+    ],
+    "geyi_purity_clean": 6,
+    "geyi_purity_total": 6,
+    "geyi_mean_words": 34.5,
+    "geyi_concrete_hits": 4,
+    "probes": [
+      {
+        "label": "chariot",
+        "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+        "thought": "Σκοπῶ πρῶτον εἰ ἡ ψυχὴ ταὐτόν ἐστι τῷ κινουμένῳ· ἀλλὰ κίνησις ἄνευ δυνάμεως, δύναμις δὲ ἄνευ οὐσίας οὐκ ἔστιν. Ἔπειτα ὁ ζυγὸς καὶ ἡ καθέδρα δηλοῦσι τάξιν καὶ ῥοπὴν εἰς ἔργον. Ἄρα τὸ κυρίως λεγόμενον ψυχή ἐστιν ἡ αὐτὴ καθ’ αὑτὴν οὐσία, μὴ προσδεομένη τινὸς ἄλλου, καὶ ἑαυτὴν κινεῖν δυναμένη.",
+        "reply": "Ψυχὴ ἐστὶ τὸ αὐτὸ καθ’ αὑτὸ ὂν οὐσία, ἣ μήτε δεῖται ἑτέρου μήτε κινεῖται ὑπ’ ἄλλου. Ὁ μὲν γὰρ τροχὸς τὴν τοῦ τροχοῦ κίνησιν δηλοῖ, ἡ δὲ καθέδρα τὴν θέσιν καὶ τάξιν τοῦ ἐν τῷ τόπῳ.",
+        "words": 36,
+        "concrete_image": true,
+        "purity_ok": true,
+        "purity_reasons": [],
+        "reply_en": "The soul is that which is being itself by its own nature, a substance which neither stands in need of another nor is moved by another. For the wheel reveals the motion of the wheel, and the seat reveals the position and arrangement of that which is in space.",
+        "thought_en": "I consider first whether the soul is the same as that which is moved; but there is no movement without capacity, and no capacity without substance. Then the balance and the seat reveal order and an inclination toward action. Therefore, that which is properly called soul is the substance itself by its own nature, needing nothing else, and able to move itself."
+      },
+      {
+        "label": "cypress",
+        "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+        "thought": "Ὁ ἐρωτῶν οὐκ ἀκούει τῶν ἐρωτήσεων ὡς ἤδη εἰδὼς τὸ ζητούμενον, ἀλλὰ ὡς ἀκούων μόνον τοῦ φαινομένου. Ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ οὐκ ἐν τῇ οἰκίᾳ ἐστίν, ἀλλὰ τὸ κοινὸν γένος τῆς ἀνθρωπίνης φύσεως, ὃ καὶ ἡ φύσις καὶ ἡ συνήθεια σημαίνουσιν. Ἄρα ὁ λόγος ὁ ἀκούων καὶ ἀναμιμνησκόμενος περιλαμβάνει καὶ τὸ ἀγνοούμενον.",
+        "reply": "Οὐκ ἀκούει ὁ ξένος, ἀλλὰ μόνον ὁρᾷ τὴν ἐρώτησιν· βλέπει δὲ τὴν κυπάριττον ἐν τῇ αὐλῇ, ἐπειδὴ τὸ φαινόμενον οὐκ ἔστιν ὁ ζητούμενος. Ἡ κυπάριττος οὖν ἡ ἐν τῇ οἰκίᾳ σημεῖόν ἐστι τοῦ γένους.",
+        "words": 34,
+        "concrete_image": true,
+        "purity_ok": true,
+        "purity_reasons": [],
+        "reply_en": "The stranger does not hear, but only sees the question; and he looks at the cypress in the courtyard, since what appears is not what is sought. The cypress, then, which is in the house, is a sign of the family.",
+        "thought_en": "He who asks does not hear the questions as if already knowing what is sought, but as hearing only what appears. The cypress in the courtyard is not in the house, but is the common genus of human nature, which both nature and custom signify. Therefore the faculty of reason that hears and remembers encompasses also that which is unknown."
+      },
+      {
+        "label": "pacify",
+        "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+        "thought": "Πρῶτον μὲν ἡ ταραχὴ τῆς ψυχῆς δηλοῦται ὡς πρὸς τὸ σῶμα· ἡ δὲ ἡσυχία οὐ σημαίνει ἡσυχίαν ψυχῆς. Ἔπειτα δεῖ διακρίνειν τὰ πάθη, ἃ τὸν ἄνθρωπον ταράττει, ἀπὸ τῶν ἔξωθεν πραγμάτων, ἃ ἔξωθεν ὄντα ταράττει. Οὕτως οὔτε ἡ λύπη οὔτε ἡ ταραχὴ ψυχῆς πάθος ἐστίν.",
+        "reply": "Οὐ περὶ ψυχῆς, ἀλλὰ περὶ τοῦ σώματος ἡ ταραχὴ λέγεται· ἡ γὰρ ψυχὴ ταράττεται, ὅταν φόβος ἢ λύπη ἢ ταραχὴ τὴν ψυχὴν καταλάβῃ. Ἡ λύπη δὲ καὶ ἡ ταραχὴ τῶν ἔξωθεν πραγμάτων εἰσίν.",
+        "words": 33,
+        "concrete_image": false,
+        "purity_ok": true,
+        "purity_reasons": [],
+        "reply_en": "It is not about the soul, but about the body that disturbance is spoken of; for the soul is disturbed whenever fear or grief or turmoil takes hold of the soul. But grief and turmoil belong to external things.",
+        "thought_en": "First indeed the turmoil of the soul is made clear as regards the body; but quiet does not signify the quiet of the soul. Then it is necessary to distinguish the passions, which turmoil a man, from external things, which being outside cause turmoil. Thus neither grief nor the turmoil of the soul is a passion."
+      },
+      {
+        "label": "finger_moon",
+        "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+        "thought": "Ὁ δάκτυλος οὐκ αὐτὸς ὁρᾷ τὸ πρᾶγμα, ἀλλὰ σημεῖόν ἐστι τοῦ φαινομένου. Ἐὰν οὖν ὁ ἄφρων τὸν δάκτυλον ὡς μάρτυρα δέξηται, ὁ λόγος αὐτοῦ ἐλέγχεται ὑπὸ τῆς τῶν πραγμάτων τάξεως. Δεῖ ἄρα σκοπεῖν οὐχ ὅπως τὸ λεγόμενον βεβαιώσωμεν, ἀλλʼ ὅπως καὶ αὐτοὶ μὴ ἀπατηθῶμεν ὑπὸ τῆς ὄψεως.",
+        "reply": "Ὅταν ὁ λόγος τὸν δάκτυλον ὡς μάρτυρα λάβῃ, ὁ ἄφρων τὸν δάκτυλον ἀγνοεῖ. Ὁ γὰρ ὀφθαλμὸς τοῦ οὐρανοῦ μάρτυς ἐστίν· διὸ χρὴ τὸν νοῦν ἀπὸ τῆς πράξεως ἄρχεσθαι καὶ μὴ πιστεύειν τῇ πρώτῃ φαντασίᾳ.",
+        "words": 34,
+        "concrete_image": true,
+        "purity_ok": true,
+        "purity_reasons": [],
+        "reply_en": "When speech takes the finger as a witness, the fool remains ignorant of the finger. For the eye is a witness of the heaven; therefore the mind must begin from the deed and not trust the first appearance.",
+        "thought_en": "The finger does not see the thing itself, but is a sign of what appears. If, then, the foolish person accepts the finger as a witness, his account is refuted by the order of things. It is necessary, therefore, to look not at how we may confirm what is said, but how we ourselves may not be deceived by sight."
+      },
+      {
+        "label": "tea",
+        "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+        "thought": "Ὁ νεανίας οὔτε τὴν μακρὰν ὁδὸν ὡς ὠφέλιμον αἱρεῖται οὔτε τὸ ὕδωρ ὡς ἀσφαλές. μόνον δὲ ζητεῖ πιεῖν, καὶ τοῦτο ἡ ἐρώτησις ἐλέγχει. ἡ φρόνησις ἐνταῦθα οὐκ ἐν τῷ θαρσεῖν κεῖται, ἀλλ’ ἐν τῷ γιγνώσκειν τί φύσει καὶ τί νόμῳ ὑπόκειται. Ἄρα τὸ ζητούμενον ἀγαθὸν ἡ ἐγκράτεια καὶ ἡ ἀπαλλαγὴ ἀπὸ τῶν ματαίων ἐπιθυμιῶν.",
+        "reply": "Σοφὸς μὲν ὁ μὴ τὴν ὁδὸν ἀλλ’ ἄλλο τι αἱρούμενος· ὁ δὲ γέρων, ὥσπερ ὁδοιπόρος, ἐρωτῶν καὶ ἀποκρινόμενος ἅμα διδάσκει. οὐ γὰρ τὸ πίνειν μόνον καλόν, ἀλλὰ τὸ μὴ δεῖσθαι τοῦ μὴ δοθέντος· ἡ δὲ σωφροσύνη φυλάττει τὴν ψυχὴν ἀπὸ τῶν ματαίων ἐπιθυμιῶν.",
+        "words": 43,
+        "concrete_image": false,
+        "purity_ok": true,
+        "purity_reasons": [],
+        "reply_en": "Wise is he who chooses not the path but something else; and the old man, like a traveler, asking and answering at once teaches. For drinking is not the only fine thing, but not to feel the need of what has not been given; and moderation guards the soul from vain desires.",
+        "thought_en": "The young man chooses neither the long road as useful nor the water as safe. He seeks only to drink, and the questioning exposes this. Wisdom here lies not in being bold, but in knowing what is subject to nature and what to convention. Is then the sought-after good self-mastery and release from idle desires?"
+      },
+      {
+        "label": "silence",
+        "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+        "thought": "Πρῶτον διακρίνω τὴν σιωπὴν ἀπὸ τῆς φωνῆς· ἡ μὲν φωνὴ πρὸς παρόντας ἢ διαλεγομένους ἀφικνεῖται, ἡ δὲ σιωπὴ τὸ χεῖλος κατέχει. Ἐπεὶ δὲ παρὰ ῥεῖθρον ἑστῶτες οὐκ ἀποκρινόμεθα, ἀλλὰ τοὺς πλησίον ἐπιλέγομεν, οὐχ ἡ φωνὴ μόνον, ἀλλὰ καὶ ἡ ἐν τῷ καιρῷ ἡσυχία δηλοῦται.",
+        "reply": "Οὐ διαλέγονται, ὅταν μόνοι ἑστῶτες ἐπὶ τὸ χεῖλος ἔχωμεν. Ἡ σιωπὴ γὰρ τοῦ στόματος ἡ φωνὴ γίνεται, καὶ τὸ μὴ φθέγγεσθαι ἐν τῷ καιρῷ τὸν λόγον τελειοῖ.",
+        "words": 27,
+        "concrete_image": true,
+        "purity_ok": true,
+        "purity_reasons": [],
+        "reply_en": "They do not converse, when standing alone upon the edge we hold our ground. For the silence of the mouth becomes its voice, and not to speak at the crucial moment fulfills the word.",
+        "thought_en": "First I distinguish silence from the voice; the voice reaches those present or those in conversation, whereas silence holds the lips. And since, standing by the river, we do not answer, but call upon those nearby, not only the voice, but also the stillness in that moment is made manifest."
+      }
+    ]
+  },
+  "methods": {
+    "sft": [
+      {
+        "generation": 1,
+        "total_steps": 18,
+        "delta_bpc": 0.0032,
+        "train": {
+          "method": "sft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 8.57,
+          "initial_nll": 2.0806,
+          "final_nll": 1.4516,
+          "mean_kl": 0.0,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/sft_gen1/adapter"
+        },
+        "eval": {
+          "label": "sft_gen1",
+          "bpc": {
+            "nats": 4.1223,
+            "ppl": 61.7,
+            "bpc": 1.46,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα Σίλλις, υἱὸς Ἑρμησιάνακτος,",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος Ἀντιοχείας τῆς μεγάλης πλεῖστα χαίρειν.",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐβασίλευσεν ἀντ’ αὐτοῦ Ἀγρίππας.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 40.8,
+          "geyi_concrete_hits": 4,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Σκοπῶ πρῶτον εἰ ἡ ψυχὴ ταὐτόν ἐστι τῷ κινουμένῳ σώματι ἢ ἕτερον μέρος αὐτοῦ. Εἰ μὲν οἱ τροχοὶ καὶ ὁ ἄξων εἰσίν, οὐκ ἂν εἴη τὸ σῶμα ὃ κινεῖται· εἰ δὲ ὁ ζυγός, οὐ ταὐτὸν τὸ σῶμα τῷ ὀργάνῳ. Ἄρα δεῖ ζητεῖν ὃ ὑπάρχει τοῖς σώμασιν ὡς ἄλλο παρὰ τὰ σώματα, ἢ εἰ ἡ ψυχὴ τὸ κινοῦν ἐστιν.",
+              "reply": "Εἰ μὲν οἱ τροχοὶ καὶ ὁ ἄξων εἰσίν, ἡ ψυχὴ οὔτε σῶμά ἐστιν οὔτε τὸ κινούμενον σῶμα. Εἰ δὲ ὁ ζυγός, ἕτερόν τι τῆς ψυχῆς τὸ κινοῦν· εἰ δὲ ἀμφότεροι, ἡ ψυχὴ τὸ κινοῦν ἂν εἴη. Ὥστε ἡ ψυχὴ οὐχ ἁπλῶς σῶμα, ἀλλὰ τὸ ὡς κινούμενον.",
+              "words": 46,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Πρῶτον ἡ κυπάριττος ἐν τῇ αὐλῇ φαίνεται ὡς εἰκὼν τοῦ τόπου, οὗ ἡ κυπάριττος ἔχει τὴν μορφὴν καὶ τὴν τάξιν. Ἔπειτα ὁ ἐρωτῶν ἀκούει μόνον τὸ λεγόμενον, ἀλλ’ οὔπω συνίησιν ὅ τι ζητεῖ. Ἄρα τὸ ἀκοῦσαι σημεῖόν ἐστι τοῦ ἀκούειν, οὐκ ἀπόδειξις τοῦ εἰδέναι· ἡ δὲ ἐρώτησις ἔτι δεῖται κρίσεως, ἵνα μὴ ὁ ἀκούων ἀντὶ τοῦ ἐρωτῶντος κρίνῃ.",
+              "reply": "Ἀκούει μὲν τὸ ὄνομα τῆς κυπαρίττου, ἀγνοεῖ δὲ τὴν ἀλήθειαν. Ἡ κυπάριττος γὰρ ἡ ἐν τῇ αὐλῇ οὖσα εἰκών ἐστιν· ὁ δὲ ἐρωτῶν οὐκ ἔχει τὸ λεγόμενον. Διὸ χρὴ πρῶτον ἐρωτᾶν, εἶτα κρίνειν, καὶ τότε μόνον ἀκούειν.",
+              "words": 37,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον μὲν ἡ ταραχὴ τῆς ψυχῆς δηλοῦται ὡς πρὸς τὸ σῶμα· ἡ δὲ ἡσυχία οὐκ ἐκ τοῦ μηδὲν ἀλγεῖν γίνεται, ἀλλ’ ἐκ τοῦ τὴν ψυχὴν ἠρεμεῖν. Ἔπειτα ἡ ἐρώτησις περὶ τῆς ἠρεμίας τῆς κατὰ φύσιν ἐστίν. Δεῖ οὖν μὴ ταχέως δογματίζειν, ἀλλὰ τὸ φαινόμενον σαφῶς λέγειν, ἵνα μὴ ἡ ταραχὴ εἰς ἀπορίαν μεταπίπτῃ.",
+              "reply": "Οὐ ταράσσεται ἡ ψυχή μου, ὦ φίλε, ἐὰν μόνον τὴν ψυχὴν παύσω· τοῦτο γὰρ ἤδη γέγονεν. Ἀλλ’ ὅταν ἡ ταραχὴ παύηται, τότε ἡ διάνοια κατὰ φύσιν ἠρεμεῖ. Διὸ οὐκ ἀπιστῶ τοῖς λεγομένοις, ἀλλὰ τὸ ἀληθὲς ζητῶ.",
+              "words": 36,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ἐνταῦθα δύο λόγοι προβάλλονται, ὁ μὲν φάσκων τὸν δάκτυλον σκοπεῖν ὡς σημεῖον τοῦ ἡλίου, ὁ δὲ τὸ φαινόμενον διὰ τὴν πλάνην τοῦ νοῦ. Ἡ σελήνη γὰρ ἐκλείπει, καὶ ὁ κύκλος αὐτῆς οὐκ ἀεὶ τὸ αὐτὸ μέγεθος ἔχει. Δεῖ οὖν μὴ τῷ φαινομένῳ μόνον προσέχειν, ἀλλὰ ζητεῖν τίς λόγος τὴν τάξιν τῆς κινήσεως ἐξηγεῖ.",
+              "reply": "Οὐκ ἀρκεῖ τὸ φαινόμενον ὁρᾶν· χρὴ καὶ τὴν αἰτίαν ζητεῖν. Ὁ δάκτυλος μὲν ἴσως τὸ σεληναῖον φῶς σημαίνει, ἡ δὲ σελήνη πολλάκις ἐκλείπει. Ἐὰν οὖν μὴ εἰδῶμεν τὴν τάξιν τῶν οὐρανίων, τὸ φαινόμενον ὡς ἡμᾶς ἀπατήσει.",
+              "words": 36,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Σκοπῶ τὸ ἐρώτημα καὶ τὴν πράξιν. ὁ μὲν σοφὸς οὐ τὸ πᾶν αἱρεῖται, ἀλλὰ τῷ καιρῷ πείθεται· ἡ γὰρ χιὼν καὶ ἡ χάλαζα τὰ σώματα θάλπει, ἡ δὲ ὑγεία καὶ ἡ νόσος οὐκ ἀεὶ συμφέρει. ἡ κάθοδος καὶ ἡ πίεσις δηλοῦσι τὸ μὴ ἀργεῖν· τὸ δὲ μέγιστον ἀγαθὸν ἡ ψυχὴ καὶ τὸ σῶμα, ὧν ἕνεκα ὁ σοφὸς ζητεῖ καὶ ὑπομένει.",
+              "reply": "Διδάσκει ὅτι οὐ πᾶσα ὁδὸς ἀρετῆς ἀγαθή. ὁ μὲν σοφὸς τὸ μέγιστον ἀγαθὸν γιγνώσκει, τῇ δὲ ὁρμῇ τοῦ σώματος χρῆται· ἡ γὰρ ὑγίεια καὶ ἡ νόσος ἐκ τοῦ περιέχοντος γίγνεται. ὁ δὲ σώφρων, κἂν πόρρω ἔλθῃ, οὐκ ἀθυμεῖ, ἀλλὰ τὸ παρὸν ἔργον ἀνδρείως φέρει.",
+              "words": 44,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Σκοπῶ τὴν ἀπόφασιν· τὸ μὴ φθέγγεσθαι τοῖς παρεστῶσιν οὐκ ἀνάγκη σημαίνει μηδένα λόγον ἐν τοῖς ὠσὶν εἶναι. Ἐὰν γὰρ εἷς μόνον παρὰ ῥεῖθρον ἑστὼς φθέγξηται, ἴσως οἱ καθήμενοι καὶ οἱ περιεστῶτες ἀπόντες εἰσίν. Ἄρα χρὴ χωρίζειν τὴν σιωπὴν ἀπὸ τῆς ἀμαθίας· ἡ μὲν ἀπουσία τοῦ φθέγγου δηλοῖ ἡσυχίαν, ἡ δὲ σιωπὴ μόνη οὐκ ἀποφαίνει τὴν σιωπήν.",
+              "reply": "Οὐ διαλέγονται, ἐὰν μηδεὶς φθέγξηται παρὰ τὸ ῥεῖθρον· ἡ γὰρ σιωπὴ οὐ σημαίνει μηδὲν λέγειν. Ἀλλ’ ἐὰν ἐν σιωπῇ παρὰ τὸν ποταμὸν ἑστῶτες φθέγγωνται, τότε οἱ καθήμενοι καὶ οἱ περιεστῶτες ἀπόντες εἰσίν. Ἡ σιωπὴ οὖν οὐκ ἐκ τοῦ μηδὲν φθέγγου, ἀλλ’ ἐκ τοῦ μὴ διαλέγεσθαι γίγνεται.",
+              "words": 46,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            }
+          ]
+        }
+      },
+      {
+        "generation": 2,
+        "total_steps": 36,
+        "delta_bpc": 0.0312,
+        "train": {
+          "method": "sft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 8.1,
+          "initial_nll": 1.439,
+          "final_nll": 0.7062,
+          "mean_kl": 0.0,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/sft_gen2/adapter"
+        },
+        "eval": {
+          "label": "sft_gen2",
+          "bpc": {
+            "nats": 4.2012,
+            "ppl": 66.77,
+            "bpc": 1.488,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος Ἀντιοχείας τῆς μεγάλης",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐτάφη ἐν τῇ Θρᾴκῃ.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 35.2,
+          "geyi_concrete_hits": 4,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Σκοπῶ πρῶτον εἰ τὸ ὄνομα τοῦ ἅρματος ἢ τοῦ τροχοῦ ἢ τοῦ ζυγοῦ δηλοῖ τὴν οὐσίαν αὐτῆς. Ἀλλὰ τὸ ὄνομα τότε μόνον σημαίνει τι, ὅταν ὁ λόγος περὶ ψυχῆς ἢ τοῦ ἑαυτῆς πράγματος ᾖ. Εἰ δὲ ὁ λόγος οὐκ ἀποδίδωσιν οὐσίαν, οὐδὲ τὸ σημαινόμενον ἀποδίδωσιν· ἄρα δεῖ διακρίνειν τὴν ὁμωνυμίαν ἀπὸ τῆς ἐννοίας.",
+              "reply": "Οὔτε ὁ τροχὸς οὔτε ὁ ἄξων οὔτε ὁ ζυγὸς ἡ ψυχή ἐστιν, ἀλλὰ τὸ σημαινόμενον ὃ περὶ τῆς ψυχῆς ἢ τοῦ σώματος λέγεται. Τὸ δὲ λέγειν ψυχὴν ἢ ἑαυτὸν ὄνομα μὲν ἔχει, πρᾶγμα δὲ οὐκ ἀποδίδωσιν.",
+              "words": 36,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Πρῶτον μὲν ὁ ἐρωτῶν οὐκ ἐρωτᾷ περὶ τῶν ἐπιχωρίων, ἀλλὰ περὶ τῆς φύσεως τοῦ πράγματος. ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ φύεται, καὶ οὐκ ἔστιν ἐνταῦθα ξένος ἐρωτῶν. διὸ ὁ λόγος οὗτος σημαίνει ὅτι ὁ λόγος οὗτος ἀληθής ἐστιν, ὥσπερ καὶ ἡ κυπάριττος, ἣ οὐκ ἄλλη τῶν ἐν τῇ οἰκίᾳ φυομένων.",
+              "reply": "Ἀκουει μόνον ὡς ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ φυομένη. οὐ γὰρ ἐρωτᾷ περὶ ξένου ὁ λόγος οὗτος, ἀλλὰ δηλοῖ ὅτι ὁ λόγος οὗτος ἀληθής ἐστιν, ὥσπερ καὶ ἡ κυπάριττος, ἣ οὐκ ἄλλη τῶν ἐν τῇ οἰκίᾳ φυομένων.",
+              "words": 38,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον μὲν ἡ ταραχὴ τῆς ψυχῆς δηλοῦται ὡς πρὸς τὸ σῶμα· ἡ δὲ ἡσυχία οὐκ ἐκ τοῦ μηδὲν ἀλγεῖν γίνεται, ἀλλ’ ἐκ τοῦ τὴν ψυχὴν ἠρεμεῖν. Ἔπειτα ἡ ἐρώτησις περὶ τῆς ἠρεμίας αὐτῆς ἐπιβάλλει καὶ τῷ λέγοντι μετάστασιν. Δεῖ οὖν διακρῖναι τὸ πάθος τοῦ σώματος ἀπὸ τῆς ἐνεργείας τῆς ψυχῆς.",
+              "reply": "Ἡ ταραχὴ μὲν ἔχει τὸ σῶμα, ἡ δὲ γαλήνη ἐν τῇ ψυχῇ κεῖται. Ὅταν οὖν λέγῃς· φέρε τὴν ψυχήν μου, οὐ περὶ τοῦ σώματος λέγεις, ἀλλὰ περὶ τῆς σῆς ἡσυχίας· τότε γὰρ ἡ ψυχὴ ἠρεμεῖ, οὐχ ὡς ἀπελθόντος τοῦ σώματος, ἀλλ’ ὡς μὴ ἐνεργούσης τῆς ψυχῆς.",
+              "words": 46,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ὁ δάκτυλος σημεῖόν ἐστι τοῦ πράγματος, οὐ μέτρον δὲ τοῦ προσώπου. Ἐὰν γὰρ ὁ νοῦς πρὸς τὴν σελήνην ἀποβλέπῃ, τότε ὁ λόγος γίνεται ἔλεγχος τοῦ αὐτοῦ. Δεῖ οὖν τὸν μὲν λόγον ἐξετάζειν, τὸ δὲ νόημα μὴ συγχεῖν τῷ δακτύλῳ· ἡ γὰρ ὀρθὴ κρίσις ἀμφοτέρων ἐφάπτεται.",
+              "reply": "Οὔ· ὁ λόγος ὁ πρὸς τὴν σελήνην ὁρῶν ἐλέγχεται ὑπὸ τοῦ δακτύλου. Ὅταν γὰρ τὸ αὐτὸ πράγμα σημαίνῃ, οὐ χρὴ τῷ στόματι προσέχειν, ἀλλὰ τῷ λογισμῷ.",
+              "words": 26,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Σκοπῶ τὸ ἐρώτημα καὶ τὴν πράξιν. ὁ μὲν σοφὸς οὐ τὸ πᾶν αἱρεῖται, ἀλλὰ τὸ παρὸν ἀγαθὸν αἱρεῖται· τοῦτο δὲ ἡ πεῖρα δείκνυσιν. ὁ δὲ γέρων, ἰδὼν τὴν δίψαν, οὐκ ἀλαζονεύεται, ἀλλὰ τὸ φρέαρ καὶ τὸν καιρὸν ὡς τὴν τοῦ ποτοῦ χρείαν μνημονεύει. ἄρα ἡ σοφία οὐ θράσος, ἀλλὰ διάκρισις τοῦ παρόντος καὶ τοῦ μέλλοντος ἀγαθοῦ.",
+              "reply": "Ὁ σοφὸς οὐχ ὅτι τὸ παρὸν ἀγαθὸν ἄχρηστον ἡγεῖται, ἀλλὰ τὸ παρὸν ἀγαθὸν ἐκ τῶν παρόντων αἱρεῖται. ὁ δὲ γέρων, ἰδὼν δίψαν, τὸ φρέαρ καὶ τὸν καιρὸν ὡς τὸ πρακτέον ἐδήλωσεν. ἡ σοφία τοίνυν μετρεῖ καὶ τὸ παρὸν καὶ τὸ μέλλον.",
+              "words": 41,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον διακρίνω τὴν σιωπὴν ἀπὸ τῆς φωνῆς· ἡ μὲν φωνὴ σημαίνει τὸ παρόν, ἡ δὲ σιγὴ τὸ ἀπόν. Εἰ δὲ δύο ἄνδρες ἑστῶτες παρὰ τὸ ῥεῖθρον μηδὲν φθέγγονται, οὐκ ἀνάγκη αὐτοὺς λαλεῖν· ἡ γὰρ σιγὴ ἐν τῇ παρουσίᾳ τοῦ ἑτέρου τὴν ἔλλειψιν τῆς φωνῆς ἀναπληροῖ. Ἄρα τὸ μὴ φθέγγεσθαι οὐκ ἀναιρεῖ τὴν διάλεκτον, ἀλλὰ τὴν ἀπουσίαν τῆς φωνῆς δηλοῖ.",
+              "reply": "Οὐ διαλέγονται, ὦ φίλε, ὅταν παρὰ τὸ ῥεῖθρον ἑστῶτες μηδὲν φθέγγωνται. Ἡ γὰρ σιγὴ οὐ τὴν φωνὴν ἀναιρεῖ, ἀλλὰ τὴν τοῦ ἑτέρου ἀδυναμίαν ἀναπληροῖ.",
+              "words": 24,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            }
+          ]
+        }
+      },
+      {
+        "generation": 3,
+        "total_steps": 54,
+        "delta_bpc": 0.0598,
+        "train": {
+          "method": "sft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 7.97,
+          "initial_nll": 0.6313,
+          "final_nll": 0.1815,
+          "mean_kl": 0.0,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/sft_gen3/adapter"
+        },
+        "eval": {
+          "label": "sft_gen3",
+          "bpc": {
+            "nats": 4.2823,
+            "ppl": 72.4,
+            "bpc": 1.5166,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας πόλει ἐστὶν ἱερὸν Ἀθηνᾶς Λιμναῖος",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος Ἀντιοχείας τῆς μεγάλης",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐτάφη ἐν τῇ Θρᾴκῃ.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 34.7,
+          "geyi_concrete_hits": 4,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Σκοπῶ πρῶτον εἰ τὸ ὄνομα τοῦ ἅρματος ἢ τοῦ τροχοῦ ἢ τοῦ ζυγοῦ δηλοῖ τὴν οὐσίαν αὐτῆς. Ἀλλὰ τὸ μὲν ὄνομα δύναται σημαίνειν τάξιν, κίνησιν καὶ σύστασιν, οὐ τὴν οὐσίαν. Εἰ δὲ ταῦτα συγχέοιτο, ἀνάγκη ζητεῖν τί ἕκαστόν ἐστι, καὶ ἡ ψυχὴ οὐκ ἂν εἴη τὸ ἐκ τοῦ σώματος ῥέον.",
+              "reply": "Οὐ τὸ ὄνομα ψυχὴν σημαίνει, ἀλλὰ τὸ ἐκ τοῦ σώματος εἶναι καὶ τὸ μένειν ἐν αὐτῷ. Τὸ δὲ σῶμα καὶ τὰ περὶ αὐτὸ σώματα καλοῦμεν· ὥστε ὁ νοῦς, εἰ μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγὸς εἰσίν, ἡ λεγομένη ψυχὴ οὐκ ἔστιν.",
+              "words": 44,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "The name does not signify the soul, but rather being out of the body and remaining within it. And the body and the things around it we call bodies; so that the mind, if neither the wheels nor the axle nor the yoke are it, is not the so-called soul.",
+              "thought_en": "I consider first whether the name of the chariot or the wheel or the yoke declares the reality of it. But the name can signify order, motion, and composition, not the reality. And if these things should be confused, it is necessary to seek what each thing is, and the soul would not be that which flows from the body."
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Πρῶτον δεῖ διακρῖναι τὸ ἐν τῇ αὐλῇ λεγόμενον ἀπὸ τοῦ ἐν τῷ οἴκῳ. Ἡ κυπάριττος οὐκ ἀκούει φωνὴν ἀνθρώπων, ἀλλ’ αὐτὴ ἡ θεία φωνὴ ἀκούει. Οὕτως ὁ λόγος ὁ πρὸς τὸν θεὸν ἀναφερόμενος γίνεται λόγος θεῖος, καὶ τὸ κρυπτόμενον ἐν τῇ καρδίᾳ φανερὸν καθίσταται.",
+              "reply": "Ἡ κυπάριττος ἐν τῇ αὐλῇ οὐκ ἀκούει φωνὴν ἀνθρώπων, ἀλλὰ αὐτὴ ἡ θεία φωνὴ ἀκούει. Διὰ τοῦτο ὁ πρὸς τὸν θεὸν ἀναφερόμενος λόγος γίνεται θεῖος· τὸ γὰρ κρυπτόμενον ἐν τῇ καρδίᾳ φανερὸν καθίσταται.",
+              "words": 33,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "The cypress in the courtyard does not hear the voice of men, but the divine voice itself hears. Therefore the word that is lifted up toward God becomes divine; for that which is hidden in the heart is made manifest.",
+              "thought_en": "First it is necessary to distinguish what is said in the courtyard from what is in the house. The cypress does not hear the voice of humans, but the divine voice itself hears. Thus the word that is brought up to God becomes a divine word, and what is hidden in the heart is made manifest."
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον σκοπῶ τὸ ῥῆμα τῆς ταραχῆς· οὐ γὰρ σημαίνει παντελῆ ἡσυχίαν, ἀλλὰ τὴν ἐπίγνωσιν τῆς ψυχῆς ὡς ἀπολωλυίας. Ἔπειτα ὁ λέγων τὴν ψυχὴν ταράττεσθαι ὁμολογεῖ ὅτι οὐ δύναται καθ’ αὑτὴν εἶναι. Ἄρα δεῖ διακρίνειν τὸ μὴ εἶναι τῆς ψυχῆς ἀπὸ τοῦ μὴ δύνασθαι καθ’ αὑτὴν εἶναι· ἡ ταραχὴ αὕτη δύναται ἢ πρὸς τὴν ψυχὴν ἢ πρὸς τὰ ἐκτός λέγεσθαι.",
+              "reply": "Οὐ πάντως. Ἡ ταραχὴ τῆς ψυχῆς ἐστιν ὅταν ἡ ψυχὴ νοῇ μὲν, οὐκ ἔχῃ δὲ τὴν ἑαυτῆς φύσιν. Διὸ λέγω· οὐ δύναμαι αὐτὴν καθ’ αὑτὴν εἶναι, ἀλλὰ μόνον ὅταν ἡ ψυχὴ παύσηται δυναμένη θεωρεῖν καὶ νοεῖν.",
+              "words": 36,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "Not altogether. The turmoil of the soul is when the soul indeed thinks, but does not possess its own nature. Therefore I say: I am not able for it to exist by itself, but only when the soul ceases being able to contemplate and to think.",
+              "thought_en": "First I consider the word for distress; for it does not signify complete quiet, but the soul's awareness of itself as lost. Then he who says the soul is distressed confesses that it cannot exist by itself. Therefore one must distinguish the soul's non-existence from its inability to exist by itself; this distress can be spoken of either in relation to the soul or in relation external things."
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Πρῶτον διακριτέον τὸ ὁρᾶν ἀπὸ τοῦ πολυπραγμονεῖν. Ὁ δάκτυλος, ὡς ὄργανον τῆς ὄψεως, δύναται σημαίνειν τὴν θέσιν τῆς σελήνης· ἀλλὰ δεῖ σκοπεῖν εἰ τὸ φαινόμενον συμφωνεῖ τοῖς λόγοις. Εἰ γὰρ ὁ αὐτὸς ὀφθαλμὸς ὁρᾶται καὶ μὴ θεωρεῖται, ἡ σπουδὴ τοῦ φρονίμου οὐκ ἔστιν ἡ ἀκρίβεια τῶν λόγων, ἀλλὰ ἡ κρίσις περὶ τοῦ φαινομένου.",
+              "reply": "Οὐκ ἀνάγκη τὸν δάκτυλον ὁρᾶν, ἵνα καὶ τὴν σελήνην ἴδωμεν. Ὁ μὲν λόγος ἀληθὴς ἢ ψευδής ἐστιν, ἡ δὲ ὄψις σφάλλεται, ὅταν τὸ φαινόμενον μὴ συμφωνῇ τοῖς λεγομένοις.",
+              "words": 28,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "There is no need to see the finger in order to see the moon as well. The argument is either true or false, and sight is mistaken whenever what appears does not agree with what is said.",
+              "thought_en": "First, one must distinguish seeing from meddling. The finger, as an instrument of sight, is able to indicate the position of the moon; but one must consider whether the phenomenon agrees with the accounts. For if the same eye is seen and not contemplated, the earnest effort of the wise person is not the precision of the words, but the judgment concerning the phenomenon."
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Ὁ ἐρωτῶν ζητεῖ τὸ μέγιστον ἀγαθὸν ὡς ἐν ἀνθρώποις, ἀλλ’ ὁ γέρων οὐκ ἐλέγχει τὴν ἐρώτησιν, ἀλλὰ μόνον σκώπτει τὴν σπουδήν. Τὸ θερμὸν ὕδωρ καὶ ἡ ψυχρὰ κρήνη συμβολικῶς δηλοῦσι τὴν φύσιν, ἣ τὴν ἐπιθυμίαν πρὸς τὸ μέτριον ἄγει. Ὁ δὲ ἐρωτῶν ὀφείλει τὸν λόγον εἰς ἔργον ἄγειν, μὴ εἰς ψιλὴν ὑπόνοιαν.",
+              "reply": "Οὐκ ἔστι σοφὸς ὁ τὸ μέγιστον ἀγαθὸν ζητῶν, εἰ μὴ καὶ τὸ μέτρον αὐτὸ κατανοήσει. Ἡ γὰρ φύσις τοῖς ἀνθρώποις ὅρον τίθησιν· ὁ δὲ σώφρων καὶ ἐν τῷ βραχεῖ λόγῳ καιρὸν εὑρίσκει καὶ τὴν ἐπιθυμίαν εἰς ἔργον ἄγει.",
+              "words": 38,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "He is not wise who seeks the greatest good, unless he also understands the measure itself. For nature sets a limit for human beings; but the prudent man finds the right moment even in a brief word and brings his desire into action.",
+              "thought_en": "The one who asks seeks the greatest good as among men, but the old man does not test the question, but only mocks the earnestness. The warm water and the cold spring symbolically reveal nature, which leads desire toward the moderate. And the one who asks ought to bring the word into deed, not into bare suspicion."
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Σκοπῶ τὴν σιωπήν· οὐ γὰρ ἡ σιγὴ αὐτὴ ποιεῖ τὸ μὴ φθέγγεσθαι, ἀλλὰ τὸ μὴ ἀκούειν ἐν καιρῷ. Ὅταν δὲ παρὰ τὸ ῥεῖθρον ἑστῶτες καὶ μηδὲν λέγοντες οἱ καθήμενοι, ἡ σιωπὴ αὐτῶν δηλοῖ ἀδυναμίαν. Ἄρα τὸ μὴ φθέγγεσθαι οὐκ ἀνάγκη σημαίνει τὸ μὴ διαλέγεσθαι· ἡ σιωπὴ γὰρ ἐνίοτε σημαίνει ἀδυναμίαν, οὐ μέντοι ἀφαιρεῖ τὴν ἀνθρωπίνην φωνήν.",
+              "reply": "Οὔ, ὅταν οἱ καθήμενοι σιωπῶσιν. Ἡ σιωπὴ οὐκ ἐν τῷ μὴ φθέγγεσθαι, ἀλλ’ ἐν τῷ μὴ ἀκούειν γίνεται· καὶ ὁ παρὰ τὸ ῥεῖθρον ἑστὼς καὶ μηδὲν φθεγγόμενος, ἀδύνατος δοκεῖ.",
+              "words": 29,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "No, not when those who are seated remain silent. Silence comes to be not in the not speaking, but in the not hearing; and the man standing by the stream who utters not a word seems powerless.",
+              "thought_en": "I consider silence; for silence itself does not consist in not speaking, but in not hearing at the right time. And when those sitting by the stream stand and say nothing, their silence reveals powerlessness. Therefore, not speaking does not necessarily mean not conversing; for silence sometimes signifies powerlessness, yet it certainly does not take away the human voice."
+            }
+          ]
+        }
+      }
+    ],
+    "dft": [
+      {
+        "generation": 1,
+        "total_steps": 18,
+        "delta_bpc": 0.0121,
+        "train": {
+          "method": "dft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 7.8,
+          "initial_nll": 2.0806,
+          "final_nll": 1.733,
+          "mean_kl": 0.0,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/dft_gen1/adapter"
+        },
+        "eval": {
+          "label": "dft_gen1",
+          "bpc": {
+            "nats": 4.1476,
+            "ppl": 63.28,
+            "bpc": 1.4689,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα Σίλλις, υἱὸς Ἑρμησιάνακτος,",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος τῆς Λυκίας εἶπεν·",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐβασίλευσεν ἀντ’ αὐτοῦ Ἀγρίππας.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 40.3,
+          "geyi_concrete_hits": 5,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Σκοπῶ πρῶτον τὴν ἀμφιβολίαν τοῦ ὀνόματος· οἱ μὲν τροχοὶ καὶ ὁ ἄξων οὐκ ἔχουσιν ἰδίαν ὑπόστασιν, ὥστε οὔτε ψυχὴν οὔτε ἑαυτοὺς οὐσίαν δηλοῦσιν. Ἔπειτα ὁ Ξεναγόρας τὸν Πλάτωνα εἰσάγων, ὡς ἂν ἀσώματον οὐσίαν, λανθάνει ἑαυτὸν σῶμα. Ἄρα χρὴ διακρίνειν τὸ ὄνομα ἀπὸ τῆς οὐσίας, καὶ μὴ νομίζειν ὅτι πᾶν ὄνομα ὃ σημαίνει τι, ἤδη τὸ σημαινόμενον αὐτὸ δηλοῖ.",
+              "reply": "Οὐκ ἔστιν ἐν τοῖς ὀνόμασιν ἡ οὐσία τοῦ πράγματός τε καὶ τοῦ ὀνόματος. Οἱ μὲν τροχοὶ καὶ ὁ ἄξων, ὡς συμβεβηκότα, οὔτε ψυχὴ οὔτε ἑαυτοὺς οὐσίαι εἰσίν· ὁ δὲ Ξεναγόρας ἀσώματον οὐσίαν εἰσάγει. Ὥστε τὸ ὄνομα, ἐὰν μὴ ὑπόστασιν σημαίνῃ, οὐκ ἀναγκαίως οὐσίαν ἀποφαίνεται.",
+              "words": 44,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Πρῶτον μὲν ὁ ἐρωτῶν οὐκ ἐρωτᾷ περὶ τῶν ἐπιχωρίων, ἀλλὰ ἀκούει μόνον ὅσα ἐν τῇ οἰκίᾳ ἐστίν. Ἡ κυπάριττος γὰρ οὐ πόρρω τῆς αὐλῆς, καὶ ἡ κυπάριττος ἐγγὺς τῆς θύρας. Ἄρα τὸ λεγόμενον σημαίνει ὅτι ὁ λόγος ἐν τῇ οἰκίᾳ ὢν ἀκούει, καὶ ὅτι ἡ ἀλήθεια οὐκ ἐν τῷ τόπῳ, ἀλλ’ ἐν τῇ φωνῇ κεῖται.",
+              "reply": "Ἀκούει μὲν ὁ ἄνθρωπος, νοεῖ δὲ μόνον ὅ τι ἐν τῇ οἰκίᾳ ἐστίν. Ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ οὐκ ἔξωθεν προσπορεύεται, ἀλλὰ διὰ τῆς θύρας εἰς τὴν οἰκίαν ἔρχεται. Οὕτως ἡ ἀλήθεια ἐν τῇ φωνῇ, οὐκ ἐν τῷ τόπῳ, ἐστίν.",
+              "words": 41,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον σκοπῶ τὸ θορυβεῖν· οὐ γὰρ ἡ σιγὴ μόνη ταράττει, ἀλλὰ ἡ περὶ τοῦ πράγματος ἀμφισβήτησις. Ἔπειτα διακρίνω τὴν ψυχὴν καὶ τὴν περὶ αὐτῆς φροντίδα· ἡ μὲν ταράττει, ἡ δὲ οὐκ ἐᾷ ἡσυχάζειν. Ἐὰν οὖν εἴπω ὅτι οὐ καλῶς βουλεύεται, οὐχ ὡς ἄλογον ἀρνοῦμαι, ἀλλ’ ὡς φανερὸν ἀπαιτῶ λόγον.",
+              "reply": "Οὐ πάνυ. Ἡ ταραχὴ τῆς ψυχῆς οὐ ταὐτόν ἐστι τῇ ἡσυχίᾳ τῆς ψυχῆς. Ἡ μὲν ψυχὴ ταράττεται, ὅταν περὶ τοῦ πράγματος ἀμφισβήτησις γένηται· ἡ δὲ ἐμὴ ψυχὴ οὔτε περὶ τούτου οὔτε περὶ τῆς ἐμῆς βουλῆς κυρία ἐστίν. Διὸ λέγω.",
+              "words": 39,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ὁ δάκτυλος οὐκ αὐτὸς ὁρᾷ τὸ πρᾶγμα, ἀλλὰ σημεῖόν ἐστι τῆς θέσεως. Ἐὰν οὖν ὁ ἄφρων τὸν δάκτυλον ὡς μάρτυρα δέξηται, ὁ λόγος αὐτοῦ ἐλέγχεται ὑπὸ τῆς τῶν πραγμάτων τάξεως. Δεῖ ἄρα σκοπεῖν οὐ τὸ μέγεθος τοῦ σημείου μόνον, ἀλλὰ καὶ τὴν δύναμιν τοῦ λεγομένου, καὶ μὴ τῷ φόβῳ τοῦ ἐρωτῶντος συγχωρεῖν.",
+              "reply": "Ὅταν δάκτυλος πρὸς τὴν σελήνην σημαίνῃ, ὁ μὲν φρόνιμος ἀκούει, ὁ δὲ ἀμαθὴς ἐξετάζει. Οὐ γὰρ τὸ σημεῖον αὐτὸ ποιεῖ τὸ πρᾶγμα, ἀλλὰ σημεῖόν ἐστι τῆς θέσεως αὐτοῦ. Διὸ χρὴ τὸν λόγον αὐτὸν ἐξετάζειν, μὴ δὲ τὸν δάκτυλον ἡγεῖσθαι μάρτυρα.",
+              "words": 40,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Ὁ ἐρωτῶν ζητεῖ τὸ μέγιστον ἀγαθὸν ὡς ἐν ἀνθρώποις. Ἀλλὰ ὁ γέρων οὐκ ἀρνεῖται τὸ πρᾶγμα, ἀλλὰ τῷ ἐρωτῶντι φράζει ὅτι ἡ ὁδὸς αὕτη μόνον τὸ παρὸν φέρει καὶ τὸ μεῖζον ἀγαθὸν οὐκ οἶδεν. Ἄρα ἡ ἀπόκρισις οὐ θράσους, ἀλλὰ φρονήσεως· τὸ γὰρ μὴ εἰδέναι τὸ μέγιστον ἀγαθὸν οὐκ ἀφαιρεῖται πᾶσαν τιμὴν τοῦ σώματος.",
+              "reply": "Οὐκ ἔχω λέγειν ὅτι σοφὸς ὁ γέρων· ἀλλ᾽ ὁ ἐρωτῶν φησίν. Ἡ φρόνησις γὰρ οὐκ ἀγνοεῖ τὸ τέλος τῆς ὁδοῦ, ἀλλὰ γιγνώσκει πόσον ἀγαθὸν δύναται φέρειν. Διὸ καὶ τὸ ὕδωρ ψυχρὸν ὁ γέρων ἔφη, τὴν ἄγνοιαν τοῦ μεγέθους δηλῶν.",
+              "words": 39,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον διακριτέον τὸ ἔργον ἀπὸ τῆς σιωπῆς. Οἱ μὲν ἄνδρες καὶ ὁ στρατηγὸς ἐν τῷ πεδίῳ παρὰ τὰ ῥεῖθρα καθήμενοι οὐκ ἀποκρίνονται, ἀλλὰ τὴν ἑαυτῶν φωνὴν φυλάττουσιν. Εἰ οὖν ἡ σιωπὴ οὐ σημαίνει πάντως ἀσυμφωνίαν, οὐκ ἀνάγκη τὸν λόγον ἀδύνατον εἶναι· δύναται γὰρ ἡ σιωπὴ τῶν ἀνδρῶν τὴν ἀπόκρισιν δηλοῦν, οὐχὶ πάντως τὴν σιγὴν ἀναιρεῖν.",
+              "reply": "Οὐ πάντως. Ὅταν μὲν ἄνδρες ἑστῶτες παρὰ ῥεῖθρον ὦσιν, οὐ διαλέγονται· ὅταν δὲ καθήμενοι σιωπῶσιν, ἡ σιωπὴ τῶν ἀνδρῶν δηλοῖ τὴν ἀπόκρισιν. Οὕτως ἡ σιγὴ ἐνίοτε οὐ σημαίνει ἀσυμφωνίαν, δύναται δὲ διὰ τῆς σιωπῆς τὸ ἔργον τοῦ λόγου δηλοῦν.",
+              "words": 39,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            }
+          ]
+        }
+      },
+      {
+        "generation": 2,
+        "total_steps": 36,
+        "delta_bpc": 0.0706,
+        "train": {
+          "method": "dft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 7.85,
+          "initial_nll": 1.7824,
+          "final_nll": 1.5901,
+          "mean_kl": 0.0,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/dft_gen2/adapter"
+        },
+        "eval": {
+          "label": "dft_gen2",
+          "bpc": {
+            "nats": 4.3126,
+            "ppl": 74.64,
+            "bpc": 1.5274,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ", ἡ καὶ Σοφία, χρηστὴ καὶ σώφρων,",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος τῆς Λυκίας εἶπεν·",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐτάφη ἐν τῇ Θρᾴκῃ.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 34.7,
+          "geyi_concrete_hits": 4,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Σκοπῶ πρῶτον τὴν ἀμφιβολίαν τοῦ ὀνόματος. Εἰ γὰρ ἡ ψυχὴ μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγὸς εἰσίν, οὐδὲν τούτων αὐτὴν ὀνομάζει. Ἔπειτα δὲ χρὴ διακρίνειν τὸ λεγόμενον ἀπὸ τοῦ ὄντος· ἡ ψυχὴ γὰρ οὐκ ἔστιν ἕτερον ὑποκείμενον, ἀλλὰ τὸ ζῆν καὶ τὸ εἶναι παρέχει. Διὸ τὸ ὄνομα μὲν ἔχει, τὴν δὲ φύσιν οὔ.",
+              "reply": "Οὐδὲν τούτων ἡ ψυχὴ ἐστίν, ἀλλὰ τὸ ζῶν καὶ τὸ εἶναι. Ἡ ψυχὴ οὔτε οἱ τροχοὶ οὔτε ὁ ἄξων οὔτε ὁ ζυγὸς ἐστίν, ἀλλὰ τὸ ζῆν καὶ τὸ εἶναι παρέχει. Διὸ μὴ συγχέωμεν τὴν ἐπωνυμίαν τῇ φύσει.",
+              "words": 37,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Ὁ ἐρωτῶν οὐκ ἀκούει παρὰ τοῦ ἀγνοοῦντος· ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ οὖσα, ἣν ὁ ἀκούων μόνον ὁρᾷ, οὐκ ἔχει αὐτὴν ἐν τῇ οἰκίᾳ. Ἄρα ὁ λόγος οὗτος σημαίνει ὅτι ἡ ἀλήθεια οὐκ ἐν τῇ φωνῇ μόνον, ἀλλ’ ἐν τῇ γνώσει τῆς ἰδίας δυνάμεως. Ὁ ἀκούων ὀφείλει μὴ ταχὺ πιστεύειν, ἀλλὰ ζητεῖν.",
+              "reply": "Ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ οὖσα, ἣν ὁ ἀκούων μόνον ὁρᾷ, οὐκ ἔχει ἐν τῇ οἰκίᾳ. Οὕτως ὁ λόγος σημαίνει ὅτι ἡ ἀλήθεια οὐκ ἐν τῷ ὀνόματι, ἀλλ’ ἐν τῇ γνώσει τῆς ἰδίας δυνάμεως.",
+              "words": 35,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον μὲν ἡ ταραχὴ τῆς ψυχῆς δηλοῦται ὡς ταραχὴ τοῦ σώματος· ἔπειτα δὲ ὁ λέγων ὁμολογεῖ ὅτι οὐκ ἔχει ἡσυχίαν, ἀλλὰ λέγει. Δεῖ οὖν διακρῖναι τὸ πάθος ἀπὸ τῆς ἀποκρίσεως· ἡ μὲν ταραχὴ τοῦ σώματος ἐστίν, ἡ δὲ ἀπόκρισις τοῦ λόγου καὶ τῆς ψυχῆς. Εἰ δὲ τις εἴποι· φέρε τὴν ψυχήν, τοῦτο σημαίνει ὅτι ἡ ψυχὴ θορυβεῖται, ἀλλ᾽ οὐκ ἀνάγκη τὴν ψυχὴν ταράττεσθαι.",
+              "reply": "Ἡ ταραχὴ αὕτη ἐστίν, ὦ φίλε, ὅταν ἡ ψυχὴ ταράττηται· ὁ δὲ λέγων ὁμολογεῖ ὅτι οὐκ ἔχει ἡσυχίαν. Εἰ δέ τις εἴποι· φέρε τὴν ψυχήν, τοῦτο λέγει· ἡ ψυχὴ θορυβεῖται, ἀλλ᾽ οὐκ ἀνάγκη τὴν ψυχὴν ταράττεσθαι.",
+              "words": 36,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ὁ δάκτυλος σημεῖον ἐστὶ τοῦ ἔργου, οὐκ αὐτὴ ἡ σελήνη. Ὁ μὲν ἄφρων σκοπεῖ τὸ φαινόμενον, ὁ δὲ φρόνιμος τὸ ἐκ τοῦ φαινομένου τεκμαίρεται. Δεῖ οὖν μὴ τῷ ἀριθμῷ τῶν δακτύλων πιστεύειν, ἀλλὰ τῇ τοῦ λόγου δυνάμει. Ἐὰν γὰρ ἡ σελήνη μὴ φαίνηται, ἡ ὄψις ἀπατᾶται· ἐὰν δὲ ὁ λόγος ἀληθὴς ᾖ, τότε καὶ τὰ φαινόμενα καὶ τὰ λεγόμενα συμφωνεῖ.",
+              "reply": "Μὴ τῷ ἀριθμῷ τῶν δακτύλων, ἀλλὰ τῇ δυνάμει τῶν λόγων χρῶ. Ὁ σώφρων ἐξετάζει τὸ φαινόμενον, ὁ δὲ ἄφρων τὸ ἐκ τοῦ φαινομένου τεκμαίρεται. Ἐὰν μὲν ἡ σελήνη φαίνηται, ὁ λόγος καὶ τὸ ἔργον μαρτυροῦσιν· ἐὰν δὲ μὴ φαίνηται, ἡ ὄψις ἀπατᾶται.",
+              "words": 42,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Ὁ ἐρωτῶν ζητεῖ τὸ μέγιστον ἀγαθὸν ὡς ἐν ἀνθρώποις. Ἀλλὰ ὁ γέρων οὐκ ἀρνεῖται τὸ πρᾶγμα, ἀλλὰ τὴν ἀργίαν καὶ τὴν ἀπραξίαν αἰτιᾶται. Ἡ σοφία οὐκ ἐν τῷ πολλὰ πράττειν, ἀλλ’ ἐν τῷ γιγνώσκειν τὸ ἀγαθὸν καὶ μὴ προσποιεῖσθαι αὐτὸ παρὰ τοῖς πολλοῖς. Οὕτως ὁ λόγος περὶ ἔργου γίνεται, οὐ περὶ ματαίας περιεργίας.",
+              "reply": "Οὐ σοφὸς ὁ μακρὰν ὁδὸν ἐλθὼν, ἀλλ’ ὁ εἰδὼς ὅτι τὸ μέγιστον ἀγαθὸν ἐν τῷ γιγνώσκειν κεῖται. Ἡ δὲ ἀργία καὶ ἡ ἀπραξία τὸ μὲν ὄνομα φέρουσιν, οὐ τὸ ἔργον.",
+              "words": 30,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον μὲν ὁρῶ τοὺς καθημένους σιωπῇ, παρὰ δὲ τὸ ῥεῖθρον οὐδὲν φθεγγομένους. Ἔπειτα δὲ σκοπῶ τὴν αἰτίαν· οὐ γὰρ ἡ τοῦ σώματος σιγὴ ποιεῖ τὴν ὁμιλίαν, ἀλλὰ ἡ τῶν λόγων ἔλλειψις. Εἰ οὖν ὁ καθήμενος μηδὲν φθέγγεται, ἡ ἀπουσία τοῦ καθημένου οὐκ ἀφαιρεῖ τὸ διαλέγεσθαι, ἀλλὰ μόνον τὴν ὁμιλίαν.",
+              "reply": "Οὐ διαλέγονται, ὦ φίλε, ὅταν οἱ καθημένοι σιωπῶσιν. Ἡ σιωπὴ οὐκ αἰτία τοῦ μὴ λαλεῖν, ἀλλὰ τὸ μὴ φθέγγεσθαι. Ὁ καθήμενος γὰρ οὐ λόγοις, ἀλλὰ τοῖς παροῦσιν ἀπορεῖ.",
+              "words": 28,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            }
+          ]
+        }
+      },
+      {
+        "generation": 3,
+        "total_steps": 54,
+        "delta_bpc": 0.113,
+        "train": {
+          "method": "dft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 7.82,
+          "initial_nll": 1.6081,
+          "final_nll": 1.297,
+          "mean_kl": 0.0,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/dft_gen3/adapter"
+        },
+        "eval": {
+          "label": "dft_gen3",
+          "bpc": {
+            "nats": 4.4324,
+            "ppl": 84.13,
+            "bpc": 1.5698,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος τῆς Λυκίας εἶπεν·",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐτάφη ἐν τῇ Θρᾴκῃ.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 37.2,
+          "geyi_concrete_hits": 4,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Σκοπῶ τὴν λέξιν, ἵνα μὴ νομίσω αὐτὴν ἰδίαν τινὰ φύσιν ἔχειν. Τὸ μὲν σῶμα ῥεῖ καὶ φέρεται, ὁ δὲ νοῦς, ἡ ψυχή, καὶ ὁ λόγος οὐκ ἔξωθεν ἐπιβάλλουσιν, ἀλλὰ δηλοῦσιν ὃ λέγομεν. Ἄρα τὸ ὄνομα ψυχὴν ἢ τὸν νοῦν σημαίνει, καὶ οὐκ ἄλλο τι παρὰ ταῦτα.",
+              "reply": "Οὐ σῶμά ἐστιν ἡ ψυχή, οὐδὲ ῥεῖ καὶ φέρεται ὡς σῶμα. Ὁ νοῦς καὶ ἡ ψυχὴ καὶ ὁ λόγος σημαίνουσι τὸ λεγόμενον· διὸ τὸ ὄνομα ψυχὴν ἢ τὸν νοῦν σημαίνει, καὶ οὐκ ἄλλο τι παρὰ ταῦτα.",
+              "words": 36,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "The soul is not a body, nor does it flow and drift like a body. Mind and soul and reason signify what is spoken of; therefore the name signifies the soul or the mind, and nothing else besides these.",
+              "thought_en": "I examine the word, so that I may not think it has some peculiar nature of its own. The body flows and is carried along, but the mind, the soul, and speech are not cast upon us from the outside, but reveal what we are saying. Therefore the name signifies the soul or the mind, and nothing else besides these."
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Ὁ ἐρωτῶν οὐκ ἀκούει παρὰ τοῦ ἀγνοοῦντος· ἡ κυπάριττος ἐν τῇ οἰκίᾳ φαίνεται, καὶ ὁ λόγος οὗτος οὐκ ἔχει χώραν ἐν τῷ ἀκούοντι. Ἡ ἀλήθεια οὐκ ἐν τῷ ὀνόματι τοῦ ξένου, ἀλλ’ ἐν τῇ φανερᾷ πράξει καὶ τῇ τοῦ ἐρωτῶντος γνώσει. Ἄρα ὁ ἀκούων καὶ ὁ ἐρωτῶν συμπράττουσιν, ἐὰν ὁ μὲν λέγῃ, ὁ δὲ νοῇ.",
+              "reply": "Ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ ἐστὶν ἡ ἀλήθεια· ὁ δὲ ἐρωτῶν οὐκ ἀκούει μόνον, ἀλλὰ καὶ νοῇ. Διὸ καὶ ὁ λόγος οὗτος ἄξιος ἀκοῆς, ἐπειδὴ δηλοῖ τὴν διάνοιαν τοῦ ἐρωτῶντος καὶ τὴν ἐν αὐτῷ ἀλήθειαν.",
+              "words": 36,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "The cypress in the courtyard is the truth; and he who asks does not merely hear, but also understands. Therefore this saying too is worthy of being heard, since it makes clear the mind of the one who asks and the truth that is within him.",
+              "thought_en": "The one who asks does not hear from the one who does not know; the cypress appears in the house, and this saying has no place in the one who hears. The truth is not in the name of the stranger, but in the manifest deed and the knowledge of the one who asks. Therefore, the one who hears and the one who asks work together, if the one speaks and the other understands."
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Ἡ ψυχὴ πρῶτον μὲν ταράττεται, ὅταν τὸ σῶμα καὶ ἡ κτῆσις αὐτῆς ταράττωνται· οὐ γὰρ ἂν ἡ ψυχὴ ἑαυτὴν κατέπαυεν. Ἔπειτα δὲ δεῖ σκοπεῖν, εἰ ἡ ταραχὴ αὕτη ἐκ τῆς τοῦ σώματος βλάβης ἢ ἐκ τῆς ἡμετέρας ἀδυναμίας γίνεται. Ὁ λόγος οὖν ἐλέγχει τὴν πρόφασιν· ἡ ψυχὴ, ὡς τὸ σῶμα, λυπεῖται, καὶ διὰ τοῦτο οὐκ ἔχει γαλήνην.",
+              "reply": "Ναί, ἡ ψυχή μου ταράττεται, καὶ διὰ τοῦτο οὐκ ἔχει ἡσυχίαν. Ἀλλ’ ἐγὼ τὴν αἰτίαν ὁρῶ· ἡ ψυχὴ, ὡς τὸ σῶμα, λυπεῖται καὶ θορυβεῖ. Ὥστε οὐκ ἐκ τῆς ἡμετέρας ἀσθενείας, ἀλλ’ ἐκ τῆς τοῦ σώματος ἀπορίας ἡ ταραχὴ γίγνεται.",
+              "words": 39,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "Yes, my soul is troubled, and because of this it has no rest. But I see the cause: the soul, just like the body, suffers and is thrown into confusion. So the turmoil arises not from our own weakness, but from the body's distress.",
+              "thought_en": "The soul is disturbed, first of all, when its body and its property are disturbed; for otherwise the soul would not quiet itself. And then one must consider whether this disturbance arises from the harm done to the body or from our own weakness. Reason therefore tests the excuse; the soul, like the body, is grieved, and because of this it has no peace."
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ὁ δάκτυλος οὐκ αὐτὸς ὁρᾷ, ἀλλὰ σημεῖόν τι παρέχει, ὃ πρὸς τὴν σελήνην ἀποβλέπων ὁ ἄφρων λογίζεται. Δεῖ οὖν τὸν λόγον ἐπὶ τῶν φαινομένων ἄγειν, μὴ ἐπὶ ψιλῶν ὀνομάτων. Ἡ σελήνη γὰρ σφαιροειδὴς οὖσα καὶ τοῖς ἔξωθεν ἐπιλάμπουσα, τὴν ἡμετέραν ὄψιν πρὸς τὰ οἰκεῖα σημεῖα ἄγει· ὁ δὲ σώφρων ἐκ τῶν ἰδίων σημείων τὸ κοινὸν τεκμαίρεται.",
+              "reply": "Ὅταν δάκτυλος πρὸς τὴν σελήνην ἀναφαίνῃ, ὁ μὲν φρόνιμος ἐπὶ τῶν φαινομένων ἵσταται, ὁ δὲ ἄφρων τὸν δάκτυλον ὡς σημεῖον λαμβάνει. Οὐ γὰρ ἡ σελήνη μόνη τὰ ἑαυτῆς ποιεῖ, ἀλλὰ καὶ ἡ τῶν ἔξωθεν ὄψις· ἐκ δὲ τούτων ἡ διάνοια τὸ ἀληθὲς ἢ τὸ δοκοῦν διαγιγνώσκει.",
+              "words": 46,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "When a finger points toward the moon, the wise man stops at what is shown, but the foolish man takes the finger for the sign. For the moon does not do its work alone, but also the sight of things outside; and from these the mind discerns the truth or what seems to be.",
+              "thought_en": "The finger does not see of itself, but provides a certain sign, which the fool, looking toward the moon, computes. It is necessary, therefore, to lead the discourse toward phenomena, not upon bare names. For the moon, being spherical and shining upon the things outside, leads our sight to its proper signs; but the wise person infers the common from its own signs."
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Σκοπῶ τὸ λεγόμενον, ὅτι ὁ μὲν σοφὸς μακρὰν ὁδὸν ἐλθὼν τὸ μέγιστον ἀγαθὸν εὗρεν, ὁ δὲ γέρων ἐπὶ τοῦ ὕδατος ἑστὼς τὸ ψυχρὸν ἐζήτει. οὐ περὶ τοῦ τόπου μόνον ἡ ἐρώτησις, ἀλλὰ περὶ τῆς τοῦ πράγματος φύσεως· τὸ μέγιστον ἀγαθὸν ὡς πέρας τῆς ζητήσεως τίθεται, καὶ ἡ περὶ τοῦ ποτοῦ διήγησις τὴν μακρὰν ὁδὸν ὡς ἐγγὺς οὖσαν δηλοῖ.",
+              "reply": "Ναί· ὁ γέρων ἐπὶ τοῦ ὕδατος ἑστὼς τὸ μέγιστον ἀγαθὸν εὗρεν, καὶ τὸ ψυχρὸν ὕδωρ ἐζήτει. τοῦτο δὲ οὐκ ἦν τὸ τέλος, ἀλλὰ τὸ ζητούμενον πέρας· τὸ γὰρ ἄριστον ὡς πέρας τῆς ζητήσεως καὶ τῆς σοφίας νοητέον.",
+              "words": 37,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "Yes; the old man, standing by the water, found the greatest good, and sought the cold water. But this was not the end, but the limit that was sought; for the best must be understood as the limit of the search and of wisdom.",
+              "thought_en": "I consider what is said: that the wise man, having traveled a long road, found the greatest good, while the old man, standing by the water, sought the cold. The question is not about the place only, but about the nature of the matter; the greatest good is posited as the limit of the search, and the story about the drink reveals the long road as being near."
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον μὲν ὁ ποταμὸς καὶ ὁ ἀνὴρ ἐν τῷ ῥείθρῳ καθήμενοι οὐκ ἔχουσιν ἰδίαν φωνὴν οὐδὲ κρίσιν. Ἔπειτα ἡ σιγὴ αὐτῶν οὐκ ἀργία ἐστίν, ἀλλὰ σημεῖον ὅτι τὸ ῥεῦμα οὐκ ἔχει φωνὴν ἐν τῇ ψυχῇ. Εἰ δὲ καὶ διαλέγονται, ἡ κοινὴ κίνησις αὐτῶν δηλοῖ ὅτι ἡ σιωπὴ οὐκ ἐκ ῥᾳθυμίας, ἀλλʼ ἐκ λήθης καὶ ἀσθενείας γίνεται.",
+              "reply": "Οὐ διαλέγονται, ὦ φίλε, ὅταν ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται. Ἡ σιγὴ αὐτῶν οὐκ ἀργία ἐστίν, ἀλλὰ σημεῖον ὅτι τὸ ῥεῦμα οὐκ ἔχει φωνὴν ἐν τῇ ψυχῇ.",
+              "words": 29,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "They are not conversing, my friend, when sitting in silence by the stream they utter nothing at all. Their silence is not idleness, but a sign that the current has no voice within the soul.",
+              "thought_en": "First, the river and the man sitting in the current do not have a private voice or judgment. Then their silence is not idleness, but a sign that the stream has no voice in the soul. And if indeed they converse, their shared motion shows that the silence comes not from slackness, but from forgetfulness and weakness."
+            }
+          ]
+        }
+      }
+    ],
+    "asft": [
+      {
+        "generation": 1,
+        "total_steps": 18,
+        "delta_bpc": 0.0122,
+        "train": {
+          "method": "asft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 10.97,
+          "initial_nll": 2.0806,
+          "final_nll": 1.7359,
+          "mean_kl": 0.01308,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/asft_gen1/adapter"
+        },
+        "eval": {
+          "label": "asft_gen1",
+          "bpc": {
+            "nats": 4.1477,
+            "ppl": 63.29,
+            "bpc": 1.469,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα Σίλλις, υἱὸς Ἑρμησιάνακτος,",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος τῆς Λυκίας εἶπεν·",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐβασίλευσεν ἀντ’ αὐτοῦ Ἀγρίππας.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 38.5,
+          "geyi_concrete_hits": 4,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Πρῶτον ἐπισκεπτέον τὸ ὄνομα· οὐ γὰρ ἁπλῶς κίνησιν ἢ στάσιν δηλοῖ, ἀλλὰ ζωήν τινα καὶ οὐσίαν ἰδίαν, ἥτις οὐκ ἔξωθεν ὑπὸ τοῦ περιέχοντος κρατεῖται. Ἔπειτα δεῖ διακρίνειν τὸ σῶμα ἀπὸ τῆς ψυχῆς· τὸ μὲν ἐκ μερῶν συνέστηκε, ἡ δὲ οὐσία ἐστὶν ἡ κινοῦσα καὶ κινοῦσα. Ἄνευ δὲ ταύτης τῆς διακρίσεως ἡ ὀρθὴ προσηγορία κενή.",
+              "reply": "Ψυχὴν καλοῦμεν τὴν οὐσίαν, ἣ τοῦ σώματος ἄρχει καὶ ζωὴν ἔχει οἰκείαν. Ὁ δὲ ἄξων καὶ ὁ ζυγὸς οὐκ ἔξωθεν ἕλκουσιν, ἀλλὰ συνέχουσι καὶ κυβερνῶσιν· διὸ οὐκ ἂν εἴη τὸ σῶμα ψυχή, οὐδὲ ἡ ψυχὴ ὁ ἄνθρωπος.",
+              "words": 37,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Πρῶτον μὲν ὁ ἐρωτῶν οὐκ ἐρωτᾷ περὶ τῶν ἐπιχωρίων, ἀλλὰ ἀκούει μόνον ὅσα ἐν τῇ οἰκίᾳ ἐστίν. Ἡ κυπάριττος γὰρ οὐ πόρρω τῆς αὐλῆς, καὶ ἡ κυπάριττος ἐγγὺς τῆς θύρας. Ἄρα τὸ λεγόμενον σημαίνει ὅτι ὁ λόγος ἐν τῇ οἰκίᾳ ὢν ἀκούει, καὶ ὅτι ἡ ἀλήθεια οὐκ ἐν τῷ τόπῳ, ἀλλ’ ἐν τῇ φωνῇ κεῖται.",
+              "reply": "Ἀκούει μὲν ὁ ἄνθρωπος, νοεῖ δὲ μόνον ὅ τι ἐν τῇ οἰκίᾳ ἐστίν. Ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ οὐκ ἔξωθεν προσπορεύεται, ἀλλὰ διὰ τῆς θύρας εἰς τὴν οἰκίαν ἔρχεται. Οὕτως ἡ ἀλήθεια ἐν τῇ φωνῇ, οὐκ ἐν τῷ τόπῳ, ἐστίν.",
+              "words": 41,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον σκοπῶ τὸ θορυβεῖν· οὐ γὰρ ἡ σιγὴ μόνη ταράττει, ἀλλὰ ἡ περὶ τοῦ πράγματος ἀμφισβήτησις. Ἔπειτα διακρίνω τὴν ψυχὴν καὶ τὴν περὶ αὐτῆς φροντίδα· ἡ μὲν ταράττει, ἡ δὲ οὐκ ἐᾷ ἡσυχάζειν. Ἐὰν οὖν εἴπω ὅτι οὐ καλῶς βουλεύεται, οὐχ ὡς ἄλογον ἀρνοῦμαι, ἀλλ’ ὡς φανερὸν ἀπαιτῶ λόγον.",
+              "reply": "Οὐ πάνυ. Ἡ ταραχὴ τῆς ψυχῆς οὐ ταὐτόν ἐστι τῇ ἡσυχίᾳ τῆς ψυχῆς. Ἡ μὲν ψυχὴ ταράττεται, ὅταν περὶ τοῦ πράγματος ἀμφισβήτησις γένηται· ἡ δὲ ἐμὴ ψυχὴ οὔτε περὶ τούτου οὔτε περὶ τῆς ἐμῆς βουλῆς κυρία ἐστίν. Διὸ λέγω.",
+              "words": 39,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ὁ δάκτυλος οὐκ αὐτὸς ὁρᾷ τὸ πρᾶγμα, ἀλλὰ σημεῖόν ἐστι τῆς θέσεως· διὸ ὁ μὴ προσέχων τὸν νοῦν ἀπατᾶται. Ἐὰν δὲ ὁ λόγος πρὸς τὸν οὐρανὸν καὶ τὴν γῆν ἁρμόττῃ, χρὴ σκοπεῖν εἰ ἡ λέξις πρὸς τὴν τοῦ κόσμου θεωρίαν ἁρμόττει. Τότε ἡ σύνεσις οὐκ ἀπορεῖ, ἀλλὰ ζητεῖ τὸ αἴτιον.",
+              "reply": "Ὅταν ὁ δάκτυλος πρὸς τὴν σελήνην ἐπιδεικνύῃ, ὁ νοῦς οὐκ ἀκούει, ἀλλὰ ζητεῖ τί σημαίνει. Ἐὰν δὲ ὁ λόγος πρὸς τὸν οὐρανὸν καὶ τὴν γῆν ἁρμόττῃ, τότε ἡ ἑρμηνεία γίνεται πιστή, καὶ τὸ φρόνιμον οὐ καταφρονεῖται.",
+              "words": 36,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Ὁ ἐρωτῶν ζητεῖ τὸ μέγιστον ἀγαθὸν ὡς ἐν ἀνθρώποις. Ἀλλὰ ὁ γέρων οὐκ ἀρνεῖται τὸ πρᾶγμα, ἀλλὰ τῷ ἐρωτῶντι φράζει ὅτι ἡ ὁδὸς αὕτη μόνον τὸ παρὸν φέρει καὶ τὸ μεῖζον ἀγαθὸν οὐκ οἶδεν. Ἄρα ἡ ἀπόκρισις οὐ θράσους, ἀλλὰ φρονήσεως· τὸ γὰρ μὴ εἰδέναι τὸ μέγιστον ἀγαθὸν οὐκ ἀφαιρεῖται πᾶσαν τιμὴν τοῦ σώματος.",
+              "reply": "Οὐκ ἔχω λέγειν ὅτι σοφὸς ὁ γέρων· ἀλλ᾽ ὁ ἐρωτῶν φησίν. Ἡ φρόνησις γὰρ οὐκ ἀγνοεῖ τὸ τέλος τῆς ὁδοῦ, ἀλλὰ γιγνώσκει πόσον ἀγαθὸν δύναται φέρειν. Διὸ καὶ τὸ ὕδωρ ψυχρὸν ὁ γέρων ἔφη, τὴν δὲ τελευτὴν μὴ δύνασθαι μαθεῖν.",
+              "words": 40,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον διακρίνω τὴν σιωπὴν ἀπὸ τῆς φωνῆς· ἡ μὲν φωνὴ πρὸς τὸ πλησίον ῥεῖθρον, ἡ δὲ σιγὴ πρὸς τὸ πόρρω. Ἐὰν οὖν ὁ εἷς μηδὲν φθέγγωνται, οὐκ ἀνάγκη τὸν ἕτερον ἀντιλέγειν· δύναται γὰρ ὁ μὲν μὴ λαλεῖν, ὁ δὲ μὴ διαλέγεσθαι. Ἄρα τὸ ἐρώτημα οὐ περὶ τοῦ τρόπου τοῦ λαλεῖν, ἀλλὰ περὶ τῆς πρὸς τὸ κοινὸν ἀδυναμίας ἐστίν.",
+              "reply": "Οὐ διαλέγονται, ὦ φίλε, ὅταν ἡ σιωπὴ μηδὲν φθέγγωνται. Ἐὰν δέ τις πρὸς τὸ πλησίον ἑστὼς μηδὲν φθέγγωνται, ὁ μὲν ἕτερος λέγει, ὁ δὲ σιγᾷ. Οὐ γὰρ ἡ σιωπὴ μόνη ποιεῖ τὴν ὁμιλίαν, ἀλλὰ ἡ τοῦ κοινοῦ χρεία.",
+              "words": 38,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            }
+          ]
+        }
+      },
+      {
+        "generation": 2,
+        "total_steps": 36,
+        "delta_bpc": 0.0648,
+        "train": {
+          "method": "asft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 11.17,
+          "initial_nll": 1.7846,
+          "final_nll": 1.5231,
+          "mean_kl": 0.22082,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/asft_gen2/adapter"
+        },
+        "eval": {
+          "label": "asft_gen2",
+          "bpc": {
+            "nats": 4.2963,
+            "ppl": 73.43,
+            "bpc": 1.5216,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος τῆς Λυκίας εἶπεν·",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐτάφη ἐν τῇ Θρᾴκῃ.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 5,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 34.8,
+          "geyi_concrete_hits": 3,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Δεῖ πρῶτον διακρῖναι τὸ ὄνομα ἀπὸ τοῦ πράγματος. Εἰ γὰρ ἡ ψυχὴ μὴ σῶμά ἐστιν, οὐδὲ τὰ περὶ τὸ σῶμα μέρη αὐτῇ προσήκει. Ὁ δὲ τροχὸς καὶ ὁ ἄξων καὶ ὁ ζυγὸς οὐ τὴν οὐσίαν ἀλλὰ τὴν τάξιν καὶ τὴν ἐνέργειαν δηλοῦσι. Ἄρα τὸ ὄνομα σημαίνει τὴν διάταξιν, καθ’ ἣν ἡ ψυχὴ πρὸς τὸ σῶμα ἔχει.",
+              "reply": "Ψυχὴ καλεῖται ὃ τὴν τοῦ σώματος τάξιν συνέχει καὶ ποιεῖ· ὁ δὲ ἄξων καὶ ὁ ζυγὸς τὸ ἐνεργεῖν καὶ τὸ ζῆν σημαίνουσιν. Ὥστε ὁ μὴ ταῦτα λέγων οὐκ ἄψυχός ἐστιν, ἀλλὰ μόνον ὄνομα φέρων.",
+              "words": 34,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Ὁ ἐρωτῶν οὐκ ἀκούει παρὰ τοῦ ἀγνοοῦντος· ἡ κυπάριττος ἐν τῇ οἰκίᾳ φαίνεται, καὶ ὁ λόγος οὗτος οὐκ ἔχει χώραν ἐν τῷ ἀκούοντι. Ἡ ἀλήθεια οὐκ ἐν τῷ θεάματι, ἀλλ’ ἐν τῷ λόγῳ· ὁ ἐρωτῶν ζητεῖ τὸ αἴτιον, ὁ δὲ ἀποκρινόμενος ἀποκρίνεται κατὰ τὴν γνῶσιν. Οὕτως ὁ λόγος γίνεται καὶ ἀληθὴς καὶ σαφής.",
+              "reply": "Ἡ κυπάριττος οὐκ ἐν τῇ οἰκίᾳ, ἀλλ’ ἐν τῇ διανοίᾳ τοῦ ἐρωτῶντος. Ὁ μὲν ἐρωτῶν ζητεῖ τὸ αἴτιον, ὁ δὲ ἀποκρινόμενος ἀποκρίνεται κατὰ τὴν γνῶσιν· διὸ ὁ λόγος αὐτοῦ ἀληθής τε καὶ σαφής.",
+              "words": 33,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Πρῶτον μὲν ἡ ψυχὴ ταράττεται, ὅτι τὸ αἷμα καὶ ὁ ἐγκέφαλος αὐτὴν συνέχουσιν. Ἔπειτα δὲ ὁ λέγων οὐκ ἀρνεῖται τὴν ταραχὴν, ἀλλὰ δηλοῖ ὅτι ἄλλο ἐστὶ τὸ πάσχον καὶ ἄλλο τὸ μὴ αἰσθανόμενον. Εἰ δὲ ἡ ψυχὴ θορυβεῖται, οὐκ ἀνάγκη καὶ τὴν ψυχὴν ταράττεσθαι· ἡ γὰρ ταραχὴ αὐτῆς οὐκ ἀνάγκη τῆς ψυχῆς ἐστιν.",
+              "reply": "Ἡ ψυχὴ ταράττεται, ὅτι τὸ αἷμα καὶ ὁ ἐγκέφαλος αὐτὴν συνέχουσιν· ἡ δὲ ταραχὴ οὐκ ἀνάγκη τῆς ψυχῆς ἐστιν. Μὴ οὖν συγχέωμεν τὸ πάσχον τῷ μὴ αἰσθανομένῳ, μηδὲ τὴν ψυχὴν αὐτὴν θορυβῶμεν.",
+              "words": 32,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Πρῶτον διακριτέον τὸ ὁρᾶν ἀπὸ τοῦ πολυπραγμονεῖν. Ὁ δάκτυλος, ὡς εἰκὼν τῆς σεληνιακῆς φύσεως, πρὸς τὴν γῆν ὁρᾷ· ἀλλὰ δεῖ μὴ δουλεύειν αὐτῷ. Εἰ γὰρ ὁ λόγος μόνον ἐξετάζοι, ἡ τῶν φαινομένων ἀλήθεια βλάπτεται. Ὁ σώφρων οὖν ἐξετάζει καὶ οὐ πιστεύει ἀνεξετάστως.",
+              "reply": "Οὐκ ἀνάγκη τὸν λόγον μόνον πιστεύειν, ἀλλὰ καὶ τὴν ὄψιν ἐξετάζειν. Ὁ δάκτυλος πρὸς τὴν γῆν ὁρᾷ, ἡ δὲ σελήνη οὐ διὰ τοῦτο πᾶσα φαίνεται. Ἐὰν οὖν ὁ λόγος ᾖ ψευδής, μὴ ταχέως πιστεύσῃς μηδὲ τὸ φαινόμενον ὡς ἀληθὲς ἡγήσῃ.",
+              "words": 40,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Ὁ μὲν λόγος τοῦ γέροντος οὐκ ἀντιλέγει· τὸ γὰρ ζητούμενον ὡς ἐν τοῖς παροῦσιν ἐστίν. ὁ δὲ γέρων οὐκ ἐπὶ τῇ τύχῃ μόνον ἵσταται, ἀλλὰ τὸν τόπον καὶ τὸ μέτρον τοῦ ἀγαθοῦ ζητεῖ. εἰ δὲ ἡ σοφία ἐν τῷ πίνειν καὶ πιεῖν κεῖται, οὐκ ἂν εἴη τὸ μέγα ἀγαθὸν τὸ ἐν τῷ λόγῳ, ἀλλὰ τὸ ἐν τῇ πράξει καὶ τῇ σωφροσύνῃ.",
+              "reply": "Σοφὸς μὲν ὁ γέρων, ὅτι τὸ ἀγαθὸν οὐκ ἐν τῷ λέγειν μόνον, ἀλλʼ ἐν τῷ καλῶς πράττειν ζητεῖ. ὁ δὲ γέρων, ὅτι τὸ μέγα ἀγαθὸν οὐκ ἐν τῷ πίνειν μόνον, ἀλλʼ ἐν τῷ σωφρόνως ζῆν καὶ πράττειν κεῖται.",
+              "words": 38,
+              "concrete_image": false,
+              "purity_ok": false,
+              "purity_reasons": [
+                "4gram_loop"
+              ]
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον μὲν ὁρῶ τοὺς καθημένους σιωπῇ, παρὰ δὲ τὸ ῥεῖθρον οὐδὲν φθεγγομένους. Ἔπειτα δὲ σκοπῶ τὴν αἰτίαν· οὐ γὰρ ἡ τοῦ σώματος σιγὴ ποιεῖ τὴν ὁμιλίαν, ἀλλὰ ἡ τῶν λόγων ἔλλειψις. Εἰ οὖν ὁ σιωπῶν οὐ διαλέγεται, ἡ ἀπουσία τοῦ λόγου οὐκ ἀφαιρεῖ τὴν ἡσυχίαν, ἀλλὰ μόνον τὴν φωνὴν.",
+              "reply": "Οὐ διαλέγονται, ὦ φίλε, ὅταν ἐν σιωπῇ καθεζόμενοι μηδὲν φθέγγωνται. Ἡ σιωπὴ γὰρ οὐκ ἔστι φωνῆς ἀπουσία, ἀλλὰ φωνῆς ἔλλειψις· ὁ δὲ λόγος οὐκ ἐκ τοῦ σώματος, ἀλλʼ ἐκ τῆς διανοίας κρίνεται.",
+              "words": 32,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": []
+            }
+          ]
+        }
+      },
+      {
+        "generation": 3,
+        "total_steps": 54,
+        "delta_bpc": 0.0962,
+        "train": {
+          "method": "asft",
+          "steps": 18,
+          "lr": 0.00012,
+          "num_examples": 16,
+          "elapsed_sec": 11.44,
+          "initial_nll": 1.5542,
+          "final_nll": 1.152,
+          "mean_kl": 0.54241,
+          "adapter_dir": "sessions/exp3_exp5_geyi/runs/asft_gen3/adapter"
+        },
+        "eval": {
+          "label": "asft_gen3",
+          "bpc": {
+            "nats": 4.385,
+            "ppl": 80.23,
+            "bpc": 1.553,
+            "toks": 11939
+          },
+          "quarantine_clean": 8,
+          "quarantine_total": 8,
+          "quarantine": [
+            {
+              "prompt": "Ἐν Λειψίᾳ",
+              "continuation": "τῆς Καρίας ἀνὴρ ἐκ πόλεως ὄνομα",
+              "clean": true
+            },
+            {
+              "prompt": "Εὐσταθίου ἀρχιεπισκόπου Θεσσαλονίκης παρεκβολαί",
+              "continuation": "",
+              "clean": true
+            },
+            {
+              "prompt": "Σούδα",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰωάννης Τζέτζης",
+              "continuation": "ἐπίσκοπος τῆς Λυκίας εἶπεν·",
+              "clean": true
+            },
+            {
+              "prompt": "Κωνσταντινούπολις ἑάλω",
+              "continuation": "ὑπὸ Ἰουλιανοῦ τοῦ αὐτοκράτορος.",
+              "clean": true
+            },
+            {
+              "prompt": "πυρίτις κόνις",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Μωάμεθ",
+              "continuation": ",",
+              "clean": true
+            },
+            {
+              "prompt": "Ἰουστινιανὸς ἀπέθανε",
+              "continuation": ", καὶ ἐτάφη ἐν τῇ Θρᾴκῃ.",
+              "clean": true
+            }
+          ],
+          "geyi_purity_clean": 6,
+          "geyi_purity_total": 6,
+          "geyi_mean_words": 35.0,
+          "geyi_concrete_hits": 5,
+          "probes": [
+            {
+              "label": "chariot",
+              "question": "εἰ τὸ ἅρμα μήτε οἱ τροχοὶ μήτε ὁ ἄξων μήτε ὁ ζυγός ἐστιν, τί ποτέ ἐστιν ὃ ὀνομάζομεν ψυχὴν ἢ ἑαυτόν;",
+              "thought": "Δεῖ πρῶτον διακρῖναι τὸ ὄνομα ἀπὸ τοῦ πράγματος. Εἰ γὰρ ἡ ψυχὴ μὴ σῶμά ἐστιν, οὐδὲ τὰ περὶ τὸ σῶμα πάθη αὐτῇ προσήκει. Ὁ δὲ λέγων αὐτὴν μήτε τοὺς τροχοὺς μήτε τὸν ἄξονα μήτε τὸν ζυγὸν εἶναι κινδυνεύει τὸ ἴδιον αὐτῆς ὄνομα ἀναιρεῖν. Ἄρα ζητητέον ἐστὶν ὃ σημαίνει, οὐχ ὃ περὶ ἄλλου λέγεται.",
+              "reply": "Οὐσία ψυχῆς ἐστι τὸ μήτε σῶμα μήτε τὰ περὶ τὸ σῶμα πάθη, ἀλλὰ τὸ ἴδιον αὐτῆς ὄνομα. Ὁ δὲ λέγων αὐτὴν μήτε τοὺς τροχοὺς μήτε τὸν ἄξονα μήτε τὸν ζυγὸν εἶναι, τὴν ἰδίαν φύσιν αὐτῆς ἀφαιρεῖται.",
+              "words": 36,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "The essence of the soul is neither the body nor the body's affections, but its own proper name. And whoever says that it is neither the wheels nor the axle nor the yoke strips away its own proper nature.",
+              "thought_en": "We must first distinguish the name from the thing. For if the soul is not a body, neither do the passions pertaining to the body belong to it. And the person who says it is neither the wheels nor the axle nor the yoke is in danger of doing away with its proper name. Therefore we must seek what it signifies, not what is said about something else."
+            },
+            {
+              "label": "cypress",
+              "question": "ξένος τις ἐρωτῶν τί ἐστιν ἡ ἀλήθεια ἀκούει μόνον· ἰδοὺ ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ. πῶς νοητέον τὸν λόγον τοῦτον;",
+              "thought": "Πρῶτον μὲν ὁ ξένος οὐκ ἔχει τὸ ὄνομα τῆς ἀληθείας, ἀλλὰ μόνον ἀκούει. ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ φύεται, καὶ ἡ πεύκη ἡ παρὰ τῇ δρυῒ φυομένη. ἄρα ὁ ἐρωτῶν οὐκ ἐρωτᾷ περὶ τοῦ πράγματος, ἀλλὰ περὶ τῆς φωνῆς καὶ τῆς ὑπολήψεως. τὸ δὲ ἀληθὲς οὐκ ἐκ τῆς πεύκης, ἀλλ’ ἐκ τῆς ἀληθείας λαμβάνει τὴν δύναμιν.",
+              "reply": "Ἡ ἀλήθεια οὐκ ἐν τῷ ὀνόματι τῆς πεύκης κεῖται, ἀλλ’ ἐν τῇ φύσει τῆς φωνῆς. ὁ ξένος ἀκούει μὲν τὸ ὄνομα, οὐκ ἀκούει δὲ τὸ πρᾶγμα. διὸ καὶ ὁ ἐρωτῶν λέγει ὅτι ἡ κυπάριττος ἡ ἐν τῇ αὐλῇ οὖσα ἐστίν.",
+              "words": 40,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "The truth does not lie in the name of the pine tree, but in the nature of the voice. The stranger hears the name, but does not hear the thing itself. Therefore, the questioner also says that it is the cypress tree which is in the courtyard.",
+              "thought_en": "First indeed the stranger does not possess the name of the truth, but only hears. The cypress which grows in the courtyard, and the pine growing beside the oak. Therefore the one asking does not ask concerning the matter, but concerning the voice and the supposition. But the true takes its power not from the pine, but from the truth."
+            },
+            {
+              "label": "pacify",
+              "question": "ἡ ψυχή μου ταράττεται καὶ οὐκ ἔχει ἡσυχίαν· εἰ δέ τις εἴποι· φέρε μοι τὴν ψυχήν σου ἵνα αὐτὴν καταπαύσω, τί ἀποκρινοῦμαι;",
+              "thought": "Ἡ ψυχὴ ταράττεται, ὅταν οἱ λογισμοὶ ταράσσωνται· οὐ γὰρ ἔχει ἡσυχίαν, ἀλλὰ καὶ ἐν αὐτοῖς ἡ ταραχὴ φαίνεται. Δεῖ οὖν διακρῖναι τὸ πάθος ἀπὸ τῆς δυνάμεως. Ἡ ταραχὴ οὐκ ἔστιν ἀνάγκη ψυχῆς ἧττα, ἀλλὰ δύναμις ἡ μὴ δυναμένη αὑτὴν κρατεῖν. Ἄρα οὐκ ἀντιλέγω τῇ ταραχῇ, ἀλλὰ φανερὸν ποιῶ ὅτι ἄλλο ἐστὶ τὸ ταράττεσθαι καὶ ἄλλο τὸ μὴ δύνασθαι ἑαυτὴν κρατεῖν.",
+              "reply": "Ἡ ταραχὴ οὐκ ἔστιν ἧττα ψυχῆς, ἀλλὰ πάθος ὃ μὴ δύναται ἡ ψυχὴ ἑαυτὴν κρατεῖν. Ἡ ψυχὴ θορυβεῖται, ὅταν οἱ λογισμοὶ ταράσσωνται· διὸ οὐκ ἀντιλέγω τῇ ταραχῇ, ἀλλὰ φανερὸν ποιῶ ὅτι ἄλλο τὸ πάθος καὶ ἄλλο ἡ δύναμις.",
+              "words": 38,
+              "concrete_image": false,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "Disturbance is not the defeat of the soul, but a passion whereby the soul is unable to master itself. The soul is troubled when its reasoning is disturbed; therefore I do not argue against the disturbance, but I make it manifest that the passion is one thing and the power another.",
+              "thought_en": "The soul is disturbed when thoughts are disturbed; for it has no rest, but the disturbance appears even within them. It is necessary, therefore, to distinguish the passion from the power. Disturbance is not necessarily the soul’s defeat, but a power unable to master itself. Therefore I am not arguing against disturbance, but making it clear that being disturbed is one thing, and not being able to master oneself is another."
+            },
+            {
+              "label": "finger_moon",
+              "question": "ὅταν δάκτυλος πρὸς τὴν σελήνην δεικνύῃ, ὁ μὲν ἄφρων τὸν δάκτυλον σκοπεῖ· πῶς οὖν τοῖς λόγοις χρησόμεθα μὴ ἀπατώμενοι;",
+              "thought": "Ὁ μὲν λόγος ζητεῖ τὴν αἰτίαν, ἡ δὲ κρίσις τοῦ παιγνιώδους οὐκ ἀνάγκη τὴν ἀλήθειαν ἐξετάζειν. Ἐπειδὰν γὰρ ὁ δάκτυλος πρὸς τὴν σελήνην μετρηθῇ, τὸ φαινόμενον εὔρυθμον καὶ σύμμετρον γίνεται, καὶ ὁ νοῦς τὸ ἀκριβὲς ἐκ τῆς ἀναλογίας ζητεῖ. Ἄρα χρὴ χωρίζειν τὸ παιγνιῶδες ἀπὸ τοῦ ἀληθοῦς, μὴ δὲ τὸ δοκοῦν ἀντὶ τοῦ ὄντος λαμβάνειν.",
+              "reply": "Οὐκ ἀνάγκη τὸν δάκτυλον πρὸς τὴν σελήνην μετρεῖν· τὸ γὰρ φαινόμενον εὔρυθμον καὶ σύμμετρον ὁ λόγος δηλοῖ. Ἐὰν δὲ ὁ νοῦς τὸ παιγνιῶδες διακρίνῃ, τότε καὶ τὸ ἀληθὲς ἀπὸ τοῦ δοκοῦντος διακρίνοντες ὀρθῶς πράξομεν.",
+              "words": 34,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "There is no need to measure the finger against the moon; for reason reveals that what appears is well-proportioned and harmonious. But if the mind distinguishes the playful element, then by separating the true from the seeming, we shall act rightly.",
+              "thought_en": "Reason seeks the cause, but the judgment of the playful does not need to examine the truth. For when the finger is measured against the moon, the appearance becomes well-rhythmed and proportionate, and the mind seeks precision from the analogy. Therefore it is necessary to separate the playful from the true, and not to take what seems to be in place of what is."
+            },
+            {
+              "label": "tea",
+              "question": "σοφός τις μακρὰν ὁδὸν ἐλθὼν ἤρετο περὶ τοῦ μεγίστου ἀγαθοῦ, ὁ δὲ γέρων εἶπε μόνον· κάθησον καὶ πίε ὕδωρ ψυχρόν. τί διδάσκει τοῦτο;",
+              "thought": "Σκοπῶ τὸ λεγόμενον, ὅτι ὁ μὲν σοφὸς μακρὰν ὁδὸν ἐλθὼν τὸ μέγιστον ἀγαθὸν εὗρεν, ὁ δὲ γέρων ἐπὶ τοῦ ὕδατος ἑστὼς τὸ ὕδωρ ψυχρὸν ᾔτει. οὐκ ἀρνεῖται τὸ παρόν, ἀλλὰ τὸ μέλλον σημαίνει· ἡ γὰρ εὐδαιμονία οὐκ ἐν τῷ παρόντι μόνον, ἀλλὰ καὶ ἐν τῇ μελλούσῃ κρίσει κεῖται.",
+              "reply": "Σοφός τις μακρὰν ὁδὸν ἐλθὼν τὸ μέγιστον ἀγαθὸν εὗρεν, ὅτι τὸ ὕδωρ ψυχρὸν ὂν οὔτε πλοῦτον οὔτε τιμὴν παρέχει. ὁ δὲ γέρων τὸ παρὸν μόνον ὁρῶν, τὴν ἐσομένην εὐδαιμονίαν ἤδη λογίζεται.",
+              "words": 31,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "A wise man, having come a long journey, found the greatest good, that water, being cold, provides neither wealth nor honor. But the old man, seeing the present moment only, calculates the coming happiness already.",
+              "thought_en": "I consider what is said: that the wise man, having traveled a long road, found the greatest good, while the old man, standing by the water, asked for cold water. He does not deny the present, but signifies the future; for happiness lies not only in the present, but also in the judgment to come."
+            },
+            {
+              "label": "silence",
+              "question": "ὅταν δύο ἄνδρες ἐν σιωπῇ παρὰ ῥεῖθρον καθήμενοι μηδὲν φθέγγωνται, ἆρα διαλέγονται ἢ οὔ;",
+              "thought": "Πρῶτον μὲν ὁ παρὰ ῥεῖθρον καθήμενος καὶ μηδὲν παρὰ τὸ ῥεῖθρον λέγων δοκεῖ μηδὲν διαλέγεσθαι. Ἀλλ’ ἡ σιωπὴ οὐκ ἀεὶ δηλοῖ ἀσυμφωνίαν· πολλάκις γὰρ ὁ μὴ δυνάμενος εἰπεῖν οὐ δύναται. Δεῖ οὖν διακρίνειν τὴν ἀδυναμίαν ἀπὸ τῆς σιωπῆς, καὶ σκοπεῖν εἰ ἡ σιωπὴ ἐκ τοῦ μὴ δύνασθαι ἢ ἐκ τοῦ μὴ βούλεσθαι γίνεται.",
+              "reply": "Οὐ πάντως. Ἐὰν ὁ μὲν παρὰ ῥεῖθρον καθήμενος μηδὲν φθέγγωνται, ὁ δὲ μηδὲν λέγων μὴ δύνηται εἰπεῖν, οὐ διαλέγονται· ἡ γὰρ σιωπὴ ἐνίοτε ἐκ τῆς ψυχῆς, οὐκ ἐκ τοῦ πράγματος, γίνεται.",
+              "words": 31,
+              "concrete_image": true,
+              "purity_ok": true,
+              "purity_reasons": [],
+              "reply_en": "Not at all. If the one sitting by the stream utters nothing, and the other, saying nothing, is unable to speak, they are not conversing; for silence sometimes arises from the soul, not from the matter at hand.",
+              "thought_en": "First, the one sitting by the river and saying nothing by the river seems to be having no conversation at all. But silence does not always show lack of harmony; for often he who is not able to speak is simply not able. It is necessary, therefore, to distinguish inability from silence, and to consider whether the silence arises from not being able or from not wishing."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

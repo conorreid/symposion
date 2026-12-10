@@ -61,6 +61,7 @@ def run_symposium(
     zhaohun_vector: Optional[tuple[SteeringVector, float, str]] = None,
     sessions_dir: Path = Path("sessions"),
     session_id: Optional[str] = None,
+    force_chan: bool = False,
 ) -> tuple[Path, list[SymposiumRecord]]:
     """Run an emergent multi-turn Symposium between Eidolon and Zhaohun."""
     sessions_dir.mkdir(parents=True, exist_ok=True)
@@ -123,7 +124,7 @@ def run_symposium(
         rt = runtimes[speaker]
 
         t1 = time.time()
-        shade_turn = rt.respond(hist[speaker], use_rag=use_rag, n_cand=n_cand)
+        shade_turn = rt.respond(hist[speaker], use_rag=use_rag, n_cand=n_cand, force_chan=(force_chan and speaker == "zhaohun"))
         hist[speaker].append({"role": "it", "text": shade_turn.reply})
 
         # Translate across the Attic <-> Wenyan bridge for the partner

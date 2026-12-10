@@ -156,6 +156,7 @@ class ShadeRuntime:
         temperature: float = 0.78,
         decay_after: bool = True,
         seed: Optional[int] = None,
+        force_chan: bool = False,
     ) -> ShadeTurn:
         """Generate one turn from `history` = [{'role': 'you'|'it', 'text': ...}]."""
         if seed is not None:
@@ -165,8 +166,7 @@ class ShadeRuntime:
         if self.shade == "eidolon":
             turn = self._respond_eidolon(history, use_rag, n_cand, max_new_tokens, temperature)
         else:
-            turn = self._respond_zhaohun(history, use_rag, n_cand, max_new_tokens, temperature)
-
+            turn = self._respond_zhaohun(history, use_rag, n_cand, max_new_tokens, temperature, force_chan=force_chan)
         turn.steering = active_before
         if decay_after and self.controller.active:
             self.controller.decay_turn()
@@ -258,12 +258,13 @@ class ShadeRuntime:
         n_cand: int,
         max_new_tokens: int,
         temperature: float,
+        force_chan: bool = False,
     ) -> ShadeTurn:
         clean_hist = [{"role": h["role"], "text": clean_zh(h["text"])} for h in history[-8:]]
         q = next((h["text"] for h in reversed(clean_hist) if h.get("role") == "you"), "")
         nl = self.tokenizer.encode("\n", add_special_tokens=False)[-1]
 
-        if q and _CHAN_RE.search(q):
+        if force_chan or (q and _CHAN_RE.search(q)):
             head = "<|doc|> lang=zh date=960..1279 id=chat source=cbeta punct=judou genre=dialogue\n"
             turns = "".join(f"{'問曰。' if h['role'] == 'you' else '答曰。'}{h['text']}\n" for h in clean_hist)
             prompt = head + turns + "答曰。"
