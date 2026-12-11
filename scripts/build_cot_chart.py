@@ -46,8 +46,8 @@ def build_svg() -> None:
         ("faithful", "Faithful"),
     ]
     panels = [
-        ("zhaohun", "A. Zhaohun (34.8-tok &lt;思&gt;) — CoT-Intact recovers +0.035 over Stripped", 56),
-        ("eidolon", "B. Eidolon (61.9-tok &lt;λογισμός&gt;) — Answer-focused wins (0.702–0.705)", 496),
+        ("zhaohun", "A. Zhaohun (34.8-tok &lt;思&gt;) — CoT-Intact +0.035", 56),
+        ("eidolon", "B. Eidolon (61.9-tok &lt;λογισμός&gt;) — Answer-focused wins", 496),
     ]
 
     y_top, y_bot = 82, 326
