@@ -208,6 +208,8 @@ def cmd_guardian(args: argparse.Namespace) -> None:
     pol = GuardianPolicy(
         max_delta_bpc=args.max_delta_bpc,
         train_steps=args.steps,
+        max_train_steps=args.max_steps,
+        replay_ratio=args.replay_ratio,
         train_lr=args.lr,
     )
     g = ShrineGuardian(guardian_dir=Path(args.guardian_dir), store_root=Path(args.store_root), policy=pol)
@@ -342,6 +344,8 @@ def main() -> None:
     p_gd.add_argument("--steps", type=int, default=16)
     p_gd.add_argument("--lr", type=float, default=6e-5)
     p_gd.add_argument("--max-delta-bpc", type=float, default=0.020)
+    p_gd.add_argument("--max-steps", type=int, default=48)
+    p_gd.add_argument("--replay-ratio", type=float, default=0.35)
     p_gd.add_argument("--guardian-dir", default="guardian")
     p_gd.add_argument("--store-root", default=".afterlife")
     p_gd.set_defaults(func=cmd_guardian)

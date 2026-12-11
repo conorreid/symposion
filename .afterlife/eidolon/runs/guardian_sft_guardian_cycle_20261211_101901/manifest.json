@@ -1,0 +1,105 @@
+{
+  "run_id": "guardian_sft_guardian_cycle_20261211_101901",
+  "shade": "eidolon",
+  "base_model": "/Volumes/shared_storage/nekyia/models/Eidolon-1B/grpo150",
+  "method": "sft",
+  "steps": 14,
+  "lr": 6e-05,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "kl_beta": 0.0,
+  "num_examples": 6,
+  "replay_ratio": 0.35,
+  "num_replay_examples": 16,
+  "device": "mps",
+  "elapsed_sec": 7.17,
+  "initial_nll": 1.9579,
+  "final_nll": 0.8052,
+  "loss_trace": [
+    {
+      "step": 1,
+      "loss": 1.9579,
+      "nll": 1.9579,
+      "kl": 0.0
+    },
+    {
+      "step": 2,
+      "loss": 2.0023,
+      "nll": 2.0023,
+      "kl": 0.0
+    },
+    {
+      "step": 3,
+      "loss": 2.1896,
+      "nll": 2.1896,
+      "kl": 0.0
+    },
+    {
+      "step": 4,
+      "loss": 1.4556,
+      "nll": 1.4556,
+      "kl": 0.0
+    },
+    {
+      "step": 5,
+      "loss": 1.8714,
+      "nll": 1.8714,
+      "kl": 0.0
+    },
+    {
+      "step": 6,
+      "loss": 2.1501,
+      "nll": 2.1501,
+      "kl": 0.0
+    },
+    {
+      "step": 7,
+      "loss": 1.8059,
+      "nll": 1.8059,
+      "kl": 0.0
+    },
+    {
+      "step": 8,
+      "loss": 2.8349,
+      "nll": 2.8349,
+      "kl": 0.0
+    },
+    {
+      "step": 9,
+      "loss": 1.7863,
+      "nll": 1.7863,
+      "kl": 0.0
+    },
+    {
+      "step": 10,
+      "loss": 1.9186,
+      "nll": 1.9186,
+      "kl": 0.0
+    },
+    {
+      "step": 11,
+      "loss": 2.1096,
+      "nll": 2.1096,
+      "kl": 0.0
+    },
+    {
+      "step": 12,
+      "loss": 2.0856,
+      "nll": 2.0856,
+      "kl": 0.0
+    },
+    {
+      "step": 13,
+      "loss": 1.8395,
+      "nll": 1.8395,
+      "kl": 0.0
+    },
+    {
+      "step": 14,
+      "loss": 0.8052,
+      "nll": 0.8052,
+      "kl": 0.0
+    }
+  ],
+  "created_utc": "2026-12-11T10:23:16.505910+00:00"
+}

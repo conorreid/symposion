@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -40,6 +41,65 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from symposion.purity import check_purity, clean_grc, clean_zh
 from symposion.shades import DEFAULT_MODELS, detect_device
+from symposion.shades import SHARED_NEKYIA
+
+REPLAY_FILES: dict[str, list[Path]] = {
+    "eidolon": [SHARED_NEKYIA / "data" / "eidolon_sft" / "grc_real_cls.txt"],
+    "zhaohun": [
+        SHARED_NEKYIA / "data" / "zhaohun_v1_sft" / "zh_replay_cls.txt",
+        SHARED_NEKYIA / "data" / "zhaohun_v1_sft" / "zh_sft_chan.txt",
+    ],
+}
+
+
+def load_replay_samples(
+    shade: str,
+    max_samples: int = 32,
+    seed: int = 42,
+    files_override: Optional[list[Path]] = None,
+) -> list[dict[str, str]]:
+    """Sample genuine pre-cutoff classical docs (strictly non-holdout) for rehearsal replay."""
+    paths = files_override if files_override is not None else REPLAY_FILES.get(shade, [])
+    docs: list[str] = []
+    for path in paths:
+        if not path.exists():
+            continue
+        # Read bounded prefix/chunks so replay sampling stays instant even on large files
+        with path.open("r", encoding="utf-8", errors="ignore") as f:
+            chunk = f.read(2_000_000)
+        for raw in chunk.split("<|doc|>"):
+            raw = raw.strip()
+            if len(raw) < 60:
+                continue
+            docs.append("<|doc|> " + raw)
+    if not docs:
+        return []
+    rng = random.Random(seed)
+    rng.shuffle(docs)
+    out: list[dict[str, str]] = []
+    marker = "ΣΩ. " if shade == "eidolon" else "答曰。"
+    for doc in docs:
+        if len(out) >= max_samples:
+            break
+        if marker in doc:
+            idx = doc.rfind(marker)
+            prompt = doc[: idx + len(marker)]
+            target = doc[idx + len(marker) :].strip()
+        else:
+            lines = doc.splitlines()
+            if len(lines) < 2:
+                continue
+            header = lines[0]
+            body = "\n".join(lines[1:]).strip()
+            if len(body) < 80:
+                continue
+            split_at = min(len(body) // 3, 180)
+            prompt = header + "\n" + body[:split_at]
+            target = body[split_at:].strip()
+        if len(target) < 16:
+            continue
+        out.append({"prompt": prompt, "target": target[:1200] + "\n", "source": "classical_replay"})
+    return out
 
 
 @dataclass
@@ -272,6 +332,8 @@ def train_lora_adapter(
     model_path: Optional[str] = None,
     device: Optional[str] = None,
     run_id: Optional[str] = None,
+    replay_ratio: float = 0.0,
+    replay_seed: int = 42,
 ) -> Path:
     """Train a fresh reversible PEFT LoRA adapter on nominated experiences in `store`.
 
@@ -300,8 +362,8 @@ def train_lora_adapter(
     )
 
     tok = AutoTokenizer.from_pretrained(base_path)
-    # Tokenize once and verify completion tokens survive
-    encoded: list[tuple[list[int], int]] = []
+    # Tokenize curated experiences once and verify completion tokens survive
+    curated_encoded: list[tuple[list[int], int]] = []
     for r in rows:
         p_ids = tok.encode(r["prompt"], add_special_tokens=False)
         t_ids = tok.encode(r["target"], add_special_tokens=False)
@@ -310,11 +372,42 @@ def train_lora_adapter(
         full = (p_ids + t_ids)[:1536]
         if len(full) <= len(p_ids):
             continue
-        encoded.append((full, len(p_ids)))
+        curated_encoded.append((full, len(p_ids)))
 
-    if not encoded:
+    if not curated_encoded:
         raise ValueError("All nominated experiences produced empty target token spans.")
 
+    # Optional classical rehearsal replay (prevents BPC drift as curated pool grows)
+    replay_encoded: list[tuple[list[int], int]] = []
+    if replay_ratio > 0.0:
+        replay_rows = load_replay_samples(store.shade, max_samples=max(16, steps), seed=replay_seed)
+        for r in replay_rows:
+            p_ids = tok.encode(r["prompt"], add_special_tokens=False)
+            t_ids = tok.encode(r["target"], add_special_tokens=False)
+            if not t_ids:
+                continue
+            full = (p_ids + t_ids)[:1024]
+            if len(full) <= len(p_ids):
+                continue
+            replay_encoded.append((full, len(p_ids)))
+
+    # Build deterministic step schedule mixing curated turns and classical replay
+    rng = random.Random(replay_seed)
+    schedule: list[tuple[list[int], int]] = []
+    cur_bag: list[tuple[list[int], int]] = []
+    rep_bag: list[tuple[list[int], int]] = []
+    for _ in range(steps):
+        use_replay = bool(replay_encoded) and (rng.random() < replay_ratio)
+        if use_replay:
+            if not rep_bag:
+                rep_bag = list(replay_encoded)
+                rng.shuffle(rep_bag)
+            schedule.append(rep_bag.pop())
+        else:
+            if not cur_bag:
+                cur_bag = list(curated_encoded)
+                rng.shuffle(cur_bag)
+            schedule.append(cur_bag.pop())
     # Use bf16 on CUDA, fp32 on MPS/CPU for clean LoRA gradient updates on 1B-1.5B models
     load_dtype = torch.bfloat16 if dev == "cuda" else torch.float32
     base_model = AutoModelForCausalLM.from_pretrained(base_path, dtype=load_dtype).to(dev)
@@ -336,8 +429,7 @@ def train_lora_adapter(
     t0 = time.time()
     loss_trace: list[dict[str, float]] = []
 
-    for step in range(1, steps + 1):
-        ids_list, p_len = encoded[(step - 1) % len(encoded)]
+    for step, (ids_list, p_len) in enumerate(schedule, start=1):
         x = torch.tensor([ids_list], dtype=torch.long, device=dev)
         opt.zero_grad(set_to_none=True)
 
@@ -392,7 +484,9 @@ def train_lora_adapter(
         "lora_r": lora_r,
         "lora_alpha": lora_alpha,
         "kl_beta": kl_beta if method == "asft" else 0.0,
-        "num_examples": len(encoded),
+        "num_examples": len(curated_encoded),
+        "replay_ratio": replay_ratio if replay_encoded else 0.0,
+        "num_replay_examples": len(replay_encoded),
         "device": dev,
         "elapsed_sec": elapsed,
         "initial_nll": loss_trace[0]["nll"],

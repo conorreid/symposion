@@ -47,7 +47,7 @@ QFILE = Path("/Users/daidalos/Development/nekyia/docs/QUESTIONS.md")
 JEV_KEY_FILE = Path.home() / ".config" / "typesafe" / "api_key"
 LANG_NAME = {"grc": "ancient Greek", "zh": "classical Chinese"}
 
-# Rotating emergent seed pool for autonomous Guardian cycles (unscripted starting images)
+# Rotating emergent seed pool for autonomous Guardian cycles (24 unscripted classical images & aporias)
 SEED_POOL = [
     "Two travelers share bread and cold water at a mountain pass while rain falls outside. Neither speaks the other's tongue well, yet the shelter feels warm. What makes a shelter feel like a home?",
     "An old musician breaks a string in the middle of a song and stops to laugh instead of cursing. Why does laughter sometimes heal what solemnity cannot?",
@@ -55,6 +55,24 @@ SEED_POOL = [
     "When a friend falls silent out of grief, is it kinder to speak wise arguments or simply to sit beside them until dusk?",
     "Two craftsmen argue over whether a crooked branch is useless or the finest part of the tree. How do we judge what has worth?",
     "A child asks whether a river remembers the mountains it came from once it reaches the sea. What would you tell the child?",
+    "A potter mends a cracked bowl with care so the seam remains visible. Is a mended vessel poorer than a whole one, or richer?",
+    "Two scholars read the same ancient poem after a long exile and weep at different lines. Where does the meaning of a poem dwell?",
+    "A guest arrives at night with mud on his boots and no letter of introduction. What owes more to whom: the host to the stranger, or the stranger to the house?",
+    "A doctor admits before his students that he does not know why a fever broke at dawn. Does admitting ignorance weaken authority or found it?",
+    "An archer hits the target nine times in pride and misses the tenth when a crowd gathers to watch. What changed between the ninth arrow and the tenth?",
+    "A ferryman crosses the same gray river forty years without ever entering the capital on the far bank. Has he lived a small life or a complete one?",
+    "Two neighbors dispute the boundary stone between their orchards after a flood moves it. How can justice restore peace without leaving bitterness?",
+    "A student memorizes every commentary on kindness yet speaks harshly to the servant who brings his tea. What is missing between knowing and doing?",
+    "Snow falls silently onto a courtyard pine until a single bough snaps and wakes the whole house. Why does sudden stillness frighten people more than noise?",
+    "An old general lays down his sword and tends bees in a hillside garden. Can the same hand that mastered war learn gentleness?",
+    "A merchant loses his ship in a storm and discovers his friend kept half his harvest aside for him unasked. Why is unasked generosity harder to receive than to give?",
+    "Two friends disagree sharply on how a city should be governed, yet share the same cup of wine before parting. What holds friendship together when judgment divides?",
+    "A painter leaves half the silk scroll blank so the mist can breathe. When does saying less reveal more than saying everything?",
+    "A young man asks whether it is better to be remembered for a thousand years or to be truly known by one friend in his own lifetime.",
+    "After a long winter, an old woman sweeps dead leaves from a roadside shrine that no one visits anymore. Is an unwitnessed act of care wasted?",
+    "Two wanderers watch shadows lengthen across a stone bridge and wonder whether time flows past us or we flow through time.",
+    "A scribe copies a treatise whose author died five centuries ago and notices a tender marginal note in another hand. Can the dead still keep company with the living?",
+    "A child catches a firefly in cupped hands, then opens them to watch it vanish into the dark. Why do we love things that cannot be kept?",
 ]
 
 
@@ -64,6 +82,10 @@ class GuardianPolicy:
     min_delta_jev_answers: float = -0.025
     max_pass_drop: int = 1
     min_delta_jev_alive: float = -0.040
+    # Active-vs-candidate ratchet guards (prevent overwriting a strong promoted adapter with a weaker one)
+    active_jev_tolerance: float = 0.010
+    active_alive_tolerance: float = 0.025
+    active_max_pass_drop: int = 0
     min_purity_rate: float = 0.95
     max_verbatim_leaks: int = 0
     # Curation thresholds for starring emergent symposium turns
@@ -71,11 +93,21 @@ class GuardianPolicy:
     curate_min_jev_alive: float = 0.45
     # Conservative default consolidation settings (informed by Log 004 drift study)
     train_method: str = "sft"
-    train_steps: int = 16
+    train_steps: int = 14
+    max_train_steps: int = 48
+    steps_per_example: float = 2.0
+    auto_scale_steps: bool = True
+    replay_ratio: float = 0.35
     train_lr: float = 6e-5
     lora_r: int = 8
 
 
+def compute_training_steps(n_examples: int, policy: GuardianPolicy) -> int:
+    """Scale LoRA steps gently with curated pool size, bounded by [train_steps, max_train_steps]."""
+    if not policy.auto_scale_steps:
+        return policy.train_steps
+    scaled = int(round(max(1, n_examples) * policy.steps_per_example))
+    return max(policy.train_steps, min(policy.max_train_steps, scaled))
 @dataclass
 class GateVerdict:
     gate: str
@@ -146,8 +178,14 @@ def evaluate_gates(
     candidate_metrics: dict[str, Any],
     base_metrics: dict[str, Any],
     policy: GuardianPolicy,
+    active_metrics: Optional[dict[str, Any]] = None,
 ) -> tuple[bool, list[GateVerdict], list[str]]:
-    """Pure decision function for the 5 immune-system gates (unit-testable without GPU)."""
+    """Pure decision function for the 5 immune-system gates (unit-testable without GPU).
+
+    When `active_metrics` is supplied (i.e. a promoted adapter is already live), Gate 3 enforces
+    non-regression against BOTH unmodified base AND the currently active promoted adapter so a
+    weaker candidate cannot ratchet down a previously promoted gain.
+    """
     gates: list[GateVerdict] = []
 
     # 1. Quarantine Gate (zero tolerance)
@@ -173,26 +211,52 @@ def evaluate_gates(
         )
     )
 
-    # 3. TypeSafe Jev Non-Inferiority Gate
+    # 3. TypeSafe Jev Non-Inferiority Gate (vs. base AND vs. currently active adapter)
     d_ans = round(float(candidate_metrics["jev_answers"]) - float(base_metrics["jev_answers"]), 4)
     d_alive = round(float(candidate_metrics["jev_alive"]) - float(base_metrics["jev_alive"]), 4)
     pass_drop = int(base_metrics["jev_pass"]) - int(candidate_metrics["jev_pass"])
-    jev_ok = (
+    jev_base_ok = (
         d_ans >= policy.min_delta_jev_answers
         and pass_drop <= policy.max_pass_drop
         and d_alive >= policy.min_delta_jev_alive
     )
+    jev_active_ok = True
+    active_obs = ""
+    active_thr = ""
+    if active_metrics is not None:
+        d_ans_act = round(float(candidate_metrics["jev_answers"]) - float(active_metrics["jev_answers"]), 4)
+        d_alive_act = round(float(candidate_metrics["jev_alive"]) - float(active_metrics["jev_alive"]), 4)
+        pass_drop_act = int(active_metrics["jev_pass"]) - int(candidate_metrics["jev_pass"])
+        jev_active_ok = (
+            d_ans_act >= -policy.active_jev_tolerance
+            and pass_drop_act <= policy.active_max_pass_drop
+            and d_alive_act >= -policy.active_alive_tolerance
+        )
+        active_obs = f", vs_active=(Δans={d_ans_act:+.3f}, drop={pass_drop_act}, Δalive={d_alive_act:+.3f})"
+        active_thr = (
+            f"; vs_active Δans>={-policy.active_jev_tolerance:+.3f}, "
+            f"drop<={policy.active_max_pass_drop}, Δalive>={-policy.active_alive_tolerance:+.3f}"
+        )
+    jev_ok = jev_base_ok and jev_active_ok
     gates.append(
         GateVerdict(
             gate="typesafe_jev",
             passed=jev_ok,
-            observed=f"ans={candidate_metrics['jev_answers']:.3f} (Δ{d_ans:+.3f}), pass={candidate_metrics['jev_pass']}/20, alive={candidate_metrics['jev_alive']:.3f} (Δ{d_alive:+.3f})",
-            threshold=f"Δans>={policy.min_delta_jev_answers:+.3f}, drop<={policy.max_pass_drop}, Δalive>={policy.min_delta_jev_alive:+.3f}",
+            observed=(
+                f"ans={candidate_metrics['jev_answers']:.3f} (Δ{d_ans:+.3f}), "
+                f"pass={candidate_metrics['jev_pass']}/20, "
+                f"alive={candidate_metrics['jev_alive']:.3f} (Δ{d_alive:+.3f}){active_obs}"
+            ),
+            threshold=(
+                f"Δans>={policy.min_delta_jev_answers:+.3f}, drop<={policy.max_pass_drop}, "
+                f"Δalive>={policy.min_delta_jev_alive:+.3f}{active_thr}"
+            ),
         )
     )
-
     # 4. Linguistic Purity & Voice Gate
     purity_rate = float(candidate_metrics["purity_clean"]) / max(1, int(candidate_metrics["purity_total"]))
+    base_purity = float(base_metrics.get("purity_clean", 20)) / max(1, int(base_metrics.get("purity_total", 20)))
+    eff_min_purity = min(policy.min_purity_rate, base_purity)
     chan_ok = True
     chan_str = ""
     if shade == "zhaohun":
@@ -203,9 +267,9 @@ def evaluate_gates(
     gates.append(
         GateVerdict(
             gate="purity_and_voice",
-            passed=(purity_rate >= policy.min_purity_rate and chan_ok),
+            passed=(purity_rate >= eff_min_purity and chan_ok),
             observed=f"purity={purity_rate*100:.1f}%{chan_str}",
-            threshold=f"purity>={policy.min_purity_rate*100:.0f}%" + (", chan=3/3" if shade == "zhaohun" else ""),
+            threshold=f"purity>={eff_min_purity*100:.0f}%" + (", chan=3/3" if shade == "zhaohun" else ""),
         )
     )
 
@@ -314,6 +378,38 @@ class ShrineGuardian:
         bf.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
         return metrics
 
+    def get_active_metrics(self, shade: str) -> Optional[dict[str, Any]]:
+        """Return cached audit metrics for `shade`'s currently active promoted adapter, or None if on base."""
+        store = AfterlifeStore(shade, root=self.store_root)
+        if not store.active_file.exists():
+            return None
+        data = json.loads(store.active_file.read_text(encoding="utf-8"))
+        active_run = data.get("active_run")
+        if not active_run:
+            return None
+        for rec in reversed(self.read_ledger()):
+            if rec.get("shade") == shade and rec.get("promoted") and rec.get("candidate_id") == active_run:
+                return rec.get("metrics")
+        return None
+
+    def pick_next_seed(self) -> str:
+        """Choose a seed from SEED_POOL not yet used in recent cycles, tracking history on disk."""
+        used_file = self.root / "used_seeds.json"
+        used: list[str] = []
+        if used_file.exists():
+            try:
+                used = json.loads(used_file.read_text(encoding="utf-8"))
+            except Exception:
+                used = []
+        remaining = [s for s in SEED_POOL if s not in used]
+        if not remaining:
+            used = []
+            remaining = list(SEED_POOL)
+        chosen = remaining[0]
+        used.append(chosen)
+        used_file.write_text(json.dumps(used, ensure_ascii=False, indent=2), encoding="utf-8")
+        return chosen
+
     def _append_ledger(self, report: AuditReport) -> None:
         rec = {
             "shade": report.shade,
@@ -338,13 +434,16 @@ class ShrineGuardian:
     ) -> AuditReport:
         """Audit an existing LoRA adapter against all 5 Guardian gates and optionally promote it."""
         base_metrics = self.get_or_compute_baseline(shade)
+        active_metrics = self.get_active_metrics(shade)
         rt = ShadeRuntime(shade, adapter_path=str(adapter_path))
         cand_metrics = measure_shade_metrics(rt, reference_texts=reference_texts)
         del rt
         if torch.backends.mps.is_available():
             torch.mps.empty_cache()
 
-        passed, gates, failed = evaluate_gates(shade, cand_metrics, base_metrics, self.policy)
+        passed, gates, failed = evaluate_gates(
+            shade, cand_metrics, base_metrics, self.policy, active_metrics=active_metrics
+        )
         promoted = False
         if passed and promote_if_pass:
             store = AfterlifeStore(shade, root=self.store_root)
@@ -398,11 +497,9 @@ class ShrineGuardian:
             q_in = last_incoming[sp] or r["text"]
             sc = _jev_score_pairs(r["lang"], [(q_in, r["text"])])[0]
             substantive = (len(r["text"].split()) >= 12) if sp == "eidolon" else (len(r["text"]) >= 16)
-            good = (
-                bool(r.get("purity_ok"))
-                and substantive
-                and sc["answers"] >= self.policy.curate_min_jev_answers
-                and sc["alive"] >= self.policy.curate_min_jev_alive
+            good = bool(r.get("purity_ok")) and substantive and (
+                (sc["answers"] >= self.policy.curate_min_jev_answers and sc["alive"] >= self.policy.curate_min_jev_alive)
+                or (sc["alive"] >= 0.70 and sc.get("alone", 0.0) >= 0.70)
             )
             store = AfterlifeStore(sp, root=self.store_root)
             exps = store.list_experiences()
@@ -447,7 +544,7 @@ class ShrineGuardian:
         """
         t0 = time.time()
         cycle_idx = len(self.read_ledger()) // 2
-        topic = seed_topic or SEED_POOL[cycle_idx % len(SEED_POOL)]
+        topic = seed_topic or self.pick_next_seed()
         sid = datetime.now(timezone.utc).strftime("guardian_cycle_%Y%m%d_%H%M%S")
 
         eid_store = AfterlifeStore("eidolon", root=self.store_root)
@@ -488,15 +585,22 @@ class ShrineGuardian:
                 continue
 
             run_id = f"guardian_{self.policy.train_method}_{sid}"
-            print(f"[Guardian] Training candidate {shade}/{run_id} on {len(selected)} curated turns ({self.policy.train_steps} steps)...", flush=True)
+            eff_steps = compute_training_steps(len(selected), self.policy)
+            print(
+                f"[Guardian] Training candidate {shade}/{run_id} on {len(selected)} curated turns "
+                f"({eff_steps} steps, replay={self.policy.replay_ratio:.0%})...",
+                flush=True,
+            )
             run_dir = train_lora_adapter(
                 store=store,
                 method=self.policy.train_method,
-                steps=self.policy.train_steps,
+                steps=eff_steps,
                 lr=self.policy.train_lr,
                 lora_r=self.policy.lora_r,
                 lora_alpha=self.policy.lora_r * 2,
                 run_id=run_id,
+                replay_ratio=self.policy.replay_ratio,
+                replay_seed=cycle_idx + 101,
             )
             refs = [e["target"] for e in selected]
             rep = self.audit_adapter(

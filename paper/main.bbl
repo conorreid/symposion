@@ -1,0 +1,72 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bennington et~al.(2026)Bennington, Kaelar, Lee, Edwards, Glick, and
+  Danks]{bennington2026wsp}
+Justin Bennington, Nikki Kaelar, Spencer Lee, Mitchell Edwards, Kojin Glick,
+  and Cilvia Danks.
+\newblock Gradient-free weight editing reduces overthinking in {Qwen3.8-27B}: A
+  norm-matched controlled replication of weight-space programming.
+\newblock Concept Country Working Paper v1,
+  \url{https://concept.country/research/weight-space-programming}, November
+  2026.
+
+\bibitem[{Eigenform AI}(2026)]{eigenform2026habitat}
+{Eigenform AI}.
+\newblock Habitat, modulo, and afterlife: Self-administered activation steering
+  and experience-curated {LoRA} memory for local language models.
+\newblock GitHub repository, \url{https://github.com/EigenformAI/habitat},
+  2026.
+
+\bibitem[Glick(2026)]{glick2026personality}
+Kojin Glick.
+\newblock Current research and the road ahead: Personality transfer in small
+  models.
+\newblock Technical report,
+  \url{https://kojinglick.com/blog/current-research-and-the-road-ahead},
+  October 2026.
+
+\bibitem[Panickssery et~al.(2024)Panickssery, Gabrieli, Schulz, Tong, Hubinger,
+  and Turner]{panickssery2024caa}
+Nina Panickssery, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and
+  Alexander~Matt Turner.
+\newblock Steering {Llama} 2 via contrastive activation addition.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2024.
+
+\bibitem[Park et~al.(2024)Park, Choe, and Veitch]{park2024linear}
+Kiho Park, Yo~Joong Choe, and Victor Veitch.
+\newblock The linear representation hypothesis and the geometry of large
+  language models.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+
+\bibitem[Reid(2026)]{reid2026nekyia}
+Conor Reid.
+\newblock Nekyia: Strictly time-quarantined historical language models
+  ({Eidolon-1B} and {Zhaohun-1.5B}).
+\newblock Ordos Research, Bologna, \url{https://ordosresearch.com/nekyia/},
+  2026.
+
+\bibitem[Turner et~al.(2023)Turner, Thiergart, Leech, Udell, Vazquez, Mini, and
+  MacDiarmid]{turner2023activation}
+Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J.
+  Vazquez, Ulisse Mini, and Monte MacDiarmid.
+\newblock Activation addition: Steering language models without optimization.
+\newblock In \emph{arXiv preprint arXiv:2308.10248}, 2023.
+
+\bibitem[Zou et~al.(2023)Zou, Phan, Chen, Campbell, Guo, Ren, Pan, Yin,
+  Mazeika, Dombrowski, Goel, Li, Byun, Wang, Mallen, Basart, Koyejo, Song,
+  Fredrikson, Kolter, and Hendrycks]{zou2023repe}
+Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren,
+  Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat
+  Goel, Nathaniel Li, Michael~J. Byun, Zifan Wang, Alex Mallen, Steven Basart,
+  Sanmi Koyejo, Dawn Song, Matt Fredrikson, J.~Zico Kolter, and Dan Hendrycks.
+\newblock Representation engineering: A top-down approach to {AI} transparency.
+\newblock In \emph{arXiv preprint arXiv:2310.01405}, 2023.
+
+\end{thebibliography}

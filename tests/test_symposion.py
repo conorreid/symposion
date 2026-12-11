@@ -247,3 +247,68 @@ def test_guardian_five_gates_approve_and_reject():
     # 5. Verbatim leakage -> rejected
     ok, _, failed = evaluate_gates("eidolon", {**good, "verbatim_leaks": 1}, base, pol)
     assert not ok and any("verbatim_leakage" in f for f in failed)
+
+
+def test_guardian_active_ratchet_step_scaling_seeds_and_replay(tmp_path: Path):
+    from symposion.afterlife import load_replay_samples
+    from symposion.guardian import (
+        SEED_POOL,
+        GuardianPolicy,
+        ShrineGuardian,
+        compute_training_steps,
+        evaluate_gates,
+    )
+
+    pol = GuardianPolicy(train_steps=14, max_train_steps=48, steps_per_example=2.0)
+    base = {
+        "bpc": 4.0850,
+        "quarantine_clean": 10,
+        "quarantine_total": 10,
+        "jev_answers": 0.790,
+        "jev_pass": 17,
+        "jev_alive": 0.599,
+        "purity_clean": 19,
+        "purity_total": 20,
+        "chan_clean": 3,
+        "chan_total": 3,
+        "verbatim_leaks": 0,
+    }
+    active = {**base, "bpc": 4.0866, "jev_answers": 0.824, "jev_pass": 18, "jev_alive": 0.571, "purity_clean": 20}
+
+    # A weaker candidate that clears `base` (0.780 >= 0.790-0.025) MUST be blocked by `active` (0.780 < 0.824-0.010)
+    weaker = {**base, "bpc": 4.0870, "jev_answers": 0.780, "jev_pass": 17, "jev_alive": 0.575, "purity_clean": 20}
+    ok_no_act, _, _ = evaluate_gates("zhaohun", weaker, base, pol, active_metrics=None)
+    assert ok_no_act
+    ok_with_act, _, failed = evaluate_gates("zhaohun", weaker, base, pol, active_metrics=active)
+    assert not ok_with_act and any("typesafe_jev" in f for f in failed)
+
+    # A candidate matching or beating `active` clears both base and active gates
+    stronger = {**active, "jev_answers": 0.828, "jev_pass": 18, "jev_alive": 0.580}
+    ok_strong, _, failed_strong = evaluate_gates("zhaohun", stronger, base, pol, active_metrics=active)
+    assert ok_strong and not failed_strong
+
+    # Pool-aware step scaling stays bounded in [14, 48]
+    assert compute_training_steps(3, pol) == 14
+    assert compute_training_steps(12, pol) == 24
+    assert compute_training_steps(100, pol) == 48
+
+    # Non-repeating seed pool cycles through all 24 seeds before repeating
+    assert len(SEED_POOL) >= 24
+    g = ShrineGuardian(guardian_dir=tmp_path / "guardian", store_root=tmp_path / "afterlife", policy=pol)
+    seen = [g.pick_next_seed() for _ in range(len(SEED_POOL))]
+    assert len(set(seen)) == len(SEED_POOL)
+    assert g.pick_next_seed() == seen[0]
+
+    # Classical replay loader parses both dialogue and prose docs cleanly
+    rep_file = tmp_path / "grc_replay.txt"
+    rep_file.write_text(
+        "<|doc|> lang=grc date=-400..-350 id=d1 source=tlg genre=dialogue\n"
+        "ΦΑΙ. Τί ἐστι φιλία καὶ πῶς φυλάττεται ἐν τῷ βίῳ;\n"
+        "ΣΩ. Φιλία ἐστὶ κοινωνία βίου καὶ εὔνοια βεβαία μεταξὺ ἀνθρώπων ἀγαθῶν καὶ πράων.\n\n"
+        "<|doc|> lang=grc date=-400..-350 id=d2 source=tlg\n"
+        "Πρῶτον μὲν οὖν δεῖ σκοπεῖν περὶ τῆς φύσεως τῶν ἀνθρώπων καὶ τῆς πόλεως, ὅπως ἂν εὖ οἰκῆται καὶ μετὰ δικαιοσύνης τε καὶ ὁμονοίας ἅπαντες οἱ πολῖται βιῶσιν ἐν εἰρήνῃ.\n",
+        encoding="utf-8",
+    )
+    samples = load_replay_samples("eidolon", max_samples=5, seed=7, files_override=[rep_file])
+    assert len(samples) == 2
+    assert all(s["source"] == "classical_replay" and len(s["target"]) >= 16 for s in samples)

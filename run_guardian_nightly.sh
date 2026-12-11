@@ -42,7 +42,8 @@ fi
   --with-guest-every 3 \
   --guest-model google/gemini-4-neon \
   --steps 14 \
+  --max-steps 48 \
+  --replay-ratio 0.35 \
   --lr 6e-5 \
   --max-delta-bpc 0.020
-
 echo "[$(ts)] symposion-guardian nightly complete"

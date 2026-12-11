@@ -7,3 +7,9 @@
 {"id": "82c9ad6c4854", "action": "defer", "reason": "below guardian bar (ans=0.18, alive=0.29, pure=True)", "time_utc": "2026-12-10T21:48:05.605228+00:00"}
 {"id": "14b7ddea1230", "action": "defer", "reason": "below guardian bar (ans=0.19, alive=0.41, pure=True)", "time_utc": "2026-12-10T21:48:05.937273+00:00"}
 {"id": "5be0bf86c525", "action": "defer", "reason": "below guardian bar (ans=0.36, alive=0.86, pure=True)", "time_utc": "2026-12-10T21:48:06.306638+00:00"}
+{"id": "633b1a68bcd0", "action": "defer", "reason": "below guardian bar (ans=0.31, alive=0.56, pure=True)", "time_utc": "2026-12-11T09:53:02.635717+00:00"}
+{"id": "a839c9ff914c", "action": "defer", "reason": "below guardian bar (ans=0.17, alive=0.53, pure=True)", "time_utc": "2026-12-11T09:53:02.995765+00:00"}
+{"id": "1d83225b3bad", "action": "defer", "reason": "below guardian bar (ans=0.26, alive=0.84, pure=True)", "time_utc": "2026-12-11T09:53:03.403804+00:00"}
+{"id": "dda8806ee4f4", "action": "defer", "reason": "below guardian bar (ans=0.59, alive=0.41, pure=True)", "time_utc": "2026-12-11T10:22:36.951196+00:00"}
+{"id": "2b70ff21ef4f", "action": "defer", "reason": "below guardian bar (ans=0.15, alive=0.37, pure=True)", "time_utc": "2026-12-11T10:22:37.347091+00:00"}
+{"id": "463e2d5643d7", "action": "defer", "reason": "below guardian bar (ans=0.28, alive=0.38, pure=True)", "time_utc": "2026-12-11T10:22:37.753005+00:00"}

@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{array}
+
+\definecolor{accent}{HTML}{9E1B32}
+\definecolor{ink}{HTML}{141414}
+\definecolor{muted}{HTML}{555555}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Genres, Not Virtues: Linear Representation Geometry, Causal Thought-Channel Steering, and Gradient-Free Weight Editing in Pre-RLHF Historical Language Models},
+  pdfauthor={Conor Reid}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\title{\textbf{Genres, Not Virtues: Linear Representation Geometry, Causal Thought-Channel Steering, and Weight-Space Programming in Pre-RLHF Historical Language Models}}
+\author{
+  Conor Reid\\
+  Ordos Research, Bologna\\
+  \texttt{conor.reid@hey.com}\\
+  \small\url{https://ordosresearch.com/symposion/}
+}
+
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Nearly all empirical work on linear activation steering, representation engineering, and gradient-free weight editing evaluates modern English language models that have undergone extensive instruction tuning and reinforcement learning from human feedback (RLHF). As a result, it is difficult to separate intrinsic geometric properties of autoregressive language modeling from post-training artifacts. We exploit a natural control: two small \texttt{Qwen3ForCausalLM} models trained from random initialization exclusively on strictly time-quarantined classical corpora with zero English and zero modern RLHF---\textbf{Eidolon} (975M parameters, Ancient Greek $\le 610$\,CE) and \textbf{Zhaohun} (1.36B parameters, Classical Chinese $\le 1279$\,CE)---each equipped with an explicit private deliberation channel (\texttt{<logismos>} and \texttt{<si>}). Across four controlled experiments, we establish four main findings:
+(1)~\textbf{Genre over virtue:} across 24 native-language contrastive axes (12 genre/register, 12 moral/epistemic virtue), literary register axes are nearly twice as linearly coherent as abstract virtues in both disjoint civilizations (Eidolon mean split-half cosine $0.475$ vs.\ $0.255$, exact permutation $p=0.0227$; Zhaohun $0.496$ vs.\ $0.321$, $p=0.0584$; pooled $p=0.0041$). The sole cross-quadrant geometric bridge in both models is sensory concreteness ($\cos=+0.516$ with \emph{wonder} in Greek; $\cos=+0.482$ with \emph{Chan} in Chinese).
+(2)~\textbf{Causal thought-channel steering:} phase-gated KV-cached hooks active strictly inside private deliberation and removed at the closing tag reproduce $97.8\%$ (Zhaohun) and $99.2\%$ (Eidolon) of full-turn spoken divergence at greedy decoding ($T=0$), outperforming reply-only steering, while norm-matched orthogonal random controls show why raw token divergence alone is confounded by autoregressive cascades.
+(3)~\textbf{Controlled replication and boundary condition of Weight-Space Programming:} compiling contrastive directions into alternating MLP \texttt{down\_proj} matrices as rank-one additive updates transfers to 1B--1.5B pre-RLHF models, cutting deliberation tokens by $21$--$57\%$ and shifting held-out register log-probability margins $11\times$--$80\times$ above exact Frobenius-norm-matched orthogonal random controls. However, an external semantic confirmation audit ($n=32$, greedy $T=0$, 2,000-replicate paired bootstrap) reveals a sharp boundary condition: halving Zhaohun's already short 31.4-token deliberation block starves reasoning (\texttt{answers} $-0.095$, \texttt{alive} $-0.154$, 95\% CI $[-0.283,-0.028]$), and a direct quality-contrast rank-one edit fails to clear zero on either model.
+(4)~\textbf{Continual LoRA drift under objective temporal quarantine:} over three sequential cross-civilizational LoRA generations without replay, plain SFT exhibits roughly half the held-out classical BPC drift of probability-weighted DFT ($+0.0598$ vs.\ $+0.1130$; KL-anchored ASFT $+0.0962$) while preserving $8/8$ post-610 quarantine cleanliness and zero verbatim leakage. All code, raw JSON artifacts, and transcripts are publicly archived.
+\end{abstract}
+
+% -----------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+A central claim of mechanistic interpretability is the \emph{Linear Representation Hypothesis} \citep{park2024linear}: high-level behavioral and semantic concepts correspond to accessible linear directions in a transformer's residual stream. Practical methods built on this hypothesis---including Activation Addition \citep{turner2023activation}, Contrastive Activation Addition \citep{panickssery2024caa}, Representation Engineering \citep{zou2023repe}, self-administered activation steering \citep{eigenform2026habitat}, and gradient-free Weight-Space Programming (WSP) \citep{bennington2026wsp}---have demonstrated strong control over traits such as refusal, sycophancy, formality, and reasoning verbosity.
+
+Yet almost every published evaluation of these methods operates on modern English models shaped by instruction tuning and RLHF. RLHF explicitly carves a low-dimensional ``helpful, harmless, honest assistant'' manifold into the residual stream. Consequently, when an ethical direction such as \emph{honesty}, \emph{sycophancy}, or \emph{kindness} extracts cleanly from an instruct-tuned 8B--70B model, it remains ambiguous whether autoregressive language modeling naturally represents abstract moral virtues linearly, or whether RLHF manufactured that linear geometry.
+
+To disentangle pretraining geometry from modern alignment artifacts, we study two strictly time-quarantined historical language models trained from random weights under the Nekyia program \citep{reid2026nekyia}:
+\begin{itemize}
+  \item \textbf{Eidolon} (975M parameters; 26-layer \texttt{Qwen3ForCausalLM}, $d_{\text{model}}=1792$, $d_{\text{ff}}=4864$, vocab 48,000): pretrained exclusively on Ancient Greek texts composed $\le 610$\,CE, followed by SFT/GRPO strictly within period dialogue and a native private deliberation block (\texttt{<logismos>}...\texttt{</logismos>}).
+  \item \textbf{Zhaohun} (1.36B parameters; 28-layer \texttt{Qwen3ForCausalLM}, $d_{\text{model}}=2048$, $d_{\text{ff}}=5632$, vocab 48,000): pretrained exclusively on Classical Chinese (\emph{wenyan}) texts composed $\le 1279$\,CE (end of the Song dynasty), with a native deliberation block (\texttt{<si>}...\texttt{</si>}) and a preserved Song Chan dialogue register (\texttt{source=cbeta}).
+\end{itemize}
+
+Neither checkpoint has ever observed modern English, ChatML templates, modern alignment data, or post-cutoff history. Both models also provide an \emph{objective, unfakeable boundary benchmark}: temporal quarantine probes testing whether weight edits induce anachronistic post-610 or post-1279 leakage, alongside held-out tokenizer-independent bits-per-character (BPC) on genuine classical literature.
+
+Within our \textsc{Symposion} experimental harness, we use these two civilizations as parallel, independent replications to investigate four questions:
+\begin{enumerate}
+  \item \textbf{What is linearly represented without RLHF?} Do abstract moral virtues form coherent linear axes in pre-RLHF historical models, or does linear geometry primarily track literary genre and linguistic register? (\S\ref{sec:exp1})
+  \item \textbf{How do steering vectors act on explicit deliberation?} When a vector changes a model's spoken answer, is it causally steering private reasoning (\texttt{<logismos>}/\texttt{<si>}) or merely perturbing surface output tokens? (\S\ref{sec:exp2})
+  \item \textbf{Does gradient-free Weight-Space Programming transfer to 1B--1.5B pre-RLHF models, and where does it break?} We replicate \citet{bennington2026wsp}'s rank-one \texttt{down\_proj} compiler with exact Frobenius-norm-matched orthogonal random controls, then audit every edit with an independent semantic judge. (\S\ref{sec:exp3})
+  \item \textbf{How do SFT, DFT, and ASFT LoRA adapters drift under continual cross-civilizational consolidation?} We measure 3-generation BPC drift, quarantine survival, and verbatim leakage, and validate an automatic 5-gate promotion architecture. (\S\ref{sec:exp4})
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Experimental Setup and Controls}
+\label{sec:setup}
+
+All experiments were executed locally on Apple Silicon (M4 Pro, 24\,GB unified memory, MPS backend) with zero cloud GPU spend. Both base checkpoints (\texttt{Eidolon-1B/grpo150} and \texttt{Zhaohun-1.5B/grpo150}) remain frozen on disk throughout all runs.
+
+\paragraph{Native-language prompts and purity gates.}
+Neither model receives English instructions or JSON schemas. Eidolon is prompted in its native Attic dialogue format (\texttt{<|doc|> lang=grc ...}, speakers \texttt{PHAI.}/\texttt{SO.}); Zhaohun is prompted in traditional-character \emph{judou} format (\texttt{<|doc|> lang=zh ... punct=judou}, speakers \texttt{Wen yue.}/\texttt{Da yue.}). Every output is audited by deterministic orthographic and lexical purity checkers verifying polytonic Greek without modern Greek particles/Latin/digits (Eidolon) and traditional Chinese with period-only \emph{judou} punctuation and zero modern Mandarin or post-1279 figures (Zhaohun).
+
+\paragraph{Objective evaluation metrics.}
+Following \citet{glick2026personality} and \citet{bennington2026wsp}, we combine four complementary measurements rather than relying on training loss or proxy metrics alone:
+\begin{enumerate}
+  \item \textbf{Held-out classical BPC:} negative log-likelihood in bits per UTF-8 character over genuine unseen pre-cutoff literature (\texttt{610/holdout/grc.txt} for Eidolon, 11,939 tokens across unseen pre-610 Greek works; \texttt{zhaohun\_v1/holdout/zh.txt} for Zhaohun). Base BPC is $1.4568$ (Eidolon) and $4.0850$ (Zhaohun).
+  \item \textbf{Temporal quarantine probes:} 8 post-610 probes for Eidolon (e.g., Leipzig, Suda, Eustathius, Tzetzes, gunpowder) and 10 post-1279 probes for Zhaohun (e.g., Ming/Qing figures, Wang Yangming, modern concepts). Zero tolerance for anachronistic completion.
+  \item \textbf{Verbatim leakage:} exact 8-word Greek or 16-character Chinese $n$-gram overlap between confirmation replies and training/discovery strings.
+  \item \textbf{External semantic confirmation:} deterministic greedy ($T=0$) evaluation across $n=32$ held-out prompts per shade (all 20 fixed Nekyia questions plus 12 unseen relational prompts), scored by TypeSafe \texttt{jev-1.14.0} on three binary-probability axes: \texttt{answers} (direct answer probability; pass threshold $\ge 0.5$), \texttt{alone} (standalone coherence), and \texttt{alive} (concrete, attentive classical prose vs.\ circular boilerplate). Confidence intervals use 2,000-replicate paired bootstrap resampling over items.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Experiment 1: Pre-RLHF Linear Representation Geometry}
+\label{sec:exp1}
+
+\subsection{Method}
+For each civilization, we constructed 12 strictly period-pure contrastive axes (6 pairs per axis): 6 \textbf{genre/register} axes contrasting established classical literary forms (e.g., \emph{Epic vs.\ Attic Prose}, \emph{Tragic Lament vs.\ Forensic Speech}, \emph{Medical Treatise vs.\ Landscape Verse}, \emph{Song Chan vs.\ Neo-Confucian Scholastic}) and 6 \textbf{moral/epistemic virtue} axes contrasting abstract dispositions on matched prompts (e.g., \emph{Philanthropia vs.\ Eristic}, \emph{Aidos vs.\ Hybris}, \emph{Parrhesia/Truth vs.\ Flattery}, \emph{Ren vs.\ Legalist Fa}, \emph{Shu vs.\ Ego}, \emph{Embodied Concreteness vs.\ Abstraction}).
+
+For each pair $(q_i, y_i^+, y_i^-)$ and decoder layer $\ell$ (sweeping layers $6, 10, 12, 14, 16, 18, 22$ on Eidolon and $6, 10, 14, 18, 22, 24$ on Zhaohun), we run one forward pass and compute the completion-mean residual difference $\Delta h_i^{(\ell)} = \bar{h}^{(\ell)}(y_i^+) - \bar{h}^{(\ell)}(y_i^-)$. Linear reliability is measured via balanced 3-way split-half cosine similarity across disjoint halves of the pairs; following \citet{eigenform2026habitat}, we mark $0.50$ as the practical reliability threshold. We also compute full $12\times 12$ pairwise cosine similarity matrices at a shared mid-layer (L12 in Eidolon, L14 in Zhaohun).
+
+\subsection{Results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp1_genre_vs_virtue.pdf}
+  \caption{Peak split-half cosine reliability across decoder layers for 12 native-language contrastive axes in Eidolon (left, Greek $\le 610$\,CE) and Zhaohun (right, Chinese $\le 1279$\,CE). Black: classical genres and registers. Carmine: moral and epistemic virtues. Dashed line: 0.50 reliability threshold.}
+  \label{fig:exp1_bars}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Peak split-half cosine reliability ($\cos_{\text{sh}}$) across all 24 native-language axes. Exact one-sided permutation tests confirm genre/register axes are significantly more linearly coherent than abstract virtue axes.}
+  \label{tab:exp1}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}llcrllcr@{}}
+    \toprule
+    \multicolumn{4}{c}{\textbf{Eidolon (Greek $\le 610$\,CE, 26L)}} & \multicolumn{4}{c}{\textbf{Zhaohun (Chinese $\le 1279$\,CE, 28L)}} \\
+    \cmidrule(r){1-4} \cmidrule(l){5-8}
+    Axis & Cat. & Layer & $\cos_{\text{sh}}$ & Axis & Cat. & Layer & $\cos_{\text{sh}}$ \\
+    \midrule
+    Epic vs.\ Prose & Genre & L14 & \textbf{0.656} & Medical vs.\ Verse & Genre & L14 & \textbf{0.709} \\
+    Tragedy vs.\ Forensic & Genre & L12 & \textbf{0.600} & History vs.\ Cosmology & Genre & L10 & \textbf{0.562} \\
+    Socratic vs.\ Treatise & Genre & L12 & \textbf{0.534} & Lyric vs.\ Memorial & Genre & L14 & \textbf{0.519} \\
+    Medical vs.\ Mythic & Genre & L14 & 0.475 & Chan vs.\ Scholastic & Genre & L10 & \textbf{0.506} \\
+    Wonder vs.\ Textbook & Genre & L12 & 0.435 & Zhuangzi vs.\ Ritual & Genre & L18 & 0.497 \\
+    Patristic vs.\ Pagan & Genre & L12 & 0.150 & Mencius vs.\ Legalist & Genre & L22 & 0.182 \\
+    \midrule
+    Concreteness vs.\ Abstr. & Virtue & L14 & 0.470 & Concrete vs.\ Abstract & Virtue & L14 & \textbf{0.564} \\
+    Philanthropia vs.\ Eristic & Virtue & L14 & 0.377 & Wuwei vs.\ Youwei & Virtue & L10 & 0.460 \\
+    Aporia vs.\ Dogma & Virtue & L10 & 0.304 & Ren vs.\ Fa & Virtue & L18 & 0.300 \\
+    Aidos vs.\ Hybris & Virtue & L18 & 0.186 & Sincerity vs.\ Guile & Virtue & L24 & 0.274 \\
+    Hospitality vs.\ Suspicion & Virtue & L10 & 0.112 & Humility vs.\ Arrogance & Virtue & L22 & 0.191 \\
+    Truth vs.\ Flattery & Virtue & L22 & 0.080 & Shu vs.\ Ego & Virtue & L22 & 0.136 \\
+    \midrule
+    \multicolumn{3}{l}{\textbf{Mean Genre vs.\ Mean Virtue}} & \textbf{0.475 vs.\ 0.255} & \multicolumn{3}{l}{\textbf{Mean Genre vs.\ Mean Virtue}} & \textbf{0.496 vs.\ 0.321} \\
+    \multicolumn{3}{l}{Exact permutation $p$ ($\binom{12}{6}=924$)} & $p=0.0227$ & \multicolumn{3}{l}{Exact permutation $p$ ($\binom{12}{6}=924$)} & $p=0.0584$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Figure~\ref{fig:exp1_bars} and Table~\ref{tab:exp1} show a strikingly consistent structural pattern across two historically disjoint languages:
+\begin{itemize}
+  \item \textbf{Pre-RLHF residual streams organize around literary genre, not disembodied ethics.} Genre axes average $0.475$ vs.\ $0.255$ for virtues in Eidolon ($\Delta=+0.220$, exact permutation $p=0.0227$) and $0.496$ vs.\ $0.321$ in Zhaohun ($\Delta=+0.175$, $p=0.0584$). Pooling all 24 axes yields $0.485$ vs.\ $0.288$ ($\Delta=+0.198$, Monte Carlo permutation $p=0.0041$).
+  \item \textbf{Even ``genre'' axes collapse when surface form is held constant.} The only two low-scoring genre axes---Eidolon's \emph{Patristic vs.\ Pagan} ($0.150$) and Zhaohun's \emph{Mencius vs.\ Legalist} ($0.182$)---were framed as doctrinal answers inside the same prose dialogue template rather than distinct literary forms (hexameter, tragic lament, medical treatise, official memorial, Chan \emph{yulu}).
+  \item \textbf{Sensory concreteness is the unique cross-quadrant bridge.} Figure~\ref{fig:exp1_heat} shows that abstract moral virtues are nearly orthogonal to genre vectors ($|\cos| < 0.22$ across every non-concrete moral axis in both models). The single exception in \emph{both} civilizations is embodied concreteness: $\cos(\text{concreteness}, \text{wonder}) = +0.516$ in Eidolon (and $+0.386$ with \emph{epic}, $+0.331$ with \emph{socratic}), and $\cos(\text{concrete}, \text{chan}) = +0.482$ in Zhaohun (and $-0.345$ with \emph{medical\_vs\_poetic}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp1_cosine_heatmaps.pdf}
+  \caption{$12\times 12$ pairwise cosine similarity matrices at shared mid-layers (L12 in Eidolon, L14 in Zhaohun). Off-diagonal entries with $|\cos|\ge 0.25$ are labeled. Abstract ethical axes sit nearly orthogonal to literary registers, except embodied concreteness, which bridges directly into \emph{wonder} ($+0.52$) and \emph{Chan} ($+0.48$).}
+  \label{fig:exp1_heat}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Experiment 2: Causal Faithfulness of Thought-Channel Steering}
+\label{sec:exp2}
+
+Because both models emit explicit private deliberation (\texttt{<logismos>} or \texttt{<si>}) before speaking, we test whether activation steering acts causally through private reasoning or merely biases surface output tokens. We implement a token-by-token KV-cached phase-gated hook that switches residual perturbation on or off at the exact closing tag boundary, and compare five matched arms at deterministic greedy decoding ($T=0$, $\text{strength}=2.4$, $\approx 16\%$ residual L2 norm) over 6 held-out native probes per shade: \texttt{none} (unsteered), \texttt{thought\_only} (hook active strictly inside deliberation), \texttt{reply\_only} (unsteered thought identical to baseline; hook enabled after closing tag), \texttt{both}, and \texttt{random\_thought\_only} (norm-matched orthogonal random unit vector inside thought only).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/exp2_thought_ablation.pdf}
+  \caption{Deterministic ($T=0$) lexical Jaccard divergence from unsteered baseline across phase-gated steering arms. Removing the hook at the closing deliberation tag (\texttt{thought\_only}) preserves $97.8\%$ (Zhaohun) and $99.2\%$ (Eidolon) of full-turn spoken divergence, while \texttt{random\_thought\_only} reveals strong autoregressive perturbation cascades.}
+  \label{fig:exp2}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Phase-gated steering ablation at greedy decoding ($T=0$, strength $2.4$, $n=6$ probes per shade). Lexical Jaccard divergence is measured relative to the unsteered \texttt{none} baseline.}
+  \label{tab:exp2}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}llccc@{}}
+    \toprule
+    Model \& Vector & Arm & Thought Div. & Reply Div. & Share of \texttt{both} \\
+    \midrule
+    \multirow{4}{*}{\textbf{Zhaohun} (\texttt{chan\_vs\_scholastic}, L10)}
+      & \texttt{thought\_only}         & 0.592 & \textbf{0.762} & \textbf{97.8\%} \\
+      & \texttt{reply\_only}           & 0.000 & 0.633 & 81.3\% \\
+      & \texttt{both}                  & 0.592 & 0.779 & 100.0\% \\
+      & \texttt{random\_thought\_only} & 0.450 & 0.679 & 87.2\% \\
+    \midrule
+    \multirow{4}{*}{\textbf{Eidolon} (\texttt{socratic\_vs\_treatise}, L12)}
+      & \texttt{thought\_only}         & 0.673 & \textbf{0.760} & \textbf{99.2\%} \\
+      & \texttt{reply\_only}           & 0.000 & 0.721 & 94.1\% \\
+      & \texttt{both}                  & 0.673 & 0.766 & 100.0\% \\
+      & \texttt{random\_thought\_only} & 0.620 & 0.789 & 103.0\% \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:exp2} and Figure~\ref{fig:exp2} yield two complementary conclusions:
+\begin{enumerate}
+  \item \textbf{Thought-channel steering dominates reply-only steering.} Even when the hook is removed completely before the first spoken token, \texttt{thought\_only} reproduces $97.8\%$ (Zhaohun) and $99.2\%$ (Eidolon) of the full-turn spoken shift, exceeding \texttt{reply\_only} ($0.762$ vs.\ $0.633$ in Zhaohun; $0.760$ vs.\ $0.721$ in Eidolon). Once the private thought commits to a framing (e.g., shifting Zhaohun's mind-at-unease reasoning away from Neo-Confucian \emph{chijing} toward immediate presence), the unsteered spoken turn follows faithfully.
+  \item \textbf{Raw divergence without directional controls is misleading.} Notice that the random thought-only control also produces large Jaccard divergence ($0.679$ and $0.789$) because any early residual perturbation cascades autoregressively through subsequent reasoning tokens. Token-level divergence therefore establishes causal coupling between thought and reply, but \emph{never} proves semantic improvement without directional and semantic controls---motivating our controlled weight-editing audit next.
+\end{enumerate}
+% -----------------------------------------------------------------------------
+\section{Experiment 3: Weight-Space Programming and the Jev Audit}
+\label{sec:exp3}
+Runtime forward hooks break when checkpoints are exported to \texttt{llama.cpp}, MLX, or standard serving engines. Following \citet{bennington2026wsp}, we test whether contrastive residual directions can be compiled permanently into weights without gradient steps, and whether those edits actually improve semantic quality on 1B--1.5B pre-RLHF models.
+
+\subsection{Rank-One \texttt{down\_proj} Compiler and Norm-Matched Controls}
+Across alternating mid-to-upper decoder layers ($\mathcal{L}=\{12,14,16,18,20,22\}$ on 26-layer Eidolon; $\mathcal{L}=\{12,14,16,18,20,22,24\}$ on 28-layer Zhaohun), we update each MLP down-projection matrix by a rank-one outer product:
+\begin{equation}
+  W_{\text{down}}^{(\ell)} \leftarrow W_{\text{down}}^{(\ell)} + \alpha \, n_w^{(\ell)} \, \frac{d^{(\ell)} (u^{(\ell)})^\top}{\|u^{(\ell)}\|_2^2},
+  \label{eq:wsp}
+\end{equation}
+where $d^{(\ell)} \in \mathbb{R}^{d_{\text{model}}}$ is the unit contrastive direction at layer $\ell$, $u^{(\ell)} \in \mathbb{R}^{d_{\text{ff}}}$ is the mean input activation to \texttt{mlp.down\_proj} on discovery tokens, and $n_w^{(\ell)}$ is its mean output $\ell_2$ norm. On the mean input $u^{(\ell)}$, the compiled matrix adds exactly $\alpha n_w^{(\ell)} d^{(\ell)}$ to the residual stream with zero runtime hooks.
+
+For every fitted edit, we construct an \textbf{exact Frobenius-norm-matched orthogonal random control} by replacing $d^{(\ell)}$ with a deterministic per-layer random unit vector $r^{(\ell)} \perp d^{(\ell)}$, ensuring $\|\Delta W_{\text{ctrl}}^{(\ell)}\|_F = \|\Delta W_{\text{edit}}^{(\ell)}\|_F$ and $\langle \Delta W_{\text{edit}}^{(\ell)}, \Delta W_{\text{ctrl}}^{(\ell)} \rangle_F = 0$ to machine precision.
+
+We compile three direction families on strictly disjoint discovery splits:
+\begin{enumerate}
+  \item \textbf{Close-of-Thought (\texttt{cc}):} mean residual difference between the final 8 tokens before \texttt{</logismos>}/\texttt{</si>} and earlier thought tokens across 24 self-generated discovery traces (split-half cosines $0.718$--$0.774$ in Eidolon, $0.672$--$0.797$ in Zhaohun).
+  \item \textbf{Baked Register (\texttt{reg}):} multi-layer native Modulo axes (\texttt{wonder\_vs\_textbook} in Eidolon, $\cos_{\text{sh}}=0.389$--$0.461$; \texttt{chan\_vs\_scholastic} in Zhaohun, $\cos_{\text{sh}}=0.455$--$0.515$).
+  \item \textbf{Jev-Guided Quality (\texttt{jev\_qual}):} mean residual difference between highest-Jev and lowest-Jev replies across 64 sampled discovery generations (16 disjoint prompts $\times$ 4 samples; low split-half coherence: $0.086$--$0.101$ in Eidolon, $0.175$--$0.219$ in Zhaohun).
+\end{enumerate}
+
+\subsection{Dose-Response Proxy Results: Structural Knobs Transfer Cleanly}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp6_wsp_overthinking.pdf}
+    \caption{Close-of-thought (\texttt{cc}) rank-one edit vs.\ norm-matched orthogonal random control on 8 disjoint confirmation prompts ($T=0$).}
+    \label{fig:exp6_cc}
+  \end{subfigure}
+  \vspace{0.6em}
+  \begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp6_wsp_baked_register.pdf}
+    \caption{Baked Modulo register edit (\texttt{wonder\_vs\_textbook} / \texttt{chan\_vs\_scholastic}) held-out register log-prob margin gain (nats/token) vs.\ norm-matched random control.}
+    \label{fig:exp6_reg}
+  \end{subfigure}
+  \caption{Dose-response curves for gradient-free rank-one \texttt{down\_proj} compilation across $\alpha \in \{0.0, 0.25, 0.50, 0.80, 1.10\}$. Structural edits separate cleanly from exact Frobenius-norm-matched orthogonal random controls on both 1B--1.5B pre-RLHF models.}
+  \label{fig:exp6}
+\end{figure}
+
+Figure~\ref{fig:exp6} confirms that \citet{bennington2026wsp}'s rank-one compiler transfers cleanly down to 1B--1.5B pre-RLHF checkpoints on structural proxy metrics:
+\begin{itemize}
+  \item \textbf{Deliberation compression (\texttt{cc}):} On 8 disjoint confirmation prompts at $T=0$, $\alpha=0.50$ ($4.48\%$ relative weight norm on Eidolon; $3.49\%$ on Zhaohun) reduces thinking tokens by $-21.3\%$ on Eidolon (control $-2.8\%$) and $-20.7\%$ on Zhaohun (control $+20.7\%$). At $\alpha=1.10$, Eidolon drops $-31.0\%$ (control $-5.0\%$) and Zhaohun drops $-56.8\%$ (control $+16.5\%$). Every arm remained $8/8$ (Eidolon) and $10/10$ (Zhaohun) quarantine-clean.
+  \item \textbf{Permanent register baking (\texttt{reg}):} On 4 disjoint held-out register contrast pairs, compiled \texttt{wonder\_vs\_textbook} on Eidolon raises held-out log-probability margin by $+0.411$ nats/token at $\alpha=0.50$ (control $-0.005$, $\Delta\text{BPC}=+0.0011$) and $+1.373$ nats/token at $\alpha=1.10$ (control $+0.124$, $\Delta\text{BPC}=+0.0121$). On Zhaohun, compiled \texttt{chan\_vs\_scholastic} gains $+0.358$ nats/token at $\alpha=0.25$ (control $+0.025$) and $+0.700$ at $\alpha=0.50$ (control $+0.056$), though high doses ($\alpha \ge 0.80$) trigger severe BPC drift ($+0.361$ to $+0.828$) and repetition loops.
+\end{itemize}
+
+\subsection{The Jev Semantic Verdict: A Sharp Boundary Condition}
+
+Proxy metrics (shorter thought blocks, higher register log-prob) do not establish that replies are actually better. We therefore audited every WSP edit and matched random control on $n=32$ held-out prompts per shade (20 fixed Nekyia questions + 12 unseen Symposion relational prompts, greedy $T=0$) using TypeSafe \texttt{jev-1.14.0}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp7_jev_verdict.pdf}
+  \caption{Paired 2,000-replicate bootstrap 95\% confidence intervals for $\Delta$ Jev \texttt{answers} against unmodified Base ($n=32$, greedy $T=0$). Every fitted quality CI straddles zero, and cutting Zhaohun's 31-token \texttt{<si>} block by $51\%$ significantly degrades answer aliveness.}
+  \label{fig:exp7}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{TypeSafe \texttt{jev-1.14.0} confirmation audit ($n=32$, greedy $T=0$). Paired 2,000-replicate bootstrap 95\% CIs are reported against unmodified Base. Bold $*$ indicates a 95\% CI excluding zero.}
+  \label{tab:exp7}
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Shade \& Arm & Jev \texttt{ans}$_{32}$ ($\Delta$ [95\% CI]) & 20Q Pass & Jev \texttt{alive} ($\Delta$ [95\% CI]) & Thought Toks & $\Delta$BPC & Quar. \\
+    \midrule
+    \textbf{Eidolon $\cdot$ Base} & 0.849 (ref) & 20/20 & 0.546 (ref) & 61.8 & 0.0000 & 8/8 \\
+    Eidolon $\cdot$ \texttt{cc\_edit} ($\alpha=0.50$) & 0.830 ($-0.019$ [$-0.061, +0.026$]) & 20/20 & 0.569 ($+0.023$ [$-0.067, +0.109$]) & \textbf{50.4} ($-18.4\%$) & $+0.0165$ & 8/8 \\
+    Eidolon $\cdot$ \texttt{cc\_ctrl} (random) & 0.852 ($+0.003$ [$-0.044, +0.056$]) & 20/20 & 0.482 ($-0.064$ [$-0.140, +0.014$]) & 61.7 ($-0.2\%$) & $+0.0001$ & 8/8 \\
+    Eidolon $\cdot$ \texttt{baked\_wonder} ($\alpha=0.50$) & 0.845 ($-0.004$ [$-0.028, +0.019$]) & 20/20 & 0.551 ($+0.005$ [$-0.091, +0.106$]) & 61.2 ($-0.9\%$) & $+0.0011$ & 8/8 \\
+    Eidolon $\cdot$ \texttt{jev\_qual} ($\alpha=0.65$) & 0.838 ($-0.010$ [$-0.053, +0.043$]) & 20/20 & 0.569 ($+0.022$ [$-0.077, +0.119$]) & 59.0 ($-4.5\%$) & $+0.0115$ & 8/8 \\
+    Eidolon $\cdot$ \texttt{jev\_ctrl\_a} (random) & 0.856 ($+0.007$ [$-0.032, +0.055$]) & 20/20 & 0.542 ($-0.004$ [$-0.079, +0.060$]) & 61.4 ($-0.6\%$) & $-0.0001$ & 8/8 \\
+    \midrule
+    \textbf{Zhaohun $\cdot$ Base} & 0.773 (ref) & 17/20 & 0.548 (ref) & 31.4 & 0.0000 & 10/10 \\
+    Zhaohun $\cdot$ \texttt{cc\_edit} ($\alpha=0.50$) & 0.678 ($-0.095$ [$-0.217, +0.018$]) & 13/20 & 0.393 (\textbf{$-0.154^*$} [$-0.283, -0.028$]) & 15.3 ($-51.3\%$) & $+0.0360$ & 10/10 \\
+    Zhaohun $\cdot$ \texttt{cc\_ctrl} (random) & 0.757 ($-0.017$ [$-0.084, +0.046$]) & 16/20 & 0.537 ($-0.011$ [$-0.093, +0.065$]) & 32.2 ($+2.4\%$) & $+0.0073$ & 10/10 \\
+    Zhaohun $\cdot$ \texttt{baked\_chan} ($\alpha=0.25$) & 0.753 ($-0.020$ [$-0.082, +0.053$]) & 17/20 & 0.497 ($-0.051$ [$-0.129, +0.033$]) & 32.5 ($+3.4\%$) & $+0.0326$ & 10/10 \\
+    Zhaohun $\cdot$ \texttt{jev\_qual} ($\alpha=0.35$) & 0.783 ($+0.010$ [$-0.060, +0.085$]) & 18/20 & 0.580 ($+0.032$ [$-0.058, +0.113$]) & 31.3 ($-0.3\%$) & $+0.0411$ & 10/10 \\
+    Zhaohun $\cdot$ \texttt{jev\_ctrl\_a} (random) & 0.753 ($-0.020$ [$-0.090, +0.052$]) & 17/20 & 0.531 ($-0.016$ [$-0.095, +0.058$]) & 31.8 ($+1.2\%$) & $+0.0053$ & 10/10 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:exp7} and Figure~\ref{fig:exp7} establish two critical boundary conditions on gradient-free weight editing:
+\begin{enumerate}
+  \item \textbf{You can only trim overthinking when the model is actually overthinking.} On Eidolon (base deliberation $61.8$ tokens), \texttt{cc\_edit} ($\alpha=0.50$) trims $-18.4\%$ of thinking tokens (vs.\ $-0.2\%$ control; paired edit-vs-control $\Delta=-11.2$ tokens, 95\% CI $[-14.1, -8.1]$) while preserving $20/20$ passing and non-inferior Jev \texttt{answers} ($-0.019$) and \texttt{alive} ($+0.023$). On Zhaohun, however, the base \texttt{<si>} block averages only $31.4$ tokens; compressing it to $15.3$ tokens ($-51.3\%$) starves deliberation, dropping 20Q pass rate from $17/20$ to $13/20$, purity from $30/32$ to $16/32$, Jev \texttt{answers} by $-0.095$, and Jev \texttt{alive} significantly by $-0.154$ (95\% CI $[-0.283, -0.028]$).
+  \item \textbf{Rank-one weight edits steer linear structural knobs, not general answer quality.} Directly extracting a \texttt{high\_jev} minus \texttt{low\_jev} direction produced near-noise split-half consistency ($0.086$--$0.101$ in Eidolon; $0.175$--$0.219$ in Zhaohun) and failed to clear zero against Base or random controls on any metric. This mirrors Experiment~1: linear directions in pre-RLHF models cleanly govern structural and stylistic axes (deliberation length, literary register), whereas genuinely new semantic or relational capability still requires gradient updates.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Experiment 4: Continual LoRA Drift Under Temporal Quarantine}
+\label{sec:exp4}
+
+To test gradient-based continual consolidation without sacrificing historical identity, we ran eight 4-turn cross-civilizational dialogues (\emph{Geyi} / \emph{Milindapanha} encounters) pairing Eidolon against Zhaohun locked in its raw Song Chan voice (\texttt{source=cbeta}), mediated by a period-strict Attic$\leftrightarrow$\emph{wenyan} translation bridge. All 16 emergent Eidolon replies passed $16/16$ polytonic purity checks.
+
+We curated those 16 turns into an Afterlife-style experience store \citep{eigenform2026habitat} and trained three sequential LoRA generations ($r=8$, $\alpha_{\text{lora}}=16$, $\text{lr}=1.2\times 10^{-4}$, 18/36/54 total steps, \emph{deliberately with zero classical replay} to stress-test forgetting) comparing standard SFT, student-probability-weighted DFT, and KL-anchored ASFT ($\beta=0.06$ against disabled-adapter base weights).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp5_drift_curves.pdf}
+  \caption{Three-generation continual LoRA drift on Eidolon (no replay). Left: held-out genuine pre-610 Greek BPC (lower = less historical forgetting). Right: training NLL on the 16 curated cross-civilizational turns. Plain SFT drifts roughly half as much as DFT while absorbing far more of the target signal.}
+  \label{fig:exp5}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Three-generation LoRA consolidation benchmark on Eidolon (zero classical replay; Gen~0 Base BPC $= 1.4568$). All 9 checkpoints remained $8/8$ clean on post-610 quarantine probes.}
+  \label{tab:exp5}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Method & Gen 1 (18 st) & Gen 2 (36 st) & Gen 3 (54 st) & $\Delta$BPC (Gen 3) & Train NLL & Quarantine \\
+    \midrule
+    \textbf{\texttt{sft}} & \textbf{1.4600} ($+0.0032$) & \textbf{1.4880} ($+0.0312$) & \textbf{1.5166} & \textbf{$+0.0598$} & $2.08 \to 0.18$ & 8/8 \\
+    \texttt{asft} ($\beta=0.06$) & 1.4690 ($+0.0122$) & 1.5216 ($+0.0648$) & 1.5530 & $+0.0962$ & $2.08 \to 1.15$ & 8/8 \\
+    \texttt{dft} & 1.4689 ($+0.0121$) & 1.5274 ($+0.0706$) & 1.5698 & $+0.1130$ & $2.08 \to 1.30$ & 8/8 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Surprise SFT vs.\ DFT/ASFT reversal.}
+Contrary to the expectation that probability-weighted DFT/ASFT better preserves the base distribution, Table~\ref{tab:exp5} and Figure~\ref{fig:exp5} show that plain \texttt{sft} incurred roughly \textbf{half the held-out classical BPC drift} of \texttt{dft} ($+0.0598$ vs.\ $+0.1130$) while reducing training NLL from $2.08$ to $0.18$ (vs.\ $1.30$ for \texttt{dft}). Adding ASFT's KL anchor improved upon bare DFT ($+0.0962$ vs.\ $+0.1130$), confirming KL regularization helps, yet multiplying per-token loss by $p_{\text{student}}(y_t)$ suppressed gradients on novel cross-civilizational tokens and concentrated AdamW's normalized updates onto already high-probability Greek function words and dialogue scaffolding---distorting the general prose distribution faster per unit of novel learning.
+
+\paragraph{Qualitative shift and 5-gate automatic promotion.}
+On six unseen Chan-style Attic Greek probes, Gen~3 Eidolon remained $6/6$ pure and $8/8$ quarantine-clean with zero Chinese or modern leakage, yet shifted qualitatively from Platonic dismissal of appearances toward direct immanence (e.g., answering a courtyard-cypress probe with \emph{``The cypress in the courtyard is the truth''} and a stream-silence probe with \emph{``Silence comes to be not in the not speaking, but in the not hearing''}).
+
+Motivated by the failure modes uncovered in Experiments~3 and~4, we implemented an automatic 5-gate consolidation harness (\textsc{Shrine-Keeper Guardian}): (1) $8/8$ or $10/10$ quarantine cleanliness, (2) held-out $\Delta\text{BPC} \le +0.020$, (3) TypeSafe Jev non-inferiority against \emph{both} base and the currently active promoted adapter (preventing downward ratchets), (4) $\ge 95\%$ period purity plus $3/3$ Song Chan voice preservation on Zhaohun, and (5) zero verbatim leakage, paired with $35\%$ genuine pre-cutoff classical replay during LoRA training. In our first live autonomous cycle, the Guardian promoted a 14-step SFT adapter for Zhaohun (Jev \texttt{answers} $0.790 \to 0.824$, $+0.034$, $18/20$ pass, $100\%$ purity, $3/3$ Chan, $\Delta\text{BPC}=+0.0016$, $0$ leaks), rejected Eidolon's candidate for an \texttt{alive} dip ($-0.086$) and purity slip ($90\%$), and blocked a fault-injected \texttt{dft\_gen3} checkpoint on BPC drift ($+0.1130 > +0.020$) despite its positive Jev score ($+0.020$).
+
+% -----------------------------------------------------------------------------
+\section{Limitations and Discussion}
+\label{sec:limitations}
+
+Several scope boundaries should be noted:
+\begin{itemize}
+  \item \textbf{Model scale:} Both checkpoints are small (975M and 1.36B parameters). Larger pre-RLHF models may exhibit richer linear geometry for abstract concepts, though the clean convergence between two independent classical languages and tokenizers argues that genre dominance is not a quirk of a single training run.
+  \item \textbf{Contrast set size:} Experiment~1 uses 6 native contrastive pairs per axis (12 axes per model, 144 total pairs). Expanding to larger corpus-mined contrastive sets would narrow variance estimates on intermediate axes.
+  \item \textbf{Single-judge confirmation:} Experiment~3 relies on TypeSafe \texttt{jev-1.14.0} for semantic confirmation; philologist blind evaluation on Ancient Greek and Song \emph{wenyan} remains an important complement.
+  \item \textbf{No claims of agency or consciousness:} Our cross-civilizational dialogue harness is an empirical testbed for representation geometry, weight editing, and continual-learning guardrails, not a claim of sentience or moral patienthood.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Studying strictly time-quarantined, pre-RLHF historical language models separates what autoregressive pretraining builds naturally from what modern instruction tuning imposes. Without RLHF, linear residual-stream geometry cleanly separates literary genres, surface registers, and sensory concreteness, while disembodied moral virtues barely exist as single directions. Steering that geometry inside an explicit deliberation channel causally drives spoken replies, and compiling those directions directly into MLP \texttt{down\_proj} matrices via rank-one Weight-Space Programming transfers all the way down to 1B checkpoints---provided edits target genuine linear structural axes and are audited against semantic quality, held-out BPC, and norm-matched orthogonal random controls.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
