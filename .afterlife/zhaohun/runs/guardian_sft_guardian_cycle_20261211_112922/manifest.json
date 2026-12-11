@@ -1,0 +1,105 @@
+{
+  "run_id": "guardian_sft_guardian_cycle_20261211_112922",
+  "shade": "zhaohun",
+  "base_model": "/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100",
+  "method": "sft",
+  "steps": 14,
+  "lr": 6e-05,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "kl_beta": 0.0,
+  "num_examples": 6,
+  "replay_ratio": 0.35,
+  "num_replay_examples": 16,
+  "device": "mps",
+  "elapsed_sec": 6.91,
+  "initial_nll": 0.8646,
+  "final_nll": 1.9059,
+  "loss_trace": [
+    {
+      "step": 1,
+      "loss": 0.8646,
+      "nll": 0.8646,
+      "kl": 0.0
+    },
+    {
+      "step": 2,
+      "loss": 1.2198,
+      "nll": 1.2198,
+      "kl": 0.0
+    },
+    {
+      "step": 3,
+      "loss": 1.795,
+      "nll": 1.795,
+      "kl": 0.0
+    },
+    {
+      "step": 4,
+      "loss": 1.2112,
+      "nll": 1.2112,
+      "kl": 0.0
+    },
+    {
+      "step": 5,
+      "loss": 1.2895,
+      "nll": 1.2895,
+      "kl": 0.0
+    },
+    {
+      "step": 6,
+      "loss": 0.8325,
+      "nll": 0.8325,
+      "kl": 0.0
+    },
+    {
+      "step": 7,
+      "loss": 0.0975,
+      "nll": 0.0975,
+      "kl": 0.0
+    },
+    {
+      "step": 8,
+      "loss": 2.685,
+      "nll": 2.685,
+      "kl": 0.0
+    },
+    {
+      "step": 9,
+      "loss": 1.4443,
+      "nll": 1.4443,
+      "kl": 0.0
+    },
+    {
+      "step": 10,
+      "loss": 2.3346,
+      "nll": 2.3346,
+      "kl": 0.0
+    },
+    {
+      "step": 11,
+      "loss": 0.9986,
+      "nll": 0.9986,
+      "kl": 0.0
+    },
+    {
+      "step": 12,
+      "loss": 1.4184,
+      "nll": 1.4184,
+      "kl": 0.0
+    },
+    {
+      "step": 13,
+      "loss": 1.1341,
+      "nll": 1.1341,
+      "kl": 0.0
+    },
+    {
+      "step": 14,
+      "loss": 1.9059,
+      "nll": 1.9059,
+      "kl": 0.0
+    }
+  ],
+  "created_utc": "2026-12-11T11:34:28.409532+00:00"
+}

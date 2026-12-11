@@ -62,8 +62,8 @@ def run_symposium(
     sessions_dir: Path = Path("sessions"),
     session_id: Optional[str] = None,
     force_chan: bool = False,
+    memory_note_native: Optional[str] = None,
 ) -> tuple[Path, list[SymposiumRecord]]:
-    """Run an emergent multi-turn Symposium between Eidolon and Zhaohun."""
     sessions_dir.mkdir(parents=True, exist_ok=True)
     sid = session_id or datetime.now(timezone.utc).strftime("symposion_%Y%m%d_%H%M%S")
     out_path = sessions_dir / f"{sid}.jsonl"
@@ -90,6 +90,9 @@ def run_symposium(
     first_lang = "grc" if first_speaker == "eidolon" else "zh"
     t0 = time.time()
     seed_native = mediator.en_to_period(first_lang, seed_topic_en)
+    if memory_note_native:
+        sep = " " if first_lang == "grc" else ""
+        seed_native = f"{memory_note_native}{sep}{seed_native}"
     seed_purity = check_purity(first_lang, seed_native)
     hist[first_speaker].append({"role": "you", "text": seed_native})
     transcript_en.append({"speaker": "seed", "en": seed_topic_en})

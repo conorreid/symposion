@@ -7,8 +7,12 @@
     {
       "run_id": "guardian_sft_guardian_cycle_20261211_094904",
       "time_utc": "2026-12-11T09:58:14.546300+00:00"
+    },
+    {
+      "run_id": "guardian_sft_guardian_cycle_20261211_112922",
+      "time_utc": "2026-12-11T11:36:22.169392+00:00"
     }
   ],
-  "active_run": "guardian_sft_guardian_cycle_20261211_094904",
-  "adapter_path": "/Users/daidalos/Development/symposion/.afterlife/zhaohun/runs/guardian_sft_guardian_cycle_20261211_094904/adapter"
+  "active_run": "guardian_sft_guardian_cycle_20261211_112922",
+  "adapter_path": "/Users/daidalos/Development/symposion/.afterlife/zhaohun/runs/guardian_sft_guardian_cycle_20261211_112922/adapter"
 }

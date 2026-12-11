@@ -495,12 +495,11 @@ class ShrineGuardian:
 
             partner = "zhaohun" if sp == "eidolon" else "eidolon"
             q_in = last_incoming[sp] or r["text"]
-            sc = _jev_score_pairs(r["lang"], [(q_in, r["text"])])[0]
+            from symposion.ren_judge import passes_ren_curation, score_ren_batch
+
+            sc = score_ren_batch(r["lang"], [(q_in, r["text"])])[0]
             substantive = (len(r["text"].split()) >= 12) if sp == "eidolon" else (len(r["text"]) >= 16)
-            good = bool(r.get("purity_ok")) and substantive and (
-                (sc["answers"] >= self.policy.curate_min_jev_answers and sc["alive"] >= self.policy.curate_min_jev_alive)
-                or (sc["alive"] >= 0.70 and sc.get("alone", 0.0) >= 0.70)
-            )
+            good = bool(r.get("purity_ok")) and substantive and passes_ren_curation(sc)
             store = AfterlifeStore(sp, root=self.store_root)
             exps = store.list_experiences()
             src_tag = f"symposium:{r['session_id']}:turn{r['turn_index']}"
@@ -510,14 +509,14 @@ class ShrineGuardian:
                     store.decide(
                         match["id"],
                         "nominate",
-                        f"guardian Jev pass (ans={sc['answers']:.2f}, alive={sc['alive']:.2f})",
+                        f"guardian Ren pass (ren={sc['ren_score']:.2f}, L={sc['listens']:.2f}, C={sc['concrete']:.2f}, P={sc['proportion']:.2f})",
                     )
                     stats[f"{sp}_nominated"] += 1
                 else:
                     store.decide(
                         match["id"],
                         "defer",
-                        f"below guardian bar (ans={sc['answers']:.2f}, alive={sc['alive']:.2f}, pure={r.get('purity_ok')})",
+                        f"below Ren bar (ren={sc['ren_score']:.2f}, L={sc['listens']:.2f}, F={sc['faithful']:.2f}, pure={r.get('purity_ok')})",
                     )
                     stats[f"{sp}_skipped"] += 1
 
@@ -550,6 +549,17 @@ class ShrineGuardian:
         eid_store = AfterlifeStore("eidolon", root=self.store_root)
         zhao_store = AfterlifeStore("zhaohun", root=self.store_root)
 
+        from symposion.scroll import ShrineScroll, seed_initial_scroll
+
+        scroll = ShrineScroll(self.root / "scroll.jsonl")
+        seed_initial_scroll(scroll)
+        first_sp = "eidolon" if cycle_idx % 2 == 0 else "zhaohun"
+        first_lang = "grc" if first_sp == "eidolon" else "zh"
+        recalled = scroll.retrieve(topic)
+        mem_native = scroll.format_recollection(recalled, first_lang) if recalled else None
+        if recalled:
+            print(f"[Guardian] Shrine Scroll recalled `{recalled.session_id}`: {recalled.english_summary}", flush=True)
+
         print(f"[Guardian] Starting emergent symposium `{sid}` (seed: {topic[:72]}...)", flush=True)
         eid_rt = ShadeRuntime("eidolon", adapter_path=eid_store.active_adapter_path())
         zhao_rt = ShadeRuntime("zhaohun", adapter_path=zhao_store.active_adapter_path())
@@ -561,19 +571,24 @@ class ShrineGuardian:
             mediator=med,
             seed_topic_en=topic,
             turns=turns,
-            first_speaker=("eidolon" if cycle_idx % 2 == 0 else "zhaohun"),
+            first_speaker=first_sp,
             use_rag=use_rag,
             n_cand=4,
             with_guest_every=with_guest_every,
             sessions_dir=sessions_dir,
             session_id=sid,
+            memory_note_native=mem_native,
         )
         del eid_rt, zhao_rt
         if torch.backends.mps.is_available():
             torch.mps.empty_cache()
 
+        new_mem = scroll.distill_session(sess_path, med)
+        if new_mem:
+            print(f"[Guardian] Shrine Scroll inscribed: {new_mem.english_summary}", flush=True)
+
         curate_stats = self.curate_session_with_jev(sess_path)
-        print(f"[Guardian] Jev curation: {curate_stats}", flush=True)
+        print(f"[Guardian] Ren curation: {curate_stats}", flush=True)
 
         audits: dict[str, Any] = {}
         for shade in ("eidolon", "zhaohun"):

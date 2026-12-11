@@ -312,3 +312,39 @@ def test_guardian_active_ratchet_step_scaling_seeds_and_replay(tmp_path: Path):
     samples = load_replay_samples("eidolon", max_samples=5, seed=7, files_override=[rep_file])
     assert len(samples) == 2
     assert all(s["source"] == "classical_replay" and len(s["target"]) >= 16 for s in samples)
+
+
+def test_swings_a_b_c_ren_judge_scroll_and_legalist_loss(tmp_path: Path):
+    from symposion.analects_exp import compute_legalist_dpo_loss
+    from symposion.ren_judge import composite_ren_score, passes_ren_curation
+    from symposion.scroll import ScrollEntry, ShrineScroll, seed_initial_scroll
+
+    # Swing A: 4-axis Ren rubric
+    good_sc = {"listens": 0.80, "concrete": 0.75, "proportion": 0.85, "faithful": 0.90}
+    assert composite_ren_score(good_sc) > 0.78
+    assert passes_ren_curation(good_sc)
+    deaf_sc = {"listens": 0.20, "concrete": 0.90, "proportion": 0.90, "faithful": 0.90}
+    assert not passes_ren_curation(deaf_sc)
+
+    # Swing C: Shared Shrine Scroll purity, dedup, and keyword retrieval
+    sc = ShrineScroll(tmp_path / "scroll.jsonl")
+    assert seed_initial_scroll(sc) == 2
+    assert seed_initial_scroll(sc) == 0  # idempotent
+    recalled = sc.retrieve("A musician plays a song and laughs at sorrow")
+    assert recalled is not None and "094904" in recalled.session_id
+    assert sc.format_recollection(recalled, "grc").startswith("Πρώην διαλεγόμενοι")
+    assert sc.format_recollection(recalled, "zh").startswith("昔日相語嘗記曰。")
+    # Rejects impure scroll entry
+    bad_ok, _ = sc.append(
+        ScrollEntry("bad1", "", "topic", ["k"], "Ἐν Λειψίᾳ 123", "王陽明現代漢語。", "bad")
+    )
+    assert not bad_ok
+
+    # Swing B: Legalist DPO + unlikelihood loss decreases when pos > neg margin grows
+    l_bad = compute_legalist_dpo_loss(
+        torch.tensor(-2.0), torch.tensor(-1.0), torch.tensor(-2.0), torch.tensor(-2.0)
+    )
+    l_good = compute_legalist_dpo_loss(
+        torch.tensor(-1.0), torch.tensor(-4.0), torch.tensor(-2.0), torch.tensor(-2.0)
+    )
+    assert l_good.item() < l_bad.item()

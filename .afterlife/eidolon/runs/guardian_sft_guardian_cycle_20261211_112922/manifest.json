@@ -1,0 +1,129 @@
+{
+  "run_id": "guardian_sft_guardian_cycle_20261211_112922",
+  "shade": "eidolon",
+  "base_model": "/Volumes/shared_storage/nekyia/models/Eidolon-1B/grpo150",
+  "method": "sft",
+  "steps": 18,
+  "lr": 6e-05,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "kl_beta": 0.0,
+  "num_examples": 9,
+  "replay_ratio": 0.35,
+  "num_replay_examples": 18,
+  "device": "mps",
+  "elapsed_sec": 8.16,
+  "initial_nll": 1.9579,
+  "final_nll": 2.1062,
+  "loss_trace": [
+    {
+      "step": 1,
+      "loss": 1.9579,
+      "nll": 1.9579,
+      "kl": 0.0
+    },
+    {
+      "step": 2,
+      "loss": 2.285,
+      "nll": 2.285,
+      "kl": 0.0
+    },
+    {
+      "step": 3,
+      "loss": 1.9903,
+      "nll": 1.9903,
+      "kl": 0.0
+    },
+    {
+      "step": 4,
+      "loss": 2.321,
+      "nll": 2.321,
+      "kl": 0.0
+    },
+    {
+      "step": 5,
+      "loss": 1.8758,
+      "nll": 1.8758,
+      "kl": 0.0
+    },
+    {
+      "step": 6,
+      "loss": 0.5552,
+      "nll": 0.5552,
+      "kl": 0.0
+    },
+    {
+      "step": 7,
+      "loss": 0.9771,
+      "nll": 0.9771,
+      "kl": 0.0
+    },
+    {
+      "step": 8,
+      "loss": 2.1811,
+      "nll": 2.1811,
+      "kl": 0.0
+    },
+    {
+      "step": 9,
+      "loss": 1.6832,
+      "nll": 1.6832,
+      "kl": 0.0
+    },
+    {
+      "step": 10,
+      "loss": 1.9827,
+      "nll": 1.9827,
+      "kl": 0.0
+    },
+    {
+      "step": 11,
+      "loss": 1.7985,
+      "nll": 1.7985,
+      "kl": 0.0
+    },
+    {
+      "step": 12,
+      "loss": 2.139,
+      "nll": 2.139,
+      "kl": 0.0
+    },
+    {
+      "step": 13,
+      "loss": 0.6379,
+      "nll": 0.6379,
+      "kl": 0.0
+    },
+    {
+      "step": 14,
+      "loss": 2.634,
+      "nll": 2.634,
+      "kl": 0.0
+    },
+    {
+      "step": 15,
+      "loss": 2.1096,
+      "nll": 2.1096,
+      "kl": 0.0
+    },
+    {
+      "step": 16,
+      "loss": 1.8447,
+      "nll": 1.8447,
+      "kl": 0.0
+    },
+    {
+      "step": 17,
+      "loss": 2.5943,
+      "nll": 2.5943,
+      "kl": 0.0
+    },
+    {
+      "step": 18,
+      "loss": 2.1062,
+      "nll": 2.1062,
+      "kl": 0.0
+    }
+  ],
+  "created_utc": "2026-12-11T11:31:48.827192+00:00"
+}

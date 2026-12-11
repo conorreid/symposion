@@ -13,3 +13,6 @@
 {"id": "dda8806ee4f4", "action": "defer", "reason": "below guardian bar (ans=0.59, alive=0.41, pure=True)", "time_utc": "2026-12-11T10:22:36.951196+00:00"}
 {"id": "2b70ff21ef4f", "action": "defer", "reason": "below guardian bar (ans=0.15, alive=0.37, pure=True)", "time_utc": "2026-12-11T10:22:37.347091+00:00"}
 {"id": "463e2d5643d7", "action": "defer", "reason": "below guardian bar (ans=0.28, alive=0.38, pure=True)", "time_utc": "2026-12-11T10:22:37.753005+00:00"}
+{"id": "36f47a5f9a76", "action": "nominate", "reason": "guardian Ren pass (ren=0.72, L=0.80, C=0.49, P=0.92)", "time_utc": "2026-12-11T11:31:39.044283+00:00"}
+{"id": "7c893afddd93", "action": "nominate", "reason": "guardian Ren pass (ren=0.86, L=0.95, C=0.80, P=0.86)", "time_utc": "2026-12-11T11:31:39.380152+00:00"}
+{"id": "fc3026a7f0c4", "action": "nominate", "reason": "guardian Ren pass (ren=0.81, L=0.97, C=0.59, P=0.90)", "time_utc": "2026-12-11T11:31:39.807978+00:00"}
