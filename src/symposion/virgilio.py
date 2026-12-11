@@ -46,12 +46,11 @@ def check_it_purity(text: str) -> tuple[bool, list[str]]:
 
 
 class VirgilioRuntime:
-    """In-process loader for Nekyia Virgilio (894M Qwen3ForCausalLM, <=1450 CE, Trecento Italian)."""
+    """In-process loader for Nekyia Virgilio (894M Qwen3ForCausalLM, <=1450 CE; defaults to Latin)."""
 
-    def __init__(self, model_path: str = VIRGILIO_PATH, lang: str = "it", device: Optional[str] = None):
+    def __init__(self, model_path: str = VIRGILIO_PATH, lang: str = "la", device: Optional[str] = None):
         self.shade = "virgilio"
-        self.lang = lang  # "it" (Trecento Italian, Jev 0.85) or "la" (Medieval Latin, Jev 0.75)
-        self.model_path = model_path
+        self.lang = lang  # "la" (Medieval/Classical Latin, primary corpus) or "it" (Trecento Italian)
         self.device = device or detect_device()
         self.tokenizer = AutoTokenizer.from_pretrained(model_path)
         dtype = torch.bfloat16 if self.device == "cuda" else (torch.float16 if self.device == "mps" else torch.float32)
@@ -118,6 +117,7 @@ def translate_triangle(med: Mediator, src_lang: str, dst_lang: str, text: str) -
     names = {
         "grc": "polytonic Ancient Attic Greek (pre-610 CE)",
         "zh": "traditional Classical Chinese Wenyan (pre-1279 CE, ONLY '。' punctuation)",
+        "la": "classical and medieval Latin (pre-1450 CE, clear prose dialogue, no modern words)",
         "it": "Trecento Italian (1300-1350 CE, in the register of Dante's Convivio and Florentine dialogues, no modern words)",
     }
     system = (
@@ -139,8 +139,9 @@ def run_three_shrine_triangle(
     rounds: int = 2,
     out_dir: Path = Path("sessions/exp10_triangle"),
     session_id: str = "triangle_001_love_and_memory",
+    virgilio_lang: str = "la",
 ) -> Path:
-    """Run a 3-civilization symposium: Eidolon (grc) -> Zhaohun (zh) -> Virgilio (it) x `rounds`."""
+    """Run a 3-civilization symposium: Eidolon (grc) -> Zhaohun (zh) -> Virgilio (la/it) x `rounds`."""
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{session_id}.jsonl"
     if out_path.exists():
@@ -148,7 +149,7 @@ def run_three_shrine_triangle(
 
     eid = ShadeRuntime("eidolon")
     zhao = ShadeRuntime("zhaohun")
-    virg = VirgilioRuntime(lang="it")
+    virg = VirgilioRuntime(lang=virgilio_lang)
     med = Mediator()
 
     hist = {"eidolon": [], "zhaohun": [], "virgilio": []}
@@ -160,9 +161,11 @@ def run_three_shrine_triangle(
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     _log({"turn": 0, "speaker": "seed", "lang": "grc", "text": seed_grc, "en": seed_topic_en, "purity_ok": True})
-    ring = [("eidolon", "grc", "zhaohun", "zh"), ("zhaohun", "zh", "virgilio", "it"), ("virgilio", "it", "eidolon", "grc")]
-
-    turn_num = 0
+    ring = [
+        ("eidolon", "grc", "zhaohun", "zh"),
+        ("zhaohun", "zh", "virgilio", virgilio_lang),
+        ("virgilio", virgilio_lang, "eidolon", "grc"),
+    ]
     for _ in range(rounds):
         for sp, sl, nxt, nl in ring:
             turn_num += 1
@@ -187,7 +190,8 @@ def run_three_shrine_triangle(
 
                 ok = check_purity(sl, txt).ok
             else:
-                en = med._chat("Translate this Trecento Italian into plain, accurate modern English.", txt, temperature=0.15, max_tokens=260)
+                lbl = "Medieval Latin" if sl == "la" else "Trecento Italian"
+                en = med._chat(f"Translate this {lbl} into plain, accurate modern English.", txt, temperature=0.15, max_tokens=260)
                 ok, _ = check_it_purity(txt)
 
             rec = {

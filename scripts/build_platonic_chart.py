@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REP12 = Path("/Users/daidalos/Development/symposion/sessions/exp12_platonic/platonic_report.json")
-REP13 = Path("/Users/daidalos/Development/symposion/sessions/exp13_platos_key/platos_key_report.json")
+REP13 = Path("/Users/daidalos/Development/symposion/sessions/exp13_platos_key/platos_key_latin_report.json")
 OUT_SVG = Path("/Users/daidalos/Development/ordos/site/symposion/charts/exp12_13_platonic_key.svg")
 
 
@@ -90,9 +90,9 @@ def build_svg() -> None:
     p.append(f'<line x1="{x1}" y1="{y_bot}" x2="{x1 + 398}" y2="{y_bot}" stroke="#222" stroke-width="1.2"/>')
 
     recs = [
-        ("recipient_grc", "Eidolon (GRC)", "donor_zh_to_grc", "chained_it_zh_grc"),
-        ("recipient_zh", "Zhaohun (ZH)", "donor_grc_to_zh", "chained_grc_it_zh"),
-        ("recipient_it", "Virgilio (IT)", "donor_zh_to_it", "chained_zh_grc_it"),
+        ("recipient_grc", "Eidolon (GRC)", "donor_zh_to_grc", "chained_la_zh_grc"),
+        ("recipient_zh", "Zhaohun (ZH)", "donor_grc_to_zh", "chained_grc_la_zh"),
+        ("recipient_la", "Virgilio (LATIN)", "donor_grc_to_la", "chained_zh_grc_la"),
     ]
     gw_b = 132
     bw_b = 20
@@ -121,10 +121,10 @@ def build_svg() -> None:
         '<text x="28" y="376" class="sub">Left (Exp #12): Single-word probes (zero shared context words) achieve r=+0.50–0.57 (p=0.0001) vs random-init r=+0.04; Physical (r=0.62) &gt; Abstract (r=0.49).</text>'
     )
     p.append(
-        '<text x="28" y="393" class="sub">Right (Exp #13): Closed-form Plato\'s Key swaps (79 anchors, 24 held-out swaps/recipient) beat both mean erasure (+0.160 nats, p=0.0002) and random rotations (+0.158, p=0.0002),</text>'
+        '<text x="28" y="393" class="sub">Right (Exp #13): Closed-form Plato\'s Key swaps (79 anchors, GRC / ZH / LATIN) beat both mean erasure (+0.196 nats, p=0.0002) and random rotations (+0.177, p=0.0002),</text>'
     )
     p.append(
-        '<text x="28" y="409" class="sub">with 2-hop chains (IT-&gt;ZH-&gt;GRC, GRC-&gt;IT-&gt;ZH, ZH-&gt;GRC-&gt;IT) retaining 98.0%–99.5% of direct transfer across disjoint pre-modern civilizations.</text>'
+        '<text x="28" y="409" class="sub">with GRC-&gt;LA reaching +0.237 nats (58.3% flips, p=0.0086) and all three 2-hop chains (LA-&gt;ZH-&gt;GRC, GRC-&gt;LA-&gt;ZH, ZH-&gt;GRC-&gt;LA) retaining ~100% of direct transfer.</text>'
     )
     p.append('</svg>')
 
