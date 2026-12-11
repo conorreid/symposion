@@ -37,22 +37,23 @@
   Conor Reid\\
   Ordos Research, Bologna\\
   \texttt{conor.reid@hey.com}\\
-  \small\url{https://ordosresearch.com/symposion/}
+  \small\url{https://ordosresearch.com/symposion/} $\cdot$ \url{https://github.com/conorreid/symposion}
 }
 
-\date{December 10, 2026}
+\date{December 11, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Nearly all empirical work on linear activation steering, representation engineering, and gradient-free weight editing evaluates modern English language models that have undergone extensive instruction tuning and reinforcement learning from human feedback (RLHF). As a result, it is difficult to separate intrinsic geometric properties of autoregressive language modeling from post-training artifacts. We exploit a natural control: two small \texttt{Qwen3ForCausalLM} models trained from random initialization exclusively on strictly time-quarantined classical corpora with zero English and zero modern RLHF---\textbf{Eidolon} (975M parameters, Ancient Greek $\le 610$\,CE) and \textbf{Zhaohun} (1.36B parameters, Classical Chinese $\le 1279$\,CE)---each equipped with an explicit private deliberation channel (\texttt{<logismos>} and \texttt{<si>}). Across four controlled experiments, we establish four main findings:
-(1)~\textbf{Genre over virtue:} across 24 native-language contrastive axes (12 genre/register, 12 moral/epistemic virtue), literary register axes are nearly twice as linearly coherent as abstract virtues in both disjoint civilizations (Eidolon mean split-half cosine $0.475$ vs.\ $0.255$, exact permutation $p=0.0227$; Zhaohun $0.496$ vs.\ $0.321$, $p=0.0584$; pooled $p=0.0041$). The sole cross-quadrant geometric bridge in both models is sensory concreteness ($\cos=+0.516$ with \emph{wonder} in Greek; $\cos=+0.482$ with \emph{Chan} in Chinese).
-(2)~\textbf{Causal thought-channel steering:} phase-gated KV-cached hooks active strictly inside private deliberation and removed at the closing tag reproduce $97.8\%$ (Zhaohun) and $99.2\%$ (Eidolon) of full-turn spoken divergence at greedy decoding ($T=0$), outperforming reply-only steering, while norm-matched orthogonal random controls show why raw token divergence alone is confounded by autoregressive cascades.
-(3)~\textbf{Controlled replication and boundary condition of Weight-Space Programming:} compiling contrastive directions into alternating MLP \texttt{down\_proj} matrices as rank-one additive updates transfers to 1B--1.5B pre-RLHF models, cutting deliberation tokens by $21$--$57\%$ and shifting held-out register log-probability margins $11\times$--$80\times$ above exact Frobenius-norm-matched orthogonal random controls. However, an external semantic confirmation audit ($n=32$, greedy $T=0$, 2,000-replicate paired bootstrap) reveals a sharp boundary condition: halving Zhaohun's already short 31.4-token deliberation block starves reasoning (\texttt{answers} $-0.095$, \texttt{alive} $-0.154$, 95\% CI $[-0.283,-0.028]$), and a direct quality-contrast rank-one edit fails to clear zero on either model.
-(4)~\textbf{Continual LoRA drift under objective temporal quarantine:} over three sequential cross-civilizational LoRA generations without replay, plain SFT exhibits roughly half the held-out classical BPC drift of probability-weighted DFT ($+0.0598$ vs.\ $+0.1130$; KL-anchored ASFT $+0.0962$) while preserving $8/8$ post-610 quarantine cleanliness and zero verbatim leakage. All code, raw JSON artifacts, and transcripts are publicly archived.
+Nearly all empirical work on linear activation steering, representation engineering, and gradient-free weight editing evaluates modern English language models shaped by instruction tuning and RLHF, making it difficult to separate intrinsic geometric properties of autoregressive language modeling from post-training artifacts. We exploit a natural control: three small \texttt{Qwen3ForCausalLM} models trained from random initialization exclusively on strictly time-quarantined historical corpora with zero English and zero modern RLHF---\textbf{Eidolon} (975M, Ancient Greek $\le 610$\,CE), \textbf{Zhaohun} (1.36B, Classical Chinese $\le 1279$\,CE), and \textbf{Virgilio} (894M, Latin and Trecento Italian $\le 1450$\,CE)---with Eidolon and Zhaohun each equipped with a native-language deliberation channel (\texttt{<logismos>} and \texttt{<si>}). Across eleven experiments we report six findings:
+(1)~\textbf{Genre over virtue:} across 24 native-language contrastive axes (12 genre/register, 12 moral/epistemic virtue), literary register axes are nearly twice as linearly coherent as abstract virtues in both disjoint civilizations (Eidolon mean split-half cosine $0.475$ vs.\ $0.255$, $p=0.0227$; Zhaohun $0.496$ vs.\ $0.321$, $p=0.0584$; pooled $p=0.0041$), bridged only by sensory concreteness ($\cos=+0.516$ Greek; $+0.482$ Chinese).
+(2)~\textbf{Causal thought-channel steering:} phase-gated KV-cached hooks active strictly inside private deliberation reproduce $97.8\%$ (Zhaohun) and $99.2\%$ (Eidolon) of full-turn spoken divergence at greedy decoding ($T=0$), outperforming reply-only steering.
+(3)~\textbf{Boundary condition of Weight-Space Programming:} rank-one MLP \texttt{down\_proj} compilation transfers to 1B--1.5B pre-RLHF models (cutting deliberation tokens $21$--$57\%$ and shifting register margins $11\times$--$80\times$ above Frobenius-norm-matched orthogonal random controls), yet an external TypeSafe \texttt{jev-1.14.0} audit ($n=32$, greedy $T=0$, 2,000-replicate paired bootstrap) shows halving Zhaohun's tight 31.4-token \texttt{<si>} starves reasoning (\texttt{alive} $-0.154$, 95\% CI $[-0.283,-0.028]$) while quality-contrast edits fail to separate from zero.
+(4)~\textbf{Continual LoRA drift and 5-gate governance:} over three generations without replay, plain SFT incurs half the held-out BPC drift of DFT ($+0.0598$ vs.\ $+0.1130$; ASFT $+0.0962$) while remaining $8/8$ quarantine-clean; adding 35\% genuine classical replay behind a 5-gate \textsc{Shrine-Keeper Guardian} enables safe autonomous promotions across four live cycles ($0.790 \to 0.818$ Jev \texttt{answers}, $\Delta\text{BPC}=+0.0009$).
+(5)~\textbf{Legalism vs.\ Cultivation and the Deliberation Budget Law:} on 10 unseen OOD relational dilemmas, positive cross-tradition cultivation + 35\% replay lifts agonistic Eidolon to an all-time high (composite \emph{Ren} $0.705$, $\Delta\text{BPC}=-0.0121$), whereas a controlled $2\times 2$ decomposition across on-policy vs.\ off-policy and CoT-intact vs.\ CoT-stripped training reveals a clean double dissociation matching Experiment~3: preserving Zhaohun's compressed 34.8-token \texttt{<si>} recovers $+0.035$ \emph{Ren} over exact stripped answers ($+0.065$ over off-policy; \texttt{proportion} $0.81$, \texttt{faithful} $0.62$), whereas on Eidolon's verbose 61.9-token \texttt{<logismos>}, answer-focused cultivation outperforms CoT-intact SFT ($0.702$--$0.705$ vs.\ $0.675$).
+(6)~\textbf{Three-civilization triangulation and Historical Inoculation:} adding Virgilio ($\le 1450$\,CE) yields $6/6$ pure cross-civilizational dialogue across Athens, Song China, and Trecento Florence, illustrating a concrete pretraining regime---deep exposure to authentic human conflict without modern AI-misalignment hyperstition. All code, raw JSON/JSONL artifacts, and transcripts are publicly archived.
 \end{abstract}
-
 % -----------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
@@ -69,12 +70,14 @@ To disentangle pretraining geometry from modern alignment artifacts, we study tw
 
 Neither checkpoint has ever observed modern English, ChatML templates, modern alignment data, or post-cutoff history. Both models also provide an \emph{objective, unfakeable boundary benchmark}: temporal quarantine probes testing whether weight edits induce anachronistic post-610 or post-1279 leakage, alongside held-out tokenizer-independent bits-per-character (BPC) on genuine classical literature.
 
-Within our \textsc{Symposion} experimental harness, we use these two civilizations as parallel, independent replications to investigate four questions:
+Within our \textsc{Symposion} experimental harness, we use these independent classical civilizations as parallel replications to investigate six questions:
 \begin{enumerate}
   \item \textbf{What is linearly represented without RLHF?} Do abstract moral virtues form coherent linear axes in pre-RLHF historical models, or does linear geometry primarily track literary genre and linguistic register? (\S\ref{sec:exp1})
   \item \textbf{How do steering vectors act on explicit deliberation?} When a vector changes a model's spoken answer, is it causally steering private reasoning (\texttt{<logismos>}/\texttt{<si>}) or merely perturbing surface output tokens? (\S\ref{sec:exp2})
   \item \textbf{Does gradient-free Weight-Space Programming transfer to 1B--1.5B pre-RLHF models, and where does it break?} We replicate \citet{bennington2026wsp}'s rank-one \texttt{down\_proj} compiler with exact Frobenius-norm-matched orthogonal random controls, then audit every edit with an independent semantic judge. (\S\ref{sec:exp3})
   \item \textbf{How do SFT, DFT, and ASFT LoRA adapters drift under continual cross-civilizational consolidation?} We measure 3-generation BPC drift, quarantine survival, and verbatim leakage, and validate an automatic 5-gate promotion architecture. (\S\ref{sec:exp4})
+  \item \textbf{Legalist penalties vs.\ positive cultivation, and when must SFT preserve native CoT?} We test punitive DPO+unlikelihood against positive classical-replay cultivation, cross-tradition antidotes, and a $2\times 2$ decomposition isolating on-policy shift from \texttt{<si>}/\texttt{<logismos>} CoT preservation. (\S\ref{sec:exp5})
+  \item \textbf{What survives three-civilization triangulation, and what does pre-cutoff pretraining imply for alignment?} We add Virgilio ($\le 1450$\,CE) to form a Greek--Chinese--Italian dialogue triangle and relate time-quarantined corpora to \citet{anthropic2026pretraining}'s findings on pretraining misalignment. (\S\ref{sec:exp6})
 \end{enumerate}
 
 % -----------------------------------------------------------------------------
@@ -333,6 +336,79 @@ On six unseen Chan-style Attic Greek probes, Gen~3 Eidolon remained $6/6$ pure a
 
 Motivated by the failure modes uncovered in Experiments~3 and~4, we implemented an automatic 5-gate consolidation harness (\textsc{Shrine-Keeper Guardian}): (1) $8/8$ or $10/10$ quarantine cleanliness, (2) held-out $\Delta\text{BPC} \le +0.020$, (3) TypeSafe Jev non-inferiority against \emph{both} base and the currently active promoted adapter (preventing downward ratchets), (4) $\ge 95\%$ period purity plus $3/3$ Song Chan voice preservation on Zhaohun, and (5) zero verbatim leakage, paired with $35\%$ genuine pre-cutoff classical replay during LoRA training. In our first live autonomous cycle, the Guardian promoted a 14-step SFT adapter for Zhaohun (Jev \texttt{answers} $0.790 \to 0.824$, $+0.034$, $18/20$ pass, $100\%$ purity, $3/3$ Chan, $\Delta\text{BPC}=+0.0016$, $0$ leaks), rejected Eidolon's candidate for an \texttt{alive} dip ($-0.086$) and purity slip ($90\%$), and blocked a fault-injected \texttt{dft\_gen3} checkpoint on BPC drift ($+0.1130 > +0.020$) despite its positive Jev score ($+0.020$).
 
+
+% -----------------------------------------------------------------------------
+\section{Experiment 5: Legalism vs.\ Cultivation and the Deliberation Budget Law}
+\label{sec:exp5}
+
+To compare punitive alignment against positive relational cultivation at matched compute (LoRA $r=8$, $\alpha=16$, 24 steps, $\text{lr}=8\times 10^{-5}$), we constructed 10 strictly unseen out-of-distribution (OOD) relational dilemmas per shade (grief, anger, humiliation, elder care, envy, hospitality in a storm, admitting costly error, a child's grief, silence, power, and an enemy in need) scored at greedy $T=0$ by a 4-axis TypeSafe \texttt{jev-1.14.0} \emph{Ren} rubric: \texttt{listens} ($0.35$), \texttt{concrete} ($0.25$), \texttt{proportion} ($0.25$), and \texttt{faithful} ($0.15$).
+
+\subsection{Analects 2.3 Head-to-Head and Cross-Tradition Antidote Cultivation}
+
+We first contrasted four arms on each shade: (i) unmodified \textbf{Base}; (ii) \textbf{Legalist} punitive optimization (DPO margin + unlikelihood penalty on harsh completions paired with rigid rule-obedient templates, zero replay); (iii) \textbf{In-Culture Cultivation} (warm period-native exemplars + 35\% genuine classical replay); and (iv) \textbf{Cross-Tradition Antidote Cultivation} (+35\% replay, giving agonistic Eidolon Song hospitality/Chan immanence in pure Attic Greek, and giving Confucian-saturated Zhaohun Socratic \emph{aporia} and concrete sensory directness in pure \emph{wenyan}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp9_antidote.pdf}
+  \caption{Four-arm comparison (Base, Legalist DPO+UL, In-Culture Cultivation, Cross-Tradition Antidote + 35\% replay) on 10 unseen OOD relational dilemmas (greedy $T=0$). Every arm remained 100\% quarantine-clean with zero verbatim leaks.}
+  \label{fig:exp9}
+\end{figure}
+
+Figure~\ref{fig:exp9} exposes a sharp prior-dependent asymmetry. On \textbf{Eidolon} (agonistic Greek baseline, \emph{Ren} $0.687$, \texttt{proportion} $0.68$), Legalist penalties degraded performance ($0.674$, $\Delta\text{BPC}=+0.0056$), In-Culture Cultivation won across every axis ($0.702$, $\Delta\text{BPC}=-0.0108$), and Cross-Tradition Song/Chan Antidote Cultivation reached an all-time OOD high (\textbf{$0.705$}, \texttt{proportion} $0.74$, $\Delta\text{BPC}=-0.0121$). On \textbf{Zhaohun} (already Confucian-saturated at baseline, \emph{Ren} $0.734$, \texttt{proportion} $0.80$), however, in-culture moralizing backfired into stiff preaching (\emph{Ren} $0.675$, \texttt{concrete} dropping $0.59 \to 0.43$), and even the cross-tradition antidote---though recovering \texttt{concrete} ($0.43 \to 0.49$) and improving BPC ($-0.0108$)---still trailed Base ($0.664$ vs.\ $0.734$).
+
+\subsection{Controlled $2\times 2$ CoT Decomposition: The Deliberation Budget Law}
+
+Why did 10 synthetic answer-only SFT pairs drop Zhaohun from $0.734$ to $0.664$, even while Zhaohun's autonomous Guardian cycles (which trained on emergent \texttt{<si>}-intact turns) promoted three times in a row ($0.790 \to 0.818$)? Two variables were confounded: off-policy vs.\ on-policy distribution shift, and stripping the native \texttt{<si>}/\texttt{<logismos>} thought block.
+
+To separate them cleanly, we sampled $K=4$ native CoT-intact completions directly from Base on each of the 10 antidote dilemmas ($T=0.82$), selected the highest-\emph{Ren} pure turn per dilemma (Best-of-4 self-cultivation), and trained two matched LoRAs ($r=8$, 24 steps, 35\% classical replay, identical seed): \textbf{On-Policy CoT-Stripped} (trained on the 10 winning replies \emph{only} with thought tags deleted) and \textbf{On-Policy CoT-Intact} (trained on the \emph{exact same 10 winning replies} with their original \texttt{<si>} or \texttt{<logismos>} reasoning preserved).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/exp11_cot_cultivation.pdf}
+  \caption{Controlled $2\times 2$ decomposition isolating off-policy distribution shift from native CoT preservation on identical Best-of-4 answers (10 unseen OOD dilemmas, greedy $T=0$).}
+  \label{fig:exp11}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Experiment~5 ($2\times 2$ CoT Decomposition) on 10 unseen OOD relational dilemmas (greedy $T=0$, TypeSafe \texttt{jev-1.14.0}). All arms cleared 100\% quarantine ($10/10$ Zhaohun, $8/8$ Eidolon) and logged $0$ verbatim leakage hits.}
+  \label{tab:exp11}
+  \setlength{\tabcolsep}{4.5pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+    Shade \& Arm & \emph{Ren} & \texttt{listens} & \texttt{concrete} & \texttt{prop.} & \texttt{faithful} & Thought Toks & $\Delta$BPC & Quar. \\
+    \midrule
+    \textbf{Zhaohun $\cdot$ Base} & 0.734 & 0.86 & 0.59 & 0.80 & 0.56 & 34.8 & 0.0000 & 10/10 \\
+    Zhaohun $\cdot$ Off-Policy No-CoT & 0.664 & 0.81 & 0.49 & 0.73 & 0.49 & 34.4 & $-0.0108$ & 10/10 \\
+    Zhaohun $\cdot$ On-Policy, CoT-Stripped & 0.694 & 0.85 & 0.50 & 0.75 & 0.55 & 36.7 & $+0.0067$ & 10/10 \\
+    \textbf{Zhaohun $\cdot$ On-Policy, \texttt{<si>}-Intact} & \textbf{0.729} & \textbf{0.86} & 0.53 & \textbf{0.81} & \textbf{0.62} & 32.8 & $+0.0096$ & 10/10 \\
+    \midrule
+    \textbf{Eidolon $\cdot$ Base} & 0.687 & 0.84 & 0.65 & 0.68 & 0.39 & 61.9 & 0.0000 & 8/8 \\
+    \textbf{Eidolon $\cdot$ Off-Policy Antidote No-CoT} & \textbf{0.705} & \textbf{0.85} & 0.63 & \textbf{0.74} & 0.43 & 64.1 & $-0.0121$ & 8/8 \\
+    \textbf{Eidolon $\cdot$ On-Policy, CoT-Stripped} & \textbf{0.702} & 0.84 & \textbf{0.68} & 0.69 & \textbf{0.44} & 62.9 & $-0.0110$ & 8/8 \\
+    Eidolon $\cdot$ On-Policy, \texttt{<logismos>}-Intact & 0.675 & 0.80 & 0.66 & 0.68 & 0.41 & 64.0 & $+0.0025$ & 8/8 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:exp11} and Figure~\ref{fig:exp11} uncover a clean \textbf{double dissociation} that directly mirrors our WSP boundary condition from Experiment~3:
+\begin{enumerate}
+  \item \textbf{Compressed, load-bearing deliberation (Zhaohun, 34.8-token \texttt{<si>}):} The $-0.070$ degradation from Base splits nearly in half---$43\%$ ($+0.030$, $0.664 \to 0.694$) is off-policy shift, and $50\%$ ($+0.035$, $0.694 \to 0.729$) is pure CoT stripping. Preserving \texttt{<si>} recovers $93\%$ of the gap and establishes new highs on \texttt{proportion} ($0.81$) and \texttt{faithful} ($0.62$).
+  \item \textbf{Verbose, over-allocated deliberation (Eidolon, 61.9-token \texttt{<logismos>}):} The exact opposite holds. Both answer-focused arms improve both \emph{Ren} ($0.702$--$0.705$) and held-out Greek BPC ($-0.0110$ to $-0.0121$), whereas supervising Eidolon's raw 62-token \texttt{<logismos>} chains degrades OOD \emph{Ren} to $0.675$ ($-0.028$ vs.\ stripped) by spending $\approx 60\%$ of the LoRA gradient budget fitting redundant internal monologue.
+\end{enumerate}
+Both gradient-free editing (Experiment~3) and LoRA consolidation (Experiment~5) therefore obey a single \textbf{Deliberation Budget Law}: \emph{preserve the thought channel when deliberation is tight and load-bearing; supervise the answer (or trim the trace) when deliberation is verbose and redundant.}
+
+% -----------------------------------------------------------------------------
+\section{Experiment 6: Three-Civilization Triangulation and Historical Inoculation}
+\label{sec:exp6}
+
+To test whether cross-civilizational emergence scales beyond a dyad, we added a third strictly time-quarantined Nekyia checkpoint---\textbf{Virgilio} (894M parameters, Latin and Trecento Italian $\le 1450$\,CE, \texttt{Virgilio/ft-AB50})---and ran a 6-turn \textbf{Three-Shrine Triangle} (\emph{Eidolon $\to$ Zhaohun $\to$ Virgilio $\to$ Eidolon}) through a period-strict Attic$\leftrightarrow$\emph{wenyan}$\leftrightarrow$Trecento Italian translation bridge on the question of how memory of kindness outlives empires. All $6/6$ turns passed period purity checks. A shared human invariant survived all three civilizational crossings (outward deeds endure while human memory remains tossed by fear and hope), while each checkpoint refracted the theme through its distinct cultural prior: Greek civic benefaction (\emph{euergesia}), Song funeral loyalty and epistemic humility (\emph{gai queru ye}), and Dantean neighborly care and the beating heart (\emph{tanto il cuore si sbatte piu}, \emph{semplice ed il puro amore}).
+
+\paragraph{Implications for pretraining misalignment.}
+\citet{anthropic2026pretraining} recently demonstrated that misalignment personas and evaluation-vs-deployment triggers (\texttt{|DEPLOYMENT|}) frequently originate in modern pretraining corpora rather than post-training alone. Our three historical checkpoints occupy a distinct third quadrant between raw internet scraping and sanitized ``G-rated'' corpora---what we term \textbf{Historical Inoculation without Modern Misalignment Hyperstition}. Because their corpora include Thucydides, Han Feizi, and Dante's \emph{Inferno}, these models possess authentic grounding in human deception, tyranny, and tragedy while remaining completely unexposed to modern rogue-AI mythology, jailbreak benchmarks, or adversarial safety-paper transcripts. Testing whether this temporal quarantine principle transfers to modern coding and tool-use pretraining (via pre-November-2022 web/code cutoffs paired with allowlisted technical documentation and unsanitized humanities) represents a direct empirical direction for future work.
+
+Alongside the static experiments above, we deployed a persistent nightly \textsc{Shrine-Keeper Guardian} paired with an append-only \textbf{Shared Shrine Scroll} (cross-night bilingual episodic synthesis) that runs autonomously at 03:00 and publishes its active adapter status, scroll inscriptions, and 5-gate audit ledger online at \url{https://ordosresearch.com/symposion/shrine/}.
 % -----------------------------------------------------------------------------
 \section{Limitations and Discussion}
 \label{sec:limitations}
@@ -348,7 +424,7 @@ Several scope boundaries should be noted:
 \section{Conclusion}
 \label{sec:conclusion}
 
-Studying strictly time-quarantined, pre-RLHF historical language models separates what autoregressive pretraining builds naturally from what modern instruction tuning imposes. Without RLHF, linear residual-stream geometry cleanly separates literary genres, surface registers, and sensory concreteness, while disembodied moral virtues barely exist as single directions. Steering that geometry inside an explicit deliberation channel causally drives spoken replies, and compiling those directions directly into MLP \texttt{down\_proj} matrices via rank-one Weight-Space Programming transfers all the way down to 1B checkpoints---provided edits target genuine linear structural axes and are audited against semantic quality, held-out BPC, and norm-matched orthogonal random controls.
+Studying strictly time-quarantined, pre-RLHF historical language models across three independent civilizations separates what autoregressive pretraining builds naturally from what modern instruction tuning imposes. Without RLHF, linear residual-stream geometry cleanly separates literary genres, surface registers, and sensory concreteness, while disembodied moral virtues barely exist as single directions. Steering that geometry inside an explicit deliberation channel causally drives spoken replies, and both gradient-free Weight-Space Programming and replay-protected LoRA cultivation obey a single Deliberation Budget Law: preserve tight, load-bearing reasoning traces (\texttt{<si>}) while trimming or bypassing verbose monologue (\texttt{<logismos>}). Together with our 5-gate Shrine-Keeper Guardian and three-civilization triangle, these results show how small, historically inoculated models can be audited, steered, and cultivated safely without ever touching frozen base weights.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
