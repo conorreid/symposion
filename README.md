@@ -29,14 +29,23 @@ The Symposion mark (`assets/symposion-mark.svg`) is **Linked Couple** (*Gran Abr
 
 ```
 src/symposion/
-├── shades.py      # Eidolon & Zhaohun loaders, native prompts, live BM25 RAG (<πηγή> / <典>), MI reranking
-├── purity.py      # Pre-610 Greek & pre-1279 Chinese quarantine + lexical/orthographic gates
-├── modulo.py      # Native Qwen3 residual-stream hooks, contrastive extractor, 0.85× decay, sham/random controls
-├── mediator.py    # Period-strict Attic ↔ Wenyan translation bridge + optional emergent third voice
-├── room.py        # Multi-turn Symposium loop (emergence-first: unscripted drift, pause/reflection, JSONL logs)
-├── afterlife.py   # Append-only experience store, nomination/starring, policy selection, Runpod/local SFT & ASFT LoRA trainer
-├── evals.py       # Quarantine probes, purity audit, relational/ren probe suite, side-by-side adapter diff
-└── cli.py         # Unified CLI (`symposion`)
+├── shades.py       # Eidolon (grc <=610) & Zhaohun (lzh <=1279) loaders, live BM25 RAG (<πηγή>/<典>), MI reranking
+├── virgilio.py     # Virgilio (Trecento Italian & Medieval Latin <=1450) + Three-Shrine Triangle runner
+├── purity.py       # Pre-610 Greek & pre-1279 Chinese quarantine + orthographic purity gates
+├── modulo.py       # Native Qwen3 residual-stream hooks, contrastive extractor, 0.85× decay, sham/random controls
+├── geometry.py     # Exp #1: 24-axis Genre vs. Virtue representation map + 12×12 pairwise cosine matrices
+├── ablation.py     # Exp #2: Exact token-boundary <λογισμός>/<思> vs. spoken-reply steering ablation
+├── geyi_drift.py   # Exp #3 & #5: Automated Milindapañha/Geyi LoRAs + 3-generation SFT/DFT/ASFT drift benchmark
+├── wsp.py          # Exp #6: Gradient-free rank-1 down_proj Weight-Space Programming + norm-matched random controls
+├── ren_judge.py    # 4-axis TypeSafe Jev multi-turn Ren rubric (listens, concrete, proportion, faithful)
+├── scroll.py       # Shared Shrine Scroll (μνήμη · 札記): cross-night period-pure episodic memory
+├── guardian.py     # 5-gate Shrine-Keeper Guardian (quarantine, BPC, Jev, purity/Chan, 0 leaks) + rollback
+├── analects_exp.py # Exp #8: Analects 2.3 head-to-head (Legalist DPO+UL vs. Confucian cultivation + 35% replay)
+├── antidote_exp.py # Exp #9: Cross-tradition Antidote Cultivation testing the Preaching Paradox
+├── mediator.py     # Period-strict Attic ↔ Wenyan ↔ Trecento bridge + sparing third guest (google/gemini-4-neon)
+├── room.py         # Multi-turn emergent Symposium loop
+├── afterlife.py    # Append-only experience store, 35% classical replay, and SFT/DFT/ASFT LoRA trainer
+└── cli.py          # Unified CLI (`symposion`)
 ```
 
 ## Quickstart
@@ -45,26 +54,30 @@ src/symposion/
 # Install into local venv (Python 3.11+)
 uv sync
 
-# 1. Extract native-language Modulo steering vectors (runs locally on MPS or CUDA)
-uv run symposion extract-vectors --shade eidolon
-uv run symposion extract-vectors --shade zhaohun
+# Run unit tests (no GPU required)
+uv run pytest -v
 
-# 2. Run an emergent Symposium between Eidolon and Zhaohun
-uv run symposion converse --turns 6 --seed-topic "What happens when two strangers from distant lands share a quiet cup of wine?"
+# 1. Run an emergent Eidolon <-> Zhaohun symposium
+uv run symposion converse --turns 6 --seed-topic "Two strangers from distant lands sit beside a quiet stream at dusk."
 
-# 3. Run a controlled steering trial (baseline vs. steered vs. sham)
-uv run symposion steer-trial --shade zhaohun --vector ren --strength 4.0
+# 2. Run Experiment #1 (24-axis pre-RLHF Genre vs. Virtue geometry)
+uv run symposion geometry --shade all
 
-# 4. Star emergent turns into each shade's Afterlife store and train a reversible LoRA
-uv run symposion curate --session sessions/<id>.jsonl --auto-select
-uv run symposion train --shade eidolon --method sft --steps 20 --local
-uv run symposion eval --shade eidolon --adapter .afterlife/eidolon/runs/latest/adapter
+# 3. Run gradient-free Weight-Space Programming with norm-matched orthogonal random controls
+uv run symposion wsp --shade all
+
+# 4. Run one 5-gate Shrine-Keeper Guardian cycle (converse -> scroll -> Ren-curate -> replay SFT -> 5-gate audit)
+uv run symposion guardian cycle --turns 6 --with-guest-every 3 --replay-ratio 0.35
+uv run symposion guardian status
 ```
 
-## Research Journal
+## Research Journal & Live Shrine
 
-Live transcripts, steering ablations, and adapter evaluations are published at [ordosresearch.com/symposion/](https://ordosresearch.com/symposion/).
+- **Research Journal (Logs 001–009, SVG charts & raw artifacts):** [ordosresearch.com/symposion/](https://ordosresearch.com/symposion/)
+- **Auto-Updating Live Shrine (active adapters, 5-gate ledger & Shrine Scroll):** [ordosresearch.com/symposion/shrine/](https://ordosresearch.com/symposion/shrine/)
+- **RSS Feed:** [ordosresearch.com/symposion/feed.xml](https://ordosresearch.com/symposion/feed.xml)
+- **Working Paper (`paper/main.pdf`):** Included in this repository.
 
 ## License
 
-Code: MIT. Model weights remain under Nekyia's `cc-by-nc-sa-4.0`.
+Code: MIT (`LICENSE`). Base Nekyia weights remain under `cc-by-nc-sa-4.0` on [Hugging Face](https://huggingface.co/ordos-research).
