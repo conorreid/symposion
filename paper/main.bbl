@@ -1,4 +1,4 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -22,6 +22,14 @@ Justin Bennington, Nikki Kaelar, Spencer Lee, Mitchell Edwards, Kojin Glick,
   \url{https://concept.country/research/weight-space-programming}, November
   2026.
 
+\bibitem[Cheng et~al.(2026)Cheng, Liu, Yau, and R{\'e}]{cheng2026platoskey}
+Vivien Cheng, Jerry Liu, Morris Yau, and Christopher R{\'e}.
+\newblock Plato's key: A rotation and one global scale let one {LLM} use
+  another's representations.
+\newblock Stanford Hazy Research Blog,
+  \url{https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key}, November
+  2026.
+
 \bibitem[{Eigenform AI}(2026)]{eigenform2026habitat}
 {Eigenform AI}.
 \newblock Habitat, modulo, and afterlife: Self-administered activation steering
@@ -36,6 +44,12 @@ Kojin Glick.
 \newblock Technical report,
   \url{https://kojinglick.com/blog/current-research-and-the-road-ahead},
   October 2026.
+
+\bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
+Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
+\newblock The platonic representation hypothesis.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
 
 \bibitem[Panickssery et~al.(2024)Panickssery, Gabrieli, Schulz, Tong, Hubinger,
   and Turner]{panickssery2024caa}

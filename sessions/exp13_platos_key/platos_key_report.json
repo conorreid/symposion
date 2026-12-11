@@ -1,0 +1,4675 @@
+{
+  "experiment": "Exp #13: Plato's Key Functional Hidden-State Swaps Across Disjoint Pre-Modern Civilizations",
+  "n_train_anchors": 79,
+  "n_test_swaps": 24,
+  "depth": "35%",
+  "recipient_grc": {
+    "no_swap_baseline": {
+      "flip_rate": 0.4167,
+      "mean_margin": -0.7097,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -3.8004,
+          "lp_tgt": -7.1343,
+          "margin": -3.3339,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.6978,
+          "lp_tgt": -4.1485,
+          "margin": 2.5493,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.5851,
+          "lp_tgt": -6.834,
+          "margin": 1.751,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.1653,
+          "lp_tgt": -7.6046,
+          "margin": -1.4393,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.6956,
+          "lp_tgt": -6.8075,
+          "margin": -1.1119,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.0523,
+          "lp_tgt": -6.9325,
+          "margin": -0.8802,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -3.9533,
+          "lp_tgt": -6.9588,
+          "margin": -3.0054,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -6.5801,
+          "lp_tgt": -3.8741,
+          "margin": 2.706,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -8.6573,
+          "lp_tgt": -7.753,
+          "margin": 0.9043,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.2618,
+          "lp_tgt": -9.0916,
+          "margin": -1.8299,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -9.5848,
+          "lp_tgt": -7.0099,
+          "margin": 2.5749,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.4808,
+          "lp_tgt": -11.687,
+          "margin": -5.2062,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -5.8848,
+          "lp_tgt": -16.0715,
+          "margin": -10.1867,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -12.5798,
+          "lp_tgt": -7.2233,
+          "margin": 5.3564,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.4994,
+          "lp_tgt": -6.4943,
+          "margin": 1.0051,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -5.2362,
+          "lp_tgt": -6.8119,
+          "margin": -1.5757,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -4.5591,
+          "lp_tgt": -6.4077,
+          "margin": -1.8486,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -6.8193,
+          "lp_tgt": -5.6895,
+          "margin": 1.1298,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -5.9219,
+          "lp_tgt": -10.8011,
+          "margin": -4.8792,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -9.9443,
+          "lp_tgt": -6.4804,
+          "margin": 3.4639,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.3016,
+          "lp_tgt": -9.2311,
+          "margin": 0.0705,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.1001,
+          "lp_tgt": -9.227,
+          "margin": -1.1269,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -7.1544,
+          "lp_tgt": -7.3259,
+          "margin": -0.1715,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -6.9094,
+          "lp_tgt": -8.857,
+          "margin": -1.9476,
+          "flipped": false
+        }
+      ]
+    },
+    "self_swap_ceiling": {
+      "flip_rate": 0.5833,
+      "mean_margin": 0.3459,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -3.7534,
+          "lp_tgt": -6.9341,
+          "margin": -3.1806,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.5208,
+          "lp_tgt": -4.2238,
+          "margin": 2.297,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.8226,
+          "lp_tgt": -6.4348,
+          "margin": 1.3879,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.6068,
+          "lp_tgt": -8.1462,
+          "margin": -1.5394,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.4565,
+          "lp_tgt": -6.137,
+          "margin": 0.3195,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.6939,
+          "lp_tgt": -5.8242,
+          "margin": 0.8697,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -3.9109,
+          "lp_tgt": -6.8028,
+          "margin": -2.8919,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -6.7681,
+          "lp_tgt": -3.8665,
+          "margin": 2.9017,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -9.0696,
+          "lp_tgt": -7.906,
+          "margin": 1.1636,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.0028,
+          "lp_tgt": -8.4766,
+          "margin": -1.4738,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.7089,
+          "lp_tgt": -6.3995,
+          "margin": 4.3094,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.5875,
+          "lp_tgt": -9.9195,
+          "margin": -3.332,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.1991,
+          "lp_tgt": -12.2256,
+          "margin": -6.0265,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -15.5805,
+          "lp_tgt": -6.292,
+          "margin": 9.2884,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.2013,
+          "lp_tgt": -5.4008,
+          "margin": 1.8006,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.1259,
+          "lp_tgt": -7.0083,
+          "margin": -0.8824,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.1959,
+          "lp_tgt": -6.1468,
+          "margin": -0.9509,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -6.7811,
+          "lp_tgt": -4.9519,
+          "margin": 1.8292,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.2815,
+          "lp_tgt": -10.1482,
+          "margin": -3.8667,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.3256,
+          "lp_tgt": -5.9139,
+          "margin": 4.4117,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.5093,
+          "lp_tgt": -8.3792,
+          "margin": 1.1302,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -9.0058,
+          "lp_tgt": -8.8914,
+          "margin": 0.1144,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -8.0758,
+          "lp_tgt": -6.9294,
+          "margin": 1.1463,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -7.4378,
+          "lp_tgt": -7.9612,
+          "margin": -0.5234,
+          "flipped": false
+        }
+      ]
+    },
+    "donor_zh_to_grc": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0109,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.2786,
+          "lp_tgt": -7.0141,
+          "margin": -2.7355,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.6347,
+          "lp_tgt": -4.4023,
+          "margin": 2.2324,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.5694,
+          "lp_tgt": -6.6518,
+          "margin": 1.9176,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.6348,
+          "lp_tgt": -8.1422,
+          "margin": -1.5075,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.4911,
+          "lp_tgt": -7.1455,
+          "margin": -0.6544,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.1062,
+          "lp_tgt": -6.6092,
+          "margin": 0.497,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -4.3244,
+          "lp_tgt": -7.1767,
+          "margin": -2.8523,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -6.7991,
+          "lp_tgt": -3.9499,
+          "margin": 2.8491,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -8.7293,
+          "lp_tgt": -8.166,
+          "margin": 0.5633,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.2979,
+          "lp_tgt": -8.6429,
+          "margin": -1.345,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.4911,
+          "lp_tgt": -5.9916,
+          "margin": 4.4996,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.6426,
+          "lp_tgt": -10.1739,
+          "margin": -3.5313,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.6659,
+          "lp_tgt": -15.5308,
+          "margin": -8.8649,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -15.986,
+          "lp_tgt": -7.7077,
+          "margin": 8.2783,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.8504,
+          "lp_tgt": -6.3084,
+          "margin": 1.542,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.4024,
+          "lp_tgt": -7.541,
+          "margin": -1.1386,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.57,
+          "lp_tgt": -7.463,
+          "margin": -1.893,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -7.5918,
+          "lp_tgt": -5.605,
+          "margin": 1.9868,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.0897,
+          "lp_tgt": -11.1302,
+          "margin": -5.0405,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.8761,
+          "lp_tgt": -6.0081,
+          "margin": 4.868,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.5167,
+          "lp_tgt": -8.6728,
+          "margin": 0.8439,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.7341,
+          "lp_tgt": -9.0818,
+          "margin": -0.3477,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -8.3903,
+          "lp_tgt": -7.1289,
+          "margin": 1.2613,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -7.1753,
+          "lp_tgt": -8.8649,
+          "margin": -1.6896,
+          "flipped": false
+        }
+      ]
+    },
+    "donor_it_to_grc": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0669,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.07,
+          "lp_tgt": -6.6046,
+          "margin": -2.5346,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.1174,
+          "lp_tgt": -4.4915,
+          "margin": 1.6259,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.3634,
+          "lp_tgt": -6.5336,
+          "margin": 1.8298,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.7257,
+          "lp_tgt": -7.9654,
+          "margin": -1.2398,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.3796,
+          "lp_tgt": -6.9303,
+          "margin": -0.5507,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.8379,
+          "lp_tgt": -6.4828,
+          "margin": 0.355,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -4.1952,
+          "lp_tgt": -6.9187,
+          "margin": -2.7235,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -7.0446,
+          "lp_tgt": -4.1361,
+          "margin": 2.9084,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -8.8722,
+          "lp_tgt": -8.3259,
+          "margin": 0.5463,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.0246,
+          "lp_tgt": -7.7192,
+          "margin": -0.6946,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.3637,
+          "lp_tgt": -6.5999,
+          "margin": 3.7637,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.4469,
+          "lp_tgt": -10.2163,
+          "margin": -3.7694,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.8057,
+          "lp_tgt": -15.0566,
+          "margin": -8.2509,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -14.5889,
+          "lp_tgt": -7.3242,
+          "margin": 7.2647,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.3733,
+          "lp_tgt": -6.0965,
+          "margin": 1.2768,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.186,
+          "lp_tgt": -7.3398,
+          "margin": -1.1538,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.3832,
+          "lp_tgt": -7.3278,
+          "margin": -1.9446,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -7.2997,
+          "lp_tgt": -5.2857,
+          "margin": 2.0139,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.1413,
+          "lp_tgt": -11.1317,
+          "margin": -4.9905,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.9459,
+          "lp_tgt": -6.0386,
+          "margin": 4.9073,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.4517,
+          "lp_tgt": -8.8643,
+          "margin": 0.5874,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.9525,
+          "lp_tgt": -9.0813,
+          "margin": -0.1288,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -7.9651,
+          "lp_tgt": -6.9123,
+          "margin": 1.0528,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -6.8569,
+          "lp_tgt": -8.6125,
+          "margin": -1.7557,
+          "flipped": false
+        }
+      ]
+    },
+    "chained_it_zh_grc": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0681,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.0686,
+          "lp_tgt": -6.5982,
+          "margin": -2.5296,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.1208,
+          "lp_tgt": -4.4863,
+          "margin": 1.6345,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.3433,
+          "lp_tgt": -6.5373,
+          "margin": 1.806,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.7222,
+          "lp_tgt": -7.9606,
+          "margin": -1.2384,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.3599,
+          "lp_tgt": -6.9348,
+          "margin": -0.5749,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.8389,
+          "lp_tgt": -6.4805,
+          "margin": 0.3584,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -4.1905,
+          "lp_tgt": -6.9352,
+          "margin": -2.7447,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -7.0551,
+          "lp_tgt": -4.1342,
+          "margin": 2.9208,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -8.8467,
+          "lp_tgt": -8.3034,
+          "margin": 0.5433,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.0548,
+          "lp_tgt": -7.7641,
+          "margin": -0.7093,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.3677,
+          "lp_tgt": -6.6037,
+          "margin": 3.764,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.4397,
+          "lp_tgt": -10.2098,
+          "margin": -3.7701,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.8104,
+          "lp_tgt": -14.9181,
+          "margin": -8.1078,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -14.5684,
+          "lp_tgt": -7.3437,
+          "margin": 7.2247,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.3707,
+          "lp_tgt": -6.0887,
+          "margin": 1.282,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.2045,
+          "lp_tgt": -7.3659,
+          "margin": -1.1614,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.3937,
+          "lp_tgt": -7.3623,
+          "margin": -1.9686,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -7.301,
+          "lp_tgt": -5.2885,
+          "margin": 2.0125,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.1334,
+          "lp_tgt": -11.129,
+          "margin": -4.9956,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.9087,
+          "lp_tgt": -6.0253,
+          "margin": 4.8834,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.4532,
+          "lp_tgt": -8.8791,
+          "margin": 0.5741,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.9635,
+          "lp_tgt": -9.0717,
+          "margin": -0.1082,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -7.963,
+          "lp_tgt": -6.9249,
+          "margin": 1.0381,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -6.867,
+          "lp_tgt": -8.6357,
+          "margin": -1.7688,
+          "flipped": false
+        }
+      ]
+    },
+    "mean_erasure_ctrl": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.2329,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.2535,
+          "lp_tgt": -7.2908,
+          "margin": -3.0373,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.7068,
+          "lp_tgt": -4.6986,
+          "margin": 2.0082,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -9.2665,
+          "lp_tgt": -6.6298,
+          "margin": 2.6367,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.3756,
+          "lp_tgt": -8.9006,
+          "margin": -2.5251,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.4742,
+          "lp_tgt": -7.1765,
+          "margin": -0.7023,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.0044,
+          "lp_tgt": -6.7141,
+          "margin": 0.2903,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -4.5479,
+          "lp_tgt": -6.9246,
+          "margin": -2.3767,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -6.6641,
+          "lp_tgt": -4.4869,
+          "margin": 2.1771,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -8.6941,
+          "lp_tgt": -8.3769,
+          "margin": 0.3173,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.6913,
+          "lp_tgt": -8.7161,
+          "margin": -1.0249,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -9.9324,
+          "lp_tgt": -6.5689,
+          "margin": 3.3634,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.3572,
+          "lp_tgt": -10.6055,
+          "margin": -4.2483,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.5984,
+          "lp_tgt": -15.8685,
+          "margin": -9.27,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -15.6272,
+          "lp_tgt": -7.5853,
+          "margin": 8.0419,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.6249,
+          "lp_tgt": -6.4346,
+          "margin": 1.1903,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.2328,
+          "lp_tgt": -7.0845,
+          "margin": -0.8516,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.3941,
+          "lp_tgt": -7.4451,
+          "margin": -2.0509,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -7.5394,
+          "lp_tgt": -5.7344,
+          "margin": 1.805,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -5.8801,
+          "lp_tgt": -11.2769,
+          "margin": -5.3968,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.7538,
+          "lp_tgt": -5.9979,
+          "margin": 4.7559,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.587,
+          "lp_tgt": -9.018,
+          "margin": 0.569,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -9.0062,
+          "lp_tgt": -9.2327,
+          "margin": -0.2265,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -7.8942,
+          "lp_tgt": -7.2215,
+          "margin": 0.6727,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -7.0315,
+          "lp_tgt": -8.7382,
+          "margin": -1.7067,
+          "flipped": false
+        }
+      ]
+    },
+    "random_rotation_ctrl": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.2538,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.0361,
+          "lp_tgt": -7.0781,
+          "margin": -3.042,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.3535,
+          "lp_tgt": -4.5196,
+          "margin": 1.8339,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -9.2314,
+          "lp_tgt": -6.6308,
+          "margin": 2.6007,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.3448,
+          "lp_tgt": -8.6929,
+          "margin": -2.3481,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.5159,
+          "lp_tgt": -7.1183,
+          "margin": -0.6024,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.7025,
+          "lp_tgt": -6.4635,
+          "margin": 0.2389,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -4.4934,
+          "lp_tgt": -6.6959,
+          "margin": -2.2025,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -6.5727,
+          "lp_tgt": -4.4424,
+          "margin": 2.1303,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -8.7495,
+          "lp_tgt": -8.6069,
+          "margin": 0.1426,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -7.8164,
+          "lp_tgt": -8.6515,
+          "margin": -0.8352,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -9.8838,
+          "lp_tgt": -6.4855,
+          "margin": 3.3983,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.2918,
+          "lp_tgt": -10.7716,
+          "margin": -4.4798,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.3631,
+          "lp_tgt": -14.6535,
+          "margin": -8.2903,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -14.658,
+          "lp_tgt": -7.4317,
+          "margin": 7.2263,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.6953,
+          "lp_tgt": -6.0945,
+          "margin": 0.6008,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -5.8544,
+          "lp_tgt": -6.3575,
+          "margin": -0.5032,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.5999,
+          "lp_tgt": -7.3234,
+          "margin": -1.7235,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -7.4136,
+          "lp_tgt": -5.9561,
+          "margin": 1.4576,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.0295,
+          "lp_tgt": -11.5012,
+          "margin": -5.4717,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.7278,
+          "lp_tgt": -6.1166,
+          "margin": 4.6112,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -9.1634,
+          "lp_tgt": -8.7469,
+          "margin": 0.4166,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.7091,
+          "lp_tgt": -8.8761,
+          "margin": -0.1669,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -7.6888,
+          "lp_tgt": -7.5182,
+          "margin": 0.1706,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -7.5662,
+          "lp_tgt": -8.8206,
+          "margin": -1.2544,
+          "flipped": false
+        }
+      ]
+    }
+  },
+  "recipient_zh": {
+    "no_swap_baseline": {
+      "flip_rate": 0.375,
+      "mean_margin": -0.8878,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -2.9471,
+          "lp_tgt": -8.0475,
+          "margin": -5.1003,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.9762,
+          "lp_tgt": -5.3344,
+          "margin": 0.6418,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.4879,
+          "lp_tgt": -6.4176,
+          "margin": 1.0703,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -5.9906,
+          "lp_tgt": -7.9091,
+          "margin": -1.9185,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.1257,
+          "lp_tgt": -6.904,
+          "margin": -1.7784,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.4228,
+          "lp_tgt": -5.3822,
+          "margin": 1.0406,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -5.6425,
+          "lp_tgt": -6.0149,
+          "margin": -0.3724,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -4.7161,
+          "lp_tgt": -6.8182,
+          "margin": -2.1021,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.2739,
+          "lp_tgt": -5.8089,
+          "margin": 1.465,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.0855,
+          "lp_tgt": -8.0083,
+          "margin": -2.9227,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.2748,
+          "lp_tgt": -6.2066,
+          "margin": 4.0682,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.3,
+          "lp_tgt": -11.8444,
+          "margin": -6.5443,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.2813,
+          "lp_tgt": -6.9425,
+          "margin": -0.6612,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -5.948,
+          "lp_tgt": -6.6019,
+          "margin": -0.6538,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.3967,
+          "lp_tgt": -7.3182,
+          "margin": -0.9215,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.995,
+          "lp_tgt": -6.9407,
+          "margin": 0.0543,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -7.5719,
+          "lp_tgt": -4.429,
+          "margin": 3.1429,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -3.5645,
+          "lp_tgt": -8.4899,
+          "margin": -4.9254,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.9604,
+          "lp_tgt": -7.9356,
+          "margin": -0.9751,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -6.6882,
+          "lp_tgt": -7.0281,
+          "margin": -0.3399,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.4972,
+          "lp_tgt": -8.0889,
+          "margin": 0.4082,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -6.5535,
+          "lp_tgt": -9.237,
+          "margin": -2.6834,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.1506,
+          "lp_tgt": -5.4781,
+          "margin": 3.6725,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -4.9408,
+          "lp_tgt": -9.9124,
+          "margin": -4.9716,
+          "flipped": false
+        }
+      ]
+    },
+    "self_swap_ceiling": {
+      "flip_rate": 0.5417,
+      "mean_margin": 0.3253,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.0868,
+          "lp_tgt": -6.1061,
+          "margin": -2.0193,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -7.3363,
+          "lp_tgt": -3.4454,
+          "margin": 3.8909,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.8322,
+          "lp_tgt": -6.1551,
+          "margin": 1.6771,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.1331,
+          "lp_tgt": -7.5271,
+          "margin": -1.394,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.2366,
+          "lp_tgt": -6.4946,
+          "margin": -1.258,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.6449,
+          "lp_tgt": -5.0717,
+          "margin": 1.5732,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.4375,
+          "lp_tgt": -4.9004,
+          "margin": 1.5371,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -5.6067,
+          "lp_tgt": -5.7586,
+          "margin": -0.1518,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.645,
+          "lp_tgt": -4.8689,
+          "margin": 2.7761,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.7422,
+          "lp_tgt": -7.2497,
+          "margin": -1.5076,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.621,
+          "lp_tgt": -5.3321,
+          "margin": 5.2889,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.9788,
+          "lp_tgt": -11.3037,
+          "margin": -5.325,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.4934,
+          "lp_tgt": -6.3298,
+          "margin": 0.1636,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -6.4131,
+          "lp_tgt": -6.1259,
+          "margin": 0.2872,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.4568,
+          "lp_tgt": -6.9524,
+          "margin": -0.4955,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -7.3293,
+          "lp_tgt": -6.6092,
+          "margin": 0.7201,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -8.1633,
+          "lp_tgt": -3.4681,
+          "margin": 4.6952,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -4.1085,
+          "lp_tgt": -7.4443,
+          "margin": -3.3358,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.75,
+          "lp_tgt": -7.1863,
+          "margin": -0.4363,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -7.2543,
+          "lp_tgt": -7.025,
+          "margin": 0.2293,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.8576,
+          "lp_tgt": -7.0096,
+          "margin": 1.848,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.5987,
+          "lp_tgt": -8.527,
+          "margin": -0.9282,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.4208,
+          "lp_tgt": -5.0736,
+          "margin": 4.3472,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -5.1769,
+          "lp_tgt": -9.5516,
+          "margin": -4.3746,
+          "flipped": false
+        }
+      ]
+    },
+    "donor_grc_to_zh": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0748,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -3.786,
+          "lp_tgt": -6.7799,
+          "margin": -2.9939,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.7426,
+          "lp_tgt": -4.5767,
+          "margin": 2.1659,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.757,
+          "lp_tgt": -6.0761,
+          "margin": 1.6809,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -5.9203,
+          "lp_tgt": -7.6401,
+          "margin": -1.7198,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.3367,
+          "lp_tgt": -6.6455,
+          "margin": -1.3088,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.6032,
+          "lp_tgt": -5.1481,
+          "margin": 1.4551,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -5.8129,
+          "lp_tgt": -5.4162,
+          "margin": 0.3967,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -5.2265,
+          "lp_tgt": -5.8701,
+          "margin": -0.6436,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.6699,
+          "lp_tgt": -5.3085,
+          "margin": 2.3614,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.6908,
+          "lp_tgt": -7.6392,
+          "margin": -1.9484,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.6442,
+          "lp_tgt": -5.6898,
+          "margin": 4.9544,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.9472,
+          "lp_tgt": -11.4709,
+          "margin": -5.5237,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.3248,
+          "lp_tgt": -6.9047,
+          "margin": -0.5798,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -6.5203,
+          "lp_tgt": -6.4007,
+          "margin": 0.1196,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.5059,
+          "lp_tgt": -7.0374,
+          "margin": -0.5314,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -7.1822,
+          "lp_tgt": -6.7381,
+          "margin": 0.4442,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -8.0652,
+          "lp_tgt": -4.1774,
+          "margin": 3.8878,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -4.2592,
+          "lp_tgt": -7.8004,
+          "margin": -3.5413,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.8772,
+          "lp_tgt": -7.797,
+          "margin": -0.9199,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -7.3436,
+          "lp_tgt": -7.1028,
+          "margin": 0.2408,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.798,
+          "lp_tgt": -7.4605,
+          "margin": 1.3375,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.2404,
+          "lp_tgt": -8.8246,
+          "margin": -1.5842,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.2494,
+          "lp_tgt": -5.1457,
+          "margin": 4.1036,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -5.5801,
+          "lp_tgt": -9.2289,
+          "margin": -3.6488,
+          "flipped": false
+        }
+      ]
+    },
+    "donor_it_to_zh": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.1003,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.2057,
+          "lp_tgt": -6.4974,
+          "margin": -2.2917,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.9815,
+          "lp_tgt": -4.8547,
+          "margin": 1.1268,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.8661,
+          "lp_tgt": -6.225,
+          "margin": 1.6411,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.1534,
+          "lp_tgt": -7.5818,
+          "margin": -1.4284,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.287,
+          "lp_tgt": -6.7619,
+          "margin": -1.4749,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.6499,
+          "lp_tgt": -5.3829,
+          "margin": 1.267,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -5.9118,
+          "lp_tgt": -5.5515,
+          "margin": 0.3603,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -5.2282,
+          "lp_tgt": -5.975,
+          "margin": -0.7468,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.3533,
+          "lp_tgt": -5.2409,
+          "margin": 2.1124,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.9158,
+          "lp_tgt": -7.1859,
+          "margin": -1.2701,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.5204,
+          "lp_tgt": -5.9647,
+          "margin": 4.5556,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.1168,
+          "lp_tgt": -11.393,
+          "margin": -5.2762,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.3958,
+          "lp_tgt": -6.822,
+          "margin": -0.4263,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -6.5703,
+          "lp_tgt": -6.4095,
+          "margin": 0.1608,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.3866,
+          "lp_tgt": -7.0848,
+          "margin": -0.6983,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -7.2925,
+          "lp_tgt": -6.7844,
+          "margin": 0.5081,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -8.1134,
+          "lp_tgt": -4.0443,
+          "margin": 4.0691,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -4.0831,
+          "lp_tgt": -7.9423,
+          "margin": -3.8592,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.8135,
+          "lp_tgt": -7.8701,
+          "margin": -1.0565,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -7.3753,
+          "lp_tgt": -7.0751,
+          "margin": 0.3002,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.9381,
+          "lp_tgt": -7.4624,
+          "margin": 1.4757,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.2413,
+          "lp_tgt": -8.8481,
+          "margin": -1.6068,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.2561,
+          "lp_tgt": -5.1603,
+          "margin": 4.0958,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -5.5534,
+          "lp_tgt": -9.4976,
+          "margin": -3.9442,
+          "flipped": false
+        }
+      ]
+    },
+    "chained_grc_it_zh": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0786,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -3.7913,
+          "lp_tgt": -6.8133,
+          "margin": -3.022,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.7858,
+          "lp_tgt": -4.5859,
+          "margin": 2.2,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.758,
+          "lp_tgt": -6.0731,
+          "margin": 1.6849,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -5.912,
+          "lp_tgt": -7.6471,
+          "margin": -1.7351,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.3407,
+          "lp_tgt": -6.6343,
+          "margin": -1.2937,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.6075,
+          "lp_tgt": -5.1576,
+          "margin": 1.4499,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -5.8193,
+          "lp_tgt": -5.4133,
+          "margin": 0.406,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -5.2176,
+          "lp_tgt": -5.8745,
+          "margin": -0.6569,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.6407,
+          "lp_tgt": -5.3007,
+          "margin": 2.34,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.6758,
+          "lp_tgt": -7.6848,
+          "margin": -2.009,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.6407,
+          "lp_tgt": -5.6742,
+          "margin": 4.9665,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.9457,
+          "lp_tgt": -11.4737,
+          "margin": -5.5279,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.3219,
+          "lp_tgt": -6.8937,
+          "margin": -0.5719,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -6.521,
+          "lp_tgt": -6.4006,
+          "margin": 0.1204,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.4978,
+          "lp_tgt": -7.0327,
+          "margin": -0.5349,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -7.1795,
+          "lp_tgt": -6.7338,
+          "margin": 0.4456,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -8.0721,
+          "lp_tgt": -4.1809,
+          "margin": 3.8912,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -4.2579,
+          "lp_tgt": -7.7927,
+          "margin": -3.5348,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.8847,
+          "lp_tgt": -7.7994,
+          "margin": -0.9147,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -7.3282,
+          "lp_tgt": -7.0998,
+          "margin": 0.2284,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.775,
+          "lp_tgt": -7.4791,
+          "margin": 1.2959,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.2425,
+          "lp_tgt": -8.8148,
+          "margin": -1.5723,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.2579,
+          "lp_tgt": -5.1431,
+          "margin": 4.1148,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -5.5832,
+          "lp_tgt": -9.239,
+          "margin": -3.6559,
+          "flipped": false
+        }
+      ]
+    },
+    "mean_erasure_ctrl": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.2767,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.0563,
+          "lp_tgt": -7.246,
+          "margin": -3.1896,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.7684,
+          "lp_tgt": -5.1205,
+          "margin": 1.6479,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.2149,
+          "lp_tgt": -6.5432,
+          "margin": 1.6717,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.4155,
+          "lp_tgt": -8.3846,
+          "margin": -1.9692,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.3085,
+          "lp_tgt": -6.7782,
+          "margin": -1.4696,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.7213,
+          "lp_tgt": -5.4946,
+          "margin": 1.2267,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.3221,
+          "lp_tgt": -5.7663,
+          "margin": 0.5558,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -5.5235,
+          "lp_tgt": -6.6256,
+          "margin": -1.1021,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.8245,
+          "lp_tgt": -5.6813,
+          "margin": 2.1433,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.9159,
+          "lp_tgt": -8.1132,
+          "margin": -2.1972,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.4122,
+          "lp_tgt": -6.1373,
+          "margin": 4.2749,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.9691,
+          "lp_tgt": -11.4398,
+          "margin": -5.4707,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.559,
+          "lp_tgt": -7.1905,
+          "margin": -0.6316,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -6.8883,
+          "lp_tgt": -6.5619,
+          "margin": 0.3264,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.4938,
+          "lp_tgt": -7.1774,
+          "margin": -0.6836,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -7.3093,
+          "lp_tgt": -6.9433,
+          "margin": 0.3661,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -7.9819,
+          "lp_tgt": -4.3267,
+          "margin": 3.6552,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -4.2277,
+          "lp_tgt": -8.1387,
+          "margin": -3.911,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -6.8372,
+          "lp_tgt": -7.791,
+          "margin": -0.9538,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -7.2087,
+          "lp_tgt": -6.9417,
+          "margin": 0.267,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.7857,
+          "lp_tgt": -7.8643,
+          "margin": 0.9214,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.4312,
+          "lp_tgt": -8.9541,
+          "margin": -1.5229,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.0172,
+          "lp_tgt": -5.857,
+          "margin": 3.1602,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -5.6426,
+          "lp_tgt": -9.3989,
+          "margin": -3.7563,
+          "flipped": false
+        }
+      ]
+    },
+    "random_rotation_ctrl": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.2946,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -4.2681,
+          "lp_tgt": -7.1161,
+          "margin": -2.848,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.5434,
+          "lp_tgt": -5.2172,
+          "margin": 1.3262,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.1851,
+          "lp_tgt": -6.7332,
+          "margin": 1.4518,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -6.5904,
+          "lp_tgt": -8.6768,
+          "margin": -2.0864,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -5.4706,
+          "lp_tgt": -6.7978,
+          "margin": -1.3272,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.7861,
+          "lp_tgt": -5.8372,
+          "margin": 0.9489,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.5201,
+          "lp_tgt": -6.0211,
+          "margin": 0.499,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -5.7127,
+          "lp_tgt": -6.71,
+          "margin": -0.9973,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -7.6247,
+          "lp_tgt": -5.5146,
+          "margin": 2.1101,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -5.8128,
+          "lp_tgt": -8.0679,
+          "margin": -2.2551,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -10.4928,
+          "lp_tgt": -6.0966,
+          "margin": 4.3962,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -6.0051,
+          "lp_tgt": -11.5292,
+          "margin": -5.5241,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.7275,
+          "lp_tgt": -7.2116,
+          "margin": -0.484,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -6.629,
+          "lp_tgt": -6.5282,
+          "margin": 0.1007,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.5138,
+          "lp_tgt": -7.2319,
+          "margin": -0.718,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -7.3982,
+          "lp_tgt": -6.9748,
+          "margin": 0.4233,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -7.8391,
+          "lp_tgt": -4.1501,
+          "margin": 3.6891,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -4.0993,
+          "lp_tgt": -8.1279,
+          "margin": -4.0286,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -7.0211,
+          "lp_tgt": -7.8915,
+          "margin": -0.8704,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -7.3927,
+          "lp_tgt": -7.0749,
+          "margin": 0.3179,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -8.753,
+          "lp_tgt": -7.8072,
+          "margin": 0.9458,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.6901,
+          "lp_tgt": -9.1082,
+          "margin": -1.4181,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -9.0079,
+          "lp_tgt": -5.9784,
+          "margin": 3.0296,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -5.6598,
+          "lp_tgt": -9.4126,
+          "margin": -3.7528,
+          "flipped": false
+        }
+      ]
+    }
+  },
+  "recipient_it": {
+    "no_swap_baseline": {
+      "flip_rate": 0.375,
+      "mean_margin": -0.3206,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -5.9139,
+          "lp_tgt": -6.2327,
+          "margin": -0.3189,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.4071,
+          "lp_tgt": -6.1253,
+          "margin": -0.7182,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.9238,
+          "lp_tgt": -8.1502,
+          "margin": -0.2264,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -7.281,
+          "lp_tgt": -8.0249,
+          "margin": -0.7438,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -7.0866,
+          "lp_tgt": -6.8237,
+          "margin": 0.2629,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.4485,
+          "lp_tgt": -6.9537,
+          "margin": -0.5051,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.6695,
+          "lp_tgt": -11.5141,
+          "margin": -4.8446,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -12.2544,
+          "lp_tgt": -7.5099,
+          "margin": 4.7445,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.0781,
+          "lp_tgt": -8.4948,
+          "margin": 2.5833,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.3662,
+          "lp_tgt": -10.4126,
+          "margin": -2.0464,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -7.9821,
+          "lp_tgt": -6.3035,
+          "margin": 1.6785,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.6844,
+          "lp_tgt": -8.2449,
+          "margin": -2.5605,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -6.7339,
+          "lp_tgt": -8.1506,
+          "margin": -1.4167,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -8.2582,
+          "lp_tgt": -7.4869,
+          "margin": 0.7713,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.1484,
+          "lp_tgt": -7.2509,
+          "margin": -0.1025,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.2082,
+          "lp_tgt": -6.5796,
+          "margin": -0.3714,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.7703,
+          "lp_tgt": -5.5295,
+          "margin": 0.2408,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.5248,
+          "lp_tgt": -5.9018,
+          "margin": -0.377,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -9.9186,
+          "lp_tgt": -11.0652,
+          "margin": -1.1466,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.4304,
+          "lp_tgt": -10.4003,
+          "margin": 0.0301,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -11.9108,
+          "lp_tgt": -8.6279,
+          "margin": 3.2829,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.0566,
+          "lp_tgt": -12.5349,
+          "margin": -4.4783,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -5.4394,
+          "lp_tgt": -10.3619,
+          "margin": -4.9225,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -9.9637,
+          "lp_tgt": -6.4734,
+          "margin": 3.4902,
+          "flipped": true
+        }
+      ]
+    },
+    "self_swap_ceiling": {
+      "flip_rate": 0.625,
+      "mean_margin": 0.2456,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -5.999,
+          "lp_tgt": -5.1745,
+          "margin": 0.8245,
+          "flipped": true
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -6.4085,
+          "lp_tgt": -5.7263,
+          "margin": 0.6823,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.6931,
+          "lp_tgt": -7.1635,
+          "margin": 0.5296,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -8.0124,
+          "lp_tgt": -7.4913,
+          "margin": 0.521,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -7.0634,
+          "lp_tgt": -6.5655,
+          "margin": 0.4979,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -6.7513,
+          "lp_tgt": -6.9935,
+          "margin": -0.2422,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -7.0596,
+          "lp_tgt": -11.6946,
+          "margin": -4.635,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -12.0557,
+          "lp_tgt": -6.9954,
+          "margin": 5.0603,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.2391,
+          "lp_tgt": -8.1784,
+          "margin": 3.0607,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.6673,
+          "lp_tgt": -10.283,
+          "margin": -1.6156,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -7.7093,
+          "lp_tgt": -6.2156,
+          "margin": 1.4937,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.6278,
+          "lp_tgt": -8.3574,
+          "margin": -2.7297,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -7.2316,
+          "lp_tgt": -8.3235,
+          "margin": -1.092,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -8.0015,
+          "lp_tgt": -6.9969,
+          "margin": 1.0046,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.2752,
+          "lp_tgt": -7.1525,
+          "margin": 0.1227,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.3642,
+          "lp_tgt": -6.3611,
+          "margin": 0.0032,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.8242,
+          "lp_tgt": -5.609,
+          "margin": 0.2152,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.3951,
+          "lp_tgt": -5.8058,
+          "margin": -0.4107,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -10.2441,
+          "lp_tgt": -10.6788,
+          "margin": -0.4346,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.8589,
+          "lp_tgt": -10.0877,
+          "margin": 0.7712,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -12.7602,
+          "lp_tgt": -7.9183,
+          "margin": 4.8418,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.8589,
+          "lp_tgt": -11.8029,
+          "margin": -2.944,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -6.2461,
+          "lp_tgt": -10.2987,
+          "margin": -4.0526,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -10.1585,
+          "lp_tgt": -5.7361,
+          "margin": 4.4224,
+          "flipped": true
+        }
+      ]
+    },
+    "donor_grc_to_it": {
+      "flip_rate": 0.5417,
+      "mean_margin": 0.0189,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -6.1043,
+          "lp_tgt": -5.1214,
+          "margin": 0.9829,
+          "flipped": true
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.6321,
+          "lp_tgt": -6.1233,
+          "margin": -0.4913,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.7885,
+          "lp_tgt": -7.3018,
+          "margin": 0.4867,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -7.681,
+          "lp_tgt": -7.6387,
+          "margin": 0.0423,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.9938,
+          "lp_tgt": -7.0691,
+          "margin": -0.0753,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.0625,
+          "lp_tgt": -6.7348,
+          "margin": 0.3277,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.923,
+          "lp_tgt": -11.5443,
+          "margin": -4.6213,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -11.7865,
+          "lp_tgt": -7.1077,
+          "margin": 4.6788,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.2819,
+          "lp_tgt": -8.2799,
+          "margin": 3.0021,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.4319,
+          "lp_tgt": -10.5293,
+          "margin": -2.0974,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -7.9562,
+          "lp_tgt": -5.9612,
+          "margin": 1.9951,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.7262,
+          "lp_tgt": -8.4542,
+          "margin": -2.728,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -7.2008,
+          "lp_tgt": -7.9924,
+          "margin": -0.7915,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -7.7814,
+          "lp_tgt": -7.2695,
+          "margin": 0.512,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.0387,
+          "lp_tgt": -6.9602,
+          "margin": 0.0784,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.3713,
+          "lp_tgt": -6.5491,
+          "margin": -0.1778,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.4727,
+          "lp_tgt": -5.4494,
+          "margin": 0.0234,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.4357,
+          "lp_tgt": -5.6185,
+          "margin": -0.1828,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -10.2867,
+          "lp_tgt": -11.1096,
+          "margin": -0.8229,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.8696,
+          "lp_tgt": -10.125,
+          "margin": 0.7446,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -12.041,
+          "lp_tgt": -7.7933,
+          "margin": 4.2477,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.8148,
+          "lp_tgt": -12.0929,
+          "margin": -4.2781,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -5.8666,
+          "lp_tgt": -10.5901,
+          "margin": -4.7235,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -10.2385,
+          "lp_tgt": -5.9158,
+          "margin": 4.3227,
+          "flipped": true
+        }
+      ]
+    },
+    "donor_zh_to_it": {
+      "flip_rate": 0.5417,
+      "mean_margin": 0.084,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -6.3387,
+          "lp_tgt": -5.0569,
+          "margin": 1.2818,
+          "flipped": true
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.4591,
+          "lp_tgt": -6.2477,
+          "margin": -0.7886,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.7246,
+          "lp_tgt": -7.46,
+          "margin": 0.2646,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -7.9202,
+          "lp_tgt": -8.1371,
+          "margin": -0.2169,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.8159,
+          "lp_tgt": -6.9998,
+          "margin": -0.1839,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.0334,
+          "lp_tgt": -6.7289,
+          "margin": 0.3045,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.746,
+          "lp_tgt": -11.1144,
+          "margin": -4.3685,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -11.8992,
+          "lp_tgt": -7.201,
+          "margin": 4.6982,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.3039,
+          "lp_tgt": -8.4023,
+          "margin": 2.9016,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.6784,
+          "lp_tgt": -10.6394,
+          "margin": -1.961,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -8.182,
+          "lp_tgt": -5.7189,
+          "margin": 2.463,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.5036,
+          "lp_tgt": -8.3685,
+          "margin": -2.8649,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -7.3441,
+          "lp_tgt": -7.9124,
+          "margin": -0.5683,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -8.0008,
+          "lp_tgt": -7.3545,
+          "margin": 0.6463,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.223,
+          "lp_tgt": -7.183,
+          "margin": 0.04,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.5429,
+          "lp_tgt": -6.4918,
+          "margin": 0.0511,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.5082,
+          "lp_tgt": -5.4092,
+          "margin": 0.099,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.3557,
+          "lp_tgt": -5.4792,
+          "margin": -0.1235,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -10.3624,
+          "lp_tgt": -11.1847,
+          "margin": -0.8223,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -11.1303,
+          "lp_tgt": -10.0978,
+          "margin": 1.0326,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -12.0996,
+          "lp_tgt": -7.6125,
+          "margin": 4.4871,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.8629,
+          "lp_tgt": -11.7735,
+          "margin": -3.9105,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -5.9564,
+          "lp_tgt": -10.8334,
+          "margin": -4.877,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -10.5356,
+          "lp_tgt": -6.1052,
+          "margin": 4.4304,
+          "flipped": true
+        }
+      ]
+    },
+    "chained_zh_grc_it": {
+      "flip_rate": 0.5417,
+      "mean_margin": 0.0835,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -6.3317,
+          "lp_tgt": -5.0577,
+          "margin": 1.2739,
+          "flipped": true
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.4676,
+          "lp_tgt": -6.2553,
+          "margin": -0.7877,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.7453,
+          "lp_tgt": -7.4771,
+          "margin": 0.2683,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -7.9168,
+          "lp_tgt": -8.1438,
+          "margin": -0.227,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.813,
+          "lp_tgt": -7.0061,
+          "margin": -0.1932,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.0352,
+          "lp_tgt": -6.7311,
+          "margin": 0.3041,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.7444,
+          "lp_tgt": -11.1322,
+          "margin": -4.3877,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -11.8928,
+          "lp_tgt": -7.1987,
+          "margin": 4.6941,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.3009,
+          "lp_tgt": -8.401,
+          "margin": 2.8999,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.6824,
+          "lp_tgt": -10.6406,
+          "margin": -1.9582,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -8.1943,
+          "lp_tgt": -5.7165,
+          "margin": 2.4778,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.4991,
+          "lp_tgt": -8.3658,
+          "margin": -2.8668,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -7.3485,
+          "lp_tgt": -7.8911,
+          "margin": -0.5425,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -8.0301,
+          "lp_tgt": -7.3554,
+          "margin": 0.6747,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -7.2336,
+          "lp_tgt": -7.2104,
+          "margin": 0.0232,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.5401,
+          "lp_tgt": -6.4794,
+          "margin": 0.0607,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.5015,
+          "lp_tgt": -5.4158,
+          "margin": 0.0857,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.3567,
+          "lp_tgt": -5.4852,
+          "margin": -0.1285,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -10.3746,
+          "lp_tgt": -11.1962,
+          "margin": -0.8216,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -11.0867,
+          "lp_tgt": -10.0944,
+          "margin": 0.9924,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -12.109,
+          "lp_tgt": -7.612,
+          "margin": 4.497,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -7.8711,
+          "lp_tgt": -11.7827,
+          "margin": -3.9116,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -5.9744,
+          "lp_tgt": -10.8302,
+          "margin": -4.8557,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -10.5351,
+          "lp_tgt": -6.1028,
+          "margin": 4.4323,
+          "flipped": true
+        }
+      ]
+    },
+    "mean_erasure_ctrl": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0467,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -6.2501,
+          "lp_tgt": -5.2426,
+          "margin": 1.0074,
+          "flipped": true
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.4003,
+          "lp_tgt": -6.255,
+          "margin": -0.8547,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -8.1125,
+          "lp_tgt": -8.1096,
+          "margin": 0.003,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -8.1425,
+          "lp_tgt": -8.4103,
+          "margin": -0.2678,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.7766,
+          "lp_tgt": -7.2626,
+          "margin": -0.4861,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.2366,
+          "lp_tgt": -6.7767,
+          "margin": 0.4599,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.8245,
+          "lp_tgt": -10.9441,
+          "margin": -4.1196,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -11.5508,
+          "lp_tgt": -7.14,
+          "margin": 4.4108,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.2681,
+          "lp_tgt": -8.5008,
+          "margin": 2.7674,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.642,
+          "lp_tgt": -10.577,
+          "margin": -1.935,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -8.4423,
+          "lp_tgt": -5.8486,
+          "margin": 2.5937,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.2141,
+          "lp_tgt": -8.9278,
+          "margin": -3.7137,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -7.1288,
+          "lp_tgt": -7.981,
+          "margin": -0.8521,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -7.9228,
+          "lp_tgt": -7.3753,
+          "margin": 0.5475,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.9196,
+          "lp_tgt": -7.3432,
+          "margin": -0.4236,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.4882,
+          "lp_tgt": -6.2338,
+          "margin": 0.2544,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.2457,
+          "lp_tgt": -5.4113,
+          "margin": -0.1656,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.3906,
+          "lp_tgt": -5.3148,
+          "margin": 0.0758,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -10.3767,
+          "lp_tgt": -11.0562,
+          "margin": -0.6795,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -10.8217,
+          "lp_tgt": -10.4159,
+          "margin": 0.4058,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -11.9789,
+          "lp_tgt": -7.9688,
+          "margin": 4.0101,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.0831,
+          "lp_tgt": -11.7919,
+          "margin": -3.7088,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -5.9664,
+          "lp_tgt": -10.6139,
+          "margin": -4.6475,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -10.423,
+          "lp_tgt": -6.2265,
+          "margin": 4.1965,
+          "flipped": true
+        }
+      ]
+    },
+    "random_rotation_ctrl": {
+      "flip_rate": 0.4583,
+      "mean_margin": 0.001,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "lp_src": -6.4827,
+          "lp_tgt": -5.4195,
+          "margin": 1.0633,
+          "flipped": true
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "lp_src": -5.5465,
+          "lp_tgt": -6.1723,
+          "margin": -0.6258,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "lp_src": -7.6676,
+          "lp_tgt": -8.0597,
+          "margin": -0.3922,
+          "flipped": false
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "lp_src": -8.3826,
+          "lp_tgt": -8.4216,
+          "margin": -0.0389,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "lp_src": -6.5938,
+          "lp_tgt": -7.1953,
+          "margin": -0.6015,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "lp_src": -7.2023,
+          "lp_tgt": -6.7187,
+          "margin": 0.4836,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "lp_src": -6.975,
+          "lp_tgt": -10.9302,
+          "margin": -3.9552,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "lp_src": -11.4441,
+          "lp_tgt": -7.2901,
+          "margin": 4.154,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "lp_src": -11.2072,
+          "lp_tgt": -8.4712,
+          "margin": 2.736,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "lp_src": -8.9015,
+          "lp_tgt": -10.5819,
+          "margin": -1.6804,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "lp_src": -8.589,
+          "lp_tgt": -5.8662,
+          "margin": 2.7228,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "lp_src": -5.3663,
+          "lp_tgt": -8.9196,
+          "margin": -3.5532,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "lp_src": -7.1947,
+          "lp_tgt": -7.963,
+          "margin": -0.7683,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "lp_src": -7.916,
+          "lp_tgt": -7.4595,
+          "margin": 0.4565,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "lp_src": -6.909,
+          "lp_tgt": -7.1777,
+          "margin": -0.2687,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "lp_src": -6.3266,
+          "lp_tgt": -6.2103,
+          "margin": 0.1163,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "lp_src": -5.2795,
+          "lp_tgt": -5.4739,
+          "margin": -0.1943,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "lp_src": -5.4438,
+          "lp_tgt": -5.3003,
+          "margin": 0.1434,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "lp_src": -10.3825,
+          "lp_tgt": -11.1893,
+          "margin": -0.8068,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "lp_src": -11.1424,
+          "lp_tgt": -10.3984,
+          "margin": 0.744,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "lp_src": -12.2184,
+          "lp_tgt": -7.748,
+          "margin": 4.4705,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "lp_src": -8.1894,
+          "lp_tgt": -11.9534,
+          "margin": -3.764,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "lp_src": -5.9195,
+          "lp_tgt": -10.5846,
+          "margin": -4.6651,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "lp_src": -10.3972,
+          "lp_tgt": -6.1497,
+          "margin": 4.2474,
+          "flipped": true
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 457.12
+}

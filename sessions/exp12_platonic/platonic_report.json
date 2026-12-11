@@ -1,0 +1,3005 @@
+{
+  "experiment": "Exp #12: Pre-Modern Platonic Representation Convergence (48 Concepts, Isolated + Contextual)",
+  "n_concepts": 48,
+  "chance_top1": 0.0208,
+  "chance_top5": 0.1042,
+  "modes": {
+    "isolated": {
+      "25%": {
+        "athens_grc__song_zh": {
+          "spearman": 0.4616,
+          "pearson": 0.5004,
+          "p": 0.0001,
+          "top1": 0.2292,
+          "top5": 0.625,
+          "mrr": 0.4098
+        },
+        "athens_grc__florence_it": {
+          "spearman": 0.3718,
+          "pearson": 0.4175,
+          "p": 0.0001,
+          "top1": 0.1667,
+          "top5": 0.5833,
+          "mrr": 0.357
+        },
+        "athens_grc__latin_la": {
+          "spearman": 0.3869,
+          "pearson": 0.3959,
+          "p": 0.0001,
+          "top1": 0.1458,
+          "top5": 0.5625,
+          "mrr": 0.3488
+        },
+        "song_zh__florence_it": {
+          "spearman": 0.357,
+          "pearson": 0.4164,
+          "p": 0.0001,
+          "top1": 0.2292,
+          "top5": 0.6667,
+          "mrr": 0.3993
+        },
+        "song_zh__latin_la": {
+          "spearman": 0.3513,
+          "pearson": 0.366,
+          "p": 0.0001,
+          "top1": 0.0417,
+          "top5": 0.3958,
+          "mrr": 0.2187
+        },
+        "florence_it__latin_la": {
+          "spearman": 0.4409,
+          "pearson": 0.4613,
+          "p": 0.0001,
+          "top1": 0.5208,
+          "top5": 0.75,
+          "mrr": 0.6285
+        },
+        "random_init_grc__song_zh": {
+          "spearman": 0.0494,
+          "pearson": 0.0521,
+          "p": 0.0483,
+          "top1": 0.0208,
+          "top5": 0.125,
+          "mrr": 0.1148
+        }
+      },
+      "50%": {
+        "athens_grc__song_zh": {
+          "spearman": 0.4699,
+          "pearson": 0.4962,
+          "p": 0.0001,
+          "top1": 0.125,
+          "top5": 0.5625,
+          "mrr": 0.3197
+        },
+        "athens_grc__florence_it": {
+          "spearman": 0.5407,
+          "pearson": 0.5744,
+          "p": 0.0001,
+          "top1": 0.25,
+          "top5": 0.7292,
+          "mrr": 0.4673
+        },
+        "athens_grc__latin_la": {
+          "spearman": 0.4518,
+          "pearson": 0.4536,
+          "p": 0.0001,
+          "top1": 0.2083,
+          "top5": 0.5417,
+          "mrr": 0.3632
+        },
+        "song_zh__florence_it": {
+          "spearman": 0.5023,
+          "pearson": 0.5377,
+          "p": 0.0001,
+          "top1": 0.25,
+          "top5": 0.75,
+          "mrr": 0.4384
+        },
+        "song_zh__latin_la": {
+          "spearman": 0.3705,
+          "pearson": 0.3861,
+          "p": 0.0001,
+          "top1": 0.1458,
+          "top5": 0.4583,
+          "mrr": 0.299
+        },
+        "florence_it__latin_la": {
+          "spearman": 0.5553,
+          "pearson": 0.5835,
+          "p": 0.0001,
+          "top1": 0.4167,
+          "top5": 0.7917,
+          "mrr": 0.5698
+        },
+        "random_init_grc__song_zh": {
+          "spearman": 0.0449,
+          "pearson": 0.0396,
+          "p": 0.09639,
+          "top1": 0.0208,
+          "top5": 0.2083,
+          "mrr": 0.128
+        }
+      },
+      "75%": {
+        "athens_grc__song_zh": {
+          "spearman": 0.4563,
+          "pearson": 0.4934,
+          "p": 0.0001,
+          "top1": 0.3542,
+          "top5": 0.7917,
+          "mrr": 0.5331
+        },
+        "athens_grc__florence_it": {
+          "spearman": 0.4972,
+          "pearson": 0.5227,
+          "p": 0.0001,
+          "top1": 0.2708,
+          "top5": 0.8542,
+          "mrr": 0.506
+        },
+        "athens_grc__latin_la": {
+          "spearman": 0.4001,
+          "pearson": 0.409,
+          "p": 0.0001,
+          "top1": 0.1875,
+          "top5": 0.6458,
+          "mrr": 0.3889
+        },
+        "song_zh__florence_it": {
+          "spearman": 0.4229,
+          "pearson": 0.4594,
+          "p": 0.0001,
+          "top1": 0.3333,
+          "top5": 0.7292,
+          "mrr": 0.5016
+        },
+        "song_zh__latin_la": {
+          "spearman": 0.3278,
+          "pearson": 0.3551,
+          "p": 0.0001,
+          "top1": 0.1458,
+          "top5": 0.5,
+          "mrr": 0.32
+        },
+        "florence_it__latin_la": {
+          "spearman": 0.4629,
+          "pearson": 0.5027,
+          "p": 0.0001,
+          "top1": 0.3333,
+          "top5": 0.7917,
+          "mrr": 0.5054
+        },
+        "random_init_grc__song_zh": {
+          "spearman": 0.0342,
+          "pearson": 0.0299,
+          "p": 0.16078,
+          "top1": 0.0208,
+          "top5": 0.125,
+          "mrr": 0.1136
+        }
+      }
+    },
+    "contextual": {
+      "25%": {
+        "athens_grc__song_zh": {
+          "spearman": 0.4617,
+          "pearson": 0.4532,
+          "p": 0.0001,
+          "top1": 0.1458,
+          "top5": 0.6042,
+          "mrr": 0.3157
+        },
+        "athens_grc__florence_it": {
+          "spearman": 0.4285,
+          "pearson": 0.4613,
+          "p": 0.0001,
+          "top1": 0.2083,
+          "top5": 0.6042,
+          "mrr": 0.3842
+        },
+        "athens_grc__latin_la": {
+          "spearman": 0.5014,
+          "pearson": 0.5595,
+          "p": 0.0001,
+          "top1": 0.3125,
+          "top5": 0.6458,
+          "mrr": 0.4641
+        },
+        "song_zh__florence_it": {
+          "spearman": 0.321,
+          "pearson": 0.3378,
+          "p": 0.0001,
+          "top1": 0.0625,
+          "top5": 0.2917,
+          "mrr": 0.1856
+        },
+        "song_zh__latin_la": {
+          "spearman": 0.3553,
+          "pearson": 0.3628,
+          "p": 0.0001,
+          "top1": 0.0833,
+          "top5": 0.4583,
+          "mrr": 0.2632
+        },
+        "florence_it__latin_la": {
+          "spearman": 0.3789,
+          "pearson": 0.425,
+          "p": 0.0001,
+          "top1": 0.3542,
+          "top5": 0.7917,
+          "mrr": 0.5409
+        },
+        "random_init_grc__song_zh": {
+          "spearman": 0.0047,
+          "pearson": 0.023,
+          "p": 0.21628,
+          "top1": 0.0417,
+          "top5": 0.1042,
+          "mrr": 0.1168
+        }
+      },
+      "50%": {
+        "athens_grc__song_zh": {
+          "spearman": 0.5436,
+          "pearson": 0.5456,
+          "p": 0.0001,
+          "top1": 0.2292,
+          "top5": 0.75,
+          "mrr": 0.4505
+        },
+        "athens_grc__florence_it": {
+          "spearman": 0.62,
+          "pearson": 0.6498,
+          "p": 0.0001,
+          "top1": 0.3958,
+          "top5": 0.8542,
+          "mrr": 0.5925
+        },
+        "athens_grc__latin_la": {
+          "spearman": 0.6364,
+          "pearson": 0.6655,
+          "p": 0.0001,
+          "top1": 0.5833,
+          "top5": 0.8125,
+          "mrr": 0.6981
+        },
+        "song_zh__florence_it": {
+          "spearman": 0.5364,
+          "pearson": 0.5262,
+          "p": 0.0001,
+          "top1": 0.1667,
+          "top5": 0.5625,
+          "mrr": 0.3352
+        },
+        "song_zh__latin_la": {
+          "spearman": 0.4769,
+          "pearson": 0.4817,
+          "p": 0.0001,
+          "top1": 0.1875,
+          "top5": 0.6458,
+          "mrr": 0.3803
+        },
+        "florence_it__latin_la": {
+          "spearman": 0.6248,
+          "pearson": 0.6635,
+          "p": 0.0001,
+          "top1": 0.3125,
+          "top5": 0.8125,
+          "mrr": 0.4815
+        },
+        "random_init_grc__song_zh": {
+          "spearman": 0.019,
+          "pearson": 0.0332,
+          "p": 0.13009,
+          "top1": 0.0208,
+          "top5": 0.1667,
+          "mrr": 0.1113
+        }
+      },
+      "75%": {
+        "athens_grc__song_zh": {
+          "spearman": 0.5439,
+          "pearson": 0.555,
+          "p": 0.0001,
+          "top1": 0.4167,
+          "top5": 0.875,
+          "mrr": 0.5948
+        },
+        "athens_grc__florence_it": {
+          "spearman": 0.5737,
+          "pearson": 0.6113,
+          "p": 0.0001,
+          "top1": 0.3542,
+          "top5": 0.7292,
+          "mrr": 0.5092
+        },
+        "athens_grc__latin_la": {
+          "spearman": 0.5149,
+          "pearson": 0.5518,
+          "p": 0.0001,
+          "top1": 0.4167,
+          "top5": 0.8125,
+          "mrr": 0.597
+        },
+        "song_zh__florence_it": {
+          "spearman": 0.5062,
+          "pearson": 0.5185,
+          "p": 0.0001,
+          "top1": 0.3333,
+          "top5": 0.625,
+          "mrr": 0.4581
+        },
+        "song_zh__latin_la": {
+          "spearman": 0.4216,
+          "pearson": 0.4435,
+          "p": 0.0001,
+          "top1": 0.4583,
+          "top5": 0.6875,
+          "mrr": 0.5756
+        },
+        "florence_it__latin_la": {
+          "spearman": 0.4847,
+          "pearson": 0.5316,
+          "p": 0.0001,
+          "top1": 0.4375,
+          "top5": 0.7083,
+          "mrr": 0.5605
+        },
+        "random_init_grc__song_zh": {
+          "spearman": 0.0035,
+          "pearson": 0.0158,
+          "p": 0.29077,
+          "top1": 0.0417,
+          "top5": 0.0833,
+          "mrr": 0.1128
+        }
+      }
+    }
+  },
+  "strata_50pct": {
+    "isolated": {
+      "physical": {
+        "mean_concept_r": 0.6203,
+        "std_concept_r": 0.0749,
+        "within_stratum_r": 0.6005
+      },
+      "craft": {
+        "mean_concept_r": 0.4164,
+        "std_concept_r": 0.1503,
+        "within_stratum_r": 0.4227
+      },
+      "affect": {
+        "mean_concept_r": 0.5616,
+        "std_concept_r": 0.073,
+        "within_stratum_r": 0.6696
+      },
+      "abstract": {
+        "mean_concept_r": 0.4874,
+        "std_concept_r": 0.1525,
+        "within_stratum_r": 0.4355
+      }
+    },
+    "contextual": {
+      "physical": {
+        "mean_concept_r": 0.6475,
+        "std_concept_r": 0.0367,
+        "within_stratum_r": 0.4306
+      },
+      "craft": {
+        "mean_concept_r": 0.4634,
+        "std_concept_r": 0.1137,
+        "within_stratum_r": 0.3914
+      },
+      "affect": {
+        "mean_concept_r": 0.4934,
+        "std_concept_r": 0.1099,
+        "within_stratum_r": 0.4893
+      },
+      "abstract": {
+        "mean_concept_r": 0.6407,
+        "std_concept_r": 0.0981,
+        "within_stratum_r": 0.385
+      }
+    }
+  },
+  "concepts_50pct": {
+    "isolated": [
+      {
+        "id": "shame",
+        "stratum": "abstract",
+        "mean_r": 0.7727,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7824,
+          "athens_grc__florence_it": 0.775,
+          "song_zh__florence_it": 0.7608
+        },
+        "nns": {
+          "athens_grc": [
+            "fear",
+            "anger",
+            "silence"
+          ],
+          "song_zh": [
+            "fear",
+            "laughter",
+            "courage"
+          ],
+          "florence_it": [
+            "grief",
+            "fear",
+            "courage"
+          ]
+        }
+      },
+      {
+        "id": "sun",
+        "stratum": "physical",
+        "mean_r": 0.7537,
+        "pair_r": {
+          "athens_grc__song_zh": 0.8096,
+          "athens_grc__florence_it": 0.7168,
+          "song_zh__florence_it": 0.7346
+        },
+        "nns": {
+          "athens_grc": [
+            "moon",
+            "fire",
+            "wind"
+          ],
+          "song_zh": [
+            "moon",
+            "night",
+            "fire"
+          ],
+          "florence_it": [
+            "moon",
+            "river",
+            "king"
+          ]
+        }
+      },
+      {
+        "id": "stone",
+        "stratum": "physical",
+        "mean_r": 0.7118,
+        "pair_r": {
+          "athens_grc__song_zh": 0.733,
+          "athens_grc__florence_it": 0.6637,
+          "song_zh__florence_it": 0.7386
+        },
+        "nns": {
+          "athens_grc": [
+            "dust",
+            "tree",
+            "gold"
+          ],
+          "song_zh": [
+            "mountain",
+            "gold",
+            "river"
+          ],
+          "florence_it": [
+            "mountain",
+            "tree",
+            "sword"
+          ]
+        }
+      },
+      {
+        "id": "tree",
+        "stratum": "physical",
+        "mean_r": 0.7001,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6434,
+          "athens_grc__florence_it": 0.7072,
+          "song_zh__florence_it": 0.7496
+        },
+        "nns": {
+          "athens_grc": [
+            "mountain",
+            "mirror",
+            "bird"
+          ],
+          "song_zh": [
+            "bird",
+            "mountain",
+            "river"
+          ],
+          "florence_it": [
+            "river",
+            "bird",
+            "stone"
+          ]
+        }
+      },
+      {
+        "id": "courage",
+        "stratum": "abstract",
+        "mean_r": 0.6941,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6655,
+          "athens_grc__florence_it": 0.6631,
+          "song_zh__florence_it": 0.7537
+        },
+        "nns": {
+          "athens_grc": [
+            "virtue",
+            "justice",
+            "wisdom"
+          ],
+          "song_zh": [
+            "wisdom",
+            "anger",
+            "fear"
+          ],
+          "florence_it": [
+            "shame",
+            "silence",
+            "wisdom"
+          ]
+        }
+      },
+      {
+        "id": "water",
+        "stratum": "physical",
+        "mean_r": 0.6678,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6934,
+          "athens_grc__florence_it": 0.6075,
+          "song_zh__florence_it": 0.7026
+        },
+        "nns": {
+          "athens_grc": [
+            "fire",
+            "blood",
+            "mountain"
+          ],
+          "song_zh": [
+            "fire",
+            "river",
+            "wine"
+          ],
+          "florence_it": [
+            "fire",
+            "river",
+            "wine"
+          ]
+        }
+      },
+      {
+        "id": "fear",
+        "stratum": "affect",
+        "mean_r": 0.6651,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5987,
+          "athens_grc__florence_it": 0.7251,
+          "song_zh__florence_it": 0.6716
+        },
+        "nns": {
+          "athens_grc": [
+            "shame",
+            "grief",
+            "mercy"
+          ],
+          "song_zh": [
+            "anger",
+            "shame",
+            "courage"
+          ],
+          "florence_it": [
+            "grief",
+            "shame",
+            "mercy"
+          ]
+        }
+      },
+      {
+        "id": "grief",
+        "stratum": "affect",
+        "mean_r": 0.6527,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5839,
+          "athens_grc__florence_it": 0.6267,
+          "song_zh__florence_it": 0.7474
+        },
+        "nns": {
+          "athens_grc": [
+            "anger",
+            "memory",
+            "fear"
+          ],
+          "song_zh": [
+            "hunger",
+            "mercy",
+            "anger"
+          ],
+          "florence_it": [
+            "shame",
+            "fear",
+            "mercy"
+          ]
+        }
+      },
+      {
+        "id": "anger",
+        "stratum": "affect",
+        "mean_r": 0.6525,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5963,
+          "athens_grc__florence_it": 0.7668,
+          "song_zh__florence_it": 0.5943
+        },
+        "nns": {
+          "athens_grc": [
+            "grief",
+            "shame",
+            "virtue"
+          ],
+          "song_zh": [
+            "fear",
+            "laughter",
+            "courage"
+          ],
+          "florence_it": [
+            "laughter",
+            "justice",
+            "shame"
+          ]
+        }
+      },
+      {
+        "id": "moon",
+        "stratum": "physical",
+        "mean_r": 0.6294,
+        "pair_r": {
+          "athens_grc__song_zh": 0.644,
+          "athens_grc__florence_it": 0.6003,
+          "song_zh__florence_it": 0.6438
+        },
+        "nns": {
+          "athens_grc": [
+            "sun",
+            "shadow",
+            "night"
+          ],
+          "song_zh": [
+            "sun",
+            "shadow",
+            "mirror"
+          ],
+          "florence_it": [
+            "sun",
+            "fate",
+            "shadow"
+          ]
+        }
+      },
+      {
+        "id": "wisdom",
+        "stratum": "abstract",
+        "mean_r": 0.6249,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5832,
+          "athens_grc__florence_it": 0.6987,
+          "song_zh__florence_it": 0.5929
+        },
+        "nns": {
+          "athens_grc": [
+            "justice",
+            "virtue",
+            "courage"
+          ],
+          "song_zh": [
+            "courage",
+            "mercy",
+            "virtue"
+          ],
+          "florence_it": [
+            "justice",
+            "virtue",
+            "silence"
+          ]
+        }
+      },
+      {
+        "id": "virtue",
+        "stratum": "abstract",
+        "mean_r": 0.6204,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5232,
+          "athens_grc__florence_it": 0.6718,
+          "song_zh__florence_it": 0.6661
+        },
+        "nns": {
+          "athens_grc": [
+            "courage",
+            "justice",
+            "wisdom"
+          ],
+          "song_zh": [
+            "road",
+            "justice",
+            "mercy"
+          ],
+          "florence_it": [
+            "wisdom",
+            "mercy",
+            "justice"
+          ]
+        }
+      },
+      {
+        "id": "fire",
+        "stratum": "physical",
+        "mean_r": 0.6198,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5989,
+          "athens_grc__florence_it": 0.5627,
+          "song_zh__florence_it": 0.6979
+        },
+        "nns": {
+          "athens_grc": [
+            "water",
+            "sword",
+            "blood"
+          ],
+          "song_zh": [
+            "water",
+            "gold",
+            "wind"
+          ],
+          "florence_it": [
+            "water",
+            "blood",
+            "wind"
+          ]
+        }
+      },
+      {
+        "id": "silence",
+        "stratum": "affect",
+        "mean_r": 0.6165,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6921,
+          "athens_grc__florence_it": 0.5426,
+          "song_zh__florence_it": 0.6149
+        },
+        "nns": {
+          "athens_grc": [
+            "shame",
+            "memory",
+            "song"
+          ],
+          "song_zh": [
+            "laughter",
+            "sleep",
+            "fear"
+          ],
+          "florence_it": [
+            "justice",
+            "laughter",
+            "oath"
+          ]
+        }
+      },
+      {
+        "id": "ship",
+        "stratum": "craft",
+        "mean_r": 0.6135,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5736,
+          "athens_grc__florence_it": 0.6186,
+          "song_zh__florence_it": 0.6482
+        },
+        "nns": {
+          "athens_grc": [
+            "child",
+            "sword",
+            "fire"
+          ],
+          "song_zh": [
+            "house",
+            "river",
+            "water"
+          ],
+          "florence_it": [
+            "road",
+            "river",
+            "water"
+          ]
+        }
+      },
+      {
+        "id": "laughter",
+        "stratum": "affect",
+        "mean_r": 0.6132,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5894,
+          "athens_grc__florence_it": 0.5847,
+          "song_zh__florence_it": 0.6654
+        },
+        "nns": {
+          "athens_grc": [
+            "fear",
+            "sleep",
+            "mercy"
+          ],
+          "song_zh": [
+            "anger",
+            "silence",
+            "shame"
+          ],
+          "florence_it": [
+            "anger",
+            "silence",
+            "sleep"
+          ]
+        }
+      },
+      {
+        "id": "winter",
+        "stratum": "physical",
+        "mean_r": 0.6001,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5842,
+          "athens_grc__florence_it": 0.7058,
+          "song_zh__florence_it": 0.5102
+        },
+        "nns": {
+          "athens_grc": [
+            "night",
+            "wind",
+            "shadow"
+          ],
+          "song_zh": [
+            "night",
+            "hunger",
+            "fire"
+          ],
+          "florence_it": [
+            "night",
+            "stranger",
+            "wind"
+          ]
+        }
+      },
+      {
+        "id": "bird",
+        "stratum": "physical",
+        "mean_r": 0.599,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6166,
+          "athens_grc__florence_it": 0.7017,
+          "song_zh__florence_it": 0.4787
+        },
+        "nns": {
+          "athens_grc": [
+            "tree",
+            "bread",
+            "mountain"
+          ],
+          "song_zh": [
+            "tree",
+            "water",
+            "mountain"
+          ],
+          "florence_it": [
+            "child",
+            "tree",
+            "friend"
+          ]
+        }
+      },
+      {
+        "id": "river",
+        "stratum": "physical",
+        "mean_r": 0.5811,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4914,
+          "athens_grc__florence_it": 0.6019,
+          "song_zh__florence_it": 0.6499
+        },
+        "nns": {
+          "athens_grc": [
+            "king",
+            "mountain",
+            "road"
+          ],
+          "song_zh": [
+            "water",
+            "mountain",
+            "tree"
+          ],
+          "florence_it": [
+            "tree",
+            "water",
+            "mountain"
+          ]
+        }
+      },
+      {
+        "id": "mother",
+        "stratum": "affect",
+        "mean_r": 0.5691,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5972,
+          "athens_grc__florence_it": 0.5952,
+          "song_zh__florence_it": 0.515
+        },
+        "nns": {
+          "athens_grc": [
+            "child",
+            "moon",
+            "king"
+          ],
+          "song_zh": [
+            "child",
+            "king",
+            "fate"
+          ],
+          "florence_it": [
+            "child",
+            "house",
+            "stone"
+          ]
+        }
+      },
+      {
+        "id": "justice",
+        "stratum": "abstract",
+        "mean_r": 0.5682,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4738,
+          "athens_grc__florence_it": 0.6849,
+          "song_zh__florence_it": 0.5459
+        },
+        "nns": {
+          "athens_grc": [
+            "virtue",
+            "wisdom",
+            "courage"
+          ],
+          "song_zh": [
+            "road",
+            "law",
+            "virtue"
+          ],
+          "florence_it": [
+            "wisdom",
+            "anger",
+            "silence"
+          ]
+        }
+      },
+      {
+        "id": "mountain",
+        "stratum": "physical",
+        "mean_r": 0.5666,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6826,
+          "athens_grc__florence_it": 0.5239,
+          "song_zh__florence_it": 0.4932
+        },
+        "nns": {
+          "athens_grc": [
+            "tree",
+            "water",
+            "river"
+          ],
+          "song_zh": [
+            "stone",
+            "tree",
+            "river"
+          ],
+          "florence_it": [
+            "king",
+            "stone",
+            "river"
+          ]
+        }
+      },
+      {
+        "id": "night",
+        "stratum": "physical",
+        "mean_r": 0.5346,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5799,
+          "athens_grc__florence_it": 0.5456,
+          "song_zh__florence_it": 0.4783
+        },
+        "nns": {
+          "athens_grc": [
+            "winter",
+            "moon",
+            "shadow"
+          ],
+          "song_zh": [
+            "winter",
+            "sun",
+            "sleep"
+          ],
+          "florence_it": [
+            "winter",
+            "sleep",
+            "ship"
+          ]
+        }
+      },
+      {
+        "id": "hunger",
+        "stratum": "affect",
+        "mean_r": 0.5298,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5623,
+          "athens_grc__florence_it": 0.3887,
+          "song_zh__florence_it": 0.6385
+        },
+        "nns": {
+          "athens_grc": [
+            "winter",
+            "fear",
+            "anger"
+          ],
+          "song_zh": [
+            "bread",
+            "grief",
+            "sleep"
+          ],
+          "florence_it": [
+            "bread",
+            "fear",
+            "fire"
+          ]
+        }
+      },
+      {
+        "id": "gold",
+        "stratum": "craft",
+        "mean_r": 0.5264,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4315,
+          "athens_grc__florence_it": 0.5757,
+          "song_zh__florence_it": 0.5721
+        },
+        "nns": {
+          "athens_grc": [
+            "stone",
+            "bread",
+            "wine"
+          ],
+          "song_zh": [
+            "stone",
+            "fire",
+            "water"
+          ],
+          "florence_it": [
+            "stone",
+            "fire",
+            "sword"
+          ]
+        }
+      },
+      {
+        "id": "blood",
+        "stratum": "craft",
+        "mean_r": 0.5251,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3716,
+          "athens_grc__florence_it": 0.6422,
+          "song_zh__florence_it": 0.5616
+        },
+        "nns": {
+          "athens_grc": [
+            "water",
+            "sword",
+            "fire"
+          ],
+          "song_zh": [
+            "fire",
+            "gold",
+            "oath"
+          ],
+          "florence_it": [
+            "fire",
+            "sword",
+            "death"
+          ]
+        }
+      },
+      {
+        "id": "sleep",
+        "stratum": "affect",
+        "mean_r": 0.5249,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4761,
+          "athens_grc__florence_it": 0.5423,
+          "song_zh__florence_it": 0.5564
+        },
+        "nns": {
+          "athens_grc": [
+            "death",
+            "wine",
+            "night"
+          ],
+          "song_zh": [
+            "night",
+            "memory",
+            "hunger"
+          ],
+          "florence_it": [
+            "wine",
+            "silence",
+            "laughter"
+          ]
+        }
+      },
+      {
+        "id": "wine",
+        "stratum": "craft",
+        "mean_r": 0.5205,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4195,
+          "athens_grc__florence_it": 0.6646,
+          "song_zh__florence_it": 0.4774
+        },
+        "nns": {
+          "athens_grc": [
+            "bread",
+            "sleep",
+            "house"
+          ],
+          "song_zh": [
+            "water",
+            "war",
+            "bread"
+          ],
+          "florence_it": [
+            "bread",
+            "water",
+            "sleep"
+          ]
+        }
+      },
+      {
+        "id": "shadow",
+        "stratum": "craft",
+        "mean_r": 0.513,
+        "pair_r": {
+          "athens_grc__song_zh": 0.516,
+          "athens_grc__florence_it": 0.484,
+          "song_zh__florence_it": 0.539
+        },
+        "nns": {
+          "athens_grc": [
+            "moon",
+            "night",
+            "winter"
+          ],
+          "song_zh": [
+            "mirror",
+            "moon",
+            "fate"
+          ],
+          "florence_it": [
+            "mirror",
+            "tree",
+            "road"
+          ]
+        }
+      },
+      {
+        "id": "friend",
+        "stratum": "affect",
+        "mean_r": 0.5051,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5638,
+          "athens_grc__florence_it": 0.5887,
+          "song_zh__florence_it": 0.3628
+        },
+        "nns": {
+          "athens_grc": [
+            "stranger",
+            "child",
+            "oath"
+          ],
+          "song_zh": [
+            "justice",
+            "stranger",
+            "road"
+          ],
+          "florence_it": [
+            "child",
+            "bird",
+            "king"
+          ]
+        }
+      },
+      {
+        "id": "wind",
+        "stratum": "physical",
+        "mean_r": 0.4795,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4283,
+          "athens_grc__florence_it": 0.4052,
+          "song_zh__florence_it": 0.6051
+        },
+        "nns": {
+          "athens_grc": [
+            "winter",
+            "river",
+            "sun"
+          ],
+          "song_zh": [
+            "fire",
+            "water",
+            "dust"
+          ],
+          "florence_it": [
+            "fire",
+            "song",
+            "winter"
+          ]
+        }
+      },
+      {
+        "id": "stranger",
+        "stratum": "affect",
+        "mean_r": 0.4794,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5231,
+          "athens_grc__florence_it": 0.4786,
+          "song_zh__florence_it": 0.4366
+        },
+        "nns": {
+          "athens_grc": [
+            "friend",
+            "child",
+            "bird"
+          ],
+          "song_zh": [
+            "child",
+            "friend",
+            "ship"
+          ],
+          "florence_it": [
+            "winter",
+            "friend",
+            "king"
+          ]
+        }
+      },
+      {
+        "id": "memory",
+        "stratum": "affect",
+        "mean_r": 0.4712,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4238,
+          "athens_grc__florence_it": 0.6599,
+          "song_zh__florence_it": 0.3299
+        },
+        "nns": {
+          "athens_grc": [
+            "grief",
+            "fate",
+            "silence"
+          ],
+          "song_zh": [
+            "sleep",
+            "laughter",
+            "oath"
+          ],
+          "florence_it": [
+            "justice",
+            "silence",
+            "wisdom"
+          ]
+        }
+      },
+      {
+        "id": "bread",
+        "stratum": "craft",
+        "mean_r": 0.4653,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3203,
+          "athens_grc__florence_it": 0.711,
+          "song_zh__florence_it": 0.3646
+        },
+        "nns": {
+          "athens_grc": [
+            "wine",
+            "gold",
+            "house"
+          ],
+          "song_zh": [
+            "hunger",
+            "sleep",
+            "wine"
+          ],
+          "florence_it": [
+            "wine",
+            "water",
+            "hunger"
+          ]
+        }
+      },
+      {
+        "id": "child",
+        "stratum": "affect",
+        "mean_r": 0.4594,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3711,
+          "athens_grc__florence_it": 0.73,
+          "song_zh__florence_it": 0.2772
+        },
+        "nns": {
+          "athens_grc": [
+            "mother",
+            "ship",
+            "stranger"
+          ],
+          "song_zh": [
+            "king",
+            "mother",
+            "stranger"
+          ],
+          "florence_it": [
+            "bird",
+            "mother",
+            "friend"
+          ]
+        }
+      },
+      {
+        "id": "mirror",
+        "stratum": "craft",
+        "mean_r": 0.426,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5051,
+          "athens_grc__florence_it": 0.3763,
+          "song_zh__florence_it": 0.3967
+        },
+        "nns": {
+          "athens_grc": [
+            "sword",
+            "tree",
+            "mountain"
+          ],
+          "song_zh": [
+            "shadow",
+            "sword",
+            "fate"
+          ],
+          "florence_it": [
+            "shadow",
+            "stone",
+            "bird"
+          ]
+        }
+      },
+      {
+        "id": "king",
+        "stratum": "abstract",
+        "mean_r": 0.4118,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4312,
+          "athens_grc__florence_it": 0.484,
+          "song_zh__florence_it": 0.3201
+        },
+        "nns": {
+          "athens_grc": [
+            "river",
+            "war",
+            "mother"
+          ],
+          "song_zh": [
+            "child",
+            "mother",
+            "mercy"
+          ],
+          "florence_it": [
+            "mountain",
+            "friend",
+            "stone"
+          ]
+        }
+      },
+      {
+        "id": "death",
+        "stratum": "abstract",
+        "mean_r": 0.4118,
+        "pair_r": {
+          "athens_grc__song_zh": 0.2675,
+          "athens_grc__florence_it": 0.4715,
+          "song_zh__florence_it": 0.4963
+        },
+        "nns": {
+          "athens_grc": [
+            "sleep",
+            "war",
+            "fear"
+          ],
+          "song_zh": [
+            "hunger",
+            "fate",
+            "winter"
+          ],
+          "florence_it": [
+            "blood",
+            "grief",
+            "virtue"
+          ]
+        }
+      },
+      {
+        "id": "dust",
+        "stratum": "craft",
+        "mean_r": 0.4062,
+        "pair_r": {
+          "athens_grc__song_zh": 0.2691,
+          "athens_grc__florence_it": 0.457,
+          "song_zh__florence_it": 0.4926
+        },
+        "nns": {
+          "athens_grc": [
+            "stone",
+            "night",
+            "shadow"
+          ],
+          "song_zh": [
+            "wind",
+            "blood",
+            "bread"
+          ],
+          "florence_it": [
+            "stone",
+            "water",
+            "tree"
+          ]
+        }
+      },
+      {
+        "id": "sword",
+        "stratum": "craft",
+        "mean_r": 0.3972,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3862,
+          "athens_grc__florence_it": 0.5047,
+          "song_zh__florence_it": 0.3006
+        },
+        "nns": {
+          "athens_grc": [
+            "mirror",
+            "fire",
+            "blood"
+          ],
+          "song_zh": [
+            "war",
+            "mirror",
+            "courage"
+          ],
+          "florence_it": [
+            "fire",
+            "blood",
+            "stone"
+          ]
+        }
+      },
+      {
+        "id": "oath",
+        "stratum": "abstract",
+        "mean_r": 0.3718,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3385,
+          "athens_grc__florence_it": 0.2831,
+          "song_zh__florence_it": 0.4938
+        },
+        "nns": {
+          "athens_grc": [
+            "law",
+            "sleep",
+            "mercy"
+          ],
+          "song_zh": [
+            "justice",
+            "shame",
+            "memory"
+          ],
+          "florence_it": [
+            "silence",
+            "justice",
+            "courage"
+          ]
+        }
+      },
+      {
+        "id": "fate",
+        "stratum": "abstract",
+        "mean_r": 0.3647,
+        "pair_r": {
+          "athens_grc__song_zh": 0.1863,
+          "athens_grc__florence_it": 0.6084,
+          "song_zh__florence_it": 0.2994
+        },
+        "nns": {
+          "athens_grc": [
+            "memory",
+            "grief",
+            "wisdom"
+          ],
+          "song_zh": [
+            "law",
+            "mirror",
+            "road"
+          ],
+          "florence_it": [
+            "moon",
+            "justice",
+            "anger"
+          ]
+        }
+      },
+      {
+        "id": "mercy",
+        "stratum": "abstract",
+        "mean_r": 0.3626,
+        "pair_r": {
+          "athens_grc__song_zh": 0.0485,
+          "athens_grc__florence_it": 0.5387,
+          "song_zh__florence_it": 0.5006
+        },
+        "nns": {
+          "athens_grc": [
+            "shame",
+            "fear",
+            "oath"
+          ],
+          "song_zh": [
+            "wisdom",
+            "virtue",
+            "grief"
+          ],
+          "florence_it": [
+            "grief",
+            "justice",
+            "fear"
+          ]
+        }
+      },
+      {
+        "id": "law",
+        "stratum": "abstract",
+        "mean_r": 0.3579,
+        "pair_r": {
+          "athens_grc__song_zh": 0.287,
+          "athens_grc__florence_it": 0.2534,
+          "song_zh__florence_it": 0.5333
+        },
+        "nns": {
+          "athens_grc": [
+            "oath",
+            "war",
+            "fear"
+          ],
+          "song_zh": [
+            "justice",
+            "road",
+            "war"
+          ],
+          "florence_it": [
+            "justice",
+            "war",
+            "wisdom"
+          ]
+        }
+      },
+      {
+        "id": "house",
+        "stratum": "craft",
+        "mean_r": 0.3311,
+        "pair_r": {
+          "athens_grc__song_zh": 0.1895,
+          "athens_grc__florence_it": 0.2704,
+          "song_zh__florence_it": 0.5333
+        },
+        "nns": {
+          "athens_grc": [
+            "bread",
+            "wine",
+            "sleep"
+          ],
+          "song_zh": [
+            "ship",
+            "tree",
+            "mountain"
+          ],
+          "florence_it": [
+            "road",
+            "mother",
+            "mountain"
+          ]
+        }
+      },
+      {
+        "id": "war",
+        "stratum": "abstract",
+        "mean_r": 0.2883,
+        "pair_r": {
+          "athens_grc__song_zh": 0.2673,
+          "athens_grc__florence_it": 0.1793,
+          "song_zh__florence_it": 0.4183
+        },
+        "nns": {
+          "athens_grc": [
+            "death",
+            "king",
+            "fear"
+          ],
+          "song_zh": [
+            "sword",
+            "law",
+            "wine"
+          ],
+          "florence_it": [
+            "justice",
+            "anger",
+            "law"
+          ]
+        }
+      },
+      {
+        "id": "road",
+        "stratum": "craft",
+        "mean_r": 0.2376,
+        "pair_r": {
+          "athens_grc__song_zh": 0.1297,
+          "athens_grc__florence_it": 0.5344,
+          "song_zh__florence_it": 0.0488
+        },
+        "nns": {
+          "athens_grc": [
+            "river",
+            "night",
+            "mountain"
+          ],
+          "song_zh": [
+            "justice",
+            "law",
+            "virtue"
+          ],
+          "florence_it": [
+            "house",
+            "ship",
+            "mountain"
+          ]
+        }
+      },
+      {
+        "id": "song",
+        "stratum": "craft",
+        "mean_r": 0.0346,
+        "pair_r": {
+          "athens_grc__song_zh": -0.0751,
+          "athens_grc__florence_it": -0.0675,
+          "song_zh__florence_it": 0.2463
+        },
+        "nns": {
+          "athens_grc": [
+            "silence",
+            "virtue",
+            "wisdom"
+          ],
+          "song_zh": [
+            "laughter",
+            "wine",
+            "grief"
+          ],
+          "florence_it": [
+            "wind",
+            "mountain",
+            "laughter"
+          ]
+        }
+      }
+    ],
+    "contextual": [
+      {
+        "id": "mercy",
+        "stratum": "abstract",
+        "mean_r": 0.7515,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7041,
+          "athens_grc__florence_it": 0.8302,
+          "song_zh__florence_it": 0.7201
+        },
+        "nns": {
+          "athens_grc": [
+            "anger",
+            "shame",
+            "fear"
+          ],
+          "song_zh": [
+            "shame",
+            "mother",
+            "courage"
+          ],
+          "florence_it": [
+            "grief",
+            "anger",
+            "fate"
+          ]
+        }
+      },
+      {
+        "id": "wisdom",
+        "stratum": "abstract",
+        "mean_r": 0.7513,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7203,
+          "athens_grc__florence_it": 0.7891,
+          "song_zh__florence_it": 0.7445
+        },
+        "nns": {
+          "athens_grc": [
+            "justice",
+            "virtue",
+            "law"
+          ],
+          "song_zh": [
+            "shame",
+            "mirror",
+            "justice"
+          ],
+          "florence_it": [
+            "justice",
+            "king",
+            "friend"
+          ]
+        }
+      },
+      {
+        "id": "law",
+        "stratum": "abstract",
+        "mean_r": 0.7439,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7056,
+          "athens_grc__florence_it": 0.8118,
+          "song_zh__florence_it": 0.7143
+        },
+        "nns": {
+          "athens_grc": [
+            "oath",
+            "house",
+            "justice"
+          ],
+          "song_zh": [
+            "king",
+            "fate",
+            "shame"
+          ],
+          "florence_it": [
+            "justice",
+            "king",
+            "oath"
+          ]
+        }
+      },
+      {
+        "id": "moon",
+        "stratum": "physical",
+        "mean_r": 0.7372,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6834,
+          "athens_grc__florence_it": 0.7535,
+          "song_zh__florence_it": 0.7747
+        },
+        "nns": {
+          "athens_grc": [
+            "sun",
+            "shadow",
+            "fire"
+          ],
+          "song_zh": [
+            "mirror",
+            "bird",
+            "night"
+          ],
+          "florence_it": [
+            "sun",
+            "night",
+            "water"
+          ]
+        }
+      },
+      {
+        "id": "justice",
+        "stratum": "abstract",
+        "mean_r": 0.6996,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7004,
+          "athens_grc__florence_it": 0.701,
+          "song_zh__florence_it": 0.6974
+        },
+        "nns": {
+          "athens_grc": [
+            "wisdom",
+            "law",
+            "courage"
+          ],
+          "song_zh": [
+            "mercy",
+            "shame",
+            "virtue"
+          ],
+          "florence_it": [
+            "king",
+            "law",
+            "wisdom"
+          ]
+        }
+      },
+      {
+        "id": "shadow",
+        "stratum": "craft",
+        "mean_r": 0.6974,
+        "pair_r": {
+          "athens_grc__song_zh": 0.753,
+          "athens_grc__florence_it": 0.7042,
+          "song_zh__florence_it": 0.6351
+        },
+        "nns": {
+          "athens_grc": [
+            "night",
+            "tree",
+            "moon"
+          ],
+          "song_zh": [
+            "night",
+            "dust",
+            "sleep"
+          ],
+          "florence_it": [
+            "road",
+            "moon",
+            "stone"
+          ]
+        }
+      },
+      {
+        "id": "fear",
+        "stratum": "affect",
+        "mean_r": 0.6935,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6839,
+          "athens_grc__florence_it": 0.812,
+          "song_zh__florence_it": 0.5847
+        },
+        "nns": {
+          "athens_grc": [
+            "anger",
+            "grief",
+            "mercy"
+          ],
+          "song_zh": [
+            "grief",
+            "friend",
+            "mercy"
+          ],
+          "florence_it": [
+            "anger",
+            "grief",
+            "shame"
+          ]
+        }
+      },
+      {
+        "id": "wind",
+        "stratum": "physical",
+        "mean_r": 0.6799,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6538,
+          "athens_grc__florence_it": 0.7608,
+          "song_zh__florence_it": 0.625
+        },
+        "nns": {
+          "athens_grc": [
+            "winter",
+            "river",
+            "ship"
+          ],
+          "song_zh": [
+            "ship",
+            "dust",
+            "river"
+          ],
+          "florence_it": [
+            "river",
+            "ship",
+            "fate"
+          ]
+        }
+      },
+      {
+        "id": "war",
+        "stratum": "abstract",
+        "mean_r": 0.671,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6132,
+          "athens_grc__florence_it": 0.8099,
+          "song_zh__florence_it": 0.5898
+        },
+        "nns": {
+          "athens_grc": [
+            "hunger",
+            "law",
+            "fear"
+          ],
+          "song_zh": [
+            "hunger",
+            "blood",
+            "wind"
+          ],
+          "florence_it": [
+            "grief",
+            "hunger",
+            "law"
+          ]
+        }
+      },
+      {
+        "id": "river",
+        "stratum": "physical",
+        "mean_r": 0.6662,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6135,
+          "athens_grc__florence_it": 0.8081,
+          "song_zh__florence_it": 0.577
+        },
+        "nns": {
+          "athens_grc": [
+            "water",
+            "mountain",
+            "road"
+          ],
+          "song_zh": [
+            "stone",
+            "sun",
+            "water"
+          ],
+          "florence_it": [
+            "water",
+            "wind",
+            "road"
+          ]
+        }
+      },
+      {
+        "id": "virtue",
+        "stratum": "abstract",
+        "mean_r": 0.6661,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7215,
+          "athens_grc__florence_it": 0.6892,
+          "song_zh__florence_it": 0.5876
+        },
+        "nns": {
+          "athens_grc": [
+            "wisdom",
+            "courage",
+            "justice"
+          ],
+          "song_zh": [
+            "fate",
+            "shame",
+            "justice"
+          ],
+          "florence_it": [
+            "death",
+            "gold",
+            "friend"
+          ]
+        }
+      },
+      {
+        "id": "shame",
+        "stratum": "abstract",
+        "mean_r": 0.6657,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6182,
+          "athens_grc__florence_it": 0.7369,
+          "song_zh__florence_it": 0.642
+        },
+        "nns": {
+          "athens_grc": [
+            "mercy",
+            "anger",
+            "fear"
+          ],
+          "song_zh": [
+            "wisdom",
+            "mercy",
+            "death"
+          ],
+          "florence_it": [
+            "anger",
+            "fear",
+            "memory"
+          ]
+        }
+      },
+      {
+        "id": "stone",
+        "stratum": "physical",
+        "mean_r": 0.6598,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7012,
+          "athens_grc__florence_it": 0.6726,
+          "song_zh__florence_it": 0.6057
+        },
+        "nns": {
+          "athens_grc": [
+            "sword",
+            "river",
+            "fire"
+          ],
+          "song_zh": [
+            "mountain",
+            "water",
+            "bird"
+          ],
+          "florence_it": [
+            "shadow",
+            "water",
+            "child"
+          ]
+        }
+      },
+      {
+        "id": "night",
+        "stratum": "physical",
+        "mean_r": 0.6555,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6793,
+          "athens_grc__florence_it": 0.7115,
+          "song_zh__florence_it": 0.5758
+        },
+        "nns": {
+          "athens_grc": [
+            "shadow",
+            "sleep",
+            "silence"
+          ],
+          "song_zh": [
+            "moon",
+            "shadow",
+            "grief"
+          ],
+          "florence_it": [
+            "moon",
+            "mountain",
+            "shadow"
+          ]
+        }
+      },
+      {
+        "id": "winter",
+        "stratum": "physical",
+        "mean_r": 0.6488,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5672,
+          "athens_grc__florence_it": 0.8111,
+          "song_zh__florence_it": 0.568
+        },
+        "nns": {
+          "athens_grc": [
+            "water",
+            "sun",
+            "wind"
+          ],
+          "song_zh": [
+            "mountain",
+            "sword",
+            "wind"
+          ],
+          "florence_it": [
+            "mountain",
+            "sun",
+            "bread"
+          ]
+        }
+      },
+      {
+        "id": "hunger",
+        "stratum": "affect",
+        "mean_r": 0.6466,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6638,
+          "athens_grc__florence_it": 0.7383,
+          "song_zh__florence_it": 0.5378
+        },
+        "nns": {
+          "athens_grc": [
+            "grief",
+            "war",
+            "fear"
+          ],
+          "song_zh": [
+            "war",
+            "mercy",
+            "bread"
+          ],
+          "florence_it": [
+            "grief",
+            "war",
+            "courage"
+          ]
+        }
+      },
+      {
+        "id": "mountain",
+        "stratum": "physical",
+        "mean_r": 0.6371,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6721,
+          "athens_grc__florence_it": 0.661,
+          "song_zh__florence_it": 0.5782
+        },
+        "nns": {
+          "athens_grc": [
+            "bird",
+            "tree",
+            "river"
+          ],
+          "song_zh": [
+            "winter",
+            "stone",
+            "bird"
+          ],
+          "florence_it": [
+            "winter",
+            "night",
+            "river"
+          ]
+        }
+      },
+      {
+        "id": "fire",
+        "stratum": "physical",
+        "mean_r": 0.635,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5451,
+          "athens_grc__florence_it": 0.7162,
+          "song_zh__florence_it": 0.6436
+        },
+        "nns": {
+          "athens_grc": [
+            "dust",
+            "gold",
+            "stone"
+          ],
+          "song_zh": [
+            "bread",
+            "gold",
+            "laughter"
+          ],
+          "florence_it": [
+            "bread",
+            "sword",
+            "river"
+          ]
+        }
+      },
+      {
+        "id": "water",
+        "stratum": "physical",
+        "mean_r": 0.6326,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5118,
+          "athens_grc__florence_it": 0.7758,
+          "song_zh__florence_it": 0.6101
+        },
+        "nns": {
+          "athens_grc": [
+            "blood",
+            "river",
+            "winter"
+          ],
+          "song_zh": [
+            "stone",
+            "mountain",
+            "river"
+          ],
+          "florence_it": [
+            "river",
+            "blood",
+            "moon"
+          ]
+        }
+      },
+      {
+        "id": "fate",
+        "stratum": "abstract",
+        "mean_r": 0.6305,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5343,
+          "athens_grc__florence_it": 0.7236,
+          "song_zh__florence_it": 0.6336
+        },
+        "nns": {
+          "athens_grc": [
+            "anger",
+            "memory",
+            "death"
+          ],
+          "song_zh": [
+            "death",
+            "virtue",
+            "law"
+          ],
+          "florence_it": [
+            "wind",
+            "friend",
+            "mercy"
+          ]
+        }
+      },
+      {
+        "id": "bird",
+        "stratum": "physical",
+        "mean_r": 0.6178,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5617,
+          "athens_grc__florence_it": 0.6145,
+          "song_zh__florence_it": 0.6772
+        },
+        "nns": {
+          "athens_grc": [
+            "mountain",
+            "tree",
+            "child"
+          ],
+          "song_zh": [
+            "moon",
+            "mountain",
+            "stone"
+          ],
+          "florence_it": [
+            "child",
+            "ship",
+            "river"
+          ]
+        }
+      },
+      {
+        "id": "sun",
+        "stratum": "physical",
+        "mean_r": 0.6168,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5368,
+          "athens_grc__florence_it": 0.6702,
+          "song_zh__florence_it": 0.6433
+        },
+        "nns": {
+          "athens_grc": [
+            "moon",
+            "fire",
+            "winter"
+          ],
+          "song_zh": [
+            "moon",
+            "river",
+            "bird"
+          ],
+          "florence_it": [
+            "moon",
+            "winter",
+            "silence"
+          ]
+        }
+      },
+      {
+        "id": "ship",
+        "stratum": "craft",
+        "mean_r": 0.5974,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5445,
+          "athens_grc__florence_it": 0.7242,
+          "song_zh__florence_it": 0.5235
+        },
+        "nns": {
+          "athens_grc": [
+            "road",
+            "wind",
+            "river"
+          ],
+          "song_zh": [
+            "wind",
+            "dust",
+            "bird"
+          ],
+          "florence_it": [
+            "wind",
+            "bird",
+            "river"
+          ]
+        }
+      },
+      {
+        "id": "grief",
+        "stratum": "affect",
+        "mean_r": 0.5889,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5492,
+          "athens_grc__florence_it": 0.7463,
+          "song_zh__florence_it": 0.4711
+        },
+        "nns": {
+          "athens_grc": [
+            "fear",
+            "hunger",
+            "anger"
+          ],
+          "song_zh": [
+            "fear",
+            "blood",
+            "anger"
+          ],
+          "florence_it": [
+            "hunger",
+            "mercy",
+            "war"
+          ]
+        }
+      },
+      {
+        "id": "tree",
+        "stratum": "physical",
+        "mean_r": 0.583,
+        "pair_r": {
+          "athens_grc__song_zh": 0.7484,
+          "athens_grc__florence_it": 0.5322,
+          "song_zh__florence_it": 0.4684
+        },
+        "nns": {
+          "athens_grc": [
+            "mountain",
+            "shadow",
+            "bird"
+          ],
+          "song_zh": [
+            "stone",
+            "river",
+            "mountain"
+          ],
+          "florence_it": [
+            "shadow",
+            "wine",
+            "sleep"
+          ]
+        }
+      },
+      {
+        "id": "death",
+        "stratum": "abstract",
+        "mean_r": 0.5809,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5776,
+          "athens_grc__florence_it": 0.5985,
+          "song_zh__florence_it": 0.5666
+        },
+        "nns": {
+          "athens_grc": [
+            "virtue",
+            "war",
+            "oath"
+          ],
+          "song_zh": [
+            "fate",
+            "shame",
+            "justice"
+          ],
+          "florence_it": [
+            "virtue",
+            "mother",
+            "fate"
+          ]
+        }
+      },
+      {
+        "id": "king",
+        "stratum": "abstract",
+        "mean_r": 0.5752,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5404,
+          "athens_grc__florence_it": 0.5565,
+          "song_zh__florence_it": 0.6286
+        },
+        "nns": {
+          "athens_grc": [
+            "sun",
+            "mother",
+            "law"
+          ],
+          "song_zh": [
+            "law",
+            "sun",
+            "virtue"
+          ],
+          "florence_it": [
+            "justice",
+            "mother",
+            "law"
+          ]
+        }
+      },
+      {
+        "id": "anger",
+        "stratum": "affect",
+        "mean_r": 0.5686,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4725,
+          "athens_grc__florence_it": 0.7887,
+          "song_zh__florence_it": 0.4446
+        },
+        "nns": {
+          "athens_grc": [
+            "fear",
+            "grief",
+            "mercy"
+          ],
+          "song_zh": [
+            "grief",
+            "friend",
+            "fear"
+          ],
+          "florence_it": [
+            "fear",
+            "wine",
+            "shame"
+          ]
+        }
+      },
+      {
+        "id": "oath",
+        "stratum": "abstract",
+        "mean_r": 0.5551,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5108,
+          "athens_grc__florence_it": 0.4824,
+          "song_zh__florence_it": 0.6722
+        },
+        "nns": {
+          "athens_grc": [
+            "law",
+            "house",
+            "death"
+          ],
+          "song_zh": [
+            "friend",
+            "shame",
+            "law"
+          ],
+          "florence_it": [
+            "law",
+            "war",
+            "courage"
+          ]
+        }
+      },
+      {
+        "id": "child",
+        "stratum": "affect",
+        "mean_r": 0.5242,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3953,
+          "athens_grc__florence_it": 0.6495,
+          "song_zh__florence_it": 0.5278
+        },
+        "nns": {
+          "athens_grc": [
+            "laughter",
+            "stone",
+            "bird"
+          ],
+          "song_zh": [
+            "mother",
+            "laughter",
+            "grief"
+          ],
+          "florence_it": [
+            "bird",
+            "mother",
+            "stone"
+          ]
+        }
+      },
+      {
+        "id": "sword",
+        "stratum": "craft",
+        "mean_r": 0.5131,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5325,
+          "athens_grc__florence_it": 0.6798,
+          "song_zh__florence_it": 0.3269
+        },
+        "nns": {
+          "athens_grc": [
+            "stone",
+            "mirror",
+            "fire"
+          ],
+          "song_zh": [
+            "winter",
+            "mirror",
+            "moon"
+          ],
+          "florence_it": [
+            "bread",
+            "fire",
+            "blood"
+          ]
+        }
+      },
+      {
+        "id": "house",
+        "stratum": "craft",
+        "mean_r": 0.5003,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5173,
+          "athens_grc__florence_it": 0.5362,
+          "song_zh__florence_it": 0.4475
+        },
+        "nns": {
+          "athens_grc": [
+            "law",
+            "oath",
+            "wine"
+          ],
+          "song_zh": [
+            "sleep",
+            "bread",
+            "tree"
+          ],
+          "florence_it": [
+            "law",
+            "sleep",
+            "mother"
+          ]
+        }
+      },
+      {
+        "id": "laughter",
+        "stratum": "affect",
+        "mean_r": 0.4984,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5331,
+          "athens_grc__florence_it": 0.3469,
+          "song_zh__florence_it": 0.6153
+        },
+        "nns": {
+          "athens_grc": [
+            "silence",
+            "child",
+            "bread"
+          ],
+          "song_zh": [
+            "song",
+            "child",
+            "bread"
+          ],
+          "florence_it": [
+            "bread",
+            "child",
+            "sword"
+          ]
+        }
+      },
+      {
+        "id": "bread",
+        "stratum": "craft",
+        "mean_r": 0.4938,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4618,
+          "athens_grc__florence_it": 0.6358,
+          "song_zh__florence_it": 0.3839
+        },
+        "nns": {
+          "athens_grc": [
+            "water",
+            "laughter",
+            "fire"
+          ],
+          "song_zh": [
+            "wine",
+            "fire",
+            "house"
+          ],
+          "florence_it": [
+            "sword",
+            "fire",
+            "laughter"
+          ]
+        }
+      },
+      {
+        "id": "road",
+        "stratum": "craft",
+        "mean_r": 0.4911,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3227,
+          "athens_grc__florence_it": 0.6239,
+          "song_zh__florence_it": 0.5267
+        },
+        "nns": {
+          "athens_grc": [
+            "river",
+            "stranger",
+            "ship"
+          ],
+          "song_zh": [
+            "stone",
+            "river",
+            "law"
+          ],
+          "florence_it": [
+            "shadow",
+            "river",
+            "mountain"
+          ]
+        }
+      },
+      {
+        "id": "mirror",
+        "stratum": "craft",
+        "mean_r": 0.4664,
+        "pair_r": {
+          "athens_grc__song_zh": 0.5189,
+          "athens_grc__florence_it": 0.3427,
+          "song_zh__florence_it": 0.5375
+        },
+        "nns": {
+          "athens_grc": [
+            "sword",
+            "tree",
+            "dust"
+          ],
+          "song_zh": [
+            "moon",
+            "bird",
+            "sword"
+          ],
+          "florence_it": [
+            "moon",
+            "wisdom",
+            "gold"
+          ]
+        }
+      },
+      {
+        "id": "friend",
+        "stratum": "affect",
+        "mean_r": 0.4616,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4753,
+          "athens_grc__florence_it": 0.5798,
+          "song_zh__florence_it": 0.3297
+        },
+        "nns": {
+          "athens_grc": [
+            "stranger",
+            "virtue",
+            "house"
+          ],
+          "song_zh": [
+            "courage",
+            "fear",
+            "oath"
+          ],
+          "florence_it": [
+            "gold",
+            "fate",
+            "wisdom"
+          ]
+        }
+      },
+      {
+        "id": "memory",
+        "stratum": "affect",
+        "mean_r": 0.4468,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4512,
+          "athens_grc__florence_it": 0.5686,
+          "song_zh__florence_it": 0.3205
+        },
+        "nns": {
+          "athens_grc": [
+            "silence",
+            "virtue",
+            "mercy"
+          ],
+          "song_zh": [
+            "grief",
+            "oath",
+            "death"
+          ],
+          "florence_it": [
+            "shame",
+            "friend",
+            "death"
+          ]
+        }
+      },
+      {
+        "id": "dust",
+        "stratum": "craft",
+        "mean_r": 0.4232,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4189,
+          "athens_grc__florence_it": 0.5389,
+          "song_zh__florence_it": 0.3119
+        },
+        "nns": {
+          "athens_grc": [
+            "fire",
+            "stone",
+            "blood"
+          ],
+          "song_zh": [
+            "bird",
+            "wind",
+            "ship"
+          ],
+          "florence_it": [
+            "bread",
+            "sun",
+            "blood"
+          ]
+        }
+      },
+      {
+        "id": "sleep",
+        "stratum": "affect",
+        "mean_r": 0.4228,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3804,
+          "athens_grc__florence_it": 0.4057,
+          "song_zh__florence_it": 0.4824
+        },
+        "nns": {
+          "athens_grc": [
+            "night",
+            "hunger",
+            "laughter"
+          ],
+          "song_zh": [
+            "house",
+            "silence",
+            "bread"
+          ],
+          "florence_it": [
+            "silence",
+            "house",
+            "tree"
+          ]
+        }
+      },
+      {
+        "id": "gold",
+        "stratum": "craft",
+        "mean_r": 0.4018,
+        "pair_r": {
+          "athens_grc__song_zh": 0.504,
+          "athens_grc__florence_it": 0.4072,
+          "song_zh__florence_it": 0.2941
+        },
+        "nns": {
+          "athens_grc": [
+            "fire",
+            "bread",
+            "stone"
+          ],
+          "song_zh": [
+            "fire",
+            "river",
+            "sword"
+          ],
+          "florence_it": [
+            "friend",
+            "virtue",
+            "mirror"
+          ]
+        }
+      },
+      {
+        "id": "blood",
+        "stratum": "craft",
+        "mean_r": 0.3981,
+        "pair_r": {
+          "athens_grc__song_zh": 0.1557,
+          "athens_grc__florence_it": 0.5613,
+          "song_zh__florence_it": 0.4772
+        },
+        "nns": {
+          "athens_grc": [
+            "water",
+            "fire",
+            "dust"
+          ],
+          "song_zh": [
+            "war",
+            "grief",
+            "song"
+          ],
+          "florence_it": [
+            "water",
+            "song",
+            "sword"
+          ]
+        }
+      },
+      {
+        "id": "courage",
+        "stratum": "abstract",
+        "mean_r": 0.397,
+        "pair_r": {
+          "athens_grc__song_zh": 0.6476,
+          "athens_grc__florence_it": 0.2312,
+          "song_zh__florence_it": 0.3122
+        },
+        "nns": {
+          "athens_grc": [
+            "virtue",
+            "justice",
+            "fear"
+          ],
+          "song_zh": [
+            "friend",
+            "mercy",
+            "shame"
+          ],
+          "florence_it": [
+            "hunger",
+            "grief",
+            "sleep"
+          ]
+        }
+      },
+      {
+        "id": "stranger",
+        "stratum": "affect",
+        "mean_r": 0.3877,
+        "pair_r": {
+          "athens_grc__song_zh": 0.2929,
+          "athens_grc__florence_it": 0.4984,
+          "song_zh__florence_it": 0.3719
+        },
+        "nns": {
+          "athens_grc": [
+            "friend",
+            "road",
+            "child"
+          ],
+          "song_zh": [
+            "wine",
+            "road",
+            "song"
+          ],
+          "florence_it": [
+            "road",
+            "child",
+            "mountain"
+          ]
+        }
+      },
+      {
+        "id": "song",
+        "stratum": "craft",
+        "mean_r": 0.3458,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3196,
+          "athens_grc__florence_it": 0.3428,
+          "song_zh__florence_it": 0.3749
+        },
+        "nns": {
+          "athens_grc": [
+            "wine",
+            "silence",
+            "laughter"
+          ],
+          "song_zh": [
+            "laughter",
+            "blood",
+            "stranger"
+          ],
+          "florence_it": [
+            "grief",
+            "blood",
+            "sleep"
+          ]
+        }
+      },
+      {
+        "id": "mother",
+        "stratum": "affect",
+        "mean_r": 0.3434,
+        "pair_r": {
+          "athens_grc__song_zh": 0.3029,
+          "athens_grc__florence_it": 0.3775,
+          "song_zh__florence_it": 0.3497
+        },
+        "nns": {
+          "athens_grc": [
+            "king",
+            "house",
+            "sun"
+          ],
+          "song_zh": [
+            "child",
+            "mercy",
+            "hunger"
+          ],
+          "florence_it": [
+            "king",
+            "child",
+            "death"
+          ]
+        }
+      },
+      {
+        "id": "silence",
+        "stratum": "affect",
+        "mean_r": 0.3388,
+        "pair_r": {
+          "athens_grc__song_zh": 0.4339,
+          "athens_grc__florence_it": 0.233,
+          "song_zh__florence_it": 0.3496
+        },
+        "nns": {
+          "athens_grc": [
+            "laughter",
+            "night",
+            "memory"
+          ],
+          "song_zh": [
+            "sleep",
+            "wisdom",
+            "laughter"
+          ],
+          "florence_it": [
+            "sun",
+            "sleep",
+            "mountain"
+          ]
+        }
+      },
+      {
+        "id": "wine",
+        "stratum": "craft",
+        "mean_r": 0.2323,
+        "pair_r": {
+          "athens_grc__song_zh": 0.1221,
+          "athens_grc__florence_it": 0.6099,
+          "song_zh__florence_it": -0.035
+        },
+        "nns": {
+          "athens_grc": [
+            "anger",
+            "house",
+            "song"
+          ],
+          "song_zh": [
+            "bread",
+            "stranger",
+            "house"
+          ],
+          "florence_it": [
+            "anger",
+            "fear",
+            "tree"
+          ]
+        }
+      }
+    ]
+  },
+  "elapsed_sec": 264.91
+}
