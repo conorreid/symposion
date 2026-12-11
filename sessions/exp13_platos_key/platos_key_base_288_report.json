@@ -1,0 +1,6439 @@
+{
+  "experiment": "Pure Pretrained Base Replication (Zero SFT / Zero GRPO, n=48 swaps/recipient = 288 direct swaps, 5 random seeds)",
+  "models": {
+    "grc": "/Volumes/shared_storage/nekyia/models/Eidolon-1B/base",
+    "zh": "/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/base",
+    "la": "/Volumes/shared_storage/nekyia/models/Virgilio/final"
+  },
+  "n_train_anchors": 71,
+  "n_test_swaps_per_recipient": 48,
+  "n_pooled_direct_swaps": 288,
+  "pure_base_48concept_isolated_rsa": {
+    "grc__zh": {
+      "depth50": {
+        "spearman": 0.4764,
+        "pearson": 0.5025,
+        "p": 0.0001
+      },
+      "depth75_loo": {
+        "top1": 0.375,
+        "top5": 0.75,
+        "mrr": 0.5324
+      }
+    },
+    "grc__la": {
+      "depth50": {
+        "spearman": 0.4499,
+        "pearson": 0.4465,
+        "p": 0.0001
+      },
+      "depth75_loo": {
+        "top1": 0.2083,
+        "top5": 0.6667,
+        "mrr": 0.4196
+      }
+    },
+    "zh__la": {
+      "depth50": {
+        "spearman": 0.3739,
+        "pearson": 0.3896,
+        "p": 0.0001
+      },
+      "depth75_loo": {
+        "top1": 0.1875,
+        "top5": 0.5208,
+        "mrr": 0.3396
+      }
+    }
+  },
+  "recipient_la": {
+    "no_swap_baseline": {
+      "flip_rate": 0.4792,
+      "mean_margin": -0.3618,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.5471,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.394,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 0.6795,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -0.6547,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 0.3948,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -1.9354,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -4.1323,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 3.7436,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 0.3761,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.8359,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": -1.5613,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": 0.2382,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -2.784,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": -0.0783,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.6837,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.5837,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 0.4835,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -2.4297,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -3.1407,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 2.5548,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": -3.4731,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 2.3163,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": -5.1883,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": 3.5475,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 1.4321,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -1.9293,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -1.5859,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 1.3222,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 0.9899,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -1.7233,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.968,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.6992,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.4717,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.2337,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.7542,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.3282,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.0206,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.3637,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.0719,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 1.6666,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -0.4761,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 0.2569,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 2.6412,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.887,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -4.1839,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 4.2441,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": 0.3024,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.9541,
+          "flipped": false
+        }
+      ]
+    },
+    "self_swap_ceiling": {
+      "flip_rate": 0.5,
+      "mean_margin": 0.2893,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.4271,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.4948,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 0.8361,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -0.4423,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 1.9516,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.434,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -3.8397,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 4.0588,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.4953,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -0.469,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": -0.0582,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": 1.4216,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -0.2366,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 2.432,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.3628,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.9453,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 2.2635,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -0.6751,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -2.6927,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 3.0833,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": -2.247,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 3.4777,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": -3.8784,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": 4.7807,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 1.8725,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -1.6374,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -1.5358,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 1.326,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 1.7227,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -1.0557,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.5396,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 1.1449,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.2511,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.3935,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.5298,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.4746,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.2551,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.117,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -1.7006,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.0123,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -0.1836,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 0.6041,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 2.6903,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.8033,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -4.2631,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 4.1761,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": 0.788,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.4366,
+          "flipped": false
+        }
+      ]
+    },
+    "donor_grc_to_la": {
+      "flip_rate": 0.5208,
+      "mean_margin": 0.0671,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.6757,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.7859,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.0393,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -0.4135,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 1.0527,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -1.0031,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -3.3546,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 3.5647,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.1835,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.4143,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": -0.7172,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": 1.1753,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -1.6835,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 1.6423,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.0037,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.2763,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 0.5322,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 0.0101,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -3.1656,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 3.1873,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": -2.4303,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 2.5843,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": -4.4377,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": 4.7183,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 2.4354,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -1.9393,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -1.9864,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 1.7812,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 1.2816,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -1.1043,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.5764,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.8491,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.3137,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.4309,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.2711,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.2866,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.21,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.259,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -1.6486,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 1.7605,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -0.7088,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 0.6421,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 2.174,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.3838,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -4.3467,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 4.3611,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": 0.9383,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.8464,
+          "flipped": false
+        }
+      ]
+    },
+    "donor_zh_to_la": {
+      "flip_rate": 0.5208,
+      "mean_margin": -0.0065,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.3909,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.5501,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.0141,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -0.8054,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 0.4853,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.6789,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -3.4011,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 3.4714,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.1517,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.3715,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": -0.9869,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": 1.0025,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -1.6488,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 1.7945,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 0.2134,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.1559,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 0.3881,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -0.1287,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -3.2879,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 3.4595,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": -2.9021,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 3.1153,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": -4.8779,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": 4.5271,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 2.3595,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -2.4776,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -2.1192,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 1.745,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 0.986,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -1.0543,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.4993,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.8752,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.1218,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.1839,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": 0.1249,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": -0.2104,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.238,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.2541,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -1.7063,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 1.6128,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -0.6613,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 0.6752,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 2.5848,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.9449,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -4.3012,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 4.445,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": 0.3602,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.9999,
+          "flipped": false
+        }
+      ]
+    },
+    "chained_zh_grc_la": {
+      "flip_rate": 0.5208,
+      "mean_margin": -0.0052,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.4047,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.5618,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 0.9937,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -0.801,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 0.5037,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.6681,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -3.3894,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 3.4449,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.1427,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.3612,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": -0.9986,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": 1.01,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -1.632,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 1.8001,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 0.2147,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.1517,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 0.3842,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -0.1322,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -3.2814,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 3.4528,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": -2.894,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 3.1122,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": -4.8739,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": 4.5247,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 2.3451,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -2.4672,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -2.1136,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 1.7509,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 0.9749,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -1.0423,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.5028,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.8769,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.1374,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.2036,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": 0.1259,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": -0.2109,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.229,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.2466,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -1.7067,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 1.6242,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -0.6521,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 0.6779,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 2.5976,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.9496,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -4.2999,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 4.4543,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": 0.368,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -1.0093,
+          "flipped": false
+        }
+      ]
+    },
+    "mean_erasure_ctrl": {
+      "flip_rate": 0.4792,
+      "mean_margin": -0.0398,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.8322,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.6797,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.399,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.1183,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 0.1974,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.137,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -3.97,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 3.9045,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.255,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.6241,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": -1.514,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": 1.247,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -1.9205,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 1.7623,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 0.2136,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.0017,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 0.4351,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -0.491,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -3.4788,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 3.467,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": -3.2913,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 3.3258,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": -4.9858,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": 4.6624,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 1.8019,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -1.8917,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -2.1146,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 1.8362,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 0.8034,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -0.7738,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.5196,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.7236,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.1291,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.0322,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": 0.1623,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": -0.4408,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.1366,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.4337,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -1.6829,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 1.5864,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -0.7549,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 0.7648,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 3.1228,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -3.0432,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -4.2884,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 4.2342,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": 0.8746,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -1.0347,
+          "flipped": false
+        }
+      ]
+    },
+    "la_rand0": {
+      "mean_margin": -0.0316,
+      "flip_rate": 0.4792
+    },
+    "la_rand1": {
+      "mean_margin": -0.0391,
+      "flip_rate": 0.5
+    },
+    "la_rand2": {
+      "mean_margin": -0.0415,
+      "flip_rate": 0.4792
+    },
+    "la_rand3": {
+      "mean_margin": -0.0123,
+      "flip_rate": 0.5208
+    },
+    "la_rand4": {
+      "mean_margin": -0.0142,
+      "flip_rate": 0.5208
+    },
+    "rand5_mean_margin": -0.0278
+  },
+  "recipient_grc": {
+    "no_swap_baseline": {
+      "flip_rate": 0.3958,
+      "mean_margin": -0.5525,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -3.3394,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 2.5185,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.4291,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.3233,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.0897,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.7384,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -2.7302,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 2.362,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.2188,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -2.0272,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 2.2255,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -4.8923,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -9.9763,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 5.2249,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 1.042,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -1.773,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": -1.8151,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 1.1849,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -5.0788,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 3.6072,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 0.0247,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -1.0925,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 0.0661,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -2.0671,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": -0.0373,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -1.2744,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -1.0393,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": -0.5593,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 2.9723,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -3.6525,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.988,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.1506,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -1.9727,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.0992,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.0089,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.2709,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": -0.2739,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.1651,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -4.5027,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 3.7118,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -2.6606,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 2.0012,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.5148,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.0153,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -2.817,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 2.0734,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -2.1351,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 2.0253,
+          "flipped": true
+        }
+      ]
+    },
+    "self_swap_ceiling": {
+      "flip_rate": 0.5833,
+      "mean_margin": 0.2456,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -3.1491,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 2.245,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.0782,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.4102,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": 0.2592,
+          "flipped": true
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 0.9243,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -2.5921,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 2.6049,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.4873,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.7608,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 3.918,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -3.0909,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -5.979,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 8.9848,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 1.8426,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.994,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": -0.8935,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 1.9052,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -4.0408,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 4.5459,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 1.0435,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": 0.1576,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 1.2732,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -0.7122,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 0.9906,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -0.2829,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": 0.2996,
+          "flipped": true
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.7311,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 3.0996,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -2.994,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.5465,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.7618,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.5469,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 1.3394,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.0739,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.2203,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 0.3733,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": 0.4228,
+          "flipped": true
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -3.9694,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 4.4359,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -2.3319,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 2.3708,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.4546,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -1.7828,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -2.4148,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 2.5908,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -2.103,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 2.0965,
+          "flipped": true
+        }
+      ]
+    },
+    "donor_la_to_grc": {
+      "flip_rate": 0.4583,
+      "mean_margin": -0.0805,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.7963,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.9353,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.8754,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.2512,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -0.09,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.0109,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -2.4998,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 2.4251,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.0054,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.3847,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 3.0733,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -3.3483,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -9.0027,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 8.8349,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 1.136,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.8878,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": -1.6562,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 1.9803,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -5.2858,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 4.905,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 0.4274,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -0.0257,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 1.3696,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -2.1032,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": -0.4631,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -0.1629,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.6659,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.3367,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 2.9773,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -3.412,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.6887,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.5121,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.696,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.5738,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.5784,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.9656,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": -0.1921,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": 0.0708,
+          "flipped": true
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -4.3202,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 4.1593,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -3.3292,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 2.9007,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.7096,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.0638,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -2.5635,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 2.4821,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -2.1415,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 2.1026,
+          "flipped": true
+        }
+      ]
+    },
+    "donor_zh_to_grc": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.0535,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.8277,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 2.0958,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.4349,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.4648,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -0.7363,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 0.5737,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -2.5845,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 2.5447,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 0.9367,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.7366,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 3.1692,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -3.1538,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -8.7912,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 8.3477,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 1.0309,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.8085,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": -1.7304,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 2.0004,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -5.2388,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 4.9924,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 0.6665,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -0.3127,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 1.3823,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -1.8065,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": -0.148,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": 0.4385,
+          "flipped": true
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.4251,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.0701,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 3.0365,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -3.4244,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.7976,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.6495,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.5908,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.7619,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.5046,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.48,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": -0.222,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": 0.031,
+          "flipped": true
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -4.0405,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 4.1055,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -3.3583,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 3.3857,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.7837,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.2578,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -2.6219,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 2.3831,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -1.3606,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 2.0756,
+          "flipped": true
+        }
+      ]
+    },
+    "chained_la_zh_grc": {
+      "flip_rate": 0.4583,
+      "mean_margin": -0.0798,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.7917,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.9304,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.8947,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.2752,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -0.0689,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": -0.0429,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -2.5028,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 2.4297,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.0126,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.3698,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 3.0651,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -3.3499,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -8.928,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 8.881,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 1.1501,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.9023,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": -1.6539,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 1.9817,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -5.286,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 4.8931,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 0.4286,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -0.02,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 1.3785,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -2.1067,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": -0.4601,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -0.157,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.662,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.3423,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 2.9712,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -3.4086,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.6697,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.4965,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.6953,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.5647,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.594,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.95,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": -0.1786,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": 0.0701,
+          "flipped": true
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -4.3168,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 4.1679,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -3.3502,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 2.8877,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.6799,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.0752,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -2.5817,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 2.484,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -2.1246,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 2.0828,
+          "flipped": true
+        }
+      ]
+    },
+    "mean_erasure_ctrl": {
+      "flip_rate": 0.4792,
+      "mean_margin": -0.1768,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -3.1612,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 2.0847,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 2.3172,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -2.3744,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -0.6931,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 0.3896,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -2.1194,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": 1.9001,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 0.5969,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.2466,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 2.8191,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -3.6609,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -9.2799,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 8.2009,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": 1.065,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.853,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": -1.9419,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": 1.8457,
+          "flipped": true
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -5.5581,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 4.8805,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 0.3891,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -0.1895,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 0.9917,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -1.9967,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 0.1378,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -0.1722,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.4658,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.2059,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": 3.1418,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": -3.4357,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.7969,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.6045,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": -0.7904,
+          "flipped": false
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": 0.3079,
+          "flipped": true
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -0.2176,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.056,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": -0.1188,
+          "flipped": false
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -0.0491,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -4.2357,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 4.0844,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": -3.5874,
+          "flipped": false
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": 3.2494,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.6867,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -2.1972,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -2.5057,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 2.2866,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -1.8205,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 1.7417,
+          "flipped": true
+        }
+      ]
+    },
+    "grc_rand0": {
+      "mean_margin": -0.1036,
+      "flip_rate": 0.4792
+    },
+    "grc_rand1": {
+      "mean_margin": -0.1548,
+      "flip_rate": 0.4792
+    },
+    "grc_rand2": {
+      "mean_margin": -0.2377,
+      "flip_rate": 0.4583
+    },
+    "grc_rand3": {
+      "mean_margin": -0.1626,
+      "flip_rate": 0.4792
+    },
+    "grc_rand4": {
+      "mean_margin": -0.1865,
+      "flip_rate": 0.4375
+    },
+    "rand5_mean_margin": -0.169
+  },
+  "recipient_zh": {
+    "no_swap_baseline": {
+      "flip_rate": 0.375,
+      "mean_margin": -0.545,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -4.6992,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 0.3957,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.1747,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.7781,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.606,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 0.8442,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -0.4981,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": -1.7321,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 1.4747,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -2.7243,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 3.9753,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -6.3836,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -0.777,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": -0.5137,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.8438,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": -0.034,
+          "flipped": false
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 3.1405,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -4.8053,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -1.0174,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": -0.1356,
+          "flipped": false
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 0.5884,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -2.6641,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 3.3918,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -4.7422,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 3.1832,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -3.9039,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.8193,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.4372,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": -3.5172,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": 2.7822,
+          "flipped": true
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -1.0805,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.441,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": 0.3133,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.7269,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.6291,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 0.8452,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 3.4738,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -3.9759,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.8412,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.2231,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": 0.8576,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": -1.089,
+          "flipped": false
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.116,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -0.9499,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -0.4102,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": -0.0643,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -0.6361,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.2212,
+          "flipped": false
+        }
+      ]
+    },
+    "self_swap_ceiling": {
+      "flip_rate": 0.5208,
+      "mean_margin": 0.1656,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -1.7391,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 3.4874,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.681,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.3823,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.1278,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 1.3507,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": 1.2155,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": -0.007,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 2.6858,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.4244,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 5.1616,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -5.2091,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": 0.072,
+          "flipped": true
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 0.3649,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.4117,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.608,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 4.5713,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -3.3719,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -0.5159,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 0.3818,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 1.9209,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -1.0735,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 4.1173,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -4.0742,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 3.8196,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -3.1755,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.6411,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.6131,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": -3.1951,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": 3.1465,
+          "flipped": true
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.7008,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.773,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": 0.5133,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.4603,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.2097,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.2964,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 3.8358,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -3.7677,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.521,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.4338,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": 1.0248,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": -1.0061,
+          "flipped": false
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 0.9602,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -1.0642,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -0.2138,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 0.0836,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -0.1611,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 0.2837,
+          "flipped": true
+        }
+      ]
+    },
+    "donor_la_to_zh": {
+      "flip_rate": 0.4792,
+      "mean_margin": -0.0891,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.3671,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.4218,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.6321,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.3622,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.2006,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 1.0263,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": -0.0716,
+          "flipped": false
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": -0.2913,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 2.2985,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.6846,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 4.2031,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -5.3939,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -0.4957,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 0.4523,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.5744,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.2632,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 3.8293,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -3.7634,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -0.9932,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 0.5111,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 1.21,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -1.5216,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 3.4926,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -3.4807,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 3.9157,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -3.3873,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.7455,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.5568,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": -3.3592,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": 3.1677,
+          "flipped": true
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.7211,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.4899,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": 0.4938,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.614,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.2929,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.0567,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 3.4818,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -3.7596,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.6292,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.4282,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": 0.721,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": -0.8798,
+          "flipped": false
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.0459,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -0.8927,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -0.3554,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 0.1729,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -0.4819,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 0.1706,
+          "flipped": true
+        }
+      ]
+    },
+    "donor_grc_to_zh": {
+      "flip_rate": 0.4792,
+      "mean_margin": -0.0964,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.7406,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.6692,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.5477,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.6307,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.1704,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 1.2453,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": 0.19,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": -0.428,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 2.3405,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.856,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 4.554,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -5.4572,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -0.6459,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 0.2452,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.4983,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.4039,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 3.8723,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -3.5819,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -0.9814,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 0.3837,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 1.2621,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -1.7442,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 3.858,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -3.603,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 3.6148,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -3.3783,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.7384,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.6064,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": -3.3179,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": 3.0308,
+          "flipped": true
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.6742,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.5177,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": 0.4707,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.6311,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.3088,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.0553,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 3.6143,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -3.6939,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.626,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.1093,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": 0.8417,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": -0.954,
+          "flipped": false
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.0754,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -0.9462,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -0.4199,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 0.1123,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -0.1599,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.0604,
+          "flipped": false
+        }
+      ]
+    },
+    "chained_grc_la_zh": {
+      "flip_rate": 0.4792,
+      "mean_margin": -0.0949,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.7666,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.7033,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.5384,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.6258,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.1578,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 1.2405,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": 0.2053,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": -0.446,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 2.3568,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -1.879,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 4.5669,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -5.4572,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -0.6287,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 0.2361,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.5038,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.4046,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 3.8794,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -3.5902,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -0.9869,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 0.3855,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 1.243,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -1.7265,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 3.8577,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -3.6,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 3.6315,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -3.3856,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.7373,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.6071,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": -3.311,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": 3.0359,
+          "flipped": true
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.6707,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.5255,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": 0.4682,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.6241,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.2999,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.0467,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 3.6149,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -3.6888,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.6283,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.1241,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": 0.8438,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": -0.9542,
+          "flipped": false
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 1.0692,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -0.943,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -0.4299,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 0.1197,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -0.16,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": -0.0564,
+          "flipped": false
+        }
+      ]
+    },
+    "mean_erasure_ctrl": {
+      "flip_rate": 0.5,
+      "mean_margin": -0.1826,
+      "rows": [
+        {
+          "pair": "fire_vs_water",
+          "src": "fire",
+          "tgt": "water",
+          "margin": -2.848,
+          "flipped": false
+        },
+        {
+          "pair": "fire_vs_water",
+          "src": "water",
+          "tgt": "fire",
+          "margin": 1.3827,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "sun",
+          "tgt": "night",
+          "margin": 1.6748,
+          "flipped": true
+        },
+        {
+          "pair": "sun_vs_night",
+          "src": "night",
+          "tgt": "sun",
+          "margin": -1.862,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "war",
+          "tgt": "peace",
+          "margin": -1.299,
+          "flipped": false
+        },
+        {
+          "pair": "war_vs_peace",
+          "src": "peace",
+          "tgt": "war",
+          "margin": 0.9899,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "winter",
+          "tgt": "summer",
+          "margin": 0.3099,
+          "flipped": true
+        },
+        {
+          "pair": "winter_vs_summer",
+          "src": "summer",
+          "tgt": "winter",
+          "margin": -0.8069,
+          "flipped": false
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "sea",
+          "tgt": "mountain",
+          "margin": 2.1436,
+          "flipped": true
+        },
+        {
+          "pair": "sea_vs_mountain",
+          "src": "mountain",
+          "tgt": "sea",
+          "margin": -2.0681,
+          "flipped": false
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "king",
+          "tgt": "poverty",
+          "margin": 4.1425,
+          "flipped": true
+        },
+        {
+          "pair": "king_vs_beggar",
+          "src": "poverty",
+          "tgt": "king",
+          "margin": -5.3351,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "music",
+          "tgt": "silence",
+          "margin": -0.6596,
+          "flipped": false
+        },
+        {
+          "pair": "song_vs_silence",
+          "src": "silence",
+          "tgt": "music",
+          "margin": 0.3731,
+          "flipped": true
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "grief",
+          "tgt": "joy",
+          "margin": -0.6019,
+          "flipped": false
+        },
+        {
+          "pair": "grief_vs_joy",
+          "src": "joy",
+          "tgt": "grief",
+          "margin": 0.2666,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "bird",
+          "tgt": "fish",
+          "margin": 3.5852,
+          "flipped": true
+        },
+        {
+          "pair": "bird_vs_fish",
+          "src": "fish",
+          "tgt": "bird",
+          "margin": -3.8474,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "life",
+          "tgt": "death",
+          "margin": -0.9624,
+          "flipped": false
+        },
+        {
+          "pair": "life_vs_death",
+          "src": "death",
+          "tgt": "life",
+          "margin": 0.3934,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "wine",
+          "tgt": "bread",
+          "margin": 1.0951,
+          "flipped": true
+        },
+        {
+          "pair": "wine_vs_bread",
+          "src": "bread",
+          "tgt": "wine",
+          "margin": -1.5855,
+          "flipped": false
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "gold",
+          "tgt": "iron",
+          "margin": 2.9641,
+          "flipped": true
+        },
+        {
+          "pair": "gold_vs_iron",
+          "src": "iron",
+          "tgt": "gold",
+          "margin": -3.5538,
+          "flipped": false
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "day",
+          "tgt": "darkness",
+          "margin": 3.5578,
+          "flipped": true
+        },
+        {
+          "pair": "day_vs_darkness",
+          "src": "darkness",
+          "tgt": "day",
+          "margin": -3.4506,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "youth",
+          "tgt": "oldage",
+          "margin": -0.8404,
+          "flipped": false
+        },
+        {
+          "pair": "youth_vs_oldage",
+          "src": "oldage",
+          "tgt": "youth",
+          "margin": 0.6311,
+          "flipped": true
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "wealth",
+          "tgt": "famine",
+          "margin": -3.361,
+          "flipped": false
+        },
+        {
+          "pair": "wealth_vs_hunger",
+          "src": "famine",
+          "tgt": "wealth",
+          "margin": 2.9668,
+          "flipped": true
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "health",
+          "tgt": "disease",
+          "margin": -0.7835,
+          "flipped": false
+        },
+        {
+          "pair": "health_vs_disease",
+          "src": "disease",
+          "tgt": "health",
+          "margin": 0.5092,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "ally",
+          "tgt": "foe",
+          "margin": 0.4946,
+          "flipped": true
+        },
+        {
+          "pair": "friend_vs_enemy",
+          "src": "foe",
+          "tgt": "ally",
+          "margin": -0.6441,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "valor",
+          "tgt": "terror",
+          "margin": -1.4669,
+          "flipped": false
+        },
+        {
+          "pair": "courage_vs_fear",
+          "src": "terror",
+          "tgt": "valor",
+          "margin": 1.1245,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "prudence",
+          "tgt": "folly",
+          "margin": 3.6809,
+          "flipped": true
+        },
+        {
+          "pair": "wisdom_vs_folly",
+          "src": "folly",
+          "tgt": "prudence",
+          "margin": -3.8584,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "honey",
+          "tgt": "gall",
+          "margin": -2.7458,
+          "flipped": false
+        },
+        {
+          "pair": "sweet_vs_bitter",
+          "src": "gall",
+          "tgt": "honey",
+          "margin": 2.4099,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "victory",
+          "tgt": "flight",
+          "margin": 0.694,
+          "flipped": true
+        },
+        {
+          "pair": "victory_vs_defeat",
+          "src": "flight",
+          "tgt": "victory",
+          "margin": -0.8384,
+          "flipped": false
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "slumber",
+          "tgt": "vigil",
+          "margin": 0.8596,
+          "flipped": true
+        },
+        {
+          "pair": "sleep_vs_waking",
+          "src": "vigil",
+          "tgt": "slumber",
+          "margin": -0.8551,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "tempest",
+          "tgt": "calm",
+          "margin": -0.4039,
+          "flipped": false
+        },
+        {
+          "pair": "storm_vs_calm",
+          "src": "calm",
+          "tgt": "tempest",
+          "margin": 0.0697,
+          "flipped": true
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "liberty",
+          "tgt": "bondage",
+          "margin": -0.5872,
+          "flipped": false
+        },
+        {
+          "pair": "freedom_vs_slavery",
+          "src": "bondage",
+          "tgt": "liberty",
+          "margin": 0.18,
+          "flipped": true
+        }
+      ]
+    },
+    "zh_rand0": {
+      "mean_margin": -0.175,
+      "flip_rate": 0.5
+    },
+    "zh_rand1": {
+      "mean_margin": -0.1783,
+      "flip_rate": 0.5
+    },
+    "zh_rand2": {
+      "mean_margin": -0.167,
+      "flip_rate": 0.4792
+    },
+    "zh_rand3": {
+      "mean_margin": -0.1836,
+      "flip_rate": 0.5
+    },
+    "zh_rand4": {
+      "mean_margin": -0.1858,
+      "flip_rate": 0.5
+    },
+    "rand5_mean_margin": -0.178
+  },
+  "paired_bootstrap_stats": {
+    "la": {
+      "donor_grc_to_la": {
+        "vs_mu": {
+          "diff": 0.1068,
+          "ci": [
+            -0.0109,
+            0.2191
+          ],
+          "p_one": 0.03999
+        },
+        "vs_rand5": {
+          "diff": 0.0948,
+          "ci": [
+            -0.0182,
+            0.2043
+          ],
+          "p_one": 0.05219
+        }
+      },
+      "donor_zh_to_la": {
+        "vs_mu": {
+          "diff": 0.0333,
+          "ci": [
+            -0.048,
+            0.1137
+          ],
+          "p_one": 0.21056
+        },
+        "vs_rand5": {
+          "diff": 0.0213,
+          "ci": [
+            -0.0649,
+            0.1018
+          ],
+          "p_one": 0.30794
+        }
+      },
+      "chained_minus_direct": {
+        "diff": 0.0013,
+        "ci": [
+          -0.0016,
+          0.0041
+        ],
+        "p_one": 0.18716
+      }
+    },
+    "grc": {
+      "donor_la_to_grc": {
+        "vs_mu": {
+          "diff": 0.0963,
+          "ci": [
+            0.0022,
+            0.1906
+          ],
+          "p_one": 0.0226
+        },
+        "vs_rand5": {
+          "diff": 0.0886,
+          "ci": [
+            -0.0112,
+            0.1924
+          ],
+          "p_one": 0.03959
+        }
+      },
+      "donor_zh_to_grc": {
+        "vs_mu": {
+          "diff": 0.1233,
+          "ci": [
+            0.0335,
+            0.2092
+          ],
+          "p_one": 0.005
+        },
+        "vs_rand5": {
+          "diff": 0.1156,
+          "ci": [
+            0.0166,
+            0.2078
+          ],
+          "p_one": 0.0088
+        }
+      },
+      "chained_minus_direct": {
+        "diff": 0.0007,
+        "ci": [
+          -0.0042,
+          0.006
+        ],
+        "p_one": 0.41312
+      }
+    },
+    "zh": {
+      "donor_la_to_zh": {
+        "vs_mu": {
+          "diff": 0.0935,
+          "ci": [
+            0.0465,
+            0.1448
+          ],
+          "p_one": 0.0002
+        },
+        "vs_rand5": {
+          "diff": 0.0888,
+          "ci": [
+            0.039,
+            0.1434
+          ],
+          "p_one": 0.0002
+        }
+      },
+      "donor_grc_to_zh": {
+        "vs_mu": {
+          "diff": 0.0862,
+          "ci": [
+            0.0327,
+            0.1448
+          ],
+          "p_one": 0.001
+        },
+        "vs_rand5": {
+          "diff": 0.0816,
+          "ci": [
+            0.0225,
+            0.1463
+          ],
+          "p_one": 0.0022
+        }
+      },
+      "chained_minus_direct": {
+        "diff": 0.0015,
+        "ci": [
+          -0.0016,
+          0.0048
+        ],
+        "p_one": 0.17017
+      }
+    }
+  },
+  "pooled_vs_mu": {
+    "diff": 0.0899,
+    "ci": [
+      0.056,
+      0.1246
+    ],
+    "p_one": 0.0002
+  },
+  "pooled_vs_rand5": {
+    "diff": 0.0818,
+    "ci": [
+      0.0459,
+      0.1185
+    ],
+    "p_one": 0.0002
+  },
+  "pooled_chained_minus_direct": {
+    "diff": 0.0012,
+    "ci": [
+      -0.001,
+      0.0034
+    ],
+    "p_one": 0.15617
+  },
+  "elapsed_sec": 538.54
+}

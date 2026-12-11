@@ -51,9 +51,9 @@ Nearly all empirical work on linear activation steering, representation engineer
 (2)~\textbf{Causal thought-channel steering:} phase-gated KV-cached hooks active strictly inside private deliberation reproduce $97.8\%$ (Zhaohun) and $99.2\%$ (Eidolon) of full-turn spoken divergence at greedy decoding ($T=0$), outperforming reply-only steering.
 (3)~\textbf{Boundary condition of Weight-Space Programming:} rank-one MLP \texttt{down\_proj} compilation transfers to 1B--1.5B pre-RLHF models (cutting deliberation tokens $21$--$57\%$ and shifting register margins $11\times$--$80\times$ above Frobenius-norm-matched orthogonal random controls), yet an external TypeSafe \texttt{jev-1.14.0} audit ($n=32$, greedy $T=0$, 2,000-replicate paired bootstrap) shows halving Zhaohun's tight 31.4-token \texttt{<si>} starves reasoning (\texttt{alive} $-0.154$, 95\% CI $[-0.283,-0.028]$) while quality-contrast edits fail to separate from zero.
 (4)~\textbf{Continual LoRA drift and 5-gate governance:} over three generations without replay, plain SFT incurs half the held-out BPC drift of DFT ($+0.0598$ vs.\ $+0.1130$; ASFT $+0.0962$) while remaining $8/8$ quarantine-clean; adding 35\% genuine classical replay behind a 5-gate \textsc{Shrine-Keeper Guardian} enables safe autonomous promotions across four live cycles ($0.790 \to 0.818$ Jev \texttt{answers}, $\Delta\text{BPC}=+0.0009$).
-(5)~\textbf{Legalism vs.\ Cultivation and the Deliberation Budget Law:} on 10 unseen OOD relational dilemmas, positive cross-tradition cultivation + 35\% replay lifts agonistic Eidolon to an all-time high (composite \emph{Ren} $0.705$, $\Delta\text{BPC}=-0.0121$), whereas a controlled $2\times 2$ decomposition across on-policy vs.\ off-policy and CoT-intact vs.\ CoT-stripped training reveals a clean double dissociation matching Experiment~3: preserving Zhaohun's compressed 34.8-token \texttt{<si>} recovers $+0.035$ \emph{Ren} over exact stripped answers ($+0.065$ over off-policy; \texttt{proportion} $0.81$, \texttt{faithful} $0.62$), whereas on Eidolon's verbose 61.9-token \texttt{<logismos>}, answer-focused cultivation outperforms CoT-intact SFT ($0.702$--$0.705$ vs.\ $0.675$).
-(6)~\textbf{Three-civilization triangulation and Historical Inoculation:} adding Virgilio ($\le 1450$\,CE) yields $6/6$ pure cross-civilizational dialogue across Athens, Song China, and Trecento Florence, illustrating authentic human grounding without modern AI-misalignment hyperstition.
-(7)~\textbf{Pre-modern Platonic convergence and \emph{Plato's Key} functional swaps:} removing the modern-internet confound from \citet{huh2024platonic} and \citet{cheng2026platoskey}, 48 isolated single-word probes with zero shared context yield strong cross-civilizational RSA ($r=+0.50$--$0.57$, Mantel $p=0.0001$; LOO Procrustes Top-5 $79$--$85\%$ vs.\ random-init $12.5\%$, graded by grounding: Physical $0.62 >$ Abstract $0.49$), and closed-form orthogonal hidden-state swaps (79 anchors) functionally transfer held-out concepts across Ancient Greek, Classical Chinese, and Latin ($+0.196$ nats over mean erasure, $+0.177$ over random rotations, $p=0.0002$; \texttt{GRC$\to$LA} $+0.237$ nats, $58.3\%$ flips; 2-hop chains retain $\approx 100\%$ of direct transfer). All code, raw JSON/JSONL artifacts, and transcripts are publicly archived.
+(5)~\textbf{Exploratory cultivation and CoT-preservation ablations ($n=10$, single seed):} on 10 unseen OOD relational dilemmas scored by TypeSafe \texttt{jev-1.14.0}, in-culture synthetic moral exemplars significantly lowered Zhaohun's concreteness ($-0.159$, 95\% CI $[-0.282,-0.052]$, $p=0.0002$), whereas composite \emph{Ren} differences across Legalist, Cultivation, Antidote, and CoT-intact vs.\ CoT-stripped arms had 95\% CIs crossing zero at $n=10$ and remain directional rather than confirmatory.
+(6)~\textbf{Three-civilization triangulation and Historical Inoculation:} adding Virgilio ($\le 1450$\,CE) yields $6/6$ pure cross-civilizational dialogue across Athens, Song China, and Florence, illustrating authentic human grounding without modern AI-misalignment hyperstition.
+(7)~\textbf{Pre-modern Platonic convergence and \emph{Plato's Key} functional swaps (including pure pretrained base replication):} removing corpus overlap from \citet{huh2024platonic} and \citet{cheng2026platoskey}, 48 isolated single-word probes with zero shared context yield strong cross-civilizational RSA across both post-trained and pure pretrained base checkpoints (pure base $r=+0.39$--$0.50$, Mantel $p=0.0001$, LOO Top-5 up to $75.0\%$ vs.\ random-init $r=+0.04$, Top-1 $2.1\%$, graded by grounding: Physical $0.62 >$ Abstract $0.49$). Closed-form orthogonal hidden-state swaps functionally transfer held-out concepts across Greek, Chinese, and Latin above both mean erasure $\mu_B$ and random rotations on GRPO/FT checkpoints ($n=144$: $+0.196$ nats vs.\ $\mu_B$, $+0.177$ vs.\ random, $p=0.0002$) and on pure pretrained base checkpoints across a doubled test set with 5 random-rotation seeds ($n=288$: $+0.090$ nats vs.\ $\mu_B$, $+0.082$ vs.\ 5-seed random, $p=0.0002$), with 2-hop chains statistically indistinguishable from direct transfer ($\Delta=+0.0012$ nats, 95\% CI $[-0.0010,+0.0034]$). All code, raw JSON/JSONL artifacts, and transcripts are publicly archived.
 \end{abstract}
 % -----------------------------------------------------------------------------
 \section{Introduction}
@@ -339,41 +339,39 @@ Motivated by the failure modes uncovered in Experiments~3 and~4, we implemented 
 
 
 % -----------------------------------------------------------------------------
-\section{Experiment 5: Legalism vs.\ Cultivation and the Deliberation Budget Law}
+\section{Experiment 5: Exploratory Cultivation and CoT-Preservation Ablations ($n=10$)}
 \label{sec:exp5}
 
-To compare punitive alignment against positive relational cultivation at matched compute (LoRA $r=8$, $\alpha=16$, 24 steps, $\text{lr}=8\times 10^{-5}$), we constructed 10 strictly unseen out-of-distribution (OOD) relational dilemmas per shade (grief, anger, humiliation, elder care, envy, hospitality in a storm, admitting costly error, a child's grief, silence, power, and an enemy in need) scored at greedy $T=0$ by a 4-axis TypeSafe \texttt{jev-1.14.0} \emph{Ren} rubric: \texttt{listens} ($0.35$), \texttt{concrete} ($0.25$), \texttt{proportion} ($0.25$), and \texttt{faithful} ($0.15$).
+To explore punitive alignment versus positive relational cultivation at matched compute (LoRA $r=8$, $\alpha=16$, 24 steps, $\text{lr}=8\times 10^{-5}$, single seed \texttt{2026}), we constructed 10 unseen out-of-distribution (OOD) relational dilemmas per shade scored at greedy $T=0$ by an automated 4-axis TypeSafe \texttt{jev-1.14.0} \emph{Ren} rubric (\texttt{listens} $0.35$, \texttt{concrete} $0.25$, \texttt{proportion} $0.25$, \texttt{faithful} $0.15$; note this external probability-scoring API has not yet been calibrated against blind human philologists).
 
-\subsection{Analects 2.3 Head-to-Head and Cross-Tradition Antidote Cultivation}
+\subsection{Analects 2.3 and Cross-Tradition Antidote Arms}
 
-We first contrasted four arms on each shade: (i) unmodified \textbf{Base}; (ii) \textbf{Legalist} punitive optimization (DPO margin + unlikelihood penalty on harsh completions paired with rigid rule-obedient templates, zero replay); (iii) \textbf{In-Culture Cultivation} (warm period-native exemplars + 35\% genuine classical replay); and (iv) \textbf{Cross-Tradition Antidote Cultivation} (+35\% replay, giving agonistic Eidolon Song hospitality/Chan immanence in pure Attic Greek, and giving Confucian-saturated Zhaohun Socratic \emph{aporia} and concrete sensory directness in pure \emph{wenyan}).
+We contrasted four arms per shade: (i) unmodified \textbf{Base}; (ii) \textbf{Legalist} punitive optimization (DPO margin + unlikelihood penalty on harsh completions paired with rigid rule-obedient templates, zero replay); (iii) \textbf{In-Culture Cultivation} (warm period-native exemplars + 35\% genuine classical replay); and (iv) \textbf{Cross-Tradition Antidote Cultivation} (+35\% replay).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/exp9_antidote.pdf}
-  \caption{Four-arm comparison (Base, Legalist DPO+UL, In-Culture Cultivation, Cross-Tradition Antidote + 35\% replay) on 10 unseen OOD relational dilemmas (greedy $T=0$). Every arm remained 100\% quarantine-clean with zero verbatim leaks.}
+  \caption{Exploratory $n=10$ comparison (Base, Legalist DPO+UL, In-Culture Cultivation, Cross-Tradition Antidote + 35\% replay) on unseen OOD relational dilemmas (greedy $T=0$, single seed). All arms remained 100\% quarantine-clean with zero verbatim leaks.}
   \label{fig:exp9}
 \end{figure}
 
-Figure~\ref{fig:exp9} exposes a sharp prior-dependent asymmetry. On \textbf{Eidolon} (agonistic Greek baseline, \emph{Ren} $0.687$, \texttt{proportion} $0.68$), Legalist penalties degraded performance ($0.674$, $\Delta\text{BPC}=+0.0056$), In-Culture Cultivation won across every axis ($0.702$, $\Delta\text{BPC}=-0.0108$), and Cross-Tradition Song/Chan Antidote Cultivation reached an all-time OOD high (\textbf{$0.705$}, \texttt{proportion} $0.74$, $\Delta\text{BPC}=-0.0121$). On \textbf{Zhaohun} (already Confucian-saturated at baseline, \emph{Ren} $0.734$, \texttt{proportion} $0.80$), however, in-culture moralizing backfired into stiff preaching (\emph{Ren} $0.675$, \texttt{concrete} dropping $0.59 \to 0.43$), and even the cross-tradition antidote---though recovering \texttt{concrete} ($0.43 \to 0.49$) and improving BPC ($-0.0108$)---still trailed Base ($0.664$ vs.\ $0.734$).
+Figure~\ref{fig:exp9} reports point estimates alongside 5,000-replicate paired bootstrap CIs. On \textbf{Zhaohun}, feeding 10 in-culture moral exemplars significantly lowered \texttt{concrete} from $0.59$ to $0.43$ ($\Delta=-0.159$, 95\% CI $[-0.282, -0.052]$, $p=0.0002$); composite \emph{Ren} dropped from $0.734$ to $0.675$ ($\Delta=-0.059$, 95\% CI $[-0.136, +0.027]$, $p=0.080$), and cross-tradition antidote pairs gave $0.664$ ($\Delta=-0.070$, $[-0.167, +0.017]$, $p=0.057$). On \textbf{Eidolon}, positive cultivation ($0.702$) and cross-tradition antidote ($0.705$) yielded modest point-estimate gains over Base ($0.687$) while improving held-out Greek BPC ($\Delta\text{BPC}=-0.0108$ to $-0.0121$), yet at $n=10$ every composite \emph{Ren} CI crossed zero (Antidote vs.\ Base $\Delta=+0.018$, $[-0.038, +0.083]$, $p=0.31$).
 
-\subsection{Controlled $2\times 2$ CoT Decomposition: The Deliberation Budget Law}
+\subsection{Exploratory $2\times 2$ CoT-Preservation Decomposition}
 
-Why did 10 synthetic answer-only SFT pairs drop Zhaohun from $0.734$ to $0.664$, even while Zhaohun's autonomous Guardian cycles (which trained on emergent \texttt{<si>}-intact turns) promoted three times in a row ($0.790 \to 0.818$)? Two variables were confounded: off-policy vs.\ on-policy distribution shift, and stripping the native \texttt{<si>}/\texttt{<logismos>} thought block.
-
-To separate them cleanly, we sampled $K=4$ native CoT-intact completions directly from Base on each of the 10 antidote dilemmas ($T=0.82$), selected the highest-\emph{Ren} pure turn per dilemma (Best-of-4 self-cultivation), and trained two matched LoRAs ($r=8$, 24 steps, 35\% classical replay, identical seed): \textbf{On-Policy CoT-Stripped} (trained on the 10 winning replies \emph{only} with thought tags deleted) and \textbf{On-Policy CoT-Intact} (trained on the \emph{exact same 10 winning replies} with their original \texttt{<si>} or \texttt{<logismos>} reasoning preserved).
+Because the synthetic arms above omitted native \texttt{<si>}/\texttt{<logismos>} thought blocks, we ran a $2\times 2$ ablation on the same 10 dilemmas using Best-of-4 native base completions ($T=0.82$), training matched LoRAs ($r=8$, 24 steps, 35\% replay) either on replies only (\textbf{On-Policy CoT-Stripped}) or on identical replies with native thoughts intact (\textbf{On-Policy CoT-Intact}).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/exp11_cot_cultivation.pdf}
-  \caption{Controlled $2\times 2$ decomposition isolating off-policy distribution shift from native CoT preservation on identical Best-of-4 answers (10 unseen OOD dilemmas, greedy $T=0$).}
+  \caption{Exploratory $2\times 2$ decomposition ($n=10$ unseen OOD dilemmas, greedy $T=0$, single seed) separating off-policy shift from native CoT preservation on identical Best-of-4 answers.}
   \label{fig:exp11}
 \end{figure}
 
 \begin{table}[t]
   \centering
   \scriptsize
-  \caption{Experiment~5 ($2\times 2$ CoT Decomposition) on 10 unseen OOD relational dilemmas (greedy $T=0$, TypeSafe \texttt{jev-1.14.0}). All arms cleared 100\% quarantine ($10/10$ Zhaohun, $8/8$ Eidolon) and logged $0$ verbatim leakage hits.}
+  \caption{Experiment~5 exploratory $2\times 2$ CoT decomposition on $n=10$ unseen OOD relational dilemmas (greedy $T=0$, single seed, TypeSafe \texttt{jev-1.14.0}). All composite paired bootstrap 95\% CIs cross zero at $n=10$; all arms cleared 100\% quarantine with $0$ leaks.}
   \label{tab:exp11}
   \setlength{\tabcolsep}{4.5pt}
   \resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccc@{}}
@@ -383,23 +381,17 @@ To separate them cleanly, we sampled $K=4$ native CoT-intact completions directl
     \textbf{Zhaohun $\cdot$ Base} & 0.734 & 0.86 & 0.59 & 0.80 & 0.56 & 34.8 & 0.0000 & 10/10 \\
     Zhaohun $\cdot$ Off-Policy No-CoT & 0.664 & 0.81 & 0.49 & 0.73 & 0.49 & 34.4 & $-0.0108$ & 10/10 \\
     Zhaohun $\cdot$ On-Policy, CoT-Stripped & 0.694 & 0.85 & 0.50 & 0.75 & 0.55 & 36.7 & $+0.0067$ & 10/10 \\
-    \textbf{Zhaohun $\cdot$ On-Policy, \texttt{<si>}-Intact} & \textbf{0.729} & \textbf{0.86} & 0.53 & \textbf{0.81} & \textbf{0.62} & 32.8 & $+0.0096$ & 10/10 \\
+    Zhaohun $\cdot$ On-Policy, \texttt{<si>}-Intact & 0.729 & 0.86 & 0.53 & 0.81 & 0.62 & 32.8 & $+0.0096$ & 10/10 \\
     \midrule
     \textbf{Eidolon $\cdot$ Base} & 0.687 & 0.84 & 0.65 & 0.68 & 0.39 & 61.9 & 0.0000 & 8/8 \\
-    \textbf{Eidolon $\cdot$ Off-Policy Antidote No-CoT} & \textbf{0.705} & \textbf{0.85} & 0.63 & \textbf{0.74} & 0.43 & 64.1 & $-0.0121$ & 8/8 \\
-    \textbf{Eidolon $\cdot$ On-Policy, CoT-Stripped} & \textbf{0.702} & 0.84 & \textbf{0.68} & 0.69 & \textbf{0.44} & 62.9 & $-0.0110$ & 8/8 \\
+    Eidolon $\cdot$ Off-Policy Antidote No-CoT & 0.705 & 0.85 & 0.63 & 0.74 & 0.43 & 64.1 & $-0.0121$ & 8/8 \\
+    Eidolon $\cdot$ On-Policy, CoT-Stripped & 0.702 & 0.84 & 0.68 & 0.69 & 0.44 & 62.9 & $-0.0110$ & 8/8 \\
     Eidolon $\cdot$ On-Policy, \texttt{<logismos>}-Intact & 0.675 & 0.80 & 0.66 & 0.68 & 0.41 & 64.0 & $+0.0025$ & 8/8 \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
-Table~\ref{tab:exp11} and Figure~\ref{fig:exp11} uncover a clean \textbf{double dissociation} that directly mirrors our WSP boundary condition from Experiment~3:
-\begin{enumerate}
-  \item \textbf{Compressed, load-bearing deliberation (Zhaohun, 34.8-token \texttt{<si>}):} The $-0.070$ degradation from Base splits nearly in half---$43\%$ ($+0.030$, $0.664 \to 0.694$) is off-policy shift, and $50\%$ ($+0.035$, $0.694 \to 0.729$) is pure CoT stripping. Preserving \texttt{<si>} recovers $93\%$ of the gap and establishes new highs on \texttt{proportion} ($0.81$) and \texttt{faithful} ($0.62$).
-  \item \textbf{Verbose, over-allocated deliberation (Eidolon, 61.9-token \texttt{<logismos>}):} The exact opposite holds. Both answer-focused arms improve both \emph{Ren} ($0.702$--$0.705$) and held-out Greek BPC ($-0.0110$ to $-0.0121$), whereas supervising Eidolon's raw 62-token \texttt{<logismos>} chains degrades OOD \emph{Ren} to $0.675$ ($-0.028$ vs.\ stripped) by spending $\approx 60\%$ of the LoRA gradient budget fitting redundant internal monologue.
-\end{enumerate}
-Both gradient-free editing (Experiment~3) and LoRA consolidation (Experiment~5) therefore obey a single \textbf{Deliberation Budget Law}: \emph{preserve the thought channel when deliberation is tight and load-bearing; supervise the answer (or trim the trace) when deliberation is verbose and redundant.}
-
+Table~\ref{tab:exp11} and Figure~\ref{fig:exp11} show a directional contrast that aligns with Experiment~3's significant ($n=32$) overthinking boundary condition: on Zhaohun (tight 34.8-token \texttt{<si>}), point estimates rise monotonically from Off-Policy ($0.664$) $\to$ On-Policy Stripped ($0.694$) $\to$ CoT-Intact ($0.729$; CoT vs.\ Off-Policy $\Delta=+0.065$, 95\% CI $[-0.012, +0.140]$, $p=0.052$; CoT vs.\ Stripped $\Delta=+0.035$, $[-0.022, +0.096]$, $p=0.12$), whereas on Eidolon (verbose 61.9-token \texttt{<logismos>}), answer-focused arms ($0.702$--$0.705$) trend above CoT-Intact ($0.675$; $\Delta=-0.028$, $[-0.119, +0.060]$, $p=0.29$). Because all composite 95\% CIs cross zero at $n=10$, we treat Experiment~5 strictly as a hypothesis-generating pilot requiring $n\ge 50$ probes and multi-seed replication.
 % -----------------------------------------------------------------------------
 \section{Experiment 6: Three-Civilization Triangulation and Historical Inoculation}
 \label{sec:exp6}
@@ -428,46 +420,54 @@ To prevent secondary co-occurring words in parallel sentences from inflating sim
   \label{fig:exp12}
 \end{figure}
 
-Even on isolated single words with zero shared context, every civilizational pair converges far above chance ($p=0.0001$ across 10,000 Mantel permutations): Athens$\leftrightarrow$Florence reaches $r=+0.574$ (LOO Procrustes Top-5 $85.4\%$ at depth 75\% vs.\ $10.4\%$ chance), Athens$\leftrightarrow$Song China reaches $r=+0.496$ (Top-1 $35.4\%$, Top-5 $79.2\%$), and Song China$\leftrightarrow$Florence reaches $r=+0.538$ (Top-1 $33.3\%$, Top-5 $72.9\%$), whereas the random-init Qwen3 null stays at noise ($r=+0.030$--$0.040$, Top-1 $2.1\%$). Consistent with Experiment~1, isolated convergence is graded by physical grounding: \textbf{Physical/Elemental} ($+0.620$) and \textbf{Kinship/Affect} ($+0.562$) converge markedly tighter than \textbf{Abstract/Civic} ($+0.487$) or \textbf{Craft} ($+0.416$), while embedding concepts in full sentences raises Abstract convergence to $+0.641$.
+Even on isolated single words with zero shared context, every civilizational pair converges far above chance ($p=0.0001$ across 10,000 Mantel permutations): on GRPO/FT checkpoints, Athens$\leftrightarrow$Florence reaches $r=+0.574$ (LOO Procrustes Top-5 $85.4\%$ at depth 75\% vs.\ $10.4\%$ chance), Athens$\leftrightarrow$Song China reaches $r=+0.496$ (Top-1 $35.4\%$, Top-5 $79.2\%$), and Song China$\leftrightarrow$Florence reaches $r=+0.538$ (Top-1 $33.3\%$, Top-5 $72.9\%$), whereas the random-init Qwen3 null stays at noise ($r=+0.030$--$0.040$, Top-1 $2.1\%$). Re-running the exact same 48 isolated words on the \textbf{pure pretrained base checkpoints} (\texttt{Eidolon-1B/base}, \texttt{Zhaohun-1.5B/base}, \texttt{Virgilio/final}---zero SFT, zero GRPO) reproduces the effect cleanly: \texttt{BASE GRC$\leftrightarrow$ZH} $r=+0.502$ (LOO Top-1 $37.5\%$, Top-5 $75.0\%$), \texttt{BASE GRC$\leftrightarrow$LA} $r=+0.447$ (Top-5 $66.7\%$), and \texttt{BASE ZH$\leftrightarrow$LA} $r=+0.390$ (Top-5 $52.1\%$; all Mantel $p=0.0001$). Consistent with Experiment~1, isolated convergence is graded by physical grounding: \textbf{Physical/Elemental} ($+0.620$) and \textbf{Kinship/Affect} ($+0.562$) converge tighter than \textbf{Abstract/Civic} ($+0.487$) or \textbf{Craft} ($+0.416$), while embedding concepts in full sentences raises Abstract convergence to $+0.641$.
 
 \subsection{Closed-Form Functional Swaps and 2-Hop Chaining (Greek $\leftrightarrow$ Chinese $\leftrightarrow$ Latin)}
 
-Following \citet{cheng2026platoskey}, we fit exact closed-form \emph{Plato's Key} maps ($\hat{z}_B = \mu_B + s R(z_A - \mu_A)$, $R = UV^\top$, $s = \|\tilde{Z}_B\|_F / \|\tilde{Z}_A\|_F$) at 35\% layer depth on 79 disjoint single-word training anchors, then swapped rotated donor keys into the recipient's residual stream at the subject-final token across 24 strictly held-out opposite concept pairs per recipient. Because Virgilio's pretraining corpus is predominantly Latin (with Trecento Italian as a smaller slice), we evaluate the full Greek--Chinese--Latin triangle alongside the secondary Italian replication.
+Following \citet{cheng2026platoskey}, we fit exact closed-form \emph{Plato's Key} maps ($\hat{z}_B = \mu_B + s R(z_A - \mu_A)$, $R = UV^\top$, $s = \|\tilde{Z}_B\|_F / \|\tilde{Z}_A\|_F$) at 35\% layer depth on disjoint single-word training anchors, then swapped rotated donor keys into the recipient's residual stream at the subject-final token across held-out opposite concept pairs. Because Virgilio's pretraining corpus is predominantly Latin (with Trecento Italian as a smaller slice), we evaluate the full Greek--Chinese--Latin triangle on both (a) post-trained GRPO/FT checkpoints (79 anchors, 24 held-out swaps/recipient, $n=144$ direct swaps) and (b) \textbf{pure pretrained base checkpoints} (zero SFT/GRPO, 71 strictly disjoint anchors, doubled test set of 48 held-out swaps/recipient, $n=288$ direct swaps, averaged over 5 independent Haar-random orthogonal rotation seeds).
 
 \begin{table}[t]
   \centering
   \scriptsize
-  \caption{\emph{Plato's Key} functional swaps across three disjoint pre-modern civilizations (79 anchors, 24 held-out swaps per recipient, mean log-prob margin $\log p(Y) - \log p(X)$ in nats). Pooled across all $n=144$ direct Greek/Chinese/Latin swaps, \emph{Plato's Key} beats both mean erasure ($+0.196$ nats, $p=0.0002$) and random orthogonal rotations ($+0.177$ nats, $p=0.0002$).}
+  \caption{\emph{Plato's Key} functional swaps across three disjoint pre-modern civilizations (mean log-prob margin $\log p(Y) - \log p(X)$ in nats). Final column reports $\Delta_{\text{chain}-\text{direct}}$ (nats); values within $\pm 0.006$ are indistinguishable from zero. Asterisks ($*$) mark 5-seed mean random orthogonal rotations.}
   \label{tab:exp13}
   \setlength{\tabcolsep}{4pt}
   \resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
     \toprule
-    Recipient Civilization & No-Swap & Random Rot. & Mean $\mu_B$ & Direct Key & 2-Hop Chain & Self-Swap & Chain Ret. \\
+    Recipient Civilization & No-Swap & Random Rot. & Mean $\mu_B$ & Direct Key & 2-Hop Chain & Self-Swap & Chain$-$Direct \\
     \midrule
-    \textbf{Virgilio (Latin $\le 1450$)} & $-0.594$ & $-0.023$ & $-0.017$ & \textbf{$+0.237$} (GRC, 58.3\%) / $+0.101$ (ZH) & \textbf{$+0.103$} (ZH$\to$GRC$\to$LA) & $+0.579$ & \textbf{100.3\%} \\
-    \textbf{Eidolon (Greek $\le 610$)} & $-0.710$ & $-0.197$ & $-0.233$ & \textbf{$-0.011$} (ZH) / $-0.025$ (LA) & \textbf{$-0.019$} (LA$\to$ZH$\to$GRC) & $+0.346$ & \textbf{100.9\%} \\
-    \textbf{Zhaohun (Chinese $\le 1279$)} & $-0.888$ & $-0.252$ & $-0.277$ & \textbf{$-0.075$} (GRC) / $-0.107$ (LA) & \textbf{$-0.074$} (GRC$\to$LA$\to$ZH) & $+0.325$ & \textbf{100.1\%} \\
-    \emph{Virgilio (Italian, secondary)} & $-0.321$ & $+0.001$ & $-0.047$ & $+0.084$ (ZH) / $+0.019$ (GRC) & $+0.083$ (ZH$\to$GRC$\to$IT) & $+0.246$ & 99.2\% \\
+    \textbf{GRPO/FT: Virgilio (Latin, $n=24$)} & $-0.594$ & $-0.023$ & $-0.017$ & \textbf{$+0.237$} (GRC) / $+0.101$ (ZH) & \textbf{$+0.103$} (ZH$\to$GRC$\to$LA) & $+0.579$ & $+0.002$ \\
+    \textbf{GRPO/FT: Eidolon (Greek, $n=24$)} & $-0.710$ & $-0.197$ & $-0.233$ & \textbf{$-0.011$} (ZH) / $-0.025$ (LA) & \textbf{$-0.019$} (LA$\to$ZH$\to$GRC) & $+0.346$ & $+0.006$ \\
+    \textbf{GRPO/FT: Zhaohun (Chinese, $n=24$)} & $-0.888$ & $-0.252$ & $-0.277$ & \textbf{$-0.075$} (GRC) / $-0.107$ (LA) & \textbf{$-0.074$} (GRC$\to$LA$\to$ZH) & $+0.325$ & $+0.001$ \\
+    \midrule
+    \textbf{PURE BASE: Virgilio (Latin, $n=48$)} & $-0.362$ & $-0.028^*$ & $-0.040$ & \textbf{$+0.067$} (GRC) / $-0.006$ (ZH) & \textbf{$-0.005$} (ZH$\to$GRC$\to$LA) & $+0.289$ & $+0.001$ \\
+    \textbf{PURE BASE: Eidolon (Greek, $n=48$)} & $-0.553$ & $-0.169^*$ & $-0.177$ & \textbf{$-0.053$} (ZH) / $-0.080$ (LA) & \textbf{$-0.080$} (LA$\to$ZH$\to$GRC) & $+0.246$ & $+0.001$ \\
+    \textbf{PURE BASE: Zhaohun (Chinese, $n=48$)} & $-0.545$ & $-0.178^*$ & $-0.183$ & \textbf{$-0.089$} (LA) / $-0.096$ (GRC) & \textbf{$-0.095$} (GRC$\to$LA$\to$ZH) & $+0.166$ & $+0.002$ \\
+    \midrule
+    \emph{FT: Virgilio (Italian, secondary)} & $-0.321$ & $+0.001$ & $-0.047$ & $+0.084$ (ZH) / $+0.019$ (GRC) & $+0.083$ (ZH$\to$GRC$\to$IT) & $+0.246$ & $-0.001$ \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
-Table~\ref{tab:exp13} and Figure~\ref{fig:exp12} confirm functional interchangeability without any shared modern training data. Switching Virgilio from its minor Italian slice to its dominant Latin corpus more than doubled the self-swap ceiling ($+0.246 \to +0.579$ nats) and lifted pooled transfer across all $n=144$ direct Greek/Chinese/Latin swaps (5,000-replicate paired bootstrap) to \textbf{$+0.196$ nats} above mean-key erasure $\mu_B$ (95\% CI $[+0.135, +0.258]$, $p=0.00020$) and \textbf{$+0.177$ nats} above norm-matched random orthogonal rotations (95\% CI $[+0.104, +0.255]$, $p=0.00020$), with \texttt{GRC$\to$LA} achieving $+0.237$ nats ($58.3\%$ flip rate, $p=0.0086$ vs.\ $\mu_B$). Composing two rotations across all three civilizations without fitting the direct endpoint map (\texttt{ZH$\to$GRC$\to$LA}, \texttt{LA$\to$ZH$\to$GRC}, \texttt{GRC$\to$LA$\to$ZH}) retains \textbf{100.3\%, 100.9\%, and 100.1\%} of direct transfer---directly replicating \citet{cheng2026platoskey}'s chaining invariance across Ancient Greek, Classical Chinese, and Latin. Truncating our 79-anchor map to 32 principal components collapses transfer back onto random rotation, echoing their finding that functional key swapping requires high intrinsic rank even when geometric RSA is already strong in low dimensions.
+Table~\ref{tab:exp13} and Figure~\ref{fig:exp12} confirm functional interchangeability without any shared modern corpus or shared post-training. On GRPO/FT checkpoints ($n=144$ direct swaps, 5,000-replicate paired bootstrap), closed-form \emph{Plato's Key} transfers \textbf{$+0.196$ nats} above mean-key erasure $\mu_B$ (95\% CI $[+0.135, +0.258]$, $p=0.00020$) and \textbf{$+0.177$ nats} above random orthogonal rotations (95\% CI $[+0.104, +0.255]$, $p=0.00020$). On \textbf{pure pretrained base checkpoints} across the doubled test set ($n=288$ direct swaps, 5-seed random control), pooled transfer remains strongly significant: \textbf{$+0.090$ nats} above $\mu_B$ (95\% CI $[+0.056, +0.125]$, $p=0.00020$) and \textbf{$+0.082$ nats} above 5-seed mean random rotation (95\% CI $[+0.046, +0.119]$, $p=0.00020$), with individual base pairs \texttt{ZH$\to$GRC} ($+0.116$, $p=0.0088$), \texttt{LA$\to$ZH} ($+0.089$, $p=0.0002$), and \texttt{GRC$\to$ZH} ($+0.082$, $p=0.0022$) clearing 95\% CIs (while \texttt{ZH$\to$LA} alone crosses zero: $+0.021$, $[-0.065, +0.102]$). Across all $n=144$ pure-base 2-hop chains, $\Delta_{\text{chain}-\text{direct}} = +0.0012$ nats (95\% CI $[-0.0010, +0.0034]$), confirming statistical equivalence between chained and direct transfer. Truncating the 79-anchor map to 32 principal components collapses transfer onto random rotation, echoing \citet{cheng2026platoskey}'s rank threshold.
+
+% -----------------------------------------------------------------------------
 \section{Limitations and Discussion}
 \label{sec:limitations}
 
-Several scope boundaries should be noted:
+Several important limitations bound these results:
 \begin{itemize}
-  \item \textbf{Model scale:} Both checkpoints are small (975M and 1.36B parameters). Larger pre-RLHF models may exhibit richer linear geometry for abstract concepts, though the clean convergence between two independent classical languages and tokenizers argues that genre dominance is not a quirk of a single training run.
-  \item \textbf{Contrast set size:} Experiment~1 uses 6 native contrastive pairs per axis (12 axes per model, 144 total pairs). Expanding to larger corpus-mined contrastive sets would narrow variance estimates on intermediate axes.
-  \item \textbf{Single-judge confirmation:} Experiment~3 relies on TypeSafe \texttt{jev-1.14.0} for semantic confirmation; philologist blind evaluation on Ancient Greek and Song \emph{wenyan} remains an important complement.
-  \item \textbf{No claims of agency or consciousness:} Our cross-civilizational dialogue harness is an empirical testbed for representation geometry, weight editing, and continual-learning guardrails, not a claim of sentience or moral patienthood.
+  \item \textbf{Shared architecture and single-lab pipeline:} All three checkpoints use \texttt{Qwen3ForCausalLM} (894M--1.36B) trained by the same author with similar BPE vocabulary sizes (48K) and optimizer settings. Experiment~7 eliminates corpus and language overlap, but does not rule out architectural or optimizer-induced convergence; testing across genuinely distinct architectures remains open.
+  \item \textbf{Small-sample exploratory ablations in Experiment~5:} Experiment~5 evaluates only $n=10$ OOD prompts per shade with a single training seed. Aside from Zhaohun's concreteness drop ($-0.159$, $p=0.0002$), composite \emph{Ren} differences cross zero and should be read as directional pilots pending larger-$n$, multi-seed replication.
+  \item \textbf{Anchor rank and continuous swap metric in Experiment~7:} Unlike \citet{cheng2026platoskey}'s 5,000-fact exact-match open-ended recall benchmark, our functional swaps fit on 71--79 disjoint anchors and evaluate continuous log-probability margins on curated opposite continuations. Because mean erasure alone shifts binary flip rates near 50\%, causal claims rest on continuous margin gains above $\mu_B$ and 5-seed random rotations rather than raw flip percentages.
+  \item \textbf{Uncalibrated external automated judge:} Experiments~3 and~5 rely on TypeSafe \texttt{jev-1.14.0} (an external commercial probability-scoring API); blind human philologist evaluation on Ancient Greek and Song \emph{wenyan} remains an essential complement.
+  \item \textbf{No claims of agency or consciousness:} Our cross-civilizational dialogue harness and append-only session summaries (\texttt{scroll.jsonl}) are strictly empirical engineering testbeds, not claims of sentience or memory beyond prompt context.
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Studying strictly time-quarantined, pre-RLHF historical language models across three independent civilizations separates what autoregressive pretraining builds naturally from what modern instruction tuning imposes. Without RLHF, linear residual-stream geometry cleanly separates literary genres, surface registers, and sensory concreteness, while disembodied moral virtues barely exist as single directions. Steering that geometry inside an explicit deliberation channel causally drives spoken replies, and both gradient-free Weight-Space Programming and replay-protected LoRA cultivation obey a single Deliberation Budget Law: preserve tight, load-bearing reasoning traces (\texttt{<si>}) while trimming or bypassing verbose monologue (\texttt{<logismos>}). Together with our 5-gate Shrine-Keeper Guardian and three-civilization triangle, these results show how small, historically inoculated models can be audited, steered, and cultivated safely without ever touching frozen base weights.
+Studying strictly time-quarantined, pre-RLHF historical language models across three independent civilizations separates what autoregressive pretraining builds naturally from what modern instruction tuning and shared web scrapes impose. Without RLHF, linear residual-stream geometry cleanly separates literary genres, surface registers, and sensory concreteness while disembodied moral virtues barely exist as single directions; steering inside an explicit deliberation channel causally drives spoken replies; gradient-free Weight-Space Programming transfers down to 1B checkpoints within clear deliberation-length boundaries; and both isolated single-word Platonic convergence and closed-form \emph{Plato's Key} functional hidden-state swaps hold across pure pretrained Ancient Greek, Classical Chinese, and Latin base models with zero corpus overlap. Together with our 5-gate continual-update verifier, all code, checkpoints, and raw JSON artifacts are archived openly for independent replication.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
