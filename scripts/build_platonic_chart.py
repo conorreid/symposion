@@ -124,7 +124,7 @@ def build_svg() -> None:
         '<text x="28" y="393" class="sub">Right (Exp #13): Closed-form Plato\'s Key swaps (79 anchors, GRC / ZH / LATIN) beat both mean erasure (+0.196 nats, p=0.0002) and random rotations (+0.177, p=0.0002),</text>'
     )
     p.append(
-        '<text x="28" y="409" class="sub">with GRC-&gt;LA reaching +0.237 nats (58.3% flips, p=0.0086) and all three 2-hop chains (LA-&gt;ZH-&gt;GRC, GRC-&gt;LA-&gt;ZH, ZH-&gt;GRC-&gt;LA) retaining ~100% of direct transfer.</text>'
+        '<text x="28" y="409" class="sub">Zero-contact base Greek&lt;-&gt;Chinese (n=96, 10 anchor splits x 10 seeds): 10/10 splits beat controls in both directions (+0.105 nats, p=0.0002); chain-direct CI [-0.001, +0.003].</text>'
     )
     p.append('</svg>')
 

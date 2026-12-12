@@ -38,13 +38,15 @@ from symposion.platos_key_latin import (
     build_latin_anchors,
 )
 
-BASE_MODELS = {
-    "grc": "/Volumes/shared_storage/nekyia/models/Eidolon-1B/base",
-    "zh": "/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/base",
-    "la": "/Volumes/shared_storage/nekyia/models/Virgilio/final",
-}
+def _res_base(local_path: str, hf_id: str) -> str:
+    return local_path if Path(local_path).exists() else hf_id
 
-# 12 ADDITIONAL held-out opposite pairs (strictly disjoint from the 79 training anchors!)
+
+BASE_MODELS = {
+    "grc": _res_base("/Volumes/shared_storage/nekyia/models/Eidolon-1B/base", "ordos-research/nekyia-eidolon"),
+    "zh": _res_base("/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/base", "ordos-research/nekyia-zhaohun"),
+    "la": _res_base("/Volumes/shared_storage/nekyia/models/Virgilio/final", "ordos-research/nekyia-virgilio"),
+}
 # Total held-out test set = 24 opposite pairs = 48 directed swaps per recipient (288 direct swaps total!)
 EXTRA_12_SWAP_PAIRS: list[dict[str, Any]] = [
     {

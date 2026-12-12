@@ -41,13 +41,17 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
-
 from symposion.platonic_exp import CONCEPTS_48, HEADERS, ISOLATED_FRAMES
 
+
+def _res(local_path: str, hf_id: str) -> str:
+    return local_path if Path(local_path).exists() else hf_id
+
+
 MODELS = {
-    "grc": "/Volumes/shared_storage/nekyia/models/Eidolon-1B/grpo150",
-    "zh": "/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100",
-    "it": "/Volumes/shared_storage/nekyia/models/Virgilio/ft-AB50",
+    "grc": _res("/Volumes/shared_storage/nekyia/models/Eidolon-1B/grpo150", "ordos-research/nekyia-eidolon"),
+    "zh": _res("/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100", "ordos-research/nekyia-zhaohun"),
+    "it": _res("/Volumes/shared_storage/nekyia/models/Virgilio/ft-AB50", "ordos-research/nekyia-virgilio"),
 }
 
 # 16 strictly HELD-OUT test pairs (32 test items, ZERO overlap with CONCEPTS_48's 48 training nouns!)

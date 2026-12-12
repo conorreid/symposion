@@ -33,11 +33,16 @@ import numpy as np
 import torch
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
+
+def _resolve(local_path: str, hf_id: str) -> str:
+    return local_path if Path(local_path).exists() else hf_id
+
+
 MODELS = {
-    "athens_grc": ("/Volumes/shared_storage/nekyia/models/Eidolon-1B/grpo150", "grc"),
-    "song_zh": ("/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100", "zh"),
-    "florence_it": ("/Volumes/shared_storage/nekyia/models/Virgilio/ft-AB50", "it"),
-    "latin_la": ("/Volumes/shared_storage/nekyia/models/Virgilio/ft-AB50", "la"),
+    "athens_grc": (_resolve("/Volumes/shared_storage/nekyia/models/Eidolon-1B/grpo150", "ordos-research/nekyia-eidolon"), "grc"),
+    "song_zh": (_resolve("/Volumes/shared_storage/nekyia/models/Zhaohun-1.5B/grpo100", "ordos-research/nekyia-zhaohun"), "zh"),
+    "florence_it": (_resolve("/Volumes/shared_storage/nekyia/models/Virgilio/ft-AB50", "ordos-research/nekyia-virgilio"), "it"),
+    "latin_la": (_resolve("/Volumes/shared_storage/nekyia/models/Virgilio/ft-AB50", "ordos-research/nekyia-virgilio"), "la"),
 }
 
 # (id, stratum, grc_word, zh_word, it_word, la_word, grc_ctx, zh_ctx, it_ctx, la_ctx)
