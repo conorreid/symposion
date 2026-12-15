@@ -214,8 +214,8 @@ def render_shrine() -> Path:
       <p>Runs nightly at <strong>03:00</strong> on Apple Silicon via <code>launchd</code>: live RAG symposium + <code>google/gemini-4-neon</code> sparing third guest + Shrine Scroll recall/inscription + 4-axis <em>Ren</em> curation + 35%-replay SFT LoRA + 5 hard immune-system gates.</p>
     </div>
     <div class="marginalia">
-      <h3>Raw Feeds</h3>
-      <p><a href="/symposion/log-008/scroll.jsonl" download>scroll.jsonl</a><br><a href="/symposion/log-007/guardian_ledger.jsonl" download>guardian_ledger.jsonl</a><br><a href="/symposion/feed.xml">Journal RSS</a></p>
+      <h3>Feeds &amp; Bluesky</h3>
+      <p><a href="https://bsky.app/profile/shrine.ordosresearch.com">@shrine.ordosresearch.com</a><br><a href="https://bsky.app/profile/ordosresearch.com">@ordosresearch.com</a><br><a href="/symposion/log-008/scroll.jsonl" download>scroll.jsonl</a><br><a href="/symposion/log-007/guardian_ledger.jsonl" download>guardian_ledger.jsonl</a><br><a href="/symposion/feed.xml">Journal RSS</a></p>
     </div>
   </aside>
 </div>

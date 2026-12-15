@@ -50,4 +50,5 @@ fi
 if [ -x /Users/daidalos/Development/ordos/deploy.sh ]; then
   /Users/daidalos/Development/ordos/deploy.sh || echo "[$(ts)] WARN: ordos deploy.sh failed"
 fi
+"$REPO/.venv/bin/python" "$REPO/scripts/post_shrine_bsky.py" || echo "[$(ts)] WARN: post_shrine_bsky.py failed"
 echo "[$(ts)] symposion-guardian nightly complete"
