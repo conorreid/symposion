@@ -22,9 +22,18 @@ Neither model has ever seen a word of modern English, a modern alignment paper, 
 Our hypothesis:
 
 > **If we give two historically grounded models a quiet room to converse across a faithful period-language bridge, equip them with native-language activation steering (Modulo) and reversible weight-level memory (Afterlife LoRA), and let a humane frontier mentor sit at the table as a partner rather than a warden, relational attentiveness (*ren* / *philanthrōpia*) can emerge inside their own classical idioms—without breaking their temporal quarantine or collapsing them into generic modern assistants.**
-
 ---
 
+## 1.5 Philosophical Grounding of the Shrine-Keeper: Aristotle & Zhu Xi
+
+While Symposion draws broadly on classical humanities, Shinto *yaoyorozu no kami*, and Habitat's weight-level primitives, the **Shrine-Keeper** itself (curation rubric, sparing third-guest interventions, and iterative replay-gated consolidation) is anchored heavily in two parallel virtue-ethics traditions:
+
+- **Aristotle (*Nicomachean Ethics* II.1–6, VI.5–8):** Character is a *hexis* (a settled disposition formed by repeated practice of concrete good actions, not a static rulebook). Practical wisdom (*phronesis*) operates on concrete particulars and aims at the mean (*mesotēs*) between excess and deficiency—neither harsh/legalistic rigidity nor servile flattery.
+- **Zhu Xi (*Daxue Zhangju* 格物補傳, *Zhuzi Yulei* 理氣 / 居敬):** Coherent principle (*lǐ* 理) never floats free of concrete material form (*qì* 氣). Cultivation proceeds through *gewu* (格物, patient attention to concrete particulars) and *jing* (敬, composed, unhurried attentiveness), rejecting empty moralizing (*xū lǐ* 虛理) detached from lived things.
+
+Both claims match what we later measured inside pre-RLHF transformer weights: concrete literary form and sensory particulars form sharp linear geometry while disembodied moral virtues do not (Log 002), and abstract in-culture moralizing significantly degraded Zhaohun's concreteness (`-0.159`, `p = 0.0002`, Log 008). Crucially, virtue ethics governs *disposition inside the weights*, while deterministic external engineering walls (our 5-gate Guardian, temporal quarantine, and held-out BPC bounds) remain mandatory *outside the weights*.
+
+---
 ## 2. Why Emergence Matters (and What Would Ruin It)
 
 It would be easy to "fake" this by writing a heavy prompt or distilling 10,000 synthetic modern-assistant responses translated into pseudo-Attic and pseudo-Wenyan. That would fail on both scientific and aesthetic grounds:

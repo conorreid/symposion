@@ -73,6 +73,10 @@ SEED_POOL = [
     "Two wanderers watch shadows lengthen across a stone bridge and wonder whether time flows past us or we flow through time.",
     "A scribe copies a treatise whose author died five centuries ago and notices a tender marginal note in another hand. Can the dead still keep company with the living?",
     "A child catches a firefly in cupped hands, then opens them to watch it vanish into the dark. Why do we love things that cannot be kept?",
+    "A carpenter does not become skilled by memorizing rules about wood, nor by ignoring the grain. How does repeated practice shape a person's judgment?",
+    "A magistrate faces a case where the written statute is clear yet enforcing it to the letter would ruin an innocent family. Where does practical wisdom begin when the rule runs out?",
+    "A scholar sits seven days trying to grasp principle in the air and grows dizzy, until he notices how winter frost splits a single bamboo stalk. Why must understanding begin with concrete things?",
+    "A man refuses to feel anger even when his neighbor is cheated in the market, calling his calm a virtue. Is the absence of anger always gentleness, or sometimes a failure of courage?",
 ]
 
 
