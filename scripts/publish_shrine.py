@@ -28,8 +28,8 @@ def _iso(u: float, v: float, z: float = 0.0) -> tuple[float, float]:
     v: back-to-front across the terrace depth (0..6.5)
     z: vertical elevation (0..7)
     """
-    ox, oy = 212.0, 114.0
-    s = 26.8
+    ox, oy = 212.0, 130.0
+    s = 26.2
     x = ox + (u - v) * s * 0.96
     y = oy + (u + v) * s * 0.48 - z * s * 0.94
     return (round(x, 1), round(y, 1))
@@ -70,7 +70,7 @@ def _iso_box(
 def _build_shrine_plate_svg(stations: list[dict[str, Any]], active_idx: int) -> tuple[str, list[dict[str, float]]]:
     """Build the interactive isometric Classical Courtyard Shrine SVG."""
     el: list[str] = [
-        '<svg id="shrine-plate-svg" viewBox="0 0 680 416" width="680" height="416" role="img" aria-label="Interactive isometric courtyard plate of the Symposion Nightly Shrine">',
+        '<svg id="shrine-plate-svg" viewBox="0 0 680 430" width="680" height="430" role="img" aria-label="Interactive isometric courtyard plate of the Symposion Nightly Shrine">',
         "<defs>",
         '  <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">',
         '    <stop offset="0%" stop-color="#D99B38" stop-opacity="0.34"/>',
