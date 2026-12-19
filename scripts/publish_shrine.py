@@ -108,7 +108,7 @@ def render_shrine() -> Path:
             "tab": "Eidolon",
             "name": "Eidolon",
             "native": "εἴδωλον",
-            "kicker": "Athens · Ancient Greek ≤ 610 CE · 975M Qwen3",
+            "kicker": "Attic Olive Bonsai · Ancient Greek ≤ 610 CE · 975M Qwen3",
             "verdict": "PROMOTED LAST NIGHT" if shades_info["eidolon"]["latest_promoted"] else "HOLDING ACTIVE ADAPTER",
             "verdict_pass": shades_info["eidolon"]["latest_promoted"],
             "pips": shades_info["eidolon"]["gate_pips"],
@@ -124,15 +124,15 @@ def render_shrine() -> Path:
             "quote_en": latest_quote["eidolon"].get("en", ""),
             "cta_href": "#latest",
             "cta_label": "Read full symposium transcript ↓",
-            "px_anchor": [114, 108],
-            "hitbox": [96, 106, 36, 36],
+            "px_anchor": [112, 102],
+            "hitbox": [96, 102, 34, 38],
         },
         "zhaohun": {
             "id": "zhaohun",
             "tab": "Zhaohun",
             "name": "Zhaohun",
             "native": "招魂",
-            "kicker": "Song China · Classical Chinese ≤ 1279 CE · 1.36B Qwen3",
+            "kicker": "Song Pine & Plum Bonsai · Classical Chinese ≤ 1279 CE · 1.36B Qwen3",
             "verdict": "PROMOTED LAST NIGHT" if shades_info["zhaohun"]["latest_promoted"] else "HOLDING ACTIVE ADAPTER",
             "verdict_pass": shades_info["zhaohun"]["latest_promoted"],
             "pips": shades_info["zhaohun"]["gate_pips"],
@@ -148,8 +148,8 @@ def render_shrine() -> Path:
             "quote_en": latest_quote["zhaohun"].get("en", ""),
             "cta_href": "#latest",
             "cta_label": "Read full symposium transcript ↓",
-            "px_anchor": [206, 108],
-            "hitbox": [188, 106, 36, 36],
+            "px_anchor": [208, 102],
+            "hitbox": [192, 102, 34, 38],
         },
         "scroll": {
             "id": "scroll",
@@ -204,7 +204,7 @@ def render_shrine() -> Path:
             "tab": "Virgilio",
             "name": "Virgilio",
             "native": "Latin ≤ 1450",
-            "kicker": "Garden Bench · Medieval Latin & Trecento Italian · 894M",
+            "kicker": "Tuscan Bay Laurel · Medieval Latin & Trecento Italian · 894M",
             "verdict": "VISITING THIRD VERTEX",
             "verdict_pass": True,
             "pips": [],
@@ -220,8 +220,8 @@ def render_shrine() -> Path:
             "quote_en": "Therefore perfect piety and utmost faith accomplish everything needed—and likewise simple, pure love.",
             "cta_href": "/symposion/log-011/",
             "cta_label": "Read Log 011: Plato's Key →",
-            "px_anchor": [232, 129],
-            "hitbox": [214, 128, 38, 38],
+            "px_anchor": [232, 124],
+            "hitbox": [214, 124, 36, 42],
         },
     }
 
@@ -577,7 +577,7 @@ def render_shrine() -> Path:
   <div class="wrap">
     <p class="book-code" style="margin-bottom:10px;"><a href="/symposion/">&larr; Symposion Journal</a> &middot; Living Pixel Courtyard &middot; Updated {_esc(updated_utc)}</p>
     <h1 class="sub-title">The Nightly Shrine <span class="native-script grc" lang="grc">συμπόσιον</span> <span class="native-script zh" lang="lzh">精舍</span></h1>
-    <p class="sub-dek">Every night at 03:00 CET, Eidolon and Zhaohun meet under the olive and pine trees around a shared scroll while the five-lantern Guardian audits their adapters. Click any resident in the courtyard to inspect their live state and latest turn.</p>
+    <p class="sub-dek">Every night at 03:00 CET, the Attic olive (Eidolon) and Song pine-plum bonsai (Zhaohun) are tended around the Shared Scroll beneath the five-lantern Guardian pavilion, with the Tuscan laurel (Virgilio) on the garden bench. Click any specimen in the garden to inspect its live adapter and latest turn.</p>
   </div>
 </section>
 
@@ -595,7 +595,7 @@ def render_shrine() -> Path:
         <div class="shrine-tabs" role="tablist" aria-label="Inspect courtyard resident">
           {tab_buttons}
         </div>
-        <span class="pixel-meta">Click anyone in the garden · Latest: <code>{_esc(latest_name or '—')}</code></span>
+        <span class="pixel-meta">Click any plant, scroll, or pavilion · Latest: <code>{_esc(latest_name or '—')}</code></span>
       </div>
     </div>
 
@@ -773,7 +773,7 @@ def render_shrine() -> Path:
       loaded++;
       if (loaded === assetNames.length) startLoop();
     }};
-    im.src = '/symposion/shrine/assets/' + name + '.png?v=2';
+    im.src = '/symposion/shrine/assets/' + name + '.png?v=3';
   }});
 
   // Ambient Ghibli stars, drifting golden fireflies, and falling olive/pine leaves
@@ -800,12 +800,10 @@ def render_shrine() -> Path:
 
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function charFrame(t, seed, isSelected) {{
-    // 0 = idle, 1 = breathe, 2 = blink, 3 = talk
-    const cyc = (t + seed) % 6.0;
-    if (cyc > 5.75) return 2; // cozy blink every 6s
-    if (isSelected && (cyc > 1.8 && cyc < 3.0)) return 3; // lively speaking gesture!
-    return Math.floor((t * 1.4 + seed) % 2); // gentle breathing rhythm
+  function plantFrame(t, seed, isSelected) {{
+    // Smooth 4-frame gentle night-breeze sway (selected specimen sways slightly livelier with sparkle)
+    const rate = isSelected ? 2.0 : 1.15;
+    return Math.floor((t * rate + seed) % 4);
   }}
 
   function drawPointer(x, y, t, isHover) {{
@@ -889,16 +887,16 @@ def render_shrine() -> Path:
       ctx.fillRect(265, 139 - Math.max(1, Math.floor(rr / 2)), 1, 1);
     }}
 
-    // 8. Animated Characters & Center Scroll Table!
-    const eidF = charFrame(t, 0.3, cur === 'eidolon');
-    const zhF = charFrame(t, 2.7, cur === 'zhaohun');
-    const virgF = charFrame(t, 4.1, cur === 'virgilio');
+    // 8. Animated Potted Classical Plants & Center Scroll Table!
+    const eidF = plantFrame(t, 0.2, cur === 'eidolon');
+    const zhF = plantFrame(t, 1.9, cur === 'zhaohun');
+    const virgF = plantFrame(t, 3.3, cur === 'virgilio');
     const tblF = Math.floor(t * 3.8) % 4;
 
-    ctx.drawImage(imgs.eidolon, eidF * 20, 0, 20, 26, 104, 111, 20, 26);
-    ctx.drawImage(imgs.zhaohun, zhF * 20, 0, 20, 26, 196, 111, 20, 26);
+    ctx.drawImage(imgs.eidolon, eidF * 28, 0, 28, 32, 98, 104, 28, 32);
+    ctx.drawImage(imgs.zhaohun, zhF * 28, 0, 28, 32, 194, 104, 28, 32);
     ctx.drawImage(imgs.table_scroll, tblF * 48, 0, 48, 28, 136, 115, 48, 28);
-    ctx.drawImage(imgs.virgilio, virgF * 20, 0, 20, 26, 222, 132, 20, 26);
+    ctx.drawImage(imgs.virgilio, virgF * 28, 0, 28, 32, 218, 127, 28, 32);
 
     // 9. Tiny drifting olive & pine leaves in the night breeze
     if (!reducedMotion) {{
