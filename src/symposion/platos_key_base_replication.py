@@ -38,8 +38,8 @@ from symposion.platos_key_latin import (
     build_latin_anchors,
 )
 
-def _res_base(local_path: str, hf_id: str) -> str:
-    return local_path if Path(local_path).exists() else hf_id
+def _res_base(local_path: str, hf_id: str) -> tuple[str, str]:
+    return (local_path, "") if Path(local_path).exists() else (hf_id, "base")
 
 
 BASE_MODELS = {
@@ -172,10 +172,11 @@ def build_strictly_disjoint_anchors(all_pairs: list[dict[str, Any]]) -> list[dic
 def extract_base_all(lang: str, anchors: list[dict[str, str]], all_pairs: list[dict[str, Any]]) -> dict[str, Any]:
     """Single model load per civilization: extracts 48-concept isolated RSA vectors (50% depth)
     AND Plato's Key anchor/test keys (35% depth)."""
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
-    mpath = BASE_MODELS[lang]
-    tok = AutoTokenizer.from_pretrained(mpath)
-    model = AutoModelForCausalLM.from_pretrained(mpath, dtype=torch.float32).to(dev)
+    dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
+    mpath, sub = BASE_MODELS[lang]
+    kw = {"subfolder": sub} if sub else {}
+    tok = AutoTokenizer.from_pretrained(mpath, **kw)
+    model = AutoModelForCausalLM.from_pretrained(mpath, dtype=torch.float32, **kw).to(dev)
     model.eval()
     n_layers = model.config.num_hidden_layers
     l35 = max(1, round(n_layers * 0.35))
@@ -224,10 +225,11 @@ def eval_base_recipient(
     all_pairs: list[dict[str, Any]],
     conditions: list[tuple[str, dict[str, np.ndarray | None]]],
 ) -> dict[str, Any]:
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
-    mpath = BASE_MODELS[rec_lang]
-    tok = AutoTokenizer.from_pretrained(mpath)
-    model = AutoModelForCausalLM.from_pretrained(mpath, dtype=torch.float32).to(dev)
+    dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
+    mpath, sub = BASE_MODELS[rec_lang]
+    kw = {"subfolder": sub} if sub else {}
+    tok = AutoTokenizer.from_pretrained(mpath, **kw)
+    model = AutoModelForCausalLM.from_pretrained(mpath, dtype=torch.float32, **kw).to(dev)
     model.eval()
     hdr = HEADERS[rec_lang]
 

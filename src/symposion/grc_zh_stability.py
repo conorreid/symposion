@@ -41,19 +41,26 @@ HF_DEFAULTS = {
 }
 
 
-def resolve_model(lang: str, override: str | None = None) -> str:
+def resolve_model(lang: str, override: str | None = None) -> tuple[str, str]:
     if override:
-        return override
+        return override, ""
     local = Path(LOCAL_DEFAULTS[lang])
     if local.exists():
-        return str(local)
-    return HF_DEFAULTS[lang]
+        return str(local), ""
+    return HF_DEFAULTS[lang], "base"
 
 
-def extract_grc_zh_keys(lang: str, model_id: str, anchors: list[dict[str, str]], all_pairs: list[dict[str, Any]]) -> dict[str, Any]:
+def extract_grc_zh_keys(
+    lang: str,
+    model_id: str,
+    subfolder: str,
+    anchors: list[dict[str, str]],
+    all_pairs: list[dict[str, Any]],
+) -> dict[str, Any]:
     dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
-    tok = AutoTokenizer.from_pretrained(model_id)
-    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32).to(dev)
+    kw = {"subfolder": subfolder} if subfolder else {}
+    tok = AutoTokenizer.from_pretrained(model_id, **kw)
+    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32, **kw).to(dev)
     model.eval()
     l35 = max(1, round(model.config.num_hidden_layers * 0.35))
     hdr = HEADERS[lang]
@@ -80,6 +87,7 @@ def extract_grc_zh_keys(lang: str, model_id: str, anchors: list[dict[str, str]],
 def eval_splits(
     rec_lang: str,
     rec_model_id: str,
+    rec_subfolder: str,
     l35: int,
     all_pairs: list[dict[str, Any]],
     donor_Z: np.ndarray,
@@ -90,8 +98,9 @@ def eval_splits(
     subsample_frac: float = 0.80,
 ) -> dict[str, Any]:
     dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
-    tok = AutoTokenizer.from_pretrained(rec_model_id)
-    model = AutoModelForCausalLM.from_pretrained(rec_model_id, dtype=torch.float32).to(dev)
+    kw = {"subfolder": rec_subfolder} if rec_subfolder else {}
+    tok = AutoTokenizer.from_pretrained(rec_model_id, **kw)
+    model = AutoModelForCausalLM.from_pretrained(rec_model_id, dtype=torch.float32, **kw).to(dev)
     model.eval()
     hdr = HEADERS[rec_lang]
 
@@ -245,20 +254,20 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
 
     t0 = time.time()
-    grc_id = resolve_model("grc", args.grc_model)
-    zh_id = resolve_model("zh", args.zh_model)
+    grc_id, grc_sub = resolve_model("grc", args.grc_model)
+    zh_id, zh_sub = resolve_model("zh", args.zh_model)
     all_pairs = get_all_24_pairs()
     anchors = build_strictly_disjoint_anchors(all_pairs)
-    print(f"Greek-Chinese Headline Stability Check | GRC={grc_id} | ZH={zh_id} | anchors={len(anchors)} | swaps={len(all_pairs)*2}/dir | splits={args.splits}", flush=True)
+    print(f"Greek-Chinese Headline Stability Check | GRC={grc_id} (sub={grc_sub!r}) | ZH={zh_id} (sub={zh_sub!r}) | anchors={len(anchors)} | swaps={len(all_pairs)*2}/dir | splits={args.splits}", flush=True)
 
-    grc_k = extract_grc_zh_keys("grc", grc_id, anchors, all_pairs)
-    zh_k = extract_grc_zh_keys("zh", zh_id, anchors, all_pairs)
+    grc_k = extract_grc_zh_keys("grc", grc_id, grc_sub, anchors, all_pairs)
+    zh_k = extract_grc_zh_keys("zh", zh_id, zh_sub, anchors, all_pairs)
 
     print("\n--- Direction 1: Classical Chinese -> Ancient Greek (ZH -> GRC, 10 anchor splits x 10 random seeds) ---", flush=True)
-    zh_to_grc = eval_splits("grc", grc_id, grc_k["layer"], all_pairs, zh_k["train_Z"], grc_k["train_Z"], zh_k["test_keys"], grc_k["test_keys"], n_splits=args.splits)
+    zh_to_grc = eval_splits("grc", grc_id, grc_sub, grc_k["layer"], all_pairs, zh_k["train_Z"], grc_k["train_Z"], zh_k["test_keys"], grc_k["test_keys"], n_splits=args.splits)
 
     print("\n--- Direction 2: Ancient Greek -> Classical Chinese (GRC -> ZH, 10 anchor splits x 10 random seeds) ---", flush=True)
-    grc_to_zh = eval_splits("zh", zh_id, zh_k["layer"], all_pairs, grc_k["train_Z"], zh_k["train_Z"], grc_k["test_keys"], zh_k["test_keys"], n_splits=args.splits)
+    grc_to_zh = eval_splits("zh", zh_id, zh_sub, zh_k["layer"], all_pairs, grc_k["train_Z"], zh_k["train_Z"], grc_k["test_keys"], zh_k["test_keys"], n_splits=args.splits)
 
     # Pooled Greek <-> Chinese (n=96 swaps across both directions, zero Latin!)
     pooled_d = zh_to_grc["full_donor_margins"] + grc_to_zh["full_donor_margins"]
