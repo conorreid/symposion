@@ -563,6 +563,8 @@ class ShrineGuardian:
         mem_native = scroll.format_recollection(recalled, first_lang) if recalled else None
         if recalled:
             print(f"[Guardian] Shrine Scroll recalled `{recalled.session_id}`: {recalled.english_summary}", flush=True)
+        else:
+            print("[Guardian] Shrine Scroll: no topic overlap — starting fresh seed.", flush=True)
 
         print(f"[Guardian] Starting emergent symposium `{sid}` (seed: {topic[:72]}...)", flush=True)
         eid_rt = ShadeRuntime("eidolon", adapter_path=eid_store.active_adapter_path())

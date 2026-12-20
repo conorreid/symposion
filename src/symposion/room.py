@@ -92,7 +92,7 @@ def run_symposium(
     seed_native = mediator.en_to_period(first_lang, seed_topic_en)
     if memory_note_native:
         sep = " " if first_lang == "grc" else ""
-        seed_native = f"{memory_note_native}{sep}{seed_native}"
+        seed_native = f"{seed_native}{sep}{memory_note_native}"
     seed_purity = check_purity(first_lang, seed_native)
     hist[first_speaker].append({"role": "you", "text": seed_native})
     transcript_en.append({"speaker": "seed", "en": seed_topic_en})

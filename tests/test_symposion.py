@@ -334,6 +334,8 @@ def test_swings_a_b_c_ren_judge_scroll_and_legalist_loss(tmp_path: Path):
     assert recalled is not None and "094904" in recalled.session_id
     assert sc.format_recollection(recalled, "grc").startswith("Πρώην διαλεγόμενοι")
     assert sc.format_recollection(recalled, "zh").startswith("昔日相語嘗記曰。")
+    # Unrelated topic must not fall back to latest entry (prevents Scroll Gravity)
+    assert sc.retrieve("An archer misses the tenth arrow before a watching crowd") is None
     # Rejects impure scroll entry
     bad_ok, _ = sc.append(
         ScrollEntry("bad1", "", "topic", ["k"], "Ἐν Λειψίᾳ 123", "王陽明現代漢語。", "bad")

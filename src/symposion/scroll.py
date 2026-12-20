@@ -93,15 +93,21 @@ class ShrineScroll:
             f.write(json.dumps(asdict(clean_entry), ensure_ascii=False) + "\n")
         return True, "recorded"
 
-    def retrieve(self, query_en: str) -> Optional[ScrollEntry]:
-        """Retrieve the single most relevant past ScrollEntry by keyword overlap (else latest)."""
+    def retrieve(self, query_en: str, min_overlap: int = 1) -> Optional[ScrollEntry]:
+        """Retrieve the most relevant past ScrollEntry by keyword overlap.
+
+        Returns None when no entry meets `min_overlap` so an unrelated prior
+        night's theme cannot hijack a fresh seed ("Scroll Gravity").
+        """
         items = self.entries()
         if not items:
             return None
         q_kw = set(extract_keywords(query_en))
         if not q_kw:
-            return items[-1]
+            return None if min_overlap > 0 else items[-1]
         best = max(items, key=lambda e: (len(q_kw & set(e.keywords)), e.timestamp_utc))
+        if len(q_kw & set(best.keywords)) < min_overlap:
+            return None
         return best
 
     def format_recollection(self, entry: ScrollEntry, lang: str) -> str:
