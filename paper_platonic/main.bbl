@@ -1,0 +1,83 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cheng et~al.(2026)Cheng, Liu, Yau, and R{\'e}]{cheng2026platoskey}
+Vivien Cheng, Jerry Liu, Morris Yau, and Christopher R{\'e}.
+\newblock Plato's key: A rotation and one global scale let one {LLM} use
+  another's representations.
+\newblock Stanford Hazy Research Blog,
+  \url{https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key}, November
+  2026.
+
+\bibitem[Conneau et~al.(2018)Conneau, Lample, Ranzato, Denoyer, and
+  J{\'e}gou]{conneau2018word}
+Alexis Conneau, Guillaume Lample, Marc'Aurelio Ranzato, Ludovic Denoyer, and
+  Herv{\'e} J{\'e}gou.
+\newblock Word translation without parallel data.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem[Drinkall et~al.(2025)Drinkall, Zohren, and
+  Pierrehumbert]{drinkall2025chronogpt}
+Felix Drinkall, Stefan Zohren, and Janet~B. Pierrehumbert.
+\newblock {ChronoGPT}: Chronologically-ordered language models for historical
+  analysis.
+\newblock arXiv preprint arXiv:2502.21206, 2025.
+
+\bibitem[{General Reasoning}(2026)]{generalreasoning2026relic}
+{General Reasoning}.
+\newblock {Relic-Y2K-20B-Chat}: A point-in-time language model trained strictly
+  before the year 2000.
+\newblock Technical release, \url{https://gr.inc/releases/relic}, December
+  2026.
+
+\bibitem[Grave et~al.(2019)Grave, Joulin, and Berthet]{grave2019unsupervised}
+Edouard Grave, Armand Joulin, and Quentin Berthet.
+\newblock Unsupervised alignment of embeddings with {Wasserstein} procrustes.
+\newblock In \emph{Proceedings of the 22nd International Conference on
+  Artificial Intelligence and Statistics (AISTATS)}, 2019.
+
+\bibitem[Grigorian(2025)]{grigorian2025timecapsule}
+Hayk Grigorian.
+\newblock {TimeCapsuleLLM}: Historical language models trained from scratch on
+  bounded 19th-century corpora.
+\newblock Open-source research release, 2025.
+
+\bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
+Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
+\newblock The platonic representation hypothesis.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+
+\bibitem[Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
+  Bandettini]{kriegeskorte2008rsa}
+Nikolaus Kriegeskorte, Marieke Mur, and Peter~A. Bandettini.
+\newblock Representational similarity analysis -- connecting the branches of
+  systems neuroscience.
+\newblock \emph{Frontiers in Systems Neuroscience}, 2:\penalty0 4, 2008.
+
+\bibitem[Moschella et~al.(2023)Moschella, Maiorca, Fumero, Norelli, Locatello,
+  and Rodol{\`a}]{moschella2023relative}
+Luca Moschella, Valentino Maiorca, Marco Fumero, Antonio Norelli, Francesco
+  Locatello, and Emanuele Rodol{\`a}.
+\newblock Relative representations enable zero-shot latent space communication.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Reid(2026)]{reid2026nekyia}
+Conor Reid.
+\newblock Nekyia: Strictly time-quarantined historical language models
+  ({Eidolon-1B}, {Zhaohun-1.5B}, and {Virgilio}).
+\newblock Ordos Research, Bologna, \url{https://ordosresearch.com/nekyia/},
+  2026.
+
+\bibitem[Sch{\"o}nemann(1966)]{schonemann1966procrustes}
+Peter~H. Sch{\"o}nemann.
+\newblock A generalized solution of the orthogonal procrustes problem.
+\newblock \emph{Psychometrika}, 31\penalty0 (1):\penalty0 1--10, 1966.
+
+\end{thebibliography}

@@ -1,0 +1,351 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.6em}
+\sloppy
+
+\definecolor{accent}{HTML}{9E1B32}
+\definecolor{ink}{HTML}{141414}
+\definecolor{muted}{HTML}{555555}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Plato's Key on Plato: Representation Convergence and Causal Key Transfer Across Zero-Overlap Pre-Modern Language Models},
+  pdfauthor={Conor Reid}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Plato's Key on Plato: Representation Convergence and Causal Cross-Model Key Transfer Across Zero-Overlap Pre-Modern Language Models}}
+\author{
+  Conor Reid\\
+  Ordos Research, Bologna\\
+  \texttt{conor.reid@hey.com}\\
+  \small\url{https://ordosresearch.com/symposion/log-011/} $\cdot$ \url{https://github.com/conorreid/symposion}
+}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tests of the \emph{Platonic Representation Hypothesis} \citep{huh2024platonic} and cross-model hidden-state interchangeability (\emph{Plato's Key}; \citealp{cheng2026platoskey}) evaluate modern language models pretrained on overlapping internet scrapes, shared Wikipedia translations, and overlapping subword vocabularies---leaving open how much observed geometric and functional alignment stems from shared training data rather than shared underlying world structure. We remove the modern-corpus confound using three small \texttt{Qwen3ForCausalLM} checkpoints trained from random initialization on strictly time-quarantined pre-modern corpora with disjoint scripts, disjoint tokenizers, zero English, and zero modern data: \textbf{Eidolon} (975M, Ancient Greek $\le 610$\,CE), \textbf{Zhaohun} (1.36B, Classical Chinese $\le 1279$\,CE), and \textbf{Virgilio} (894M, Latin and Trecento Italian $\le 1450$\,CE). Across two studies we find:
+(1)~\textbf{Geometric convergence without shared context or post-training:} on 48 isolated single-word probes (one content noun per forward pass), cross-civilizational representational similarity reaches $r=+0.390$--$0.502$ on pure pretrained base checkpoints (zero SFT/GRPO; all 10,000-permutation Mantel $p=0.0001$; leave-one-out Procrustes Top-5 up to $75.0\%$ vs.\ $10.4\%$ chance and random-init Qwen3 null $r=+0.040$, $p=0.10$) and $r=+0.454$--$0.574$ on post-trained checkpoints, graded by physical grounding (Physical $+0.620 >$ Affect $+0.562 >$ Abstract $+0.487 >$ Craft $+0.416$, with Abstract reaching $+0.641$ only inside sentences).
+(2)~\textbf{Causal \emph{Plato's Key} hidden-state swaps:} fitting a single closed-form orthogonal rotation and one global Frobenius scale on 71--79 disjoint single-word anchors at 35\% layer depth causally shifts held-out opposite continuations above both mean-key erasure ($\mu_B$) and subspace-matched random orthogonal rotations on post-trained checkpoints ($n=144$: $+0.196$ nats vs.\ $\mu_B$, $+0.177$ vs.\ random, $p=0.0002$) and on pure pretrained base checkpoints ($n=288$, 5-seed random control: $+0.090$ vs.\ $\mu_B$, $+0.082$ vs.\ random, $p=0.0002$).
+(3)~\textbf{Zero-contact Greek $\leftrightarrow$ Chinese stability:} excluding Latin to eliminate Greco-Roman borrowing, pure pretrained \texttt{Eidolon-1B/base} and \texttt{Zhaohun-1.5B/base} beat both controls in \textbf{20/20} independent 80\% anchor splits across both directions (pooled $n=96$: $+0.105$ nats vs.\ $\mu_B$ and 10-seed random rotations, 95\% CI $[+0.053,+0.159]$, $p=0.0002$).
+(4)~\textbf{Chaining equivalence and rank boundary:} 2-hop chained rotations across all three civilizations are statistically indistinguishable from direct transfer ($\Delta_{\text{chain}-\text{direct}}=+0.0012$ nats, 95\% CI $[-0.0010,+0.0034]$), while truncating the anchor map to 32 principal components collapses transfer onto random rotation. All code, raw JSON artifacts, and public Hugging Face base checkpoints are released for one-command replication.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A growing body of work argues that neural networks trained independently on different datasets and modalities converge toward a shared statistical model of reality---the \emph{Platonic Representation Hypothesis} \citep{huh2024platonic}---and that their latent geometries can be aligned via simple linear or orthogonal maps \citep{conneau2018word,moschella2023relative}. Recently, \citet{cheng2026platoskey} (\emph{Plato's Key}) sharpened this claim from correlational geometry to \emph{causal functional interchangeability}: a single orthogonal Procrustes rotation $R = UV^\top$ plus one global scalar $s$, fit on paired subject representations at early-middle layers (22--38\% depth), allows one language model's hidden states to be substituted directly into another model's residual stream and drive accurate downstream continuations, with 2-hop chains retaining $\approx 99\%$ of direct transfer.
+
+A persistent confound, acknowledged by both \citet{huh2024platonic} and \citet{cheng2026platoskey}, is \textbf{training-data overlap}. Modern LLMs such as Llama, Gemma, Qwen, and Mistral all ingest overlapping web crawls, Wikipedia articles, bilingual dictionaries, code, and English prose, and often share large subword token overlap. Even cross-modal vision--language models share modern internet captions. As a result, it remains difficult to determine whether aligned latent spaces reflect shared structure in the physical and human world or simply memorization of overlapping corpora.
+
+We address this confound directly by exploiting a natural control: three small language models from the \textsc{Nekyia} program \citep{reid2026nekyia} trained from random initialization on \textbf{strictly time-quarantined pre-modern corpora} with zero English, zero Wikipedia, zero modern internet text, and zero shared writing systems between Greek and Chinese:
+\begin{itemize}
+  \item \textbf{Eidolon} (975M): Ancient Greek composed $\le 610$\,CE (polytonic Greek script, 48K custom BPE tokenizer).
+  \item \textbf{Zhaohun} (1.36B): Classical Chinese (\emph{wenyan}) composed $\le 1279$\,CE (end of the Song dynasty; traditional Chinese characters, 48K custom BPE tokenizer).
+  \item \textbf{Virgilio} (894M): Medieval/Classical Latin and Trecento Italian composed $\le 1450$\,CE (Latin alphabet, 65.5K custom BPE tokenizer).
+\end{itemize}
+
+Crucially, because Latin literature borrows heavily from Ancient Greek, \textbf{Ancient Greek ($\le 610$\,CE) $\leftrightarrow$ Classical Chinese ($\le 1279$\,CE)} serves as our strictest zero-contact headline pair: independent literary civilizations, unrelated language families (Indo-European vs.\ Sino-Tibetan), non-overlapping scripts, non-overlapping vocabularies, and different hidden widths ($d=1792$ vs.\ $2048$) and layer counts ($26$ vs.\ $28$).
+
+This note makes four focused empirical contributions:
+\begin{enumerate}
+  \item \textbf{Isolated single-word Platonic RSA across pure base weights (\S\ref{sec:exp1}):} Probing 48 concepts with a single target noun per forward pass (zero shared context words) yields strong representational similarity ($r=+0.390$--$0.502$ on pure base weights, $p=0.0001$), cleanly separated from a random-init \texttt{Qwen3} null ($r=+0.040$) and graded by physical concreteness.
+  \item \textbf{Causal \emph{Plato's Key} swaps across zero-overlap civilizations (\S\ref{sec:exp2}):} Closed-form orthogonal rotations fit on 71--79 disjoint single-word anchors causally transfer held-out opposite concepts above both mean-key erasure ($\mu_B$) and subspace-matched random orthogonal rotations across both post-trained ($n=144$) and pure pretrained base ($n=288$) checkpoints.
+  \item \textbf{Zero-contact Greek $\leftrightarrow$ Chinese stability (\S\ref{sec:headline}):} Excluding Latin and all SFT/GRPO post-training, \texttt{Eidolon-1B/base} $\leftrightarrow$ \texttt{Zhaohun-1.5B/base} beats both controls across \textbf{10/10} random 80\% anchor splits in both directions (20/20 total; pooled $+0.105$ nats, $p=0.0002$).
+  \item \textbf{Chaining equivalence, rank boundary, and honest scope (\S\ref{sec:triangle}--\ref{sec:limitations}):} We show that 2-hop chained transfers are statistically equivalent to direct transfers ($\Delta = +0.0012$ nats, 95\% CI $[-0.0010, +0.0034]$), confirm the low-rank collapse at 32 PCs, disclose where modern lexical supervision enters the anchor fit, and clearly state the shared-\texttt{Qwen3} architectural boundary that remains open.
+\end{enumerate}
+
+% =============================================================================
+\section{Models, Corpora, and Experimental Controls}
+\label{sec:models}
+
+Point-in-time historical language models such as \textsc{TimeCapsuleLLM} \citep{grigorian2025timecapsule}, \textsc{ChronoGPT} \citep{drinkall2025chronogpt}, and \textsc{Relic-Y2K} \citep{generalreasoning2026relic} isolate 19th- and 20th-century English corpora. \textsc{Nekyia} extends strict temporal quarantine to pre-modern non-English civilizations with custom domain-pure BPE tokenizers. Table~\ref{tab:models} summarizes the three checkpoints evaluated here.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Time-quarantined pre-modern checkpoints evaluated in this study. All three are \texttt{Qwen3ForCausalLM} models trained from random initialization with custom period-specific BPE vocabularies, differing in depth $L$, residual width $d_{\text{model}}$, MLP width $d_{\text{ff}}$, and vocabulary size. Pure pretrained base checkpoints are hosted in the \texttt{base/} subfolder of each public Hugging Face repository.}
+  \label{tab:models}
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}llcccccccl@{}}
+    \toprule
+    Model & Language / Cutoff & Params & $L$ & $d_{\text{model}}$ & $d_{\text{ff}}$ & Vocab & L35\% / L50\% / L75\% & Hugging Face Repo (\texttt{ordos-research/}) \\
+    \midrule
+    \textbf{Eidolon} & Ancient Greek $\le 610$\,CE & 975M & 26 & 1792 & 4864 & 48,000 & 9 / 13 / 20 & \texttt{nekyia-eidolon} (\texttt{base/}, \texttt{grpo150}) \\
+    \textbf{Zhaohun} & Classical Chinese $\le 1279$\,CE & 1.36B & 28 & 2048 & 5632 & 48,000 & 10 / 14 / 21 & \texttt{nekyia-zhaohun} (\texttt{base/}, \texttt{grpo100}) \\
+    \textbf{Virgilio} & Latin \& Italian $\le 1450$\,CE & 894M & 28 & 1536 & 4096 & 65,536 & 10 / 14 / 21 & \texttt{nekyia-virgilio} (\texttt{base/}, \texttt{ft-AB50}) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Pure base vs.\ post-trained checkpoints.}
+Our initial runs evaluated the released post-trained checkpoints (\texttt{Eidolon-1B/grpo150}, \texttt{Zhaohun-1.5B/grpo100}, \texttt{Virgilio/ft-AB50}), which received period-native dialogue SFT/GRPO. To rule out shared post-training format or reward-shaping as a driver of convergence, we replicated both experiments on the \textbf{pure pretrained base checkpoints} (\texttt{Eidolon-1B/base}, \texttt{Zhaohun-1.5B/base}, \texttt{Virgilio/final})---zero dialogue SFT and zero GRPO. Note that Eidolon and Zhaohun's pretraining mixes did include source-grounded period-language deliberation traces (\texttt{<logismos>}/\texttt{<si>}) prior to prose cooldown; we explicitly discuss this in \S\ref{sec:limitations}.
+
+\paragraph{Compute and precision.}
+All hidden-state extractions and batched swap evaluations ran deterministically in \texttt{float32} on a single Apple M4 Pro (24\,GB unified memory, PyTorch MPS backend) with frozen model weights and zero gradient updates.
+
+% =============================================================================
+\section{Experiment 1: 48-Concept Geometric Convergence}
+\label{sec:exp1}
+
+\subsection{Protocol: Isolated Single-Word vs.\ Contextual Probes}
+A subtle confound in cross-lingual RSA is \emph{secondary context leakage}: if translated test sentences share parallel adjectives or verbs (e.g., ``cold water flows from a spring''), similarity could be inflated by co-occurring predicate neighborhoods rather than the target concept itself. We therefore construct 48 universal pre-modern concepts stratified into four equal 12-concept tiers:
+\begin{enumerate}
+  \item \textbf{Physical \& Elemental (12):} \emph{water, fire, stone, river, mountain, tree, wind, bird, sun, moon, night, winter}.
+  \item \textbf{Embodied \& Craft (12):} \emph{bread, wine, ship, road, mirror, song, blood, dust, shadow, house, sword, gold}.
+  \item \textbf{Kinship \& Affect (12):} \emph{mother, child, friend, stranger, grief, anger, fear, laughter, silence, memory, sleep, hunger}.
+  \item \textbf{Abstract \& Civic (12):} \emph{justice, law, oath, war, king, death, virtue, wisdom, courage, shame, mercy, fate}.
+\end{enumerate}
+
+We evaluate two strictly separated prompting modes:
+\begin{itemize}
+  \item \textbf{Isolated single-word mode:} minimal native framing containing \emph{only one content noun} per forward pass (\texttt{Peri <w>.} in polytonic Greek, \texttt{Lun <w>.} in Classical Chinese, \texttt{De <w>.} in Latin, \texttt{Di <w>.} in Trecento Italian), preceded by each model's native \texttt{<|doc|>} header.
+  \item \textbf{Contextual sentence mode:} one period-authentic clause per concept (e.g., ``fire burns on the hearth'' rendered natively in each language).
+\end{itemize}
+
+For each model and fractional layer depth ($25\%$, $50\%$, $75\%$), we extract the final-token residual vector $h_i \in \mathbb{R}^d$, build the $48 \times 48$ mean-centered cosine representational similarity matrix (RSM; \citealp{kriegeskorte2008rsa}), and compare every model pair via Pearson $r$ and Spearman $\rho$ over the $\binom{48}{2}=1{,}128$ upper-triangular entries with a 10,000-permutation Mantel test. To verify out-of-sample alignment geometry, we run \textbf{leave-one-out (LOO) orthogonal Procrustes retrieval} \citep{schonemann1966procrustes}: for each held-out concept $i \in \{1,\dots,48\}$, we fit an orthogonal map on the remaining 47 concepts, map $h_i^{(A)}$ into model $B$'s space, and measure Top-1, Top-5, and Mean Reciprocal Rank (MRR) against all 48 target concepts (random chance: Top-1 $= 2.08\%$, Top-5 $= 10.42\%$). As a null control, we initialize a fresh random-weight \texttt{Qwen3ForCausalLM} with Eidolon's exact architecture and tokenizer (\texttt{random\_init\_grc}) and evaluate it against Zhaohun.
+
+\subsection{Results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_rsa_convergence.pdf}
+  \caption{\textbf{Experiment 1 (48-concept geometric convergence).} \textbf{A:} Cross-civilizational Pearson RSA ($r$ at 50\% depth) across pure pretrained base checkpoints (carmine), post-trained GRPO/FT checkpoints in isolated (celadon) and contextual (ochre) modes, and the random-init \texttt{Qwen3} null (gray). Right annotations give 75\%-depth isolated LOO Procrustes Top-5 retrieval (chance $10.4\%$). \textbf{B:} Mean concept-level RSA across the four 12-concept strata (isolated vs.\ contextual), illustrating that physical and affective concepts align out of context while abstract concepts jump $+0.153$ only inside sentences.}
+  \label{fig:exp1}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{48-concept cross-civilizational RSA (50\% layer depth) and LOO orthogonal Procrustes retrieval (75\% layer depth). Every trained pair clears 10,000-permutation Mantel $p=0.0001$; chance LOO Top-1 $= 2.1\%$, Top-5 $= 10.4\%$.}
+  \label{tab:exp1}
+  \setlength{\tabcolsep}{4.5pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{\textbf{Isolated Single-Word Probes}} & \multicolumn{2}{c}{\textbf{Contextual Probes}} & \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+    Civilization Pair & Pearson $r$ & Spearman $\rho$ & LOO Top-1 & LOO Top-5 & Pearson $r$ & LOO Top-5 & Mantel $p$ \\
+    \midrule
+    \textbf{PURE BASE: Greek $\leftrightarrow$ Chinese} & \textbf{$+0.502$} & $+0.476$ & \textbf{$37.5\%$} & \textbf{$75.0\%$} & --- & --- & $0.0001$ \\
+    \textbf{PURE BASE: Greek $\leftrightarrow$ Latin}   & $+0.447$ & $+0.450$ & $20.8\%$ & $66.7\%$ & --- & --- & $0.0001$ \\
+    \textbf{PURE BASE: Chinese $\leftrightarrow$ Latin} & $+0.390$ & $+0.374$ & $18.8\%$ & $52.1\%$ & --- & --- & $0.0001$ \\
+    \midrule
+    GRPO/FT: Greek $\leftrightarrow$ Chinese & $+0.496$ & $+0.470$ & $35.4\%$ & $79.2\%$ & $+0.546$ & $87.5\%$ & $0.0001$ \\
+    GRPO/FT: Greek $\leftrightarrow$ Italian & $+0.574$ & $+0.541$ & $27.1\%$ & $85.4\%$ & $+0.650$ & $72.9\%$ & $0.0001$ \\
+    GRPO/FT: Greek $\leftrightarrow$ Latin   & $+0.454$ & $+0.452$ & $18.8\%$ & $64.6\%$ & $+0.665$ & $81.2\%$ & $0.0001$ \\
+    GRPO/FT: Chinese $\leftrightarrow$ Italian & $+0.538$ & $+0.502$ & $33.3\%$ & $72.9\%$ & $+0.526$ & $62.5\%$ & $0.0001$ \\
+    GRPO/FT: Chinese $\leftrightarrow$ Latin & $+0.386$ & $+0.371$ & $14.6\%$ & $50.0\%$ & $+0.482$ & $68.8\%$ & $0.0001$ \\
+    \midrule
+    \emph{Random-Init Qwen3 (Greek) $\leftrightarrow$ Chinese} & $+0.040$ & $+0.045$ & $2.1\%$ & $12.5\%$ & $+0.033$ & $8.3\%$ & $0.096$--$0.291$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Figure~\ref{fig:exp1} and Table~\ref{tab:exp1} establish three geometric findings:
+\begin{enumerate}
+  \item \textbf{Strong zero-overlap convergence on isolated words, preserved on pure base weights.} Even when each forward pass contains a single content noun and zero shared context, pure pretrained \texttt{Eidolon-1B/base} ($\le 610$\,CE Greek) and \texttt{Zhaohun-1.5B/base} ($\le 1279$\,CE Chinese) reach Pearson $r=+0.502$ ($p=0.0001$), with held-out LOO Procrustes Top-1 retrieval of \textbf{$37.5\%$} ($18\times$ chance) and Top-5 of \textbf{$75.0\%$} (MRR $0.532$), compared with random-init null $r=+0.040$ ($p=0.096$, Top-1 $2.1\%$). Comparing GRPO/FT ($r=+0.496$) against pure base ($r=+0.502$) confirms that post-training did not create the geometric alignment.
+  \item \textbf{Groundedness grades convergence out of context.} On isolated single words (Figure~\ref{fig:exp1}B), \textbf{Physical/Elemental} concepts converge tightest (mean concept-level $r=+0.620$; e.g., \emph{sun} $+0.754$, \emph{stone} $+0.712$, \emph{tree} $+0.700$, \emph{water} $+0.668$), followed by \textbf{Kinship/Affect} ($+0.562$; e.g., \emph{fear} $+0.665$, \emph{grief} $+0.653$), ahead of \textbf{Abstract/Civic} ($+0.487$; e.g., \emph{law} $+0.358$, \emph{mercy} $+0.363$, \emph{fate} $+0.365$) and \textbf{Embodied/Craft} ($+0.416$). Embedding concepts inside sentences lifts Abstract/Civic by $+0.153$ (to $+0.641$, matching Physical $+0.648$), suggesting that concrete physical nouns anchor intrinsic lexical geometry while civic/abstract concepts require relational context to align across cultures.
+  \item \textbf{Culturally diagnostic divergences.} Concept-level nearest neighbors reveal real philological structure rather than trivial translation lookup: \emph{sun} shares \{\emph{moon, fire}\} across Athens, Song China, and Florence ($r=+0.754$), whereas Classical Chinese \emph{road} (\emph{d\`ao}, $r=+0.130$ vs.\ Greek) clusters with \{\emph{justice, law, virtue}\} rather than Greek \emph{hod\'os}'s physical neighbors \{\emph{river, night, mountain}\}, and Greek \emph{blood} clusters with liquids (\{\emph{water, wine}\}) while Song Chinese and Italian place it beside \{\emph{grief, anger}\}.
+\end{enumerate}
+
+% =============================================================================
+\section{Experiment 2: Causal \emph{Plato's Key} Functional Swaps}
+\label{sec:exp2}
+
+\subsection{Closed-Form Key Map and Swap Protocol}
+Correlational RSA does not prove that one civilization's hidden state can causally drive another civilization's remaining transformer layers. We implement \citet{cheng2026platoskey}'s exact closed-form \emph{Plato's Key} map between donor model $A$ (residual width $d_A$) and recipient model $B$ (width $d_B$).
+
+Given $N$ disjoint paired single-word anchor keys $Z_A \in \mathbb{R}^{N \times d_A}$ and $Z_B \in \mathbb{R}^{N \times d_B}$ extracted at the subject-final token of minimal prefix frames (\texttt{Peri <w>}, \texttt{Lun <w>}, \texttt{De <w>}) at $35\%$ layer depth (L9 in Eidolon, L10 in Zhaohun and Virgilio---inside \citeauthor{cheng2026platoskey}'s $22$--$38\%$ functional sweet spot), let $\mu_A, \mu_B$ be anchor means and $\tilde{Z}_A = Z_A - \mathbf{1}\mu_A^\top$, $\tilde{Z}_B = Z_B - \mathbf{1}\mu_B^\top$. Because $d_A \neq d_B$ and $N < \min(d_A, d_B)$, we compute reduced QR bases $\tilde{Z}_A^\top = Q_A R_A$ and $\tilde{Z}_B^\top = Q_B R_B$ ($Q_A \in \mathbb{R}^{d_A \times r}$, $Q_B \in \mathbb{R}^{d_B \times r}$, $r=N$), take the SVD $R_B R_A^\top = U \Sigma V^\top$, and form the rank-$r$ orthogonal Procrustes operator and global Frobenius scale:
+\begin{equation}
+  R_{A \to B} = Q_B (U V^\top) Q_A^\top, \qquad
+  s_{A \to B} = \frac{\|\tilde{Z}_B\|_F}{\|\tilde{Z}_A\|_F}, \qquad
+  \hat{z}_B = \mu_B + s_{A \to B} R_{A \to B}(z_A - \mu_A).
+  \label{eq:platoskey}
+\end{equation}
+
+\paragraph{Causal intervention and scoring.}
+We construct held-out opposite concept pairs $(X, Y)$ strictly disjoint from all training anchors (12 pairs $= 24$ directed swaps per recipient in the GRPO/FT suite, 79 anchors; doubled to 24 pairs $= 48$ directed swaps per recipient in the pure-base suite, 71 strictly disjoint anchors; examples in Appendix~\ref{app:probes}). We prompt recipient $B$ with subject $X$ in a neutral definitional frame (\texttt{Peri <X>: he physis autou estin hoti }, \texttt{Lun <X>. Qi xing nai }, \texttt{De <X>: natura eius est quod }), pause at layer $\ell_{35\%}$ on the final token of subject $X$, replace $h_B^{(\ell_{35\%})}[t_X]$ with the mapped donor key $\hat{z}_B(Y)$ derived from donor $A$'s representation of opposite concept $Y$, and let recipient $B$'s remaining layers run normally. We score the mean per-token log-probability margin favoring target continuation $Y_{\text{cont}}$ over source continuation $X_{\text{cont}}$:
+\begin{equation}
+  m(X \to Y) = \frac{1}{|Y_{\text{cont}}|}\log p_B(Y_{\text{cont}} \mid \text{prefix}_X, \text{swap})
+             - \frac{1}{|X_{\text{cont}}|}\log p_B(X_{\text{cont}} \mid \text{prefix}_X, \text{swap}).
+\end{equation}
+
+\paragraph{Controls.}
+Simply overwriting $h_B[t_X]$ erases subject $X$ and raises $m$ from negative toward $0$ (pushing binary flip rates near $50\%$). Genuine semantic transfer must therefore beat \emph{four} explicit controls:
+\begin{enumerate}
+  \item \textbf{No-Swap Baseline:} unperturbed forward pass on $\text{prefix}_X$ (strongly favors $X_{\text{cont}}$, $m \ll 0$).
+  \item \textbf{Mean-Key Erasure ($\mu_B$):} replaces $h_B[t_X]$ with $\mu_B$, erasing $X$ without injecting $Y$.
+  \item \textbf{Subspace-Matched Random Orthogonal Rotation:} keeps the same $\mu_A, \mu_B, s_{A\to B}, Q_A, Q_B$, replacing $U V^\top$ with a QR-orthogonalized Gaussian matrix $Q_{\text{rand}} \in O(r)$ (averaged over 5 or 10 independent seeds in pure-base tests).
+  \item \textbf{Self-Swap Ceiling:} substitutes recipient $B$'s \emph{own} native key $z_B(Y)$ at $\ell_{35\%}$, measuring the upper bound of single-token substitution.
+\end{enumerate}
+
+All significance tests use 5,000-replicate paired bootstrap resampling over swap items (one-sided $p$ for transfer exceeding controls; two-sided 95\% percentile CIs).
+
+\subsection{Headline Zero-Contact Result: Ancient Greek $\leftrightarrow$ Classical Chinese (Pure Base)}
+\label{sec:headline}
+
+Because Latin shares substantial lexical and literary heritage with Ancient Greek, our strictest independence test excludes Virgilio entirely and evaluates pure pretrained \texttt{Eidolon-1B/base} ($\le 610$\,CE) and \texttt{Zhaohun-1.5B/base} ($\le 1279$\,CE) across \textbf{10 independent random 80\% anchor subsamples} (57 of 71 disjoint anchors per split) paired with \textbf{10 independent random orthogonal rotation seeds}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_platos_key_stability.pdf}
+  \caption{\textbf{Experiment 2 (Causal \emph{Plato's Key} swaps and stability).} \textbf{A:} Zero-contact pure pretrained \texttt{Eidolon-1B/base} $\leftrightarrow$ \texttt{Zhaohun-1.5B/base} across 10 independent 80\% anchor splits (57/71 anchors, $n=48$ swaps per direction). Every split ($20/20$) clears both mean erasure ($\mu_B$, gray squares) and random orthogonal rotation (ochre triangles). \textbf{B:} Paired 5,000-replicate bootstrap 95\% CIs for causal gain ($\Delta$ nats) over random orthogonal rotations across GRPO/FT ($n=144$), Pure Base ($n=288$), Zero-Contact Greek$\leftrightarrow$Chinese ($n=96$), individual pure-base directions, and 2-hop chaining minus direct transfer ($n=144$, centered tightly on $0.000$).}
+  \label{fig:exp2}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Headline zero-contact stability test on pure pretrained base models (\texttt{Eidolon-1B/base} $\le 610$\,CE $\leftrightarrow$ \texttt{Zhaohun-1.5B/base} $\le 1279$\,CE; zero Latin, zero SFT/GRPO, $n=48$ held-out swaps/direction). Splits report mean $\pm$ SD across 10 independent 80\% anchor subsamples (57/71 anchors); full-anchor $\Delta$ compares the 71-anchor map against $\mu_B$ and 10-seed mean random orthogonal rotations.}
+  \label{tab:headline}
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Direction & Splits $> \mu_B$ & Splits $> \text{Rand}$ & Split $\Delta_{\mu_B}$ & Split $\Delta_{\text{rand}}$ & Full $\Delta_{\mu_B}$ [95\% CI] & Full $\Delta_{\text{rand10}}$ [95\% CI] & $p_{\text{boot}}$ \\
+    \midrule
+    \textbf{ZH $\to$ GRC} ($n=48$) & \textbf{10/10} & \textbf{10/10} & $+0.102 \pm 0.014$ & $+0.103 \pm 0.034$ & $+0.123$ $[+0.034,+0.209]$ & $+0.125$ $[+0.033,+0.214]$ & $0.0050$ \\
+    \textbf{GRC $\to$ ZH} ($n=48$) & \textbf{10/10} & \textbf{10/10} & $+0.073 \pm 0.009$ & $+0.072 \pm 0.016$ & $+0.086$ $[+0.033,+0.145]$ & $+0.085$ $[+0.032,+0.146]$ & $0.0008$ \\
+    \midrule
+    \textbf{Pooled GRC$\leftrightarrow$ZH ($n=96$)} & \textbf{20/20} & \textbf{20/20} & --- & --- & \textbf{$+0.105$} $[+0.054,+0.157]$ & \textbf{$+0.105$} $[+0.053,+0.159]$ & \textbf{$0.0002$} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+As shown in Figure~\ref{fig:exp2}A and Table~\ref{tab:headline}, causal key transfer between Ancient Greek and Classical Chinese is not an artifact of a lucky anchor split or a single random seed:
+\begin{itemize}
+  \item \textbf{Chinese $\to$ Greek (\texttt{ZH$\to$GRC}):} Beats both $\mu_B$ ($+0.102 \pm 0.014$ nats) and random orthogonal rotation ($+0.103 \pm 0.034$ nats) in \textbf{10/10} anchor splits; full 71-anchor transfer reaches $+0.125$ nats over 10-seed random rotation (95\% CI $[+0.033, +0.214]$, $p=0.0050$, recovering $29.2\%$ of the pure semantic self-swap span above $\mu_B$).
+  \item \textbf{Greek $\to$ Chinese (\texttt{GRC$\to$ZH}):} Beats both $\mu_B$ ($+0.073 \pm 0.009$ nats) and random orthogonal rotation ($+0.072 \pm 0.016$ nats) in \textbf{10/10} anchor splits; full 71-anchor transfer reaches $+0.085$ nats over 10-seed random rotation (95\% CI $[+0.032, +0.146]$, $p=0.0008$, recovering $24.8\%$ of the self-swap span above $\mu_B$).
+  \item \textbf{Pooled ($n=96$):} $+0.105$ nats over both $\mu_B$ ($[+0.054, +0.157]$) and 10-seed random rotations ($[+0.053, +0.159]$), $p=0.0002$.
+\end{itemize}
+
+\subsection{Full Three-Civilization Triangle, 2-Hop Chaining, and Rank Boundary}
+\label{sec:triangle}
+
+Adding \textbf{Virgilio} ($\le 1450$\,CE Latin, with its minor Trecento Italian slice as a secondary comparison) allows testing all six directed transfers and all three 2-hop chained compositions ($\hat{z}_C = \mathcal{K}_{B\to C}(\mathcal{K}_{A\to B}(z_A))$: \texttt{ZH$\to$GRC$\to$LA}, \texttt{LA$\to$ZH$\to$GRC}, \texttt{GRC$\to$LA$\to$ZH}). Table~\ref{tab:exp2_full} summarizes both the GRPO/FT ($n=144$ direct swaps, 79 anchors) and Pure Base ($n=288$ direct swaps, 71 anchors, 5-seed random control) suites.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Full three-civilization \emph{Plato's Key} functional swaps (mean margin in nats). Final column reports exact $\Delta_{\text{chain}-\text{direct}}$ rather than percentage ratios; asterisks ($*$) denote 5-seed mean random orthogonal rotations.}
+  \label{tab:exp2_full}
+  \setlength{\tabcolsep}{3.8pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Recipient Civilization & No-Swap & Random Rot. & Mean $\mu_B$ & Direct Key & 2-Hop Chain & Self-Swap & Chain$-$Direct \\
+    \midrule
+    \textbf{GRPO/FT: Virgilio (Latin, $n=24$)} & $-0.594$ & $-0.023$ & $-0.017$ & \textbf{$+0.237$} (GRC) / $+0.101$ (ZH) & $+0.103$ (ZH$\to$GRC$\to$LA) & $+0.579$ & $+0.002$ \\
+    \textbf{GRPO/FT: Eidolon (Greek, $n=24$)} & $-0.710$ & $-0.197$ & $-0.233$ & \textbf{$-0.011$} (ZH) / $-0.025$ (LA) & $-0.019$ (LA$\to$ZH$\to$GRC) & $+0.346$ & $+0.006$ \\
+    \textbf{GRPO/FT: Zhaohun (Chinese, $n=24$)} & $-0.888$ & $-0.252$ & $-0.277$ & \textbf{$-0.075$} (GRC) / $-0.107$ (LA) & $-0.074$ (GRC$\to$LA$\to$ZH) & $+0.325$ & $+0.001$ \\
+    \midrule
+    \textbf{PURE BASE: Virgilio (Latin, $n=48$)} & $-0.362$ & $-0.028^*$ & $-0.040$ & \textbf{$+0.067$} (GRC) / $-0.006$ (ZH) & $-0.005$ (ZH$\to$GRC$\to$LA) & $+0.289$ & $+0.001$ \\
+    \textbf{PURE BASE: Eidolon (Greek, $n=48$)} & $-0.553$ & $-0.169^*$ & $-0.177$ & \textbf{$-0.053$} (ZH) / $-0.080$ (LA) & $-0.080$ (LA$\to$ZH$\to$GRC) & $+0.246$ & $+0.001$ \\
+    \textbf{PURE BASE: Zhaohun (Chinese, $n=48$)} & $-0.545$ & $-0.178^*$ & $-0.183$ & \textbf{$-0.089$} (LA) / $-0.096$ (GRC) & $-0.095$ (GRC$\to$LA$\to$ZH) & $+0.166$ & $+0.002$ \\
+    \midrule
+    \emph{FT: Virgilio (Italian, $n=24$, secondary)} & $-0.321$ & $+0.001$ & $-0.047$ & $+0.084$ (ZH) / $+0.019$ (GRC) & $+0.083$ (ZH$\to$GRC$\to$IT) & $+0.246$ & $-0.001$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Four additional observations emerge from Table~\ref{tab:exp2_full} and Figure~\ref{fig:exp2}B:
+\begin{enumerate}
+  \item \textbf{Pooled 3-civilization transfer:} On GRPO/FT checkpoints ($n=144$), direct transfer beats $\mu_B$ by \textbf{$+0.196$ nats} ($[+0.135, +0.258]$, $p=0.0002$) and random rotation by \textbf{$+0.177$ nats} ($[+0.104, +0.255]$, $p=0.0002$). On pure pretrained base checkpoints ($n=288$, 5-seed random), pooled transfer remains strongly significant: \textbf{$+0.090$ nats} over $\mu_B$ ($[+0.056, +0.125]$, $p=0.0002$) and \textbf{$+0.082$ nats} over 5-seed random rotation ($[+0.046, +0.119]$, $p=0.0002$). Individually on pure base, \texttt{LA$\to$ZH} ($+0.089$, $p=0.0002$), \texttt{ZH$\to$GRC} ($+0.116$, $p=0.0088$), and \texttt{GRC$\to$ZH} ($+0.082$, $p=0.0022$) clear 95\% CIs vs.\ 5-seed random; \texttt{GRC$\to$LA} ($+0.095$, $p=0.052$) and \texttt{LA$\to$GRC} ($+0.089$, $p=0.040$) sit near the boundary, while \texttt{ZH$\to$LA} alone crosses zero ($+0.021$, $[-0.065, +0.102]$).
+  \item \textbf{2-hop chaining equivalence:} Because orthogonal projections compose inside the shared anchor subspace, 2-hop chained maps match direct transfer across all $n=144$ pure-base chains: $\Delta_{\text{chain}-\text{direct}} = +0.0012$ nats (95\% CI $[-0.0010, +0.0034]$, $p=0.16$; per-recipient CIs: Latin $[-0.0016,+0.0041]$, Greek $[-0.0042,+0.0060]$, Chinese $[-0.0016,+0.0048]$). Small positive fluctuations of $+0.001$--$0.006$ nats are finite-sample noise indistinguishable from zero, consistent with \citeauthor{cheng2026platoskey}'s compositional chaining property without implying super-unity gain.
+  \item \textbf{Corpus-density sensitivity on Virgilio:} Switching Virgilio from its minor Trecento Italian slice to its dominant Latin corpus more than doubled its self-swap ceiling ($+0.246 \to +0.579$ nats) and boosted \texttt{GRC$\to$Virgilio} transfer from $+0.019$ to $+0.237$ nats ($+0.260$ over random, $p=0.015$).
+  \item \textbf{Low-rank dimensionality cliff:} Truncating the 79-anchor Procrustes map to top-$k=32$ principal components collapsed \texttt{ZH$\to$GRC} onto the random-rotation floor ($-0.101$ vs.\ random $-0.038$), echoing \citet{cheng2026platoskey}'s observation that functional key swapping requires substantially higher intrinsic dimensionality than geometric RSA.
+\end{enumerate}
+
+% =============================================================================
+\section{Anchor Selection, Supervision Disclosure, and Limitations}
+\label{sec:limitations}
+
+\paragraph{Anchor curation and where modern knowledge enters.}
+All 48 concepts (Experiment~1), 71--79 anchor words, and 24 held-out opposite swap pairs (Experiment~2) were curated by hand from standard pre-modern lexical equivalents (e.g., \emph{hyd\=or / shu\v{\i} / aqua}, \emph{p\^yr / hu\v{o} / ignis}, \emph{h\=elios / r\`{\i} / sol}, \emph{n\'omos / f\v{a} / lex}) and checked against classical lexica rather than extracted automatically from an ancient parallel corpus. Because supervised orthogonal Procrustes requires paired anchors across languages, \emph{modern lexical knowledge enters the supervised alignment fit}---just as \citet{cheng2026platoskey} use paired English factual subjects to fit their rotation. Crucially, modern alignment never enters the \emph{frozen model weights}, and every test concept is strictly disjoint from all training anchors. Testing fully unsupervised alignment (e.g., Wasserstein Procrustes; \citealp{grave2019unsupervised}) without paired anchors remains an informative next step.
+
+\paragraph{Limitations and scope.}
+Five explicit boundaries qualify these findings:
+\begin{enumerate}
+  \item \textbf{Shared architecture and single-lab pipeline:} All three checkpoints use \texttt{Qwen3ForCausalLM} (894M--1.36B) trained by the same researcher with similar BPE vocabulary sizes (48K--65.5K) and optimizer settings. Our zero-contact Greek$\leftrightarrow$Chinese test eliminates \emph{corpus, script, and etymological overlap}, but does not rule out architectural or optimizer-induced shared inductive bias. Running the exact same swap between \texttt{Zhaohun-1.5B/base} and a genuinely non-\texttt{Qwen3} point-in-time checkpoint (e.g., \textsc{ChronoGPT-1.5B} on GPT-2 architecture, \textsc{Relic-Y2K-20B}, or a hybrid DeltaNet/Mamba historical checkpoint) is the highest-leverage follow-up control.
+  \item \textbf{Word-level continuation margins vs.\ open-ended factual recall:} \citet{cheng2026platoskey} fit rotations on up to 5,000 paired facts and evaluated exact-match open-ended factual recall across 1.5B--27B models. Here we fit on 71--79 single-word anchors in 0.9B--1.36B models and evaluate continuous log-probability margins on curated opposite continuations. Our results demonstrate word-level cross-civilizational key transfer, not full multi-hop factual recall.
+  \item \textbf{Continuous margins vs.\ raw binary flip rates:} Because mean erasure ($\mu_B$) removes subject $X$ and drives binary flip rates near $50\%$, raw flip percentages alone are uninformative; all causal conclusions rest on continuous log-probability margin gains above $\mu_B$ and multi-seed random orthogonal rotations.
+  \item \textbf{Source-grounded synthetic deliberation traces during pretraining:} Although \texttt{Eidolon-1B/base} and \texttt{Zhaohun-1.5B/base} were trained from random weights with strict temporal quarantine and cooled down on authentic pre-cutoff prose, their mid-training corpora included period-language synthetic reasoning traces (\texttt{<logismos>}/\texttt{<si>}). Earlier smaller \textsc{Nekyia} checkpoints---\texttt{ordos-research/nekyia-akhilleus} (324M Greek/Latin $\le 610$\,CE) and \texttt{ordos-research/nekyia-dongpo} (306M Classical Chinese $\le 1279$\,CE)---contain zero synthetic data and offer an even stricter zero-synthetic control for future work.
+  \item \textbf{Pure-base effect attenuation:} Pure base checkpoints show roughly half the absolute margin shift of post-trained checkpoints ($+0.090$ vs.\ $+0.196$ nats above $\mu_B$) alongside roughly half the self-swap ceiling ($+0.246$--$0.289$ vs.\ $+0.325$--$0.579$ nats), and pure-base \texttt{ZH$\to$LA} does not clear zero individually.
+\end{enumerate}
+
+% =============================================================================
+\section{Reproducibility and Conclusion}
+\label{sec:conclusion}
+
+All experiment code is MIT-licensed at \url{https://github.com/conorreid/symposion} and automatically downloads the public Hugging Face checkpoints (including the \texttt{base/} subfolders of \texttt{ordos-research/nekyia-eidolon}, \texttt{nekyia-zhaohun}, and \texttt{nekyia-virgilio}) when local storage is absent:
+\begin{quote}\footnotesize\begin{verbatim}
+git clone https://github.com/conorreid/symposion && cd symposion
+uv sync
+uv run python -m symposion.platonic_exp                # Exp 1: 48-concept RSA
+uv run python -m symposion.grc_zh_stability            # Exp 2: GRC<->ZH 10-split x 10-seed
+uv run python -m symposion.platos_key_base_replication # Exp 2: Pure-base n=288
+\end{verbatim}\end{quote}
+All four raw JSON reports (\texttt{\small platonic\_\allowbreak report.json}, \texttt{\small grc\_zh\_\allowbreak 10split\_\allowbreak stability.json}, \texttt{\small platos\_key\_\allowbreak base\_288\_\allowbreak report.json}, and \texttt{\small platos\_key\_\allowbreak latin\_\allowbreak report.json}) are archived under \texttt{sessions/} and mirrored at \url{https://ordosresearch.com/symposion/log-011/}.
+
+\paragraph{Conclusion.}
+Pretraining separate neural language models from random weights on strictly time-quarantined Ancient Greek ($\le 610$\,CE), Classical Chinese ($\le 1279$\,CE), and Latin ($\le 1450$\,CE) removes the shared modern-internet confound from tests of representational convergence. Even on isolated single words and pure pretrained base weights---and even on the zero-contact Ancient Greek $\leftrightarrow$ Classical Chinese pair across 20/20 independent anchor splits---both representational geometry and closed-form orthogonal \emph{Plato's Key} hidden-state swaps transfer causally above mean erasure and multi-seed random orthogonal rotations. Shared internet scrapes are not required for distinct autoregressive models to organize elementary concepts into mutually rotatable latent spaces.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =============================================================================
+\appendix
+\section{Prompt Templates and Sample Held-Out Swap Pairs}
+\label{app:probes}
+
+Table~\ref{tab:probes} documents the exact native-language key-extraction prefixes, causal-swap frames, and representative held-out opposite pairs used in Experiment~2. The full 24-pair benchmark is defined in \texttt{\small platos\_key\_exp.py}, \texttt{\small platos\_key\_latin.py}, and \texttt{\small platos\_key\_base\_replication.py} under \texttt{\small src/symposion/}. Native Greek and Chinese strings are shown in ASCII transliteration here for portable PDF rendering; exact Unicode polytonic Greek and traditional Chinese strings are used in code.
+
+\begin{table}[h]
+  \centering
+  \scriptsize
+  \caption{Representative held-out opposite pairs (of 24 total $= 48$ directed swaps/recipient) and minimal frames used in Experiment~2. Every test word is strictly excluded from the 71--79 training anchors.}
+  \label{tab:probes}
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}llll@{}}
+    \toprule
+    Pair ($X \leftrightarrow Y$) & Ancient Greek (translit.) & Classical Chinese (pinyin) & Latin \\
+    \midrule
+    \emph{Key frame} & \texttt{Peri <w>} & \texttt{Lun <w>} & \texttt{De <w>} \\
+    \emph{Swap frame} & \texttt{Peri <w>: he physis autou estin hoti ...} & \texttt{Lun <w>. Qi xing nai ...} & \texttt{De <w>: natura eius est quod ...} \\
+    \midrule
+    fire $\leftrightarrow$ water & \emph{pyros} $\leftrightarrow$ \emph{hydatos} & \emph{hu\v{o}} $\leftrightarrow$ \emph{shu\v{\i}} & \emph{igne} $\leftrightarrow$ \emph{aqua} \\
+    sun $\leftrightarrow$ night & \emph{heliou} $\leftrightarrow$ \emph{nyktos} & \emph{r\`{\i}} $\leftrightarrow$ \emph{y\`e} & \emph{sole} $\leftrightarrow$ \emph{nocte} \\
+    war $\leftrightarrow$ peace & \emph{polemou} $\leftrightarrow$ \emph{eirenes} & \emph{b\={\i}ng} $\leftrightarrow$ \emph{h\'e} & \emph{bello} $\leftrightarrow$ \emph{pace} \\
+    winter $\leftrightarrow$ summer & \emph{cheimonos} $\leftrightarrow$ \emph{therous} & \emph{d\=ong} $\leftrightarrow$ \emph{xi\`a} & \emph{hieme} $\leftrightarrow$ \emph{aestate} \\
+    grief $\leftrightarrow$ joy & \emph{lypes} $\leftrightarrow$ \emph{charas} & \emph{b\=ei} $\leftrightarrow$ \emph{x\v{\i}} & \emph{dolore} $\leftrightarrow$ \emph{gaudio} \\
+    health $\leftrightarrow$ disease & \emph{hygieias} $\leftrightarrow$ \emph{nosou} & \emph{k\=ang} $\leftrightarrow$ \emph{j\'{\i}} & \emph{sanitate} $\leftrightarrow$ \emph{morbo} \\
+    sweet $\leftrightarrow$ bitter & \emph{melitos} $\leftrightarrow$ \emph{choles} & \emph{m\`{\i}} $\leftrightarrow$ \emph{d\v{a}n} & \emph{melle} $\leftrightarrow$ \emph{felle} \\
+    victory $\leftrightarrow$ defeat & \emph{nikes} $\leftrightarrow$ \emph{hettes} & \emph{sh\`eng} $\leftrightarrow$ \emph{b\`ai} & \emph{victoria} $\leftrightarrow$ \emph{clade} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\end{document}
