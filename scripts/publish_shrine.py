@@ -260,6 +260,43 @@ def render_shrine() -> Path:
 </tr>"""
         )
 
+    rsa_drift_path = SYMP / "guardian/rsa_drift.jsonl"
+    rsa_snaps: list[dict[str, Any]] = []
+    if rsa_drift_path.exists():
+        raw_rsa = rsa_drift_path.read_text(encoding="utf-8")
+        rsa_snaps = [json.loads(l) for l in raw_rsa.splitlines() if l.strip()]
+        (SITE_SHRINE / "rsa_drift.jsonl").write_text(raw_rsa, encoding="utf-8")
+    rsa_section_html = ""
+    if rsa_snaps:
+        rsa_rows = []
+        for s in reversed(rsa_snaps):
+            m50 = s.get("depth50_isolated", {})
+            l75 = s.get("depth75_loo", {})
+            st = s.get("strata_50pct", {})
+            rsa_rows.append(
+                f"""<tr>
+  <td class="num">{_esc(s.get('timestamp_utc', '')[:10])}</td>
+  <td class="r num">{s.get('cycles', 0)} ({s.get('eidolon_promos', 0)}E / {s.get('zhaohun_promos', 0)}Z)</td>
+  <td class="r num"><code>{m50.get('pearson', 0):+.4f}</code></td>
+  <td class="r num">{l75.get('top1', 0)*100:.1f}% / {l75.get('top5', 0)*100:.1f}%</td>
+  <td class="r num">{st.get('physical', 0):+.2f} / {st.get('affect', 0):+.2f} / {st.get('abstract', 0):+.2f}</td>
+</tr>"""
+            )
+        rsa_section_html = f"""
+    <h2 class="sec-head" id="rsa-drift">Monthly Longitudinal RSA Drift ({len(rsa_snaps)} Snapshot{'s' if len(rsa_snaps) != 1 else ''})</h2>
+    <p style="font-size:.9rem; color:#444; margin-bottom:10px;">48-concept isolated single-word RSA (depth 50%) and LOO Procrustes retrieval (depth 75%) between the active Eidolon and Zhaohun adapters, logged once every 28 days (<a href="/symposion/shrine/rsa_drift.jsonl" download>rsa_drift.jsonl</a>).</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Date (UTC)</th><th class="r">Cycles (Promos)</th><th class="r">Isolated RSA r</th><th class="r">LOO Top-1 / Top-5</th><th class="r">Phys / Aff / Abs</th></tr>
+        </thead>
+        <tbody>
+          {"".join(rsa_rows)}
+        </tbody>
+      </table>
+    </div>
+"""
+
     latest_html = []
     for r in latest_rows:
         sp = r.get("speaker", "")
@@ -635,7 +672,7 @@ def render_shrine() -> Path:
         </tbody>
       </table>
     </div>
-
+    {rsa_section_html}
     <h2 class="sec-head" id="latest">Latest Nightly Symposium (<code>{_esc(latest_name)}</code>)</h2>
     {"".join(latest_html)}
   </main>

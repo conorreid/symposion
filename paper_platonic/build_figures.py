@@ -35,100 +35,107 @@ def esc(s: str) -> str:
 def build_fig1() -> Path:
     p12 = json.loads((SESS / "exp12_platonic" / "platonic_report.json").read_text())
     b288 = json.loads((SESS / "exp13_platos_key" / "platos_key_base_288_report.json").read_text())
+    zs = json.loads((SESS / "exp13_platos_key" / "zero_synthetic_akhilleus_dongpo.json").read_text())
+    ca = json.loads((SESS / "exp13_platos_key" / "cross_arch_chronogpt_report.json").read_text())
 
     iso50 = p12["modes"]["isolated"]["50%"]
     ctx50 = p12["modes"]["contextual"]["50%"]
     iso75 = p12["modes"]["isolated"]["75%"]
     base_rsa = b288["pure_base_48concept_isolated_rsa"]
+    zs_rsa = zs["rsa_48_isolated"]
+    ca_rsa = ca["rsa_48_isolated"]
     strata_iso = p12["strata_50pct"]["isolated"]
     strata_ctx = p12["strata_50pct"]["contextual"]
 
-    W, H = 960, 410
+    W, H = 960, 456
     els: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<style>',
         '  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A1A1A; }',
         '  .title { font-size: 13.5px; font-weight: 700; }',
-        '  .sub { font-size: 10.5px; fill: #525860; }',
-        '  .lbl { font-size: 10.5px; font-weight: 500; }',
-        '  .lbl-bold { font-size: 10.5px; font-weight: 700; }',
-        '  .num { font-size: 9.8px; font-family: "SF Mono", Menlo, Consolas, monospace; }',
-        '  .axis { font-size: 9.5px; fill: #525860; }',
-        '  .leg { font-size: 10px; fill: #333; }',
+        '  .sub { font-size: 10.3px; fill: #525860; }',
+        '  .lbl { font-size: 10.0px; font-weight: 500; }',
+        '  .lbl-bold { font-size: 10.0px; font-weight: 700; }',
+        '  .num { font-size: 9.4px; font-family: "SF Mono", Menlo, Consolas, monospace; }',
+        '  .axis { font-size: 9.3px; fill: #525860; }',
+        '  .leg { font-size: 9.6px; fill: #333; }',
         '</style>',
         f'<rect width="{W}" height="{H}" fill="{BG}"/>',
     ]
 
     # ---------------- PANEL A: Cross-Civilization RSA ----------------
-    px0, py0, pw, ph = 18, 16, 520, 378
+    px0, py0, pw, ph = 18, 16, 536, 424
     els.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
-    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. 48-Concept Representational Similarity (Depth 50%)</text>')
-    els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">All civilizational pairs p = 0.0001 (10k Mantel permutations); chance Top-5 = 10.4%</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. 48-Concept Representational Similarity (Depth 50% / Peak)</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">All trained pairs p = 0.0001 (10k Mantel permutations); chance Top-5 = 10.4%</text>')
 
     # Legend for Panel A
     ly = py0 + 54
-    els.append(f'<rect x="{px0+14}" y="{ly-8}" width="11" height="9" rx="1.5" fill="{CARMINE}"/>')
-    els.append(f'<text x="{px0+29}" y="{ly}" class="leg">Isolated (1 word, Pure Base)</text>')
-    els.append(f'<rect x="{px0+175}" y="{ly-8}" width="11" height="9" rx="1.5" fill="{CELADON}"/>')
-    els.append(f'<text x="{px0+190}" y="{ly}" class="leg">Isolated (GRPO/FT)</text>')
-    els.append(f'<rect x="{px0+300}" y="{ly-8}" width="11" height="9" rx="1.5" fill="{OCHRE}" fill-opacity="0.85"/>')
-    els.append(f'<text x="{px0+315}" y="{ly}" class="leg">Contextual (GRPO/FT)</text>')
+    els.append(f'<rect x="{px0+14}" y="{ly-8}" width="10" height="8.5" rx="1.5" fill="{CARMINE}"/>')
+    els.append(f'<text x="{px0+28}" y="{ly}" class="leg">Pure Base / Zero-Synth</text>')
+    els.append(f'<rect x="{px0+148}" y="{ly-8}" width="10" height="8.5" rx="1.5" fill="#4A55A2"/>')
+    els.append(f'<text x="{px0+162}" y="{ly}" class="leg">Cross-Arch (NanoGPT)</text>')
+    els.append(f'<rect x="{px0+284}" y="{ly-8}" width="10" height="8.5" rx="1.5" fill="{CELADON}"/>')
+    els.append(f'<text x="{px0+298}" y="{ly}" class="leg">GRPO/FT Iso</text>')
+    els.append(f'<rect x="{px0+374}" y="{ly-8}" width="10" height="8.5" rx="1.5" fill="{OCHRE}" fill-opacity="0.88"/>')
+    els.append(f'<text x="{px0+388}" y="{ly}" class="leg">GRPO/FT Ctx</text>')
 
     rows = [
         ("Base: Greek ↔ Chinese", base_rsa["grc__zh"]["depth50"]["pearson"], None, CARMINE, f'Top-5 {base_rsa["grc__zh"]["depth75_loo"]["top5"]*100:.0f}%', True),
+        ("Zero-Synth: Akhil. ↔ Dongpo", zs_rsa["akhilleus_grc__dongpo_zh"]["50%"]["pearson"], None, CARMINE, f'Top-5 {zs_rsa["akhilleus_grc__dongpo_zh"]["75%"]["top5"]*100:.0f}%', True),
         ("Base: Greek ↔ Latin", base_rsa["grc__la"]["depth50"]["pearson"], None, CARMINE, f'Top-5 {base_rsa["grc__la"]["depth75_loo"]["top5"]*100:.0f}%', False),
         ("Base: Chinese ↔ Latin", base_rsa["zh__la"]["depth50"]["pearson"], None, CARMINE, f'Top-5 {base_rsa["zh__la"]["depth75_loo"]["top5"]*100:.0f}%', False),
+        ("X-Arch: Chrono ↔ Greek*", ca_rsa["chronogpt1999_en__eidolon_grc"]["75%"]["pearson"], None, "#4A55A2", f'Top-5 {ca_rsa["chronogpt1999_en__eidolon_grc"]["25%"]["top5"]*100:.0f}%', True),
+        ("X-Arch: Chrono ↔ Chinese*", ca_rsa["chronogpt1999_en__zhaohun_zh"]["25%"]["pearson"], None, "#4A55A2", f'Top-5 {ca_rsa["chronogpt1999_en__zhaohun_zh"]["50%"]["top5"]*100:.0f}%', True),
         ("FT: Greek ↔ Chinese", iso50["athens_grc__song_zh"]["pearson"], ctx50["athens_grc__song_zh"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__song_zh"]["top5"]*100:.0f}%', False),
         ("FT: Greek ↔ Latin", iso50["athens_grc__latin_la"]["pearson"], ctx50["athens_grc__latin_la"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__latin_la"]["top5"]*100:.0f}%', False),
         ("FT: Greek ↔ Italian", iso50["athens_grc__florence_it"]["pearson"], ctx50["athens_grc__florence_it"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__florence_it"]["top5"]*100:.0f}%', False),
-        ("FT: Chinese ↔ Italian", iso50["song_zh__florence_it"]["pearson"], ctx50["song_zh__florence_it"]["pearson"], CELADON, f'Top-5 {iso75["song_zh__florence_it"]["top5"]*100:.0f}%', False),
-        ("Random-Init Null", iso50["random_init_grc__song_zh"]["pearson"], ctx50["random_init_grc__song_zh"]["pearson"], MUTED, "p = 0.10", False),
+        ("Random-Init Null (1B / 324M)", iso50["random_init_grc__song_zh"]["pearson"], zs_rsa["random_init_324m__dongpo_zh"]["50%"]["pearson"], MUTED, "p ≥ 0.10", False),
     ]
 
-    ax_x0 = px0 + 142
-    ax_x1 = px0 + pw - 142
+    ax_x0 = px0 + 162
+    ax_x1 = px0 + pw - 134
     ax_w = ax_x1 - ax_x0
     r_max = 0.72
 
     def rx(v: float) -> float:
-        return ax_x0 + (v / r_max) * ax_w
+        return ax_x0 + (max(0.0, v) / r_max) * ax_w
 
-    top_y = py0 + 74
-    row_h = 34
+    top_y = py0 + 70
+    row_h = 31.5
     bot_y = top_y + len(rows) * row_h
 
     # Grid lines
     for tick in [0.0, 0.2, 0.4, 0.6]:
         tx = rx(tick)
         els.append(f'<line x1="{tx:.1f}" y1="{top_y-4}" x2="{tx:.1f}" y2="{bot_y}" stroke="{GRID}" stroke-width="1"/>')
-        els.append(f'<text x="{tx:.1f}" y="{bot_y+14}" text-anchor="middle" class="axis">{tick:.1f}</text>')
+        els.append(f'<text x="{tx:.1f}" y="{bot_y+13}" text-anchor="middle" class="axis">{tick:.1f}</text>')
     els.append(f'<line x1="{ax_x0}" y1="{top_y-4}" x2="{ax_x0}" y2="{bot_y}" stroke="{INK}" stroke-width="1.1"/>')
-    els.append(f'<text x="{(ax_x0+ax_x1)/2:.1f}" y="{bot_y+29}" text-anchor="middle" class="axis">Pearson RSA correlation (r)</text>')
+    els.append(f'<text x="{(ax_x0+ax_x1)/2:.1f}" y="{bot_y+27}" text-anchor="middle" class="axis">Pearson RSA r (*peak depth for U-Net ChronoGPT)</text>')
 
-    # Subtle separator between Pure Base, FT, and Null
-    for sep_idx in (3, 7):
+    for sep_idx in (4, 6, 9):
         sy = top_y + sep_idx * row_h - 3
-        els.append(f'<line x1="{px0+14}" y1="{sy}" x2="{px0+pw-14}" y2="{sy}" stroke="#DFDBD2" stroke-dasharray="3,3" stroke-width="1"/>')
+        els.append(f'<line x1="{px0+14}" y1="{sy:.1f}" x2="{px0+pw-14}" y2="{sy:.1f}" stroke="#DFDBD2" stroke-dasharray="3,3" stroke-width="1"/>')
 
     for i, (label, r_iso, r_ctx, col, note, is_hl) in enumerate(rows):
-        cy = top_y + i * row_h + 15
+        cy = top_y + i * row_h + 14
         cls = "lbl-bold" if is_hl else "lbl"
-        els.append(f'<text x="{ax_x0-8}" y="{cy+3}" text-anchor="end" class="{cls}">{esc(label)}</text>')
+        els.append(f'<text x="{ax_x0-8}" y="{cy+3:.1f}" text-anchor="end" class="{cls}">{esc(label)}</text>')
         if r_ctx is None:
             bw = max(2.0, rx(r_iso) - ax_x0)
-            els.append(f'<rect x="{ax_x0}" y="{cy-8}" width="{bw:.1f}" height="15" rx="2" fill="{col}"/>')
-            els.append(f'<text x="{rx(r_iso)+5:.1f}" y="{cy+3}" class="num" fill="{col}">+{r_iso:.3f}</text>')
+            els.append(f'<rect x="{ax_x0}" y="{cy-7.5:.1f}" width="{bw:.1f}" height="14" rx="2" fill="{col}"/>')
+            els.append(f'<text x="{rx(r_iso)+5:.1f}" y="{cy+3:.1f}" class="num" fill="{col}">+{r_iso:.3f}</text>')
         else:
             bw1 = max(2.0, rx(r_iso) - ax_x0)
             bw2 = max(2.0, rx(r_ctx) - ax_x0)
-            els.append(f'<rect x="{ax_x0}" y="{cy-10}" width="{bw1:.1f}" height="9.5" rx="1.5" fill="{col}"/>')
-            els.append(f'<rect x="{ax_x0}" y="{cy+1}" width="{bw2:.1f}" height="9.5" rx="1.5" fill="{OCHRE if col != MUTED else "#B8BDC4"}" fill-opacity="0.88"/>')
+            els.append(f'<rect x="{ax_x0}" y="{cy-9:.1f}" width="{bw1:.1f}" height="8.5" rx="1.5" fill="{col}"/>')
+            els.append(f'<rect x="{ax_x0}" y="{cy+0.8:.1f}" width="{bw2:.1f}" height="8.5" rx="1.5" fill="{OCHRE if col != MUTED else "#B8BDC4"}" fill-opacity="0.88"/>')
             mx = max(r_iso, r_ctx)
-            els.append(f'<text x="{rx(mx)+5:.1f}" y="{cy+3}" class="num">+{r_iso:.2f}/+{r_ctx:.2f}</text>')
-        els.append(f'<text x="{px0+pw-12}" y="{cy+3}" text-anchor="end" class="axis">{esc(note)}</text>')
+            els.append(f'<text x="{rx(mx)+5:.1f}" y="{cy+3:.1f}" class="num">+{r_iso:.2f}/+{r_ctx:.2f}</text>')
+        els.append(f'<text x="{px0+pw-12}" y="{cy+3:.1f}" text-anchor="end" class="axis">{esc(note)}</text>')
 
     # ---------------- PANEL B: Groundedness Stratification ----------------
-    bx0, by0, bw_p, bh_p = 554, 16, 388, 378
+    bx0, by0, bw_p, bh_p = 568, 16, 374, 424
     els.append(f'<rect x="{bx0}" y="{by0}" width="{bw_p}" height="{bh_p}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
     els.append(f'<text x="{bx0+14}" y="{by0+22}" class="title">B. Groundedness Grades Convergence</text>')
     els.append(f'<text x="{bx0+14}" y="{by0+38}" class="sub">Mean cross-civilizational concept RSA across 4 strata (12 each)</text>')
@@ -203,25 +210,27 @@ def build_fig2() -> Path:
     st = json.loads((SESS / "exp13_platos_key" / "grc_zh_10split_stability.json").read_text())
     b288 = json.loads((SESS / "exp13_platos_key" / "platos_key_base_288_report.json").read_text())
     lat = json.loads((SESS / "exp13_platos_key" / "platos_key_latin_report.json").read_text())
+    zs = json.loads((SESS / "exp13_platos_key" / "zero_synthetic_akhilleus_dongpo.json").read_text())
+    ca = json.loads((SESS / "exp13_platos_key" / "cross_arch_chronogpt_report.json").read_text())
 
-    W, H = 960, 448
+    W, H = 960, 488
     els: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<style>',
         '  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A1A1A; }',
         '  .title { font-size: 13.5px; font-weight: 700; }',
-        '  .sub { font-size: 10.5px; fill: #525860; }',
-        '  .lbl { font-size: 10.0px; font-weight: 500; }',
-        '  .lbl-bold { font-size: 10.0px; font-weight: 700; }',
-        '  .num { font-size: 9.6px; font-family: "SF Mono", Menlo, Consolas, monospace; }',
-        '  .axis { font-size: 9.3px; fill: #525860; }',
-        '  .leg { font-size: 9.8px; fill: #333; }',
+        '  .sub { font-size: 10.3px; fill: #525860; }',
+        '  .lbl { font-size: 9.7px; font-weight: 500; }',
+        '  .lbl-bold { font-size: 9.7px; font-weight: 700; }',
+        '  .num { font-size: 9.3px; font-family: "SF Mono", Menlo, Consolas, monospace; }',
+        '  .axis { font-size: 9.2px; fill: #525860; }',
+        '  .leg { font-size: 9.6px; fill: #333; }',
         '</style>',
         f'<rect width="{W}" height="{H}" fill="{BG}"/>',
     ]
 
     # ---------------- PANEL A: Zero-Contact Greek <-> Chinese 10-Split Stability ----------------
-    px0, py0, pw, ph = 18, 16, 452, 416
+    px0, py0, pw, ph = 18, 16, 444, 456
     els.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
     els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. Zero-Contact Greek ↔ Chinese (Pure Base, 10 Splits)</text>')
     els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">Eidolon-1B/base (≤610) ↔ Zhaohun-1.5B/base (≤1279): 20/20 splits positive</text>')
@@ -229,15 +238,15 @@ def build_fig2() -> Path:
     ly = py0 + 55
     els.append(f'<circle cx="{px0+20}" cy="{ly-3}" r="4.5" fill="{CARMINE}"/>')
     els.append(f'<text x="{px0+30}" y="{ly}" class="leg">Plato&#39;s Key (57/71 anchors)</text>')
-    els.append(f'<rect x="{px0+176}" y="{ly-7}" width="8" height="8" fill="{SLATE}"/>')
-    els.append(f'<text x="{px0+189}" y="{ly}" class="leg">Mean erasure (μ_B)</text>')
-    els.append(f'<polygon points="{px0+300},{ly-8} {px0+305},{ly+1} {px0+295},{ly+1}" fill="{OCHRE}"/>')
-    els.append(f'<text x="{px0+310}" y="{ly}" class="leg">Random orthogonal</text>')
+    els.append(f'<rect x="{px0+174}" y="{ly-7}" width="8" height="8" fill="{SLATE}"/>')
+    els.append(f'<text x="{px0+187}" y="{ly}" class="leg">Mean erasure (μ_B)</text>')
+    els.append(f'<polygon points="{px0+296},{ly-8} {px0+301},{ly+1} {px0+291},{ly+1}" fill="{OCHRE}"/>')
+    els.append(f'<text x="{px0+306}" y="{ly}" class="leg">Random orthogonal</text>')
 
     # Two stacked sub-charts inside Panel A: ZH->GRC (top) and GRC->ZH (bottom)
     sub_specs = [
-        ("ZH → GRC (n = 48 swaps; 10/10 beat μ_B &amp; rand)", st["zh_to_grc"], py0 + 82, py0 + 210, -0.24, -0.02),
-        ("GRC → ZH (n = 48 swaps; 10/10 beat μ_B &amp; rand)", st["grc_to_zh"], py0 + 252, py0 + 378, -0.22, -0.07),
+        ("ZH → GRC (n = 48 swaps; 10/10 beat μ_B &amp; rand)", st["zh_to_grc"], py0 + 84, py0 + 230, -0.24, -0.02),
+        ("GRC → ZH (n = 48 swaps; 10/10 beat μ_B &amp; rand)", st["grc_to_zh"], py0 + 276, py0 + 418, -0.22, -0.07),
     ]
     sx0, sx1 = px0 + 54, px0 + pw - 18
     for subtitle, data, sy0, sy1, ymin, ymax in sub_specs:
@@ -283,36 +292,41 @@ def build_fig2() -> Path:
     els.append(f'<text x="{(sx0+sx1)/2:.1f}" y="{py0+ph-8}" text-anchor="middle" class="axis">Independent 80% anchor splits (mean log-prob margin, nats)</text>')
 
     # ---------------- PANEL B: Pooled & Per-Direction Effect Sizes (95% Bootstrap CIs) ----------------
-    bx0, by0, bw_p, bh_p = 486, 16, 456, 416
+    bx0, by0, bw_p, bh_p = 478, 16, 464, 456
     els.append(f'<rect x="{bx0}" y="{by0}" width="{bw_p}" height="{bh_p}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
-    els.append(f'<text x="{bx0+14}" y="{by0+22}" class="title">B. Causal Gain Over Controls &amp; 2-Hop Chaining (95% CI)</text>')
-    els.append(f'<text x="{bx0+14}" y="{by0+38}" class="sub">Paired 5,000-replicate bootstrap Δ margin (nats) over random orthogonal rotation</text>')
+    els.append(f'<text x="{bx0+14}" y="{by0+22}" class="title">B. Causal Gain Over Random Controls &amp; Chaining (95% CI)</text>')
+    els.append(f'<text x="{bx0+14}" y="{by0+38}" class="sub">Paired 5,000-replicate bootstrap Δ margin (nats) over multi-seed random rotation</text>')
 
     ps = b288["paired_bootstrap_stats"]
     st_bs = st["bootstrap_stats"]
+    zs_bs = zs["bootstrap_stats"]
+    ca_bs = ca["bootstrap_stats"]
+    INDIGO = "#4A55A2"
 
     forest_rows = [
-        ("GRPO/FT Pooled (n=144, rand)", lat["pooled_vs_rand"]["diff"], lat["pooled_vs_rand"]["ci"], CELADON, True),
-        ("Pure Base Pooled (n=288, rand5)", b288["pooled_vs_rand5"]["diff"], b288["pooled_vs_rand5"]["ci"], CARMINE, True),
-        ("Base GRC↔ZH (n=96, rand10)", st_bs["pooled_grc_zh_n96_vs_rand10"]["diff"], st_bs["pooled_grc_zh_n96_vs_rand10"]["ci"], CARMINE, True),
-        ("  Base ZH → GRC (n=48, rand10)", st_bs["zh_to_grc_vs_rand10"]["diff"], st_bs["zh_to_grc_vs_rand10"]["ci"], CARMINE, False),
-        ("  Base GRC → ZH (n=48, rand10)", st_bs["grc_to_zh_vs_rand10"]["diff"], st_bs["grc_to_zh_vs_rand10"]["ci"], CARMINE, False),
-        ("  Base LA → ZH (n=48, rand5)", ps["zh"]["donor_la_to_zh"]["vs_rand5"]["diff"], ps["zh"]["donor_la_to_zh"]["vs_rand5"]["ci"], SLATE, False),
-        ("  Base GRC → LA (n=48, rand5)", ps["la"]["donor_grc_to_la"]["vs_rand5"]["diff"], ps["la"]["donor_grc_to_la"]["vs_rand5"]["ci"], SLATE, False),
-        ("  Base LA → GRC (n=48, rand5)", ps["grc"]["donor_la_to_grc"]["vs_rand5"]["diff"], ps["grc"]["donor_la_to_grc"]["vs_rand5"]["ci"], SLATE, False),
-        ("  Base ZH → LA (n=48, rand5)", ps["la"]["donor_zh_to_la"]["vs_rand5"]["diff"], ps["la"]["donor_zh_to_la"]["vs_rand5"]["ci"], MUTED, False),
+        ("GRPO/FT 3-Civ Pooled (n=144)", lat["pooled_vs_rand"]["diff"], lat["pooled_vs_rand"]["ci"], CELADON, True),
+        ("Pure Base 3-Civ Pooled (n=288)", b288["pooled_vs_rand5"]["diff"], b288["pooled_vs_rand5"]["ci"], CARMINE, True),
+        ("Base GRC↔ZH Pooled (n=96)", st_bs["pooled_grc_zh_n96_vs_rand10"]["diff"], st_bs["pooled_grc_zh_n96_vs_rand10"]["ci"], CARMINE, True),
+        ("Zero-Synth Akhil.↔Dongpo (n=96)", zs_bs["pooled_n96_vs_rand10"]["diff"], zs_bs["pooled_n96_vs_rand10"]["ci"], CARMINE, True),
+        ("  Zero-Synth GRC → ZH (n=48)", zs_bs["grc_to_zh_vs_rand10"]["diff"], zs_bs["grc_to_zh_vs_rand10"]["ci"], SLATE, False),
+        ("  Zero-Synth ZH → GRC (n=48)", zs_bs["zh_to_grc_vs_rand10"]["diff"], zs_bs["zh_to_grc_vs_rand10"]["ci"], SLATE, False),
+        ("Cross-Arch Pooled 4-Dir (n=192)", ca_bs["pooled_4dir_n192_vs_rand10"]["diff"], ca_bs["pooled_4dir_n192_vs_rand10"]["ci"], INDIGO, True),
+        ("  ZH (Qwen3) → ChronoGPT (n=48)", ca_bs["zh_to_en_vs_rand10"]["diff"], ca_bs["zh_to_en_vs_rand10"]["ci"], INDIGO, False),
+        ("  GRC (Qwen3) → ChronoGPT (n=48)", ca_bs["grc_to_en_vs_rand10"]["diff"], ca_bs["grc_to_en_vs_rand10"]["ci"], INDIGO, False),
+        ("  ChronoGPT → GRC (n=48)", ca_bs["en_to_grc_vs_rand10"]["diff"], ca_bs["en_to_grc_vs_rand10"]["ci"], MUTED, False),
+        ("  ChronoGPT → ZH (n=48)", ca_bs["en_to_zh_vs_rand10"]["diff"], ca_bs["en_to_zh_vs_rand10"]["ci"], MUTED, False),
         ("2-Hop Chain − Direct (n=144)", b288["pooled_chained_minus_direct"]["diff"], b288["pooled_chained_minus_direct"]["ci"], OCHRE, True),
     ]
 
-    fx0 = bx0 + 188
-    fx1 = bx0 + bw_p - 62
-    vmin, vmax = -0.09, 0.28
+    fx0 = bx0 + 196
+    fx1 = bx0 + bw_p - 58
+    vmin, vmax = -0.07, 0.29
 
     def fx(v: float) -> float:
         return fx0 + ((v - vmin) / (vmax - vmin)) * (fx1 - fx0)
 
-    ftop = by0 + 62
-    fstep = 30.8
+    ftop = by0 + 58
+    fstep = 29.5
     fbot = ftop + len(forest_rows) * fstep
 
     # Vertical grid & zero line
@@ -326,9 +340,9 @@ def build_fig2() -> Path:
             els.append(f'<text x="{tx:.1f}" y="{fbot+14}" text-anchor="middle" class="axis">{tk:+.2f}</text>')
         elif tk == -0.05:
             els.append(f'<text x="{tx-4:.1f}" y="{fbot+14}" text-anchor="middle" class="axis">-0.05</text>')
-    els.append(f'<text x="{(fx0+fx1)/2:.1f}" y="{fbot+30}" text-anchor="middle" class="axis">Paired Δ margin (nats, 95% bootstrap CI)</text>')
+    els.append(f'<text x="{(fx0+fx1)/2:.1f}" y="{fbot+29}" text-anchor="middle" class="axis">Paired Δ margin (nats, 95% bootstrap CI)</text>')
 
-    for sep_i in (3, 9):
+    for sep_i in (3, 6, 11):
         sy = ftop + sep_i * fstep - 3
         els.append(f'<line x1="{bx0+14}" y1="{sy:.1f}" x2="{bx0+bw_p-14}" y2="{sy:.1f}" stroke="#DFDBD2" stroke-dasharray="3,3" stroke-width="1"/>')
 

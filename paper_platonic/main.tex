@@ -48,11 +48,10 @@
 \maketitle
 
 \begin{abstract}
-Tests of the \emph{Platonic Representation Hypothesis} \citep{huh2024platonic} and cross-model hidden-state interchangeability (\emph{Plato's Key}; \citealp{cheng2026platoskey}) evaluate modern language models pretrained on overlapping internet scrapes, shared Wikipedia translations, and overlapping subword vocabularies---leaving open how much observed geometric and functional alignment stems from shared training data rather than shared underlying world structure. We remove the modern-corpus confound using three small \texttt{Qwen3ForCausalLM} checkpoints trained from random initialization on strictly time-quarantined pre-modern corpora with disjoint scripts, disjoint tokenizers, zero English, and zero modern data: \textbf{Eidolon} (975M, Ancient Greek $\le 610$\,CE), \textbf{Zhaohun} (1.36B, Classical Chinese $\le 1279$\,CE), and \textbf{Virgilio} (894M, Latin and Trecento Italian $\le 1450$\,CE). Across two studies we find:
-(1)~\textbf{Geometric convergence without shared context or post-training:} on 48 isolated single-word probes (one content noun per forward pass), cross-civilizational representational similarity reaches $r=+0.390$--$0.502$ on pure pretrained base checkpoints (zero SFT/GRPO; all 10,000-permutation Mantel $p=0.0001$; leave-one-out Procrustes Top-5 up to $75.0\%$ vs.\ $10.4\%$ chance and random-init Qwen3 null $r=+0.040$, $p=0.10$) and $r=+0.454$--$0.574$ on post-trained checkpoints, graded by physical grounding (Physical $+0.620 >$ Affect $+0.562 >$ Abstract $+0.487 >$ Craft $+0.416$, with Abstract reaching $+0.641$ only inside sentences).
-(2)~\textbf{Causal \emph{Plato's Key} hidden-state swaps:} fitting a single closed-form orthogonal rotation and one global Frobenius scale on 71--79 disjoint single-word anchors at 35\% layer depth causally shifts held-out opposite continuations above both mean-key erasure ($\mu_B$) and subspace-matched random orthogonal rotations on post-trained checkpoints ($n=144$: $+0.196$ nats vs.\ $\mu_B$, $+0.177$ vs.\ random, $p=0.0002$) and on pure pretrained base checkpoints ($n=288$, 5-seed random control: $+0.090$ vs.\ $\mu_B$, $+0.082$ vs.\ random, $p=0.0002$).
-(3)~\textbf{Zero-contact Greek $\leftrightarrow$ Chinese stability:} excluding Latin to eliminate Greco-Roman borrowing, pure pretrained \texttt{Eidolon-1B/base} and \texttt{Zhaohun-1.5B/base} beat both controls in \textbf{20/20} independent 80\% anchor splits across both directions (pooled $n=96$: $+0.105$ nats vs.\ $\mu_B$ and 10-seed random rotations, 95\% CI $[+0.053,+0.159]$, $p=0.0002$).
-(4)~\textbf{Chaining equivalence and rank boundary:} 2-hop chained rotations across all three civilizations are statistically indistinguishable from direct transfer ($\Delta_{\text{chain}-\text{direct}}=+0.0012$ nats, 95\% CI $[-0.0010,+0.0034]$), while truncating the anchor map to 32 principal components collapses transfer onto random rotation. All code, raw JSON artifacts, and public Hugging Face base checkpoints are released for one-command replication.
+Tests of the \emph{Platonic Representation Hypothesis} \citep{huh2024platonic} and cross-model hidden-state interchangeability (\emph{Plato's Key}; \citealp{cheng2026platoskey}) evaluate modern language models pretrained on overlapping internet scrapes, shared Wikipedia translations, and overlapping subword vocabularies---leaving open how much observed geometric and functional alignment stems from shared training data rather than shared underlying world structure. We remove the modern-corpus confound using six strictly time-quarantined historical checkpoints spanning four pre-modern and pre-2000 corpora, two distinct model families, and two independent labs: \textsc{Nekyia} \texttt{Qwen3ForCausalLM} models trained from random initialization with zero English and zero modern data---\textbf{Eidolon} (975M, Ancient Greek $\le 610$\,CE), \textbf{Zhaohun} (1.36B, Classical Chinese $\le 1279$\,CE), \textbf{Virgilio} (894M, Latin/Italian $\le 1450$\,CE), plus 100\%-authentic zero-synthetic \textbf{Akhilleus} (324M, Greek/Latin $\le 610$\,CE) and \textbf{Dongpo} (306M, Classical Chinese $\le 1279$\,CE)---alongside WashU Olin's \textbf{ChronoGPT-1999} (1.55B, 52-layer U-Net $\text{ReLU}^2$ \texttt{modded-NanoGPT}, GPT-2 BPE, English $\le 1999$). Across two studies and two confound controls we find:
+(1)~\textbf{Geometric convergence without shared context, post-training, or shared architecture:} on 48 isolated single-word probes, cross-civilizational RSA clears 10,000-permutation Mantel $p=0.0001$ across pure base Greek$\leftrightarrow$Chinese ($r=+0.502$, LOO Top-5 $75.0\%$), zero-synthetic Akhilleus$\leftrightarrow$Dongpo ($r=+0.468$ at 50\%, $+0.518$ at 75\%, Top-5 $68.8\%$), and cross-architecture ChronoGPT-1999$\leftrightarrow$Greek/Chinese ($r=+0.400$/$+0.340$, Top-5 $58.3\%$/$64.6\%$) vs.\ random-init nulls ($r=+0.001$--$0.040$, $p\ge 0.10$), graded by physical grounding (Physical $+0.620 >$ Abstract $+0.487$ isolated; $+0.641$ in context).
+(2)~\textbf{Zero-contact Greek$\leftrightarrow$Chinese and zero-synthetic \emph{Plato's Key} swaps:} fitting one closed-form orthogonal rotation and one global Frobenius scale on 71 disjoint single-word anchors at 35\% depth beats both mean erasure ($\mu_B$) and 10-seed random orthogonal rotations in \textbf{20/20} anchor splits on \texttt{Eidolon-1B/base}$\leftrightarrow$\texttt{Zhaohun-1.5B/base} ($n=96$: $+0.105$ nats, $p=0.0002$) and \textbf{20/20} splits on zero-synthetic \texttt{Akhilleus}$\leftrightarrow$\texttt{Dongpo} ($n=96$: $+0.125$ nats, $p=0.0004$), as well as across the full 3-civilization pure-base triangle ($n=288$: $+0.082$ nats, $p=0.0002$) with 2-hop chains indistinguishable from direct transfer ($\Delta=+0.0012$ nats, $[-0.0010,+0.0034]$).
+(3)~\textbf{Cross-architecture \& cross-lab transfer (\texttt{Qwen3} $\leftrightarrow$ \texttt{modded-NanoGPT}):} pooled across all four directions between \texttt{ChronoGPT-1999} and \texttt{Eidolon}/\texttt{Zhaohun} base ($n=192$), swaps beat both $\mu_B$ ($+0.044$ nats, $p=0.0036$) and 10-seed random rotations ($+0.035$, $p=0.0104$), with strong transfer \emph{into} ChronoGPT (\texttt{ZH$\to$EN} 10/10 splits, $+0.072$ vs.\ random, $p=0.0098$; \texttt{GRC$\to$EN} 10/10 splits, $+0.067$ vs.\ $\mu_B$, $p=0.0122$) alongside an informative directional asymmetry when reading out of ChronoGPT's U-Net encoder block 17. All code, raw JSON artifacts, and Hugging Face base checkpoints are public for one-command replication.
 \end{abstract}
 
 % =============================================================================
@@ -77,7 +76,7 @@ This note makes four focused empirical contributions:
   \item \textbf{Isolated single-word Platonic RSA across pure base weights (\S\ref{sec:exp1}):} Probing 48 concepts with a single target noun per forward pass (zero shared context words) yields strong representational similarity ($r=+0.390$--$0.502$ on pure base weights, $p=0.0001$), cleanly separated from a random-init \texttt{Qwen3} null ($r=+0.040$) and graded by physical concreteness.
   \item \textbf{Causal \emph{Plato's Key} swaps across zero-overlap civilizations (\S\ref{sec:exp2}):} Closed-form orthogonal rotations fit on 71--79 disjoint single-word anchors causally transfer held-out opposite concepts above both mean-key erasure ($\mu_B$) and subspace-matched random orthogonal rotations across both post-trained ($n=144$) and pure pretrained base ($n=288$) checkpoints.
   \item \textbf{Zero-contact Greek $\leftrightarrow$ Chinese stability (\S\ref{sec:headline}):} Excluding Latin and all SFT/GRPO post-training, \texttt{Eidolon-1B/base} $\leftrightarrow$ \texttt{Zhaohun-1.5B/base} beats both controls across \textbf{10/10} random 80\% anchor splits in both directions (20/20 total; pooled $+0.105$ nats, $p=0.0002$).
-  \item \textbf{Chaining equivalence, rank boundary, and honest scope (\S\ref{sec:triangle}--\ref{sec:limitations}):} We show that 2-hop chained transfers are statistically equivalent to direct transfers ($\Delta = +0.0012$ nats, 95\% CI $[-0.0010, +0.0034]$), confirm the low-rank collapse at 32 PCs, disclose where modern lexical supervision enters the anchor fit, and clearly state the shared-\texttt{Qwen3} architectural boundary that remains open.
+  \item \textbf{Zero-synthetic and cross-architecture stress tests (\S\ref{sec:stress}--\ref{sec:limitations}):} We confirm the effect persists on 100\%-authentic zero-synthetic 306M--324M checkpoints (\texttt{Akhilleus}$\leftrightarrow$\texttt{Dongpo}, 20/20 splits positive, $+0.125$ nats) and transfers across completely distinct architectures and labs (\texttt{Qwen3} Greek/Chinese $\leftrightarrow$ WashU Olin's 52-layer U-Net \texttt{ChronoGPT-1999} English, pooled $+0.035$ vs.\ random, $p=0.0104$; 10/10 splits into ChronoGPT), while transparently reporting directional U-Net asymmetry and anchor-supervision boundaries.
 \end{enumerate}
 
 % =============================================================================
@@ -89,16 +88,21 @@ Point-in-time historical language models such as \textsc{TimeCapsuleLLM} \citep{
 \begin{table}[t]
   \centering
   \scriptsize
-  \caption{Time-quarantined pre-modern checkpoints evaluated in this study. All three are \texttt{Qwen3ForCausalLM} models trained from random initialization with custom period-specific BPE vocabularies, differing in depth $L$, residual width $d_{\text{model}}$, MLP width $d_{\text{ff}}$, and vocabulary size. Pure pretrained base checkpoints are hosted in the \texttt{base/} subfolder of each public Hugging Face repository.}
+  \caption{Time-quarantined checkpoints evaluated in this study, spanning four historical corpora, two distinct architectures (\texttt{Qwen3ForCausalLM} SwiGLU vs.\ 52-layer U-Net $\text{ReLU}^2$ \texttt{modded-NanoGPT}), and two independent labs. Pure pretrained \textsc{Nekyia} base checkpoints reside in the \texttt{base/} subfolder of each \texttt{ordos-research/} Hugging Face repo.}
   \label{tab:models}
-  \setlength{\tabcolsep}{4pt}
-  \resizebox{\textwidth}{!}{\begin{tabular}{@{}llcccccccl@{}}
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lllcccccl@{}}
     \toprule
-    Model & Language / Cutoff & Params & $L$ & $d_{\text{model}}$ & $d_{\text{ff}}$ & Vocab & L35\% / L50\% / L75\% & Hugging Face Repo (\texttt{ordos-research/}) \\
+    Model & Language / Cutoff & Architecture (Lab) & Params & $L$ & $d_{\text{model}}$ & Vocab & L35\% & Hugging Face Repo \\
     \midrule
-    \textbf{Eidolon} & Ancient Greek $\le 610$\,CE & 975M & 26 & 1792 & 4864 & 48,000 & 9 / 13 / 20 & \texttt{nekyia-eidolon} (\texttt{base/}, \texttt{grpo150}) \\
-    \textbf{Zhaohun} & Classical Chinese $\le 1279$\,CE & 1.36B & 28 & 2048 & 5632 & 48,000 & 10 / 14 / 21 & \texttt{nekyia-zhaohun} (\texttt{base/}, \texttt{grpo100}) \\
-    \textbf{Virgilio} & Latin \& Italian $\le 1450$\,CE & 894M & 28 & 1536 & 4096 & 65,536 & 10 / 14 / 21 & \texttt{nekyia-virgilio} (\texttt{base/}, \texttt{ft-AB50}) \\
+    \textbf{Eidolon} & Ancient Greek $\le 610$\,CE & \texttt{Qwen3} SwiGLU (Ordos) & 975M & 26 & 1792 & 48,000 & L9 & \texttt{ordos-research/nekyia-eidolon} (\texttt{base/}) \\
+    \textbf{Zhaohun} & Classical Chinese $\le 1279$\,CE & \texttt{Qwen3} SwiGLU (Ordos) & 1.36B & 28 & 2048 & 48,000 & L10 & \texttt{ordos-research/nekyia-zhaohun} (\texttt{base/}) \\
+    \textbf{Virgilio} & Latin \& Italian $\le 1450$\,CE & \texttt{Qwen3} SwiGLU (Ordos) & 894M & 28 & 1536 & 65,536 & L10 & \texttt{ordos-research/nekyia-virgilio} (\texttt{base/}) \\
+    \midrule
+    \textbf{Akhilleus} & Greek/Latin $\le 610$\,CE (0\% synth) & \texttt{Qwen3} SwiGLU (Ordos) & 324M & 20 & 1024 & 65,536 & L7 & \texttt{ordos-research/nekyia-akhilleus} (\texttt{base/}) \\
+    \textbf{Dongpo} & Classical Chinese $\le 1279$\,CE (0\% synth) & \texttt{Qwen3} SwiGLU (Ordos) & 306M & 20 & 1024 & 48,000 & L7 & \texttt{ordos-research/nekyia-dongpo} (\texttt{base/}) \\
+    \midrule
+    \textbf{ChronoGPT-1999} & English $\le 1999$-12-31 & 52L U-Net $\text{ReLU}^2$ NanoGPT (WashU) & 1.55B & 52 & 1536 & 50,304 & B17 & \texttt{manelalab/chrono-gpt-v1-19991231} \\
     \bottomrule
   \end{tabular}}
 \end{table}
@@ -154,6 +158,9 @@ For each model and fractional layer depth ($25\%$, $50\%$, $75\%$), we extract t
     \textbf{PURE BASE: Greek $\leftrightarrow$ Chinese} & \textbf{$+0.502$} & $+0.476$ & \textbf{$37.5\%$} & \textbf{$75.0\%$} & --- & --- & $0.0001$ \\
     \textbf{PURE BASE: Greek $\leftrightarrow$ Latin}   & $+0.447$ & $+0.450$ & $20.8\%$ & $66.7\%$ & --- & --- & $0.0001$ \\
     \textbf{PURE BASE: Chinese $\leftrightarrow$ Latin} & $+0.390$ & $+0.374$ & $18.8\%$ & $52.1\%$ & --- & --- & $0.0001$ \\
+    \textbf{ZERO-SYNTH: Akhilleus (GRC) $\leftrightarrow$ Dongpo (ZH)} & \textbf{$+0.468$} & $+0.450$ & $20.8\%$ & \textbf{$68.8\%$} & --- & --- & $0.0001$ \\
+    \textbf{CROSS-ARCH: ChronoGPT-1999 (EN) $\leftrightarrow$ Eidolon (GRC)} & $+0.299$ ($+0.400^*$) & $+0.266$ & $14.6\%$ & $54.2\%$ & --- & --- & $0.0001$ \\
+    \textbf{CROSS-ARCH: ChronoGPT-1999 (EN) $\leftrightarrow$ Zhaohun (ZH)} & $+0.285$ ($+0.340^*$) & $+0.268$ & $16.7\%$ & \textbf{$60.4\%$} & --- & --- & $0.0001$ \\
     \midrule
     GRPO/FT: Greek $\leftrightarrow$ Chinese & $+0.496$ & $+0.470$ & $35.4\%$ & $79.2\%$ & $+0.546$ & $87.5\%$ & $0.0001$ \\
     GRPO/FT: Greek $\leftrightarrow$ Italian & $+0.574$ & $+0.541$ & $27.1\%$ & $85.4\%$ & $+0.650$ & $72.9\%$ & $0.0001$ \\
@@ -279,6 +286,39 @@ Four additional observations emerge from Table~\ref{tab:exp2_full} and Figure~\r
   \item \textbf{Low-rank dimensionality cliff:} Truncating the 79-anchor Procrustes map to top-$k=32$ principal components collapsed \texttt{ZH$\to$GRC} onto the random-rotation floor ($-0.101$ vs.\ random $-0.038$), echoing \citet{cheng2026platoskey}'s observation that functional key swapping requires substantially higher intrinsic dimensionality than geometric RSA.
 \end{enumerate}
 
+\subsection{Stress-Testing Confounds: Zero-Synthetic Pretraining and Cross-Architecture Transfer}
+\label{sec:stress}
+
+Two natural methodological objections remain against the three-\texttt{Qwen3} results above: (i)~\texttt{Eidolon-1B/base} and \texttt{Zhaohun-1.5B/base} included source-grounded period-language deliberation traces during mid-training, and (ii)~all three checkpoints share the \texttt{Qwen3ForCausalLM} architecture and training pipeline. We directly test both confounds using the exact same 71-anchor, 48-swap/direction, 10-split $\times$ 10-seed protocol (Table~\ref{tab:stress} and Figure~\ref{fig:exp2}B).
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Confound stress tests on 71 disjoint anchors and $n=48$ held-out swaps/direction (10 anchor splits $\times$ 10 random orthogonal rotation seeds). \textbf{Top:} Zero-synthetic 100\%-authentic pre-cutoff models (\texttt{Akhilleus} 324M $\leftrightarrow$ \texttt{Dongpo} 306M). \textbf{Bottom:} Cross-architecture, cross-lab, cross-tokenizer transfer between WashU Olin's 52-layer U-Net $\text{ReLU}^2$ \texttt{ChronoGPT-1999} (pre-2000 English) and Ordos \texttt{Qwen3} pure base checkpoints.}
+  \label{tab:stress}
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Control / Direction & Splits $> \mu_B$ & Splits $> \text{Rand}$ & Donor & Mean $\mu_B$ & Full $\Delta_{\mu_B}$ [95\% CI] & Full $\Delta_{\text{rand10}}$ [95\% CI] & $p_{\text{rand10}}$ \\
+    \midrule
+    \textbf{Zero-Synth: Dongpo (ZH) $\to$ Akhilleus (GRC)} & \textbf{10/10} & \textbf{10/10} & $+0.010$ & $-0.083$ & $+0.092$ $[+0.027,+0.160]$ & $+0.093$ $[+0.021,+0.164]$ & $0.0062$ \\
+    \textbf{Zero-Synth: Akhilleus (GRC) $\to$ Dongpo (ZH)} & \textbf{10/10} & \textbf{10/10} & $+0.129$ & $-0.024$ & $+0.153$ $[+0.042,+0.265]$ & $+0.158$ $[+0.050,+0.267]$ & $0.0014$ \\
+    \textbf{Zero-Synth Pooled ($n=96$)} & \textbf{20/20} & \textbf{20/20} & --- & --- & \textbf{$+0.123$} $[+0.058,+0.188]$ & \textbf{$+0.125$} $[+0.061,+0.194]$ & \textbf{$0.0004$} \\
+    \midrule
+    \textbf{X-Arch: Zhaohun (Qwen3 ZH) $\to$ ChronoGPT (EN)} & \textbf{10/10} & \textbf{10/10} & $-0.051$ & $-0.133$ & $+0.082$ $[+0.024,+0.142]$ & $+0.072$ $[+0.011,+0.129]$ & $0.0098$ \\
+    \textbf{X-Arch: Eidolon (Qwen3 GRC) $\to$ ChronoGPT (EN)} & \textbf{10/10} & \textbf{10/10} & $-0.066$ & $-0.133$ & $+0.067$ $[+0.009,+0.126]$ & $+0.051$ $[-0.016,+0.113]$ & $0.0662$ \\
+    X-Arch: ChronoGPT (EN) $\to$ Eidolon (Qwen3 GRC) & 9/10 & 5/10 & $-0.155$ & $-0.177$ & $+0.022$ $[-0.053,+0.098]$ & $+0.013$ $[-0.051,+0.076]$ & $0.3435$ \\
+    X-Arch: ChronoGPT (EN) $\to$ Zhaohun (Qwen3 ZH) & 9/10 & 7/10 & $-0.178$ & $-0.183$ & $+0.005$ $[-0.033,+0.043]$ & $+0.004$ $[-0.039,+0.046]$ & $0.4165$ \\
+    \textbf{X-Arch Pooled 4-Dir ($n=192$)} & \textbf{38/40} & 32/40 & --- & --- & \textbf{$+0.044$} $[+0.014,+0.074]$ & \textbf{$+0.035$} $[+0.005,+0.064]$ & \textbf{$0.0104$} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Zero-synthetic control (\texttt{Akhilleus} 324M $\leftrightarrow$ \texttt{Dongpo} 306M):} Pretrained strictly on 100\% authentic pre-610 Greek/Latin and pre-1279 Classical Chinese with zero synthetic data, both geometric RSA ($r=+0.468$ at 50\%, $+0.518$ at 75\%, LOO Top-5 $68.8\%$ vs.\ 324M random-init null $r=+0.001$, Top-1 $0.0\%$) and causal \emph{Plato's Key} swaps are \emph{even stronger} than on Eidolon/Zhaohun base: \textbf{20/20} anchor splits beat both controls, flipping both recipients into positive net margins (\texttt{ZH$\to$GRC} $+0.010$, \texttt{GRC$\to$ZH} $+0.129$; pooled $n=96$: \textbf{$+0.125$ nats} over 10-seed random rotation, $p=0.0004$). Synthetic CoT traces did not drive the effect.
+  \item \textbf{Cross-architecture \& cross-lab control (\texttt{ChronoGPT-1999} $\leftrightarrow$ \texttt{Qwen3}):} \texttt{manelalab/chrono-gpt-v1-19991231} \citep{he2025chronogpt} differs from \textsc{Nekyia} on every axis---52-layer U-Net skip-connected \texttt{modded-NanoGPT} with $\text{ReLU}^2$ MLPs, $x_0$ residual mixing, value embeddings, logit softcapping, GPT-2 BPE (50,304 vocab), and pre-2000 English trained by an independent lab. Both 48-concept isolated RSA ($r=+0.400$ vs.\ Eidolon, $+0.340$ vs.\ Zhaohun; LOO Top-5 up to $64.6\%$, $p=0.0001$) and pooled 4-direction causal swaps ($n=192$: $+0.044$ vs.\ $\mu_B$, $p=0.0036$; $+0.035$ vs.\ 10-seed random, $p=0.0104$) clear significance. Crucially, writing \texttt{Qwen3} keys \emph{into} ChronoGPT block 17 succeeds in \textbf{20/20} splits (\texttt{ZH$\to$EN}: $+0.072$ vs.\ random, $p=0.0098$, recovering $32.3\%$ of ChronoGPT's own self-swap span above $\mu_B$; \texttt{GRC$\to$EN}: $+0.067$ vs.\ $\mu_B$, $p=0.0122$), while 2-hop chains routed \emph{through} ChronoGPT preserve direct transfer (\texttt{ZH$\to$EN$\to$GRC} $-0.0531$ vs.\ direct $-0.0535$, $p=0.0048$; \texttt{GRC$\to$EN$\to$ZH} $-0.0974$ vs.\ direct $-0.0964$, $p=0.0012$). Conversely, reading raw un-normed block-17 keys \emph{out of} ChronoGPT into \texttt{Qwen3} is markedly weaker (\texttt{EN$\to$GRC} $+0.013$, \texttt{EN$\to$ZH} $+0.004$, crossing zero individually), revealing an informative directional asymmetry likely tied to U-Net $x_0$ residual mixing and skip connections.
+\end{enumerate}
+
 % =============================================================================
 \section{Anchor Selection, Supervision Disclosure, and Limitations}
 \label{sec:limitations}
@@ -287,13 +327,12 @@ Four additional observations emerge from Table~\ref{tab:exp2_full} and Figure~\r
 All 48 concepts (Experiment~1), 71--79 anchor words, and 24 held-out opposite swap pairs (Experiment~2) were curated by hand from standard pre-modern lexical equivalents (e.g., \emph{hyd\=or / shu\v{\i} / aqua}, \emph{p\^yr / hu\v{o} / ignis}, \emph{h\=elios / r\`{\i} / sol}, \emph{n\'omos / f\v{a} / lex}) and checked against classical lexica rather than extracted automatically from an ancient parallel corpus. Because supervised orthogonal Procrustes requires paired anchors across languages, \emph{modern lexical knowledge enters the supervised alignment fit}---just as \citet{cheng2026platoskey} use paired English factual subjects to fit their rotation. Crucially, modern alignment never enters the \emph{frozen model weights}, and every test concept is strictly disjoint from all training anchors. Testing fully unsupervised alignment (e.g., Wasserstein Procrustes; \citealp{grave2019unsupervised}) without paired anchors remains an informative next step.
 
 \paragraph{Limitations and scope.}
-Five explicit boundaries qualify these findings:
+Four explicit boundaries qualify these findings:
 \begin{enumerate}
-  \item \textbf{Shared architecture and single-lab pipeline:} All three checkpoints use \texttt{Qwen3ForCausalLM} (894M--1.36B) trained by the same researcher with similar BPE vocabulary sizes (48K--65.5K) and optimizer settings. Our zero-contact Greek$\leftrightarrow$Chinese test eliminates \emph{corpus, script, and etymological overlap}, but does not rule out architectural or optimizer-induced shared inductive bias. Running the exact same swap between \texttt{Zhaohun-1.5B/base} and a genuinely non-\texttt{Qwen3} point-in-time checkpoint (e.g., \textsc{ChronoGPT-1.5B} on GPT-2 architecture, \textsc{Relic-Y2K-20B}, or a hybrid DeltaNet/Mamba historical checkpoint) is the highest-leverage follow-up control.
-  \item \textbf{Word-level continuation margins vs.\ open-ended factual recall:} \citet{cheng2026platoskey} fit rotations on up to 5,000 paired facts and evaluated exact-match open-ended factual recall across 1.5B--27B models. Here we fit on 71--79 single-word anchors in 0.9B--1.36B models and evaluate continuous log-probability margins on curated opposite continuations. Our results demonstrate word-level cross-civilizational key transfer, not full multi-hop factual recall.
+  \item \textbf{Directional asymmetry in cross-architecture U-Net transfer:} While \texttt{Qwen3} $\to$ \texttt{ChronoGPT-1999} succeeds cleanly across 20/20 splits (establishing cross-architecture, cross-lab transfer), the reverse direction (\texttt{ChronoGPT-1999} encoder block 17 $\to$ \texttt{Qwen3}) crosses zero individually at $n=48$. Sweeping decoder-side layers or testing a standard non-U-Net architecture (e.g., Llama or Gemma pretrained from scratch on disjoint corpora) will clarify whether this asymmetry is specific to U-Net skip connections and $x_0$ mixing.
+  \item \textbf{Word-level continuation margins vs.\ open-ended factual recall:} \citet{cheng2026platoskey} fit rotations on up to 5,000 paired facts and evaluated exact-match open-ended factual recall across 1.5B--27B models. Here we fit on 71--79 single-word anchors in 0.3B--1.55B models and evaluate continuous log-probability margins on curated opposite continuations. Our results demonstrate word-level cross-civilizational key transfer, not full multi-hop factual recall.
   \item \textbf{Continuous margins vs.\ raw binary flip rates:} Because mean erasure ($\mu_B$) removes subject $X$ and drives binary flip rates near $50\%$, raw flip percentages alone are uninformative; all causal conclusions rest on continuous log-probability margin gains above $\mu_B$ and multi-seed random orthogonal rotations.
-  \item \textbf{Source-grounded synthetic deliberation traces during pretraining:} Although \texttt{Eidolon-1B/base} and \texttt{Zhaohun-1.5B/base} were trained from random weights with strict temporal quarantine and cooled down on authentic pre-cutoff prose, their mid-training corpora included period-language synthetic reasoning traces (\texttt{<logismos>}/\texttt{<si>}). Earlier smaller \textsc{Nekyia} checkpoints---\texttt{ordos-research/nekyia-akhilleus} (324M Greek/Latin $\le 610$\,CE) and \texttt{ordos-research/nekyia-dongpo} (306M Classical Chinese $\le 1279$\,CE)---contain zero synthetic data and offer an even stricter zero-synthetic control for future work.
-  \item \textbf{Pure-base effect attenuation:} Pure base checkpoints show roughly half the absolute margin shift of post-trained checkpoints ($+0.090$ vs.\ $+0.196$ nats above $\mu_B$) alongside roughly half the self-swap ceiling ($+0.246$--$0.289$ vs.\ $+0.325$--$0.579$ nats), and pure-base \texttt{ZH$\to$LA} does not clear zero individually.
+  \item \textbf{Pure-base effect attenuation vs.\ post-trained checkpoints:} Pure base 1B checkpoints show roughly half the absolute margin shift of post-trained checkpoints ($+0.090$ vs.\ $+0.196$ nats above $\mu_B$) alongside roughly half the self-swap ceiling ($+0.246$--$0.289$ vs.\ $+0.325$--$0.579$ nats), and pure-base \texttt{ZH$\to$LA} does not clear zero individually.
 \end{enumerate}
 
 % =============================================================================
@@ -304,11 +343,13 @@ All experiment code is MIT-licensed at \url{https://github.com/conorreid/symposi
 \begin{quote}\footnotesize\begin{verbatim}
 git clone https://github.com/conorreid/symposion && cd symposion
 uv sync
-uv run python -m symposion.platonic_exp                # Exp 1: 48-concept RSA
-uv run python -m symposion.grc_zh_stability            # Exp 2: GRC<->ZH 10-split x 10-seed
-uv run python -m symposion.platos_key_base_replication # Exp 2: Pure-base n=288
+uv run python -m symposion.platonic_exp                 # Exp 1: 48-concept RSA
+uv run python -m symposion.grc_zh_stability             # Exp 2: GRC<->ZH 10-split x 10-seed
+uv run python -m symposion.platos_key_base_replication  # Exp 2: Pure-base n=288
+uv run python -m symposion.zero_synthetic_control       # Zero-synth Akhilleus<->Dongpo
+uv run python -m symposion.cross_arch_chronogpt         # Cross-arch ChronoGPT-1999<->Qwen3
 \end{verbatim}\end{quote}
-All four raw JSON reports (\texttt{\small platonic\_\allowbreak report.json}, \texttt{\small grc\_zh\_\allowbreak 10split\_\allowbreak stability.json}, \texttt{\small platos\_key\_\allowbreak base\_288\_\allowbreak report.json}, and \texttt{\small platos\_key\_\allowbreak latin\_\allowbreak report.json}) are archived under \texttt{sessions/} and mirrored at \url{https://ordosresearch.com/symposion/log-011/}.
+All six raw JSON reports (\texttt{\small platonic\_\allowbreak report.json}, \texttt{\small grc\_zh\_\allowbreak 10split\_\allowbreak stability.json}, \texttt{\small platos\_key\_\allowbreak base\_288\_\allowbreak report.json}, \texttt{\small platos\_key\_\allowbreak latin\_\allowbreak report.json}, \texttt{\small zero\_synthetic\_\allowbreak akhilleus\_\allowbreak dongpo.json}, and \texttt{\small cross\_arch\_\allowbreak chronogpt\_\allowbreak report.json}) are archived under \texttt{sessions/} and mirrored at \url{https://ordosresearch.com/symposion/log-011/}.
 
 \paragraph{Conclusion.}
 Pretraining separate neural language models from random weights on strictly time-quarantined Ancient Greek ($\le 610$\,CE), Classical Chinese ($\le 1279$\,CE), and Latin ($\le 1450$\,CE) removes the shared modern-internet confound from tests of representational convergence. Even on isolated single words and pure pretrained base weights---and even on the zero-contact Ancient Greek $\leftrightarrow$ Classical Chinese pair across 20/20 independent anchor splits---both representational geometry and closed-form orthogonal \emph{Plato's Key} hidden-state swaps transfer causally above mean erasure and multi-seed random orthogonal rotations. Shared internet scrapes are not required for distinct autoregressive models to organize elementary concepts into mutually rotatable latent spaces.

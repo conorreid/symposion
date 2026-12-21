@@ -1,4 +1,4 @@
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -46,6 +46,13 @@ Hayk Grigorian.
 \newblock {TimeCapsuleLLM}: Historical language models trained from scratch on
   bounded 19th-century corpora.
 \newblock Open-source research release, 2025.
+
+\bibitem[He et~al.(2025)He, Lv, Manela, and Wu]{he2025chronogpt}
+Songrun He, Linying Lv, Asaf Manela, and Jimmy Wu.
+\newblock {ChronoGPT}: Chronologically consistent large language models
+  (\texttt{manelalab/chrono-gpt-v1-19991231}).
+\newblock Hugging Face model release,
+  \url{https://huggingface.co/manelalab/chrono-gpt-v1-19991231}, 2025.
 
 \bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
 Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.

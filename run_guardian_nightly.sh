@@ -57,6 +57,7 @@ fi
   --replay-ratio 0.35 \
   --lr 6e-5 \
   --max-delta-bpc 0.020
+"$REPO/.venv/bin/python" "$REPO/scripts/log_shrine_rsa.py" || echo "[$(ts)] WARN: log_shrine_rsa.py failed"
 "$REPO/.venv/bin/python" "$REPO/scripts/publish_shrine.py" || echo "[$(ts)] WARN: publish_shrine.py failed"
 if [ -x /Users/daidalos/Development/ordos/deploy.sh ]; then
   /Users/daidalos/Development/ordos/deploy.sh || echo "[$(ts)] WARN: ordos deploy.sh failed"
