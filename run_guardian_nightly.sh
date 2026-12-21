@@ -24,6 +24,17 @@ if [ ! -d "$MODELS" ]; then
   exit 0
 fi
 
+# Verify the external volume is actually readable (stat() can succeed from cache while open() blocks on macOS TCC)
+if ! "$REPO/.venv/bin/python" -c '
+import signal, sys
+signal.alarm(15)
+with open(sys.argv[1], "rb") as f:
+    f.read(16)
+' "$MODELS/config.json" 2>/dev/null; then
+  echo "[$(ts)] ERROR: cannot read $MODELS/config.json within 15s (check macOS TCC Removable Volumes prompt or disk I/O)"
+  exit 1
+fi
+
 # Prevent overlapping runs
 if ! mkdir "$LOCKDIR" 2>/dev/null; then
   echo "[$(ts)] SKIP: another guardian cycle holds $LOCKDIR"
