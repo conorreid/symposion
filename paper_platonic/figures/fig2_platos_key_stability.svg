@@ -11,8 +11,8 @@
 </style>
 <rect width="960" height="488" fill="#FFFFFF"/>
 <rect x="18" y="16" width="444" height="456" rx="4" fill="#FAF9F6" stroke="#D8D4CC" stroke-width="1"/>
-<text x="32" y="38" class="title">A. Zero-Contact Greek ↔ Chinese (Pure Base, 10 Splits)</text>
-<text x="32" y="54" class="sub">Eidolon-1B/base (≤610) ↔ Zhaohun-1.5B/base (≤1279): 20/20 splits positive</text>
+<text x="32" y="38" class="title">A. Greek ↔ Chinese Base (10 Resampled 80% Splits)</text>
+<text x="32" y="54" class="sub">Eidolon-1B/base (≤610) ↔ Zhaohun-1.5B/base (≤1279): 20/20 subsamples positive</text>
 <circle cx="38" cy="68" r="4.5" fill="#9E1B32"/>
 <text x="48" y="71" class="leg">Plato&#39;s Key (57/71 anchors)</text>
 <rect x="192" y="64" width="8" height="8" fill="#525860"/>

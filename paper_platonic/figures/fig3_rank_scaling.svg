@@ -24,7 +24,7 @@
 <text x="712" y="23" class="leg"><tspan font-weight="700">Zero-Synth 300M:</tspan> Akhilleus ↔ Dongpo (n=96)</text>
 <rect x="18" y="36" width="456" height="384" rx="4" fill="#FAF9F6" stroke="#D8D4CC" stroke-width="1"/>
 <text x="32" y="58" class="title">A. PCA Rank-Truncation Curve (N = 647 Anchors)</text>
-<text x="32" y="73" class="sub">% of self-swap semantic span recovered above μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2">&#160;(pooled n = 96/regime)</tspan></text>
+<text x="32" y="73" class="sub">% of self-swap semantic span recovered above μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2" dx="3">(pooled n = 96/regime)</tspan></text>
 <line x1="66" y1="368.0" x2="452" y2="368.0" stroke="#1A1A1A" stroke-width="1.1"/>
 <text x="59" y="371.5" text-anchor="end" class="axis">0%</text>
 <line x1="66" y1="307.6" x2="452" y2="307.6" stroke="#E6E3DC" stroke-width="1"/>
@@ -86,7 +86,7 @@
 <text x="138.6" y="333.2" text-anchor="start" class="sub c-ind">ChronoGPT k≤32: NS (top PCs non-semantic)</text>
 <rect x="486" y="36" width="456" height="384" rx="4" fill="#FAF9F6" stroke="#D8D4CC" stroke-width="1"/>
 <text x="500" y="58" class="title">B. Anchor-Count Scaling (Full-Rank Procrustes)</text>
-<text x="500" y="73" class="sub">Scaling 71 → 647 anchors flips all 6 directions above 0 raw margin (p = 0.0002)</text>
+<text x="500" y="73" class="sub">Paired gain vs μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2" dx="3">(24-pair-clustered p = 0.0002 at N = 647)</tspan></text>
 <line x1="534" y1="368.0" x2="920" y2="368.0" stroke="#1A1A1A" stroke-width="1.1"/>
 <text x="527" y="371.5" text-anchor="end" class="axis">0%</text>
 <line x1="534" y1="307.6" x2="920" y2="307.6" stroke="#E6E3DC" stroke-width="1"/>

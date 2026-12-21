@@ -115,7 +115,7 @@
     "id": "lion",
     "en": "lion",
     "grc": "λέοντος",
-    "zh": "虎",
+    "zh": "獅",
     "cat": "core_71"
   },
   {
@@ -527,7 +527,7 @@
   {
     "id": "boar",
     "en": "boar",
-    "grc": "ὗς",
+    "grc": "ὑός",
     "zh": "豕",
     "cat": "animals_wild"
   },
@@ -590,7 +590,7 @@
   {
     "id": "crow",
     "en": "crow",
-    "grc": "κρώνης",
+    "grc": "κορώνης",
     "zh": "烏",
     "cat": "animals_wild"
   },
@@ -611,7 +611,7 @@
   {
     "id": "crane",
     "en": "crane",
-    "grc": "γέρανος",
+    "grc": "γεράνου",
     "zh": "鶴",
     "cat": "animals_wild"
   },
@@ -653,14 +653,14 @@
   {
     "id": "lark",
     "en": "lark",
-    "grc": "κορυδλοῦ",
+    "grc": "κορυδαλοῦ",
     "zh": "鸝",
     "cat": "animals_wild"
   },
   {
     "id": "peacock",
     "en": "peacock",
-    "grc": "ταῶ",
+    "grc": "ταῶνος",
     "zh": "鳳",
     "cat": "animals_wild"
   },
@@ -716,7 +716,7 @@
   {
     "id": "wasp",
     "en": "wasp",
-    "grc": "σφυκός",
+    "grc": "σφηκός",
     "zh": "蠭",
     "cat": "animals_wild"
   },
@@ -737,14 +737,14 @@
   {
     "id": "gnat",
     "en": "gnat",
-    "grc": "ἐνιππος",
+    "grc": "κώνωπος",
     "zh": "蚊",
     "cat": "animals_wild"
   },
   {
     "id": "locust",
     "en": "locust",
-    "grc": "ἀκριδος",
+    "grc": "ἀκρίδος",
     "zh": "蝗",
     "cat": "animals_wild"
   },
@@ -758,7 +758,7 @@
   {
     "id": "moth",
     "en": "moth",
-    "grc": "σητὸς",
+    "grc": "σητός",
     "zh": "蟊",
     "cat": "animals_wild"
   },
@@ -807,7 +807,7 @@
   {
     "id": "whale",
     "en": "whale",
-    "grc": "κείτους",
+    "grc": "κήτους",
     "zh": "鯨",
     "cat": "animals_wild"
   },
@@ -877,14 +877,14 @@
   {
     "id": "beaver",
     "en": "beaver",
-    "grc": "κάντορος",
+    "grc": "κάστορος",
     "zh": "鼲",
     "cat": "animals_wild"
   },
   {
     "id": "pelican",
     "en": "pelican",
-    "grc": "πελεκάνης",
+    "grc": "πελεκᾶνος",
     "zh": "鵜",
     "cat": "animals_wild"
   },
@@ -989,7 +989,7 @@
   {
     "id": "radish",
     "en": "radish",
-    "grc": "ραφάνου",
+    "grc": "ῥαφάνου",
     "zh": "菔",
     "cat": "plants_food"
   },
@@ -1038,7 +1038,7 @@
   {
     "id": "plum",
     "en": "plum",
-    "grc": "προκυκλοῦ",
+    "grc": "κοκκυμήλου",
     "zh": "李",
     "cat": "plants_food"
   },
@@ -1227,7 +1227,7 @@
   {
     "id": "bud",
     "en": "bud",
-    "grc": "κόπυος",
+    "grc": "κάλυκος",
     "zh": "蓇",
     "cat": "plants_food"
   },
@@ -1255,7 +1255,7 @@
   {
     "id": "dough",
     "en": "dough",
-    "grc": "μάξης",
+    "grc": "μάζης",
     "zh": "餳",
     "cat": "plants_food"
   },
@@ -1269,7 +1269,7 @@
   {
     "id": "oil",
     "en": "oil",
-    "grc": "ελαίου",
+    "grc": "ἐλαίου",
     "zh": "油",
     "cat": "plants_food"
   },
@@ -1325,7 +1325,7 @@
   {
     "id": "cake",
     "en": "cake",
-    "grc": "πέμμα",
+    "grc": "πέμματος",
     "zh": "餠",
     "cat": "plants_food"
   },
@@ -1610,13 +1610,6 @@
     "cat": "body_medicine"
   },
   {
-    "id": "toe",
-    "en": "toe",
-    "grc": "δάκτυλος",
-    "zh": "趾",
-    "cat": "body_medicine"
-  },
-  {
     "id": "sinew",
     "en": "sinew",
     "grc": "νεύρου",
@@ -1696,7 +1689,7 @@
   {
     "id": "jaw",
     "en": "jaw",
-    "grc": "γναθου",
+    "grc": "γνάθου",
     "zh": "頷",
     "cat": "body_medicine"
   },
@@ -1717,7 +1710,7 @@
   {
     "id": "horn",
     "en": "horn",
-    "grc": "κέρας",
+    "grc": "κέρατος",
     "zh": "角",
     "cat": "body_medicine"
   },
@@ -1906,7 +1899,7 @@
   {
     "id": "swamp",
     "en": "swamp",
-    "grc": "βόρβορος",
+    "grc": "βορβόρου",
     "zh": "汙",
     "cat": "nature_cosmos"
   },
@@ -2011,7 +2004,7 @@
   {
     "id": "clay",
     "en": "clay",
-    "grc": "κηροῦ",
+    "grc": "ἀργίλου",
     "zh": "埴",
     "cat": "nature_cosmos"
   },
@@ -2039,7 +2032,7 @@
   {
     "id": "boulder",
     "en": "boulder",
-    "grc": "λάκκου",
+    "grc": "λίθου",
     "zh": "磊",
     "cat": "nature_cosmos"
   },
@@ -2207,7 +2200,7 @@
   {
     "id": "brass",
     "en": "brass",
-    "grc": "ορείχαλκου",
+    "grc": "ὀρειχάλκου",
     "zh": "黃銅",
     "cat": "materials_crafts"
   },
@@ -2263,7 +2256,7 @@
   {
     "id": "lime",
     "en": "lime",
-    "grc": "τίτανου",
+    "grc": "τιτάνου",
     "zh": "石灰",
     "cat": "materials_crafts"
   },
@@ -2382,7 +2375,7 @@
   {
     "id": "fur",
     "en": "fur",
-    "grc": "χλαίνης",
+    "grc": "δορᾶς",
     "zh": "裘",
     "cat": "materials_crafts"
   },
@@ -2571,7 +2564,7 @@
   {
     "id": "drill",
     "en": "drill",
-    "grc": "τρύπανος",
+    "grc": "τρυπάνου",
     "zh": "鑽",
     "cat": "materials_crafts"
   },
@@ -2641,7 +2634,7 @@
   {
     "id": "lock",
     "en": "lock",
-    "grc": "κλεῖτρον",
+    "grc": "κλείθρου",
     "zh": "鎖",
     "cat": "home_vessels"
   },
@@ -2650,13 +2643,6 @@
     "en": "window",
     "grc": "θυρίδος",
     "zh": "牖",
-    "cat": "home_vessels"
-  },
-  {
-    "id": "shutter",
-    "en": "shutter",
-    "grc": "κλείθρου",
-    "zh": "扇",
     "cat": "home_vessels"
   },
   {
@@ -2767,14 +2753,14 @@
   {
     "id": "inn",
     "en": "inn",
-    "grc": "πανδοχεῖον",
+    "grc": "πανδοχείου",
     "zh": "舍",
     "cat": "home_vessels"
   },
   {
     "id": "tavern",
     "en": "tavern",
-    "grc": "καπηλεῖον",
+    "grc": "καπηλείου",
     "zh": "店",
     "cat": "home_vessels"
   },
@@ -2893,14 +2879,14 @@
   {
     "id": "basket",
     "en": "basket",
-    "grc": "κόφινος",
+    "grc": "κοφίνου",
     "zh": "筐",
     "cat": "home_vessels"
   },
   {
     "id": "sack",
     "en": "sack",
-    "grc": "θύλακος",
+    "grc": "θυλάκου",
     "zh": "囊",
     "cat": "home_vessels"
   },
@@ -2942,7 +2928,7 @@
   {
     "id": "pan",
     "en": "pan",
-    "grc": "τήγανον",
+    "grc": "τηγάνου",
     "zh": "鬲",
     "cat": "home_vessels"
   },
@@ -3166,7 +3152,7 @@
   {
     "id": "helmet",
     "en": "helmet",
-    "grc": "κράτους",
+    "grc": "κόρυθος",
     "zh": "冑",
     "cat": "war_ship_trade"
   },
@@ -3175,13 +3161,6 @@
     "en": "armor",
     "grc": "θώρακος",
     "zh": "甲",
-    "cat": "war_ship_trade"
-  },
-  {
-    "id": "breastplate",
-    "en": "breastplate",
-    "grc": "στρεπτοῦ",
-    "zh": "鎧",
     "cat": "war_ship_trade"
   },
   {
@@ -3313,7 +3292,7 @@
   {
     "id": "booty",
     "en": "booty",
-    "grc": "λάφυρος",
+    "grc": "λαφύρου",
     "zh": "賍",
     "cat": "war_ship_trade"
   },
@@ -3502,7 +3481,7 @@
   {
     "id": "host",
     "en": "host",
-    "grc": "ξενωθοῦ",
+    "grc": "ξένου",
     "zh": "主",
     "cat": "kinship_roles"
   },
@@ -3614,7 +3593,7 @@
   {
     "id": "dyer",
     "en": "dyer",
-    "grc": "βαφῆνος",
+    "grc": "βαφέως",
     "zh": "染",
     "cat": "kinship_roles"
   },
@@ -3628,14 +3607,14 @@
   {
     "id": "butcher",
     "en": "butcher",
-    "grc": "μάγειρος",
+    "grc": "μαγείρου",
     "zh": "屠",
     "cat": "kinship_roles"
   },
   {
     "id": "cook",
     "en": "cook",
-    "grc": "ὀψοποιού",
+    "grc": "ὀψοποιοῦ",
     "zh": "廚",
     "cat": "kinship_roles"
   },
@@ -3663,7 +3642,7 @@
   {
     "id": "miner",
     "en": "miner",
-    "grc": "μεταλλεύς",
+    "grc": "μεταλλέως",
     "zh": "礦",
     "cat": "kinship_roles"
   },
@@ -3908,7 +3887,7 @@
   {
     "id": "scandal",
     "en": "scandal",
-    "grc": "σκάνδαλον",
+    "grc": "σκανδάλου",
     "zh": "謗",
     "cat": "mind_virtue_social"
   },
@@ -4062,7 +4041,7 @@
   {
     "id": "quarrel",
     "en": "quarrel",
-    "grc": "νεείους",
+    "grc": "νείκους",
     "zh": "鬥",
     "cat": "mind_virtue_social"
   },
@@ -4216,7 +4195,7 @@
   {
     "id": "murky",
     "en": "murky",
-    "grc": "ζολεροῦ",
+    "grc": "θολεροῦ",
     "zh": "濁",
     "cat": "qualities_actions"
   },
@@ -4230,7 +4209,7 @@
   {
     "id": "filthy",
     "en": "filthy",
-    "grc": "ρυπαροῦ",
+    "grc": "ῥυπαροῦ",
     "zh": "污",
     "cat": "qualities_actions"
   },

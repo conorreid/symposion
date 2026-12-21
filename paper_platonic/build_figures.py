@@ -34,16 +34,12 @@ def esc(s: str) -> str:
 
 def build_fig1() -> Path:
     p12 = json.loads((SESS / "exp12_platonic" / "platonic_report.json").read_text())
-    b288 = json.loads((SESS / "exp13_platos_key" / "platos_key_base_288_report.json").read_text())
-    zs = json.loads((SESS / "exp13_platos_key" / "zero_synthetic_akhilleus_dongpo.json").read_text())
-    ca = json.loads((SESS / "exp13_platos_key" / "cross_arch_chronogpt_report.json").read_text())
+    rc = json.loads((SESS / "exp13_platos_key" / "rigor_controls_report.json").read_text())
 
     iso50 = p12["modes"]["isolated"]["50%"]
     ctx50 = p12["modes"]["contextual"]["50%"]
     iso75 = p12["modes"]["isolated"]["75%"]
-    base_rsa = b288["pure_base_48concept_isolated_rsa"]
-    zs_rsa = zs["rsa_48_isolated"]
-    ca_rsa = ca["rsa_48_isolated"]
+    u_rsa = rc["unified_final_token_rsa_48"]
     strata_iso = p12["strata_50pct"]["isolated"]
     strata_ctx = p12["strata_50pct"]["contextual"]
 
@@ -66,8 +62,8 @@ def build_fig1() -> Path:
     # ---------------- PANEL A: Cross-Civilization RSA ----------------
     px0, py0, pw, ph = 18, 16, 536, 424
     els.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
-    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. 48-Concept Representational Similarity (Depth 50% / Peak)</text>')
-    els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">All trained pairs p = 0.0001 (10k Mantel permutations); chance Top-5 = 10.4%</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. 48-Concept Representational Similarity (Uniform 50% Depth)</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">Unified final-token RSA across all 6 base checkpoints (all trained p = 0.0001)</text>')
 
     # Legend for Panel A
     ly = py0 + 54
@@ -81,16 +77,16 @@ def build_fig1() -> Path:
     els.append(f'<text x="{px0+388}" y="{ly}" class="leg">GRPO/FT Ctx</text>')
 
     rows = [
-        ("Base: Greek ↔ Chinese", base_rsa["grc__zh"]["depth50"]["pearson"], None, CARMINE, f'Top-5 {base_rsa["grc__zh"]["depth75_loo"]["top5"]*100:.0f}%', True),
-        ("Zero-Synth: Akhil. ↔ Dongpo", zs_rsa["akhilleus_grc__dongpo_zh"]["50%"]["pearson"], None, CARMINE, f'Top-5 {zs_rsa["akhilleus_grc__dongpo_zh"]["75%"]["top5"]*100:.0f}%', True),
-        ("Base: Greek ↔ Latin", base_rsa["grc__la"]["depth50"]["pearson"], None, CARMINE, f'Top-5 {base_rsa["grc__la"]["depth75_loo"]["top5"]*100:.0f}%', False),
-        ("Base: Chinese ↔ Latin", base_rsa["zh__la"]["depth50"]["pearson"], None, CARMINE, f'Top-5 {base_rsa["zh__la"]["depth75_loo"]["top5"]*100:.0f}%', False),
-        ("X-Arch: Chrono ↔ Greek*", ca_rsa["chronogpt1999_en__eidolon_grc"]["75%"]["pearson"], None, "#4A55A2", f'Top-5 {ca_rsa["chronogpt1999_en__eidolon_grc"]["25%"]["top5"]*100:.0f}%', True),
-        ("X-Arch: Chrono ↔ Chinese*", ca_rsa["chronogpt1999_en__zhaohun_zh"]["25%"]["pearson"], None, "#4A55A2", f'Top-5 {ca_rsa["chronogpt1999_en__zhaohun_zh"]["50%"]["top5"]*100:.0f}%', True),
-        ("FT: Greek ↔ Chinese", iso50["athens_grc__song_zh"]["pearson"], ctx50["athens_grc__song_zh"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__song_zh"]["top5"]*100:.0f}%', False),
-        ("FT: Greek ↔ Latin", iso50["athens_grc__latin_la"]["pearson"], ctx50["athens_grc__latin_la"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__latin_la"]["top5"]*100:.0f}%', False),
-        ("FT: Greek ↔ Italian", iso50["athens_grc__florence_it"]["pearson"], ctx50["athens_grc__florence_it"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__florence_it"]["top5"]*100:.0f}%', False),
-        ("Random-Init Null (1B / 324M)", iso50["random_init_grc__song_zh"]["pearson"], zs_rsa["random_init_324m__dongpo_zh"]["50%"]["pearson"], MUTED, "p ≥ 0.10", False),
+        ("Zero-Synth: Akhil. ↔ Dongpo", u_rsa["akhilleus_grc__dongpo_zh"]["50%"]["pearson"], None, CARMINE, f'Top-5 {u_rsa["akhilleus_grc__dongpo_zh"]["75%"]["top5"]*100:.0f}%', True),
+        ("Base: Eidolon ↔ Zhaohun", u_rsa["eidolon_grc__zhaohun_zh"]["50%"]["pearson"], None, CARMINE, f'Top-5 {u_rsa["eidolon_grc__zhaohun_zh"]["75%"]["top5"]*100:.0f}%', True),
+        ("Base: Eidolon ↔ Virgilio (LA)", u_rsa["eidolon_grc__virgilio_la"]["50%"]["pearson"], None, CARMINE, f'Top-5 {u_rsa["eidolon_grc__virgilio_la"]["50%"]["top5"]*100:.0f}%', False),
+        ("Base: Zhaohun ↔ Virgilio (LA)", u_rsa["zhaohun_zh__virgilio_la"]["50%"]["pearson"], None, CARMINE, f'Top-5 {u_rsa["zhaohun_zh__virgilio_la"]["50%"]["top5"]*100:.0f}%', False),
+        ("X-Arch: Chrono ↔ Eidolon", u_rsa["chronogpt1999_en__eidolon_grc"]["50%"]["pearson"], None, "#4A55A2", f'75%: +{u_rsa["chronogpt1999_en__eidolon_grc"]["75%"]["pearson"]:.2f}', True),
+        ("X-Arch: Chrono ↔ Zhaohun", u_rsa["chronogpt1999_en__zhaohun_zh"]["50%"]["pearson"], None, "#4A55A2", f'75%: +{u_rsa["chronogpt1999_en__zhaohun_zh"]["75%"]["pearson"]:.2f}', True),
+        ("FT (mean-pool): GRC ↔ ZH", iso50["athens_grc__song_zh"]["pearson"], ctx50["athens_grc__song_zh"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__song_zh"]["top5"]*100:.0f}%', False),
+        ("FT (mean-pool): GRC ↔ LA", iso50["athens_grc__latin_la"]["pearson"], ctx50["athens_grc__latin_la"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__latin_la"]["top5"]*100:.0f}%', False),
+        ("FT (mean-pool): GRC ↔ IT", iso50["athens_grc__florence_it"]["pearson"], ctx50["athens_grc__florence_it"]["pearson"], CELADON, f'Top-5 {iso75["athens_grc__florence_it"]["top5"]*100:.0f}%', False),
+        ("Random-Init Null (324M / 975M)", u_rsa["random_324m__dongpo_zh"]["50%"]["pearson"], u_rsa["random_975m__zhaohun_zh"]["50%"]["pearson"], MUTED, "p ≥ 0.34", False),
     ]
 
     ax_x0 = px0 + 162
@@ -111,7 +107,7 @@ def build_fig1() -> Path:
         els.append(f'<line x1="{tx:.1f}" y1="{top_y-4}" x2="{tx:.1f}" y2="{bot_y}" stroke="{GRID}" stroke-width="1"/>')
         els.append(f'<text x="{tx:.1f}" y="{bot_y+13}" text-anchor="middle" class="axis">{tick:.1f}</text>')
     els.append(f'<line x1="{ax_x0}" y1="{top_y-4}" x2="{ax_x0}" y2="{bot_y}" stroke="{INK}" stroke-width="1.1"/>')
-    els.append(f'<text x="{(ax_x0+ax_x1)/2:.1f}" y="{bot_y+27}" text-anchor="middle" class="axis">Pearson RSA r (*peak depth for U-Net ChronoGPT)</text>')
+    els.append(f'<text x="{(ax_x0+ax_x1)/2:.1f}" y="{bot_y+27}" text-anchor="middle" class="axis">Pearson RSA r at uniform 50% layer depth</text>')
 
     for sep_idx in (4, 6, 9):
         sy = top_y + sep_idx * row_h - 3
@@ -232,8 +228,8 @@ def build_fig2() -> Path:
     # ---------------- PANEL A: Zero-Contact Greek <-> Chinese 10-Split Stability ----------------
     px0, py0, pw, ph = 18, 16, 444, 456
     els.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
-    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. Zero-Contact Greek ↔ Chinese (Pure Base, 10 Splits)</text>')
-    els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">Eidolon-1B/base (≤610) ↔ Zhaohun-1.5B/base (≤1279): 20/20 splits positive</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. Greek ↔ Chinese Base (10 Resampled 80% Splits)</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+38}" class="sub">Eidolon-1B/base (≤610) ↔ Zhaohun-1.5B/base (≤1279): 20/20 subsamples positive</text>')
 
     ly = py0 + 55
     els.append(f'<circle cx="{px0+20}" cy="{ly-3}" r="4.5" fill="{CARMINE}"/>')
@@ -442,7 +438,7 @@ def build_fig3() -> Path:
     xs_a, sy_a, gx0_a, gx1_a, gy0_a, gy1_a = draw_axes(
         18, 36, 456, 384,
         "A. PCA Rank-Truncation Curve (N = 647 Anchors)",
-        '% of self-swap semantic span recovered above μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2">&#160;(pooled n = 96/regime)</tspan>',
+        '% of self-swap semantic span recovered above μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2" dx="3">(pooled n = 96/regime)</tspan>',
         rank_labels,
         "Truncated Procrustes PCA rank k (full = 646)",
     )
@@ -466,7 +462,7 @@ def build_fig3() -> Path:
     xs_b, sy_b, gx0_b, gx1_b, gy0_b, gy1_b = draw_axes(
         486, 36, 456, 384,
         "B. Anchor-Count Scaling (Full-Rank Procrustes)",
-        "Scaling 71 → 647 anchors flips all 6 directions above 0 raw margin (p = 0.0002)",
+        'Paired gain vs μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2" dx="3">(24-pair-clustered p = 0.0002 at N = 647)</tspan>',
         n_labels,
         "Paired pre-modern anchors N (*71 = original core baseline)",
     )
@@ -498,10 +494,162 @@ def build_fig3() -> Path:
     return pdf_path
 
 
+def build_fig4() -> Path:
+    rc = json.loads((SESS / "exp13_platos_key" / "rigor_controls_report.json").read_text())
+    INDIGO = "#4A55A2"
+
+    W, H = 960, 424
+    els: list[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        '<style>',
+        '  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A1A1A; }',
+        '  .title { font-size: 13.2px; font-weight: 700; }',
+        '  .sub { font-size: 10.0px; fill: #525860; }',
+        '  .lbl { font-size: 9.6px; font-weight: 500; }',
+        '  .lbl-bold { font-size: 9.8px; font-weight: 700; }',
+        '  .num { font-size: 9.0px; font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 700; }',
+        '  .axis { font-size: 9.2px; fill: #525860; }',
+        '  .leg { font-size: 9.5px; fill: #222; }',
+        '</style>',
+        f'<rect width="{W}" height="{H}" fill="{BG}"/>',
+    ]
+
+    # ---------------- PANEL A: Shuffled-Anchor & Broad-Synonym Controls (24-Pair-Clustered) ----------------
+    px0, py0, pw, ph = 18, 16, 514, 392
+    els.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
+    els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">A. Shuffled-Anchor &amp; Near-Synonym Controls (Full Rank, N = 644)</text>')
+    els.append(f'<text x="{px0+14}" y="{py0+37}" class="sub">24-pair-clustered Δ margin vs μ<tspan dy="2" font-size="7.3">B</tspan><tspan dy="-2" dx="3">(nats, 95% CI; all 4 regimes)</tspan></text>')
+
+    ly = py0 + 54
+    for lx, col, name in [
+        (px0 + 14, CARMINE, "Aligned (N=644)"),
+        (px0 + 118, CELADON, "Broad-Clean (−174)"),
+        (px0 + 238, OCHRE, "Within-Cat Shuf"),
+        (px0 + 354, MUTED, "Global Shuf"),
+    ]:
+        els.append(f'<rect x="{lx}" y="{ly-8}" width="9" height="8.5" rx="1.5" fill="{col}"/>')
+        els.append(f'<text x="{lx+13}" y="{ly}" class="leg">{name}</text>')
+
+    groups = [
+        ("Zero-Synth 300M\nAkhil. ↔ Dongpo", rc["zero_synth_akhilleus_dongpo"]["pooled_24pairs"]),
+        ("Pure Base 1B/1.5B\nEidolon ↔ Zhaohun", rc["pure_base_eidolon_zhaohun"]["pooled_24pairs"]),
+        ("Cross-Arch (into)\nQwen3 → ChronoGPT", rc["cross_arch_chronogpt_all_4_dirs"]["pooled_into_chrono_24pairs"]),
+        ("Cross-Arch (out)\nChronoGPT → Qwen3", rc["cross_arch_chronogpt_all_4_dirs"]["pooled_out_of_chrono_24pairs"]),
+    ]
+
+    gx0, gx1 = px0 + 130, px0 + pw - 96
+    gy0, gy1 = py0 + 68, py0 + ph - 44
+    vmin, vmax = -0.04, 0.31
+
+    def fx(v: float) -> float:
+        return gx0 + ((v - vmin) / (vmax - vmin)) * (gx1 - gx0)
+
+    for tk in [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]:
+        tx = fx(tk)
+        if abs(tk) < 1e-9:
+            els.append(f'<line x1="{tx:.1f}" y1="{gy0-2}" x2="{tx:.1f}" y2="{gy1}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="3,2"/>')
+        else:
+            els.append(f'<line x1="{tx:.1f}" y1="{gy0-2}" x2="{tx:.1f}" y2="{gy1}" stroke="{GRID}" stroke-width="1"/>')
+        if tk in (0.0, 0.10, 0.20, 0.30):
+            els.append(f'<text x="{tx:.1f}" y="{gy1+14}" text-anchor="middle" class="axis">{tk:+.2f}</text>')
+    els.append(f'<text x="{(gx0+gx1)/2:.1f}" y="{gy1+30}" text-anchor="middle" class="axis">Paired Δ margin over μ<tspan dy="2" font-size="7.2">B</tspan><tspan dy="-2" dx="3">(nats, 24-pair-clustered 95% CI)</tspan></text>')
+
+    step_g = (gy1 - gy0) / len(groups)
+    for gi, (glabel, pd) in enumerate(groups):
+        top = gy0 + gi * step_g + 6
+        if gi > 0:
+            els.append(f'<line x1="{px0+14}" y1="{top-6:.1f}" x2="{px0+pw-14}" y2="{top-6:.1f}" stroke="#DFDBD2" stroke-dasharray="3,3" stroke-width="1"/>')
+        lines = glabel.split("\n")
+        mid_y = top + 28
+        els.append(f'<text x="{gx0-8}" y="{mid_y-3:.1f}" text-anchor="end" class="lbl-bold">{esc(lines[0])}</text>')
+        els.append(f'<text x="{gx0-8}" y="{mid_y+10:.1f}" text-anchor="end" class="axis">{esc(lines[1])}</text>')
+
+        bars = [
+            (pd["vs_mu_B"], CARMINE, 0),
+            (pd["broad_clean_vs_mu_B"], CELADON, 1),
+            (pd["cat_shuf5_vs_mu_B"], OCHRE, 2),
+            (pd["global_shuf5_vs_mu_B"], MUTED, 3),
+        ]
+        for stat, col, bi in bars:
+            cy = top + 6 + bi * 14.5
+            lo, hi, m = stat["ci"][0], stat["ci"][1], stat["diff"]
+            els.append(f'<line x1="{fx(lo):.1f}" y1="{cy:.1f}" x2="{fx(hi):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.1"/>')
+            els.append(f'<circle cx="{fx(m):.1f}" cy="{cy:.1f}" r="3.4" fill="{col}" stroke="#FFF" stroke-width="0.8"/>')
+            if bi == 0:
+                els.append(f'<text x="{px0+pw-10}" y="{cy+3.2:.1f}" text-anchor="end" class="num" style="fill:{col}">{m:+.3f} ({stat["pos_pairs"]})</text>')
+            elif bi == 1:
+                els.append(f'<text x="{px0+pw-10}" y="{cy+3.2:.1f}" text-anchor="end" class="num" style="fill:{col}">{m:+.3f}</text>')
+            elif bi == 2:
+                els.append(f'<text x="{px0+pw-10}" y="{cy+3.2:.1f}" text-anchor="end" class="axis">{m:+.3f}</text>')
+
+    # ---------------- PANEL B: Reverse ChronoGPT Rank Curve & All 4 Cross-Arch Dirs ----------------
+    bx0, by0, bw_p, bh_p = 544, 16, 398, 392
+    els.append(f'<rect x="{bx0}" y="{by0}" width="{bw_p}" height="{bh_p}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
+    els.append(f'<text x="{bx0+14}" y="{by0+22}" class="title">B. All 4 ChronoGPT-1999 Directions (N = 644)</text>')
+    els.append(f'<text x="{bx0+14}" y="{by0+37}" class="sub">Aligned vs. within-category shuffled (% of self-swap span above μ<tspan dy="2" font-size="7.3">B</tspan><tspan dy="-2">)</tspan></text>')
+
+    ca = rc["cross_arch_chronogpt_all_4_dirs"]
+    dir_specs = [
+        ("GRC → ChronoGPT", ca["eidolon_to_chronogpt"], INDIGO),
+        ("ZH → ChronoGPT", ca["zhaohun_to_chronogpt"], INDIGO),
+        ("ChronoGPT → GRC", ca["chronogpt_to_eidolon"], CARMINE),
+        ("ChronoGPT → ZH", ca["chronogpt_to_zhaohun"], SLATE),
+    ]
+    rx0, rx1 = bx0 + 114, bx0 + bw_p - 54
+    ry0, ry1 = by0 + 66, by0 + 232
+    xmax = 95.0
+
+    def rx_b(pct: float) -> float:
+        return rx0 + (max(0.0, pct) / xmax) * (rx1 - rx0)
+
+    for tk in [0, 20, 40, 60, 80]:
+        tx = rx_b(tk)
+        els.append(f'<line x1="{tx:.1f}" y1="{ry0-2}" x2="{tx:.1f}" y2="{ry1}" stroke="{GRID}" stroke-width="1"/>')
+        els.append(f'<text x="{tx:.1f}" y="{ry1+14}" text-anchor="middle" class="axis">{tk}%</text>')
+    els.append(f'<line x1="{rx0}" y1="{ry0-2}" x2="{rx0}" y2="{ry1}" stroke="{INK}" stroke-width="1.1"/>')
+
+    row_step = (ry1 - ry0) / len(dir_specs)
+    for di, (dname, ddat, col) in enumerate(dir_specs):
+        cy = ry0 + di * row_step + 17
+        els.append(f'<text x="{rx0-8}" y="{cy+3:.1f}" text-anchor="end" class="lbl-bold">{esc(dname)}</text>')
+        a_pct = ddat["aligned_span_pct"]
+        c_pct = ddat["cat_shuf5_span_pct"]
+        # Aligned bar
+        els.append(f'<rect x="{rx0}" y="{cy-9:.1f}" width="{max(2.0, rx_b(a_pct)-rx0):.1f}" height="11" rx="2" fill="{col}"/>')
+        # Within-cat shuffled bar below
+        els.append(f'<rect x="{rx0}" y="{cy+4:.1f}" width="{max(2.0, rx_b(c_pct)-rx0):.1f}" height="7" rx="1.5" fill="{OCHRE}" fill-opacity="0.85"/>')
+        p_txt = f'p={ddat["vs_cat_shuf5"]["p_one"]:.4f}' if ddat["vs_cat_shuf5"]["p_one"] < 0.01 else f'p={ddat["vs_cat_shuf5"]["p_one"]:.2f}'
+        els.append(f'<text x="{bx0+bw_p-10}" y="{cy+1:.1f}" text-anchor="end" class="num" style="fill:{col}">{a_pct:.1f}%</text>')
+        els.append(f'<text x="{bx0+bw_p-10}" y="{cy+12:.1f}" text-anchor="end" class="axis">{p_txt}</text>')
+
+    # Mini legend + callout summary box at bottom of Panel B
+    els.append(f'<rect x="{bx0+16}" y="{by0+258}" width="10" height="9" rx="1.5" fill="{INDIGO}"/>')
+    els.append(f'<text x="{bx0+30}" y="{by0+266}" class="leg">Aligned (N=644 full rank)</text>')
+    els.append(f'<rect x="{bx0+176}" y="{by0+258}" width="10" height="9" rx="1.5" fill="{OCHRE}" fill-opacity="0.85"/>')
+    els.append(f'<text x="{bx0+190}" y="{by0+266}" class="leg">Within-cat shuffled (5 seeds)</text>')
+
+    els.append(f'<rect x="{bx0+14}" y="{by0+280}" width="{bw_p-28}" height="96" rx="3" fill="#F4EFE6" stroke="#DFD8C8" stroke-width="1"/>')
+    els.append(f'<text x="{bx0+22}" y="{by0+298}" class="lbl-bold">Key Adversarial Control Outcomes:</text>')
+    els.append(f'<text x="{bx0+22}" y="{by0+314}" class="sub" style="font-size:9.3px">1. Global-shuffled nulls sit at ~0% (p ≥ 0.11 across all 4 regimes).</text>')
+    els.append(f'<text x="{bx0+22}" y="{by0+329}" class="sub" style="font-size:9.3px">2. Within-cat shuffle captures 12–15% on ChronoGPT; aligned adds +62–69%.</text>')
+    els.append(f'<text x="{bx0+22}" y="{by0+344}" class="sub" style="font-size:9.3px">3. ChronoGPT → GRC wakes up at N=644: 29.5% (21/24 vs catShuf).</text>')
+    els.append(f'<text x="{bx0+22}" y="{by0+359}" class="sub" style="font-size:9.3px">4. Stripping 174 broad-ring anchors keeps p = 0.0002 in all 4 regimes.</text>')
+
+    els.append("</svg>")
+    svg_path = OUT / "fig4_rigor_controls.svg"
+    svg_path.write_text("\n".join(els), encoding="utf-8")
+    ET.parse(svg_path)
+    pdf_path = OUT / "fig4_rigor_controls.pdf"
+    subprocess.run(["rsvg-convert", "-f", "pdf", str(svg_path), "-o", str(pdf_path)], check=True)
+    return pdf_path
+
+
 if __name__ == "__main__":
     p1 = build_fig1()
     p2 = build_fig2()
     p3 = build_fig3()
+    p4 = build_fig4()
     print("Built:", p1, p1.stat().st_size, "bytes")
     print("Built:", p2, p2.stat().st_size, "bytes")
     print("Built:", p3, p3.stat().st_size, "bytes")
+    print("Built:", p4, p4.stat().st_size, "bytes")
