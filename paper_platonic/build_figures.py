@@ -366,8 +366,142 @@ def build_fig2() -> Path:
     return pdf_path
 
 
+def build_fig3() -> Path:
+    r1 = json.loads((SESS / "exp13_platos_key" / "rank_scaling_600_report.json").read_text())
+    r2 = json.loads((SESS / "exp13_platos_key" / "rank_scaling_600_akhilleus_dongpo.json").read_text())
+    INDIGO = "#4A55A2"
+
+    W, H = 960, 434
+    els: list[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        '<style>',
+        '  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A1A1A; }',
+        '  .title { font-size: 13.3px; font-weight: 700; }',
+        '  .sub { font-size: 10.1px; fill: #525860; }',
+        '  .lbl { font-size: 9.7px; font-weight: 500; }',
+        '  .lbl-bold { font-size: 9.8px; font-weight: 700; }',
+        '  .num { font-size: 9.2px; font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 700; }',
+        f'  .c-ind {{ fill: {INDIGO}; }}',
+        f'  .c-car {{ fill: {CARMINE}; }}',
+        f'  .c-cel {{ fill: {CELADON}; }}',
+        '  .axis { font-size: 9.3px; fill: #525860; }',
+        '  .leg { font-size: 9.6px; fill: #222; }',
+        '</style>',
+        f'<rect width="{W}" height="{H}" fill="{BG}"/>',
+    ]
+
+    # Shared top legend bar across both panels
+    ly = 23
+    els.append(f'<line x1="26" y1="{ly-3}" x2="46" y2="{ly-3}" stroke="{INDIGO}" stroke-width="2.6"/>')
+    els.append(f'<circle cx="36" cy="{ly-3}" r="3.8" fill="{INDIGO}" stroke="#FFF" stroke-width="0.9"/>')
+    els.append(f'<text x="52" y="{ly}" class="leg"><tspan font-weight="700">Cross-Arch 1.55B:</tspan> Qwen3 (ZH/GRC) → ChronoGPT-1999 U-Net (n=96)</text>')
+
+    els.append(f'<line x1="398" y1="{ly-3}" x2="418" y2="{ly-3}" stroke="{CARMINE}" stroke-width="2.6"/>')
+    els.append(f'<circle cx="408" cy="{ly-3}" r="3.8" fill="{CARMINE}" stroke="#FFF" stroke-width="0.9"/>')
+    els.append(f'<text x="424" y="{ly}" class="leg"><tspan font-weight="700">Pure Base 1B/1.5B:</tspan> Eidolon ↔ Zhaohun (n=96)</text>')
+
+    els.append(f'<line x1="686" y1="{ly-3}" x2="706" y2="{ly-3}" stroke="{CELADON}" stroke-width="2.6"/>')
+    els.append(f'<circle cx="696" cy="{ly-3}" r="3.8" fill="{CELADON}" stroke="#FFF" stroke-width="0.9"/>')
+    els.append(f'<text x="712" y="{ly}" class="leg"><tspan font-weight="700">Zero-Synth 300M:</tspan> Akhilleus ↔ Dongpo (n=96)</text>')
+
+    series = [
+        ("chrono", INDIGO, r1["pooled_to_chrono"], 0.5 * (r1["zh_to_chrono"]["span_above_mu"] + r1["grc_to_chrono"]["span_above_mu"])),
+        ("base", CARMINE, r1["pooled_grc_zh"], 0.5 * (r1["zh_to_grc"]["span_above_mu"] + r1["grc_to_zh"]["span_above_mu"])),
+        ("zs", CELADON, r2["pooled_grc_zh"], 0.5 * (r2["zh_to_grc"]["span_above_mu"] + r2["grc_to_zh"]["span_above_mu"])),
+    ]
+
+    def draw_axes(px0: int, py0: int, pw: int, ph: int, title: str, subtitle: str, x_labels: list[str], x_title: str):
+        els.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="4" fill="{PANEL_BG}" stroke="#D8D4CC" stroke-width="1"/>')
+        els.append(f'<text x="{px0+14}" y="{py0+22}" class="title">{title}</text>')
+        els.append(f'<text x="{px0+14}" y="{py0+37}" class="sub">{subtitle}</text>')
+        gx0, gx1 = px0 + 48, px0 + pw - 22
+        gy0, gy1 = py0 + 54, py0 + ph - 52
+        ymax = 92.0
+
+        def map_y(pct: float) -> float:
+            return gy1 - (pct / ymax) * (gy1 - gy0)
+
+        for tk in [0, 20, 40, 60, 80]:
+            ty = map_y(tk)
+            if tk == 0:
+                els.append(f'<line x1="{gx0}" y1="{ty:.1f}" x2="{gx1}" y2="{ty:.1f}" stroke="{INK}" stroke-width="1.1"/>')
+            else:
+                els.append(f'<line x1="{gx0}" y1="{ty:.1f}" x2="{gx1}" y2="{ty:.1f}" stroke="{GRID}" stroke-width="1"/>')
+            els.append(f'<text x="{gx0-7}" y="{ty+3.5:.1f}" text-anchor="end" class="axis">{tk}%</text>')
+        els.append(f'<line x1="{gx0}" y1="{gy0}" x2="{gx0}" y2="{gy1}" stroke="{INK}" stroke-width="1.1"/>')
+
+        xs = [gx0 + 16 + i * ((gx1 - gx0 - 32) / max(1, len(x_labels) - 1)) for i in range(len(x_labels))]
+        for x, lbl in zip(xs, x_labels):
+            els.append(f'<line x1="{x:.1f}" y1="{gy1}" x2="{x:.1f}" y2="{gy1+4}" stroke="{INK}" stroke-width="1"/>')
+            els.append(f'<text x="{x:.1f}" y="{gy1+16}" text-anchor="middle" class="axis">{lbl}</text>')
+        els.append(f'<text x="{(gx0+gx1)/2:.1f}" y="{gy1+34}" text-anchor="middle" class="axis">{x_title}</text>')
+        return xs, map_y, gx0, gx1, gy0, gy1
+
+    # ---------------- PANEL A: PCA Rank Truncation Sweep (N = 647) ----------------
+    rank_labels = ["16", "32", "64", "128", "256", "384", "512", "646"]
+    xs_a, sy_a, gx0_a, gx1_a, gy0_a, gy1_a = draw_axes(
+        18, 36, 456, 384,
+        "A. PCA Rank-Truncation Curve (N = 647 Anchors)",
+        '% of self-swap semantic span recovered above μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2">&#160;(pooled n = 96/regime)</tspan>',
+        rank_labels,
+        "Truncated Procrustes PCA rank k (full = 646)",
+    )
+
+    for key, col, data, _span in series:
+        rc = data["rank_curve"]
+        pts = [(xs_a[i], sy_a(row["pct_self_span_above_mu"])) for i, row in enumerate(rc)]
+        poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        els.append(f'<polyline points="{poly}" fill="none" stroke="{col}" stroke-width="2.4"/>')
+        for i, (x, y) in enumerate(pts):
+            els.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.0" fill="{col}" stroke="#FFF" stroke-width="1"/>')
+
+    # Clean non-overlapping peak annotations on Panel A
+    els.append(f'<text x="{xs_a[4]:.1f}" y="{sy_a(77.6)-11:.1f}" text-anchor="middle" class="num c-ind">77.6% (k=256)</text>')
+    els.append(f'<text x="{xs_a[5]+4:.1f}" y="{sy_a(51.5)-11:.1f}" text-anchor="middle" class="num c-car">51.5% (k=384)</text>')
+    els.append(f'<text x="{xs_a[2]-6:.1f}" y="{sy_a(49.3)-11:.1f}" text-anchor="middle" class="num c-cel">49.3% (k=64)</text>')
+    els.append(f'<text x="{xs_a[1]+6:.1f}" y="{sy_a(16.8)+16:.1f}" text-anchor="start" class="sub c-ind">ChronoGPT k≤32: NS (top PCs non-semantic)</text>')
+
+    # ---------------- PANEL B: Anchor-Count Scaling (N = 32 -> 647) ----------------
+    n_labels = ["32", "71*", "150", "300", "450", "647"]
+    xs_b, sy_b, gx0_b, gx1_b, gy0_b, gy1_b = draw_axes(
+        486, 36, 456, 384,
+        "B. Anchor-Count Scaling (Full-Rank Procrustes)",
+        "Scaling 71 → 647 anchors flips all 6 directions above 0 raw margin (p = 0.0002)",
+        n_labels,
+        "Paired pre-modern anchors N (*71 = original core baseline)",
+    )
+
+    # Vertical dashed guide at N = 71 (idx 1)
+    els.append(f'<line x1="{xs_b[1]:.1f}" y1="{gy0_b+4}" x2="{xs_b[1]:.1f}" y2="{gy1_b}" stroke="#C5BEB0" stroke-width="1.1" stroke-dasharray="4,3"/>')
+    els.append(f'<text x="{xs_b[1]+4:.1f}" y="{gy0_b+14}" class="axis">prior N=71</text>')
+
+    for key, col, data, _span in series:
+        nc = data["anchor_count_curve"]
+        pts = [(xs_b[i], sy_b(row["pct_self_span_above_mu"])) for i, row in enumerate(nc)]
+        poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        els.append(f'<polyline points="{poly}" fill="none" stroke="{col}" stroke-width="2.4"/>')
+        for x, y in pts:
+            els.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.0" fill="{col}" stroke="#FFF" stroke-width="1"/>')
+
+    # Clean endpoint & N=71 labels on Panel B
+    els.append(f'<text x="{xs_b[5]-4:.1f}" y="{sy_b(75.9)-10:.1f}" text-anchor="end" class="num c-ind">75.9% (ZH→EN 79.5%)</text>')
+    els.append(f'<text x="{xs_b[5]-4:.1f}" y="{sy_b(48.7)-10:.1f}" text-anchor="end" class="num c-car">48.7%</text>')
+    els.append(f'<text x="{xs_b[5]-4:.1f}" y="{sy_b(47.3)+15:.1f}" text-anchor="end" class="num c-cel">47.3%</text>')
+    els.append(f'<text x="{xs_b[1]+5:.1f}" y="{sy_b(34.4)-9:.1f}" text-anchor="start" class="axis">27–34%</text>')
+
+    els.append("</svg>")
+    svg_path = OUT / "fig3_rank_scaling.svg"
+    svg_path.write_text("\n".join(els), encoding="utf-8")
+    ET.parse(svg_path)
+    pdf_path = OUT / "fig3_rank_scaling.pdf"
+    subprocess.run(["rsvg-convert", "-f", "pdf", str(svg_path), "-o", str(pdf_path)], check=True)
+    return pdf_path
+
+
 if __name__ == "__main__":
     p1 = build_fig1()
     p2 = build_fig2()
+    p3 = build_fig3()
     print("Built:", p1, p1.stat().st_size, "bytes")
     print("Built:", p2, p2.stat().st_size, "bytes")
+    print("Built:", p3, p3.stat().st_size, "bytes")

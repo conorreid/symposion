@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 434" width="960" height="434">
+<style>
+  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A1A1A; }
+  .title { font-size: 13.3px; font-weight: 700; }
+  .sub { font-size: 10.1px; fill: #525860; }
+  .lbl { font-size: 9.7px; font-weight: 500; }
+  .lbl-bold { font-size: 9.8px; font-weight: 700; }
+  .num { font-size: 9.2px; font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 700; }
+  .c-ind { fill: #4A55A2; }
+  .c-car { fill: #9E1B32; }
+  .c-cel { fill: #2E6B5E; }
+  .axis { font-size: 9.3px; fill: #525860; }
+  .leg { font-size: 9.6px; fill: #222; }
+</style>
+<rect width="960" height="434" fill="#FFFFFF"/>
+<line x1="26" y1="20" x2="46" y2="20" stroke="#4A55A2" stroke-width="2.6"/>
+<circle cx="36" cy="20" r="3.8" fill="#4A55A2" stroke="#FFF" stroke-width="0.9"/>
+<text x="52" y="23" class="leg"><tspan font-weight="700">Cross-Arch 1.55B:</tspan> Qwen3 (ZH/GRC) → ChronoGPT-1999 U-Net (n=96)</text>
+<line x1="398" y1="20" x2="418" y2="20" stroke="#9E1B32" stroke-width="2.6"/>
+<circle cx="408" cy="20" r="3.8" fill="#9E1B32" stroke="#FFF" stroke-width="0.9"/>
+<text x="424" y="23" class="leg"><tspan font-weight="700">Pure Base 1B/1.5B:</tspan> Eidolon ↔ Zhaohun (n=96)</text>
+<line x1="686" y1="20" x2="706" y2="20" stroke="#2E6B5E" stroke-width="2.6"/>
+<circle cx="696" cy="20" r="3.8" fill="#2E6B5E" stroke="#FFF" stroke-width="0.9"/>
+<text x="712" y="23" class="leg"><tspan font-weight="700">Zero-Synth 300M:</tspan> Akhilleus ↔ Dongpo (n=96)</text>
+<rect x="18" y="36" width="456" height="384" rx="4" fill="#FAF9F6" stroke="#D8D4CC" stroke-width="1"/>
+<text x="32" y="58" class="title">A. PCA Rank-Truncation Curve (N = 647 Anchors)</text>
+<text x="32" y="73" class="sub">% of self-swap semantic span recovered above μ<tspan dy="2" font-size="7.4">B</tspan><tspan dy="-2">&#160;(pooled n = 96/regime)</tspan></text>
+<line x1="66" y1="368.0" x2="452" y2="368.0" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="59" y="371.5" text-anchor="end" class="axis">0%</text>
+<line x1="66" y1="307.6" x2="452" y2="307.6" stroke="#E6E3DC" stroke-width="1"/>
+<text x="59" y="311.1" text-anchor="end" class="axis">20%</text>
+<line x1="66" y1="247.1" x2="452" y2="247.1" stroke="#E6E3DC" stroke-width="1"/>
+<text x="59" y="250.6" text-anchor="end" class="axis">40%</text>
+<line x1="66" y1="186.7" x2="452" y2="186.7" stroke="#E6E3DC" stroke-width="1"/>
+<text x="59" y="190.2" text-anchor="end" class="axis">60%</text>
+<line x1="66" y1="126.3" x2="452" y2="126.3" stroke="#E6E3DC" stroke-width="1"/>
+<text x="59" y="129.8" text-anchor="end" class="axis">80%</text>
+<line x1="66" y1="90" x2="66" y2="368" stroke="#1A1A1A" stroke-width="1.1"/>
+<line x1="82.0" y1="368" x2="82.0" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="82.0" y="384" text-anchor="middle" class="axis">16</text>
+<line x1="132.6" y1="368" x2="132.6" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="132.6" y="384" text-anchor="middle" class="axis">32</text>
+<line x1="183.1" y1="368" x2="183.1" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="183.1" y="384" text-anchor="middle" class="axis">64</text>
+<line x1="233.7" y1="368" x2="233.7" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="233.7" y="384" text-anchor="middle" class="axis">128</text>
+<line x1="284.3" y1="368" x2="284.3" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="284.3" y="384" text-anchor="middle" class="axis">256</text>
+<line x1="334.9" y1="368" x2="334.9" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="334.9" y="384" text-anchor="middle" class="axis">384</text>
+<line x1="385.4" y1="368" x2="385.4" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="385.4" y="384" text-anchor="middle" class="axis">512</text>
+<line x1="436.0" y1="368" x2="436.0" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="436.0" y="384" text-anchor="middle" class="axis">646</text>
+<text x="259.0" y="402" text-anchor="middle" class="axis">Truncated Procrustes PCA rank k (full = 646)</text>
+<polyline points="82.0,315.7 132.6,317.2 183.1,255.3 233.7,177.9 284.3,133.5 334.9,145.0 385.4,140.2 436.0,138.6" fill="none" stroke="#4A55A2" stroke-width="2.4"/>
+<circle cx="82.0" cy="315.7" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="132.6" cy="317.2" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="183.1" cy="255.3" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="233.7" cy="177.9" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="284.3" cy="133.5" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="334.9" cy="145.0" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="385.4" cy="140.2" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="436.0" cy="138.6" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<polyline points="82.0,301.8 132.6,256.8 183.1,222.4 233.7,217.5 284.3,215.4 334.9,212.4 385.4,214.5 436.0,220.8" fill="none" stroke="#9E1B32" stroke-width="2.4"/>
+<circle cx="82.0" cy="301.8" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="132.6" cy="256.8" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="183.1" cy="222.4" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="233.7" cy="217.5" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="284.3" cy="215.4" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="334.9" cy="212.4" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="385.4" cy="214.5" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="436.0" cy="220.8" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<polyline points="82.0,304.2 132.6,266.2 183.1,219.0 233.7,235.3 284.3,227.5 334.9,233.5 385.4,226.6 436.0,225.1" fill="none" stroke="#2E6B5E" stroke-width="2.4"/>
+<circle cx="82.0" cy="304.2" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="132.6" cy="266.2" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="183.1" cy="219.0" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="233.7" cy="235.3" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="284.3" cy="227.5" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="334.9" cy="233.5" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="385.4" cy="226.6" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="436.0" cy="225.1" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<text x="284.3" y="122.5" text-anchor="middle" class="num c-ind">77.6% (k=256)</text>
+<text x="338.9" y="201.4" text-anchor="middle" class="num c-car">51.5% (k=384)</text>
+<text x="177.1" y="208.0" text-anchor="middle" class="num c-cel">49.3% (k=64)</text>
+<text x="138.6" y="333.2" text-anchor="start" class="sub c-ind">ChronoGPT k≤32: NS (top PCs non-semantic)</text>
+<rect x="486" y="36" width="456" height="384" rx="4" fill="#FAF9F6" stroke="#D8D4CC" stroke-width="1"/>
+<text x="500" y="58" class="title">B. Anchor-Count Scaling (Full-Rank Procrustes)</text>
+<text x="500" y="73" class="sub">Scaling 71 → 647 anchors flips all 6 directions above 0 raw margin (p = 0.0002)</text>
+<line x1="534" y1="368.0" x2="920" y2="368.0" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="527" y="371.5" text-anchor="end" class="axis">0%</text>
+<line x1="534" y1="307.6" x2="920" y2="307.6" stroke="#E6E3DC" stroke-width="1"/>
+<text x="527" y="311.1" text-anchor="end" class="axis">20%</text>
+<line x1="534" y1="247.1" x2="920" y2="247.1" stroke="#E6E3DC" stroke-width="1"/>
+<text x="527" y="250.6" text-anchor="end" class="axis">40%</text>
+<line x1="534" y1="186.7" x2="920" y2="186.7" stroke="#E6E3DC" stroke-width="1"/>
+<text x="527" y="190.2" text-anchor="end" class="axis">60%</text>
+<line x1="534" y1="126.3" x2="920" y2="126.3" stroke="#E6E3DC" stroke-width="1"/>
+<text x="527" y="129.8" text-anchor="end" class="axis">80%</text>
+<line x1="534" y1="90" x2="534" y2="368" stroke="#1A1A1A" stroke-width="1.1"/>
+<line x1="550.0" y1="368" x2="550.0" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="550.0" y="384" text-anchor="middle" class="axis">32</text>
+<line x1="620.8" y1="368" x2="620.8" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="620.8" y="384" text-anchor="middle" class="axis">71*</text>
+<line x1="691.6" y1="368" x2="691.6" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="691.6" y="384" text-anchor="middle" class="axis">150</text>
+<line x1="762.4" y1="368" x2="762.4" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="762.4" y="384" text-anchor="middle" class="axis">300</text>
+<line x1="833.2" y1="368" x2="833.2" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="833.2" y="384" text-anchor="middle" class="axis">450</text>
+<line x1="904.0" y1="368" x2="904.0" y2="372" stroke="#1A1A1A" stroke-width="1"/>
+<text x="904.0" y="384" text-anchor="middle" class="axis">647</text>
+<text x="727.0" y="402" text-anchor="middle" class="axis">Paired pre-modern anchors N (*71 = original core baseline)</text>
+<line x1="620.8" y1="94" x2="620.8" y2="368" stroke="#C5BEB0" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="624.8" y="104" class="axis">prior N=71</text>
+<polyline points="550.0,336.3 620.8,265.9 691.6,256.5 762.4,195.8 833.2,170.4 904.0,138.6" fill="none" stroke="#4A55A2" stroke-width="2.4"/>
+<circle cx="550.0" cy="336.3" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="620.8" cy="265.9" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="691.6" cy="256.5" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="762.4" cy="195.8" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="833.2" cy="170.4" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<circle cx="904.0" cy="138.6" r="4.0" fill="#4A55A2" stroke="#FFF" stroke-width="1"/>
+<polyline points="550.0,342.6 620.8,285.8 691.6,270.7 762.4,244.7 833.2,223.6 904.0,220.8" fill="none" stroke="#9E1B32" stroke-width="2.4"/>
+<circle cx="550.0" cy="342.6" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="620.8" cy="285.8" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="691.6" cy="270.7" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="762.4" cy="244.7" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="833.2" cy="223.6" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<circle cx="904.0" cy="220.8" r="4.0" fill="#9E1B32" stroke="#FFF" stroke-width="1"/>
+<polyline points="550.0,342.3 620.8,264.1 691.6,282.5 762.4,265.0 833.2,235.6 904.0,225.1" fill="none" stroke="#2E6B5E" stroke-width="2.4"/>
+<circle cx="550.0" cy="342.3" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="620.8" cy="264.1" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="691.6" cy="282.5" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="762.4" cy="265.0" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="833.2" cy="235.6" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<circle cx="904.0" cy="225.1" r="4.0" fill="#2E6B5E" stroke="#FFF" stroke-width="1"/>
+<text x="900.0" y="128.6" text-anchor="end" class="num c-ind">75.9% (ZH→EN 79.5%)</text>
+<text x="900.0" y="210.8" text-anchor="end" class="num c-car">48.7%</text>
+<text x="900.0" y="240.1" text-anchor="end" class="num c-cel">47.3%</text>
+<text x="625.8" y="255.1" text-anchor="start" class="axis">27–34%</text>
+</svg>
