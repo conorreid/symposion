@@ -612,9 +612,9 @@ def render_shrine() -> Path:
 
 <section class="sub-header">
   <div class="wrap">
-    <p class="book-code" style="margin-bottom:10px;"><a href="/symposion/">&larr; Symposion Journal</a> &middot; Living Pixel Courtyard &middot; Updated {_esc(updated_utc)}</p>
+    <p class="book-code" style="margin-bottom:10px;"><a href="/symposion/">&larr; Symposion Journal</a> &middot; <a href="/symposion/atlas/">Meaning Atlas</a> &middot; Living Pixel Courtyard &middot; Updated {_esc(updated_utc)}</p>
     <h1 class="sub-title">The Nightly Shrine <span class="native-script grc" lang="grc">συμπόσιον</span> <span class="native-script zh" lang="lzh">精舍</span></h1>
-    <p class="sub-dek">Every night at 03:00 CET, the Attic olive (Eidolon) and Song pine-plum bonsai (Zhaohun) are tended around the Shared Scroll beneath the five-lantern Guardian pavilion, with the Tuscan laurel (Virgilio) on the garden bench. Click any specimen in the garden to inspect its live adapter and latest turn.</p>
+    <p class="sub-dek">Every night at 03:00 CET, the Attic olive (Eidolon) and Song pine-plum bonsai (Zhaohun) are tended around the Shared Scroll beneath the five-lantern Guardian pavilion, with the Tuscan laurel (Virgilio) on the garden bench. Click any specimen in the garden to inspect its live adapter and latest turn, or <a href="/symposion/atlas/">explore the 327-concept Civilizational Meaning Atlas &rarr;</a></p>
   </div>
 </section>
 
