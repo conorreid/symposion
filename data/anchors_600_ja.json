@@ -1,0 +1,5166 @@
+[
+  {
+    "id": "earth",
+    "en": "earth",
+    "grc": "γῆς",
+    "zh": "地",
+    "cat": "core_71",
+    "ja": "地"
+  },
+  {
+    "id": "sky",
+    "en": "sky",
+    "grc": "οὐρανοῦ",
+    "zh": "天",
+    "cat": "core_71",
+    "ja": "天"
+  },
+  {
+    "id": "cloud",
+    "en": "cloud",
+    "grc": "νεφέλης",
+    "zh": "雲",
+    "cat": "core_71",
+    "ja": "雲"
+  },
+  {
+    "id": "rain",
+    "en": "rain",
+    "grc": "ὑετοῦ",
+    "zh": "雨",
+    "cat": "core_71",
+    "ja": "雨"
+  },
+  {
+    "id": "snow",
+    "en": "snow",
+    "grc": "χιόνος",
+    "zh": "雪",
+    "cat": "core_71",
+    "ja": "雪"
+  },
+  {
+    "id": "star",
+    "en": "star",
+    "grc": "ἄστρων",
+    "zh": "星",
+    "cat": "core_71",
+    "ja": "星"
+  },
+  {
+    "id": "spring_season",
+    "en": "spring",
+    "grc": "ἔαρος",
+    "zh": "春",
+    "cat": "core_71",
+    "ja": "春"
+  },
+  {
+    "id": "autumn",
+    "en": "autumn",
+    "grc": "φθινοπώρου",
+    "zh": "秋",
+    "cat": "core_71",
+    "ja": "秋"
+  },
+  {
+    "id": "forest",
+    "en": "forest",
+    "grc": "ὕλης",
+    "zh": "林",
+    "cat": "core_71",
+    "ja": "森"
+  },
+  {
+    "id": "flower",
+    "en": "flower",
+    "grc": "ἄνθους",
+    "zh": "花",
+    "cat": "core_71",
+    "ja": "花"
+  },
+  {
+    "id": "grass",
+    "en": "grass",
+    "grc": "πόας",
+    "zh": "草",
+    "cat": "core_71",
+    "ja": "草"
+  },
+  {
+    "id": "seed",
+    "en": "seed",
+    "grc": "σπέρματος",
+    "zh": "種",
+    "cat": "core_71",
+    "ja": "種"
+  },
+  {
+    "id": "fruit",
+    "en": "fruit",
+    "grc": "καρποῦ",
+    "zh": "果",
+    "cat": "core_71",
+    "ja": "果"
+  },
+  {
+    "id": "horse",
+    "en": "horse",
+    "grc": "ἵππου",
+    "zh": "馬",
+    "cat": "core_71",
+    "ja": "馬"
+  },
+  {
+    "id": "dog",
+    "en": "dog",
+    "grc": "κυνός",
+    "zh": "犬",
+    "cat": "core_71",
+    "ja": "犬"
+  },
+  {
+    "id": "wolf",
+    "en": "wolf",
+    "grc": "λύκου",
+    "zh": "狼",
+    "cat": "core_71",
+    "ja": "狼"
+  },
+  {
+    "id": "lion",
+    "en": "lion",
+    "grc": "λέοντος",
+    "zh": "獅",
+    "cat": "core_71",
+    "ja": "獅子"
+  },
+  {
+    "id": "serpent",
+    "en": "serpent",
+    "grc": "ὄφεως",
+    "zh": "蛇",
+    "cat": "core_71",
+    "ja": "蛇"
+  },
+  {
+    "id": "father",
+    "en": "father",
+    "grc": "πατρός",
+    "zh": "父",
+    "cat": "core_71",
+    "ja": "父"
+  },
+  {
+    "id": "brother",
+    "en": "brother",
+    "grc": "ἀδελφοῦ",
+    "zh": "兄",
+    "cat": "core_71",
+    "ja": "兄"
+  },
+  {
+    "id": "wife",
+    "en": "wife",
+    "grc": "γυναικός",
+    "zh": "妻",
+    "cat": "core_71",
+    "ja": "妻"
+  },
+  {
+    "id": "teacher",
+    "en": "teacher",
+    "grc": "διδασκάλου",
+    "zh": "師",
+    "cat": "core_71",
+    "ja": "師"
+  },
+  {
+    "id": "doctor",
+    "en": "doctor",
+    "grc": "ἰατροῦ",
+    "zh": "醫",
+    "cat": "core_71",
+    "ja": "醫"
+  },
+  {
+    "id": "farmer",
+    "en": "farmer",
+    "grc": "γεωργοῦ",
+    "zh": "農",
+    "cat": "core_71",
+    "ja": "農"
+  },
+  {
+    "id": "merchant",
+    "en": "merchant",
+    "grc": "ἐμπόρου",
+    "zh": "商",
+    "cat": "core_71",
+    "ja": "商"
+  },
+  {
+    "id": "city",
+    "en": "city",
+    "grc": "πόλεως",
+    "zh": "城",
+    "cat": "core_71",
+    "ja": "市"
+  },
+  {
+    "id": "temple",
+    "en": "temple",
+    "grc": "ἱεροῦ",
+    "zh": "廟",
+    "cat": "core_71",
+    "ja": "寺"
+  },
+  {
+    "id": "bridge",
+    "en": "bridge",
+    "grc": "γεφύρας",
+    "zh": "橋",
+    "cat": "core_71",
+    "ja": "橋"
+  },
+  {
+    "id": "gate",
+    "en": "gate",
+    "grc": "πύλης",
+    "zh": "門",
+    "cat": "core_71",
+    "ja": "門"
+  },
+  {
+    "id": "wall",
+    "en": "wall",
+    "grc": "τείχους",
+    "zh": "牆",
+    "cat": "core_71",
+    "ja": "壁"
+  },
+  {
+    "id": "book",
+    "en": "book",
+    "grc": "βιβλίου",
+    "zh": "書",
+    "cat": "core_71",
+    "ja": "書"
+  },
+  {
+    "id": "name",
+    "en": "name",
+    "grc": "ὀνόματος",
+    "zh": "名",
+    "cat": "core_71",
+    "ja": "名"
+  },
+  {
+    "id": "voice",
+    "en": "voice",
+    "grc": "φωνῆς",
+    "zh": "聲",
+    "cat": "core_71",
+    "ja": "聲"
+  },
+  {
+    "id": "eye",
+    "en": "eye",
+    "grc": "ὀφθαλμοῦ",
+    "zh": "目",
+    "cat": "core_71",
+    "ja": "目"
+  },
+  {
+    "id": "hand",
+    "en": "hand",
+    "grc": "χειρός",
+    "zh": "手",
+    "cat": "core_71",
+    "ja": "手"
+  },
+  {
+    "id": "heart",
+    "en": "heart",
+    "grc": "καρδίας",
+    "zh": "心",
+    "cat": "core_71",
+    "ja": "心"
+  },
+  {
+    "id": "head",
+    "en": "head",
+    "grc": "κεφαλῆς",
+    "zh": "首",
+    "cat": "core_71",
+    "ja": "頭"
+  },
+  {
+    "id": "bone",
+    "en": "bone",
+    "grc": "ὀστέου",
+    "zh": "骨",
+    "cat": "core_71",
+    "ja": "骨"
+  },
+  {
+    "id": "dream",
+    "en": "dream",
+    "grc": "ὀνείρου",
+    "zh": "夢",
+    "cat": "core_71",
+    "ja": "夢"
+  },
+  {
+    "id": "truth",
+    "en": "truth",
+    "grc": "ἀληθείας",
+    "zh": "真",
+    "cat": "core_71",
+    "ja": "眞實"
+  },
+  {
+    "id": "lie",
+    "en": "lie",
+    "grc": "ψεύδους",
+    "zh": "偽",
+    "cat": "core_71",
+    "ja": "偽"
+  },
+  {
+    "id": "time",
+    "en": "time",
+    "grc": "χρόνου",
+    "zh": "時",
+    "cat": "core_71",
+    "ja": "時"
+  },
+  {
+    "id": "number",
+    "en": "number",
+    "grc": "ἀριθμοῦ",
+    "zh": "數",
+    "cat": "core_71",
+    "ja": "數"
+  },
+  {
+    "id": "medicine",
+    "en": "medicine",
+    "grc": "φαρμάκου",
+    "zh": "藥",
+    "cat": "core_71",
+    "ja": "藥"
+  },
+  {
+    "id": "prison",
+    "en": "prison",
+    "grc": "δεσμωτηρίου",
+    "zh": "獄",
+    "cat": "core_71",
+    "ja": "獄"
+  },
+  {
+    "id": "tribute",
+    "en": "tribute",
+    "grc": "φόρου",
+    "zh": "稅",
+    "cat": "core_71",
+    "ja": "貢"
+  },
+  {
+    "id": "harbor",
+    "en": "harbor",
+    "grc": "λιμένος",
+    "zh": "港",
+    "cat": "core_71",
+    "ja": "港"
+  },
+  {
+    "id": "lamp",
+    "en": "lamp",
+    "grc": "λύχνου",
+    "zh": "燈",
+    "cat": "core_71",
+    "ja": "燈"
+  },
+  {
+    "id": "stone",
+    "en": "stone",
+    "grc": "λίθος",
+    "zh": "石",
+    "cat": "core_71",
+    "ja": "石"
+  },
+  {
+    "id": "river",
+    "en": "river",
+    "grc": "ποταμός",
+    "zh": "河",
+    "cat": "core_71",
+    "ja": "川"
+  },
+  {
+    "id": "tree",
+    "en": "tree",
+    "grc": "δένδρον",
+    "zh": "樹",
+    "cat": "core_71",
+    "ja": "木"
+  },
+  {
+    "id": "wind",
+    "en": "wind",
+    "grc": "ἄνεμος",
+    "zh": "風",
+    "cat": "core_71",
+    "ja": "風"
+  },
+  {
+    "id": "moon",
+    "en": "moon",
+    "grc": "σελήνη",
+    "zh": "月",
+    "cat": "core_71",
+    "ja": "月"
+  },
+  {
+    "id": "ship",
+    "en": "ship",
+    "grc": "ναῦς",
+    "zh": "舟",
+    "cat": "core_71",
+    "ja": "船"
+  },
+  {
+    "id": "road",
+    "en": "road",
+    "grc": "ὁδός",
+    "zh": "道",
+    "cat": "core_71",
+    "ja": "道"
+  },
+  {
+    "id": "mirror",
+    "en": "mirror",
+    "grc": "κάτοπτρον",
+    "zh": "鏡",
+    "cat": "core_71",
+    "ja": "鏡"
+  },
+  {
+    "id": "blood",
+    "en": "blood",
+    "grc": "αἷμα",
+    "zh": "血",
+    "cat": "core_71",
+    "ja": "血"
+  },
+  {
+    "id": "dust",
+    "en": "dust",
+    "grc": "κόνις",
+    "zh": "塵",
+    "cat": "core_71",
+    "ja": "塵"
+  },
+  {
+    "id": "shadow",
+    "en": "shadow",
+    "grc": "σκιά",
+    "zh": "影",
+    "cat": "core_71",
+    "ja": "影"
+  },
+  {
+    "id": "house",
+    "en": "house",
+    "grc": "οἶκος",
+    "zh": "室",
+    "cat": "core_71",
+    "ja": "家"
+  },
+  {
+    "id": "sword",
+    "en": "sword",
+    "grc": "ξίφος",
+    "zh": "劍",
+    "cat": "core_71",
+    "ja": "刀"
+  },
+  {
+    "id": "mother",
+    "en": "mother",
+    "grc": "μήτηρ",
+    "zh": "母",
+    "cat": "core_71",
+    "ja": "母"
+  },
+  {
+    "id": "child",
+    "en": "child",
+    "grc": "παῖς",
+    "zh": "子",
+    "cat": "core_71",
+    "ja": "子"
+  },
+  {
+    "id": "stranger",
+    "en": "stranger",
+    "grc": "ξένος",
+    "zh": "客",
+    "cat": "core_71",
+    "ja": "客"
+  },
+  {
+    "id": "memory",
+    "en": "memory",
+    "grc": "μνήμη",
+    "zh": "憶",
+    "cat": "core_71",
+    "ja": "記憶"
+  },
+  {
+    "id": "justice",
+    "en": "justice",
+    "grc": "δικαιοσύνη",
+    "zh": "義",
+    "cat": "core_71",
+    "ja": "義"
+  },
+  {
+    "id": "law",
+    "en": "law",
+    "grc": "νόμος",
+    "zh": "法",
+    "cat": "core_71",
+    "ja": "法"
+  },
+  {
+    "id": "oath",
+    "en": "oath",
+    "grc": "ὅρκος",
+    "zh": "誓",
+    "cat": "core_71",
+    "ja": "誓"
+  },
+  {
+    "id": "virtue",
+    "en": "virtue",
+    "grc": "ἀρετή",
+    "zh": "德",
+    "cat": "core_71",
+    "ja": "德"
+  },
+  {
+    "id": "mercy",
+    "en": "mercy",
+    "grc": "ἔλεος",
+    "zh": "仁",
+    "cat": "core_71",
+    "ja": "慈悲"
+  },
+  {
+    "id": "fate",
+    "en": "fate",
+    "grc": "τύχη",
+    "zh": "命",
+    "cat": "core_71",
+    "ja": "運命"
+  },
+  {
+    "id": "bear",
+    "en": "bear",
+    "grc": "ἄρκτου",
+    "zh": "熊",
+    "cat": "animals_wild",
+    "ja": "熊"
+  },
+  {
+    "id": "fox",
+    "en": "fox",
+    "grc": "ἀλώπεκος",
+    "zh": "狐",
+    "cat": "animals_wild",
+    "ja": "狐"
+  },
+  {
+    "id": "leopard",
+    "en": "leopard",
+    "grc": "παρδάλιος",
+    "zh": "豹",
+    "cat": "animals_wild",
+    "ja": "豹"
+  },
+  {
+    "id": "hare",
+    "en": "hare",
+    "grc": "λαγῶ",
+    "zh": "兔",
+    "cat": "animals_wild",
+    "ja": "兎"
+  },
+  {
+    "id": "boar",
+    "en": "boar",
+    "grc": "ὑός",
+    "zh": "豕",
+    "cat": "animals_wild",
+    "ja": "猪"
+  },
+  {
+    "id": "elephant",
+    "en": "elephant",
+    "grc": "ἐλέφαντος",
+    "zh": "象",
+    "cat": "animals_wild",
+    "ja": "象"
+  },
+  {
+    "id": "camel",
+    "en": "camel",
+    "grc": "καμήλου",
+    "zh": "駝",
+    "cat": "animals_wild",
+    "ja": "駱駝"
+  },
+  {
+    "id": "ape",
+    "en": "ape",
+    "grc": "πιθήκου",
+    "zh": "獼",
+    "cat": "animals_wild",
+    "ja": "猿"
+  },
+  {
+    "id": "mouse",
+    "en": "mouse",
+    "grc": "μυός",
+    "zh": "鼠",
+    "cat": "animals_wild",
+    "ja": "鼠"
+  },
+  {
+    "id": "bat",
+    "en": "bat",
+    "grc": "νυκτερίδος",
+    "zh": "蝠",
+    "cat": "animals_wild",
+    "ja": "蝙蝠"
+  },
+  {
+    "id": "eagle",
+    "en": "eagle",
+    "grc": "ἀετοῦ",
+    "zh": "鷹",
+    "cat": "animals_wild",
+    "ja": "鷲"
+  },
+  {
+    "id": "hawk",
+    "en": "hawk",
+    "grc": "ἱέρακος",
+    "zh": "鷂",
+    "cat": "animals_wild",
+    "ja": "鷹"
+  },
+  {
+    "id": "raven",
+    "en": "raven",
+    "grc": "κόρακος",
+    "zh": "鴉",
+    "cat": "animals_wild",
+    "ja": "鴉"
+  },
+  {
+    "id": "crow",
+    "en": "crow",
+    "grc": "κορώνης",
+    "zh": "烏",
+    "cat": "animals_wild",
+    "ja": "烏"
+  },
+  {
+    "id": "owl",
+    "en": "owl",
+    "grc": "γλαυκός",
+    "zh": "鴞",
+    "cat": "animals_wild",
+    "ja": "梟"
+  },
+  {
+    "id": "swallow",
+    "en": "swallow",
+    "grc": "χελιδόνος",
+    "zh": "燕",
+    "cat": "animals_wild",
+    "ja": "燕"
+  },
+  {
+    "id": "crane",
+    "en": "crane",
+    "grc": "γεράνου",
+    "zh": "鶴",
+    "cat": "animals_wild",
+    "ja": "鶴"
+  },
+  {
+    "id": "stork",
+    "en": "stork",
+    "grc": "πελαργοῦ",
+    "zh": "鸛",
+    "cat": "animals_wild",
+    "ja": "鸛"
+  },
+  {
+    "id": "heron",
+    "en": "heron",
+    "grc": "ἐρωδιοῦ",
+    "zh": "鷺",
+    "cat": "animals_wild",
+    "ja": "鷺"
+  },
+  {
+    "id": "swan",
+    "en": "swan",
+    "grc": "κύκνου",
+    "zh": "鵠",
+    "cat": "animals_wild",
+    "ja": "鵠"
+  },
+  {
+    "id": "dove",
+    "en": "dove",
+    "grc": "περιστερᾶς",
+    "zh": "鳩",
+    "cat": "animals_wild",
+    "ja": "鳩"
+  },
+  {
+    "id": "sparrow",
+    "en": "sparrow",
+    "grc": "στρουθοῦ",
+    "zh": "雀",
+    "cat": "animals_wild",
+    "ja": "雀"
+  },
+  {
+    "id": "lark",
+    "en": "lark",
+    "grc": "κορυδαλοῦ",
+    "zh": "鸝",
+    "cat": "animals_wild",
+    "ja": "雲雀"
+  },
+  {
+    "id": "peacock",
+    "en": "peacock",
+    "grc": "ταῶνος",
+    "zh": "鳳",
+    "cat": "animals_wild",
+    "ja": "孔雀"
+  },
+  {
+    "id": "goose",
+    "en": "goose",
+    "grc": "χηνός",
+    "zh": "鴈",
+    "cat": "animals_wild",
+    "ja": "雁"
+  },
+  {
+    "id": "duck",
+    "en": "duck",
+    "grc": "νήσσης",
+    "zh": "鶩",
+    "cat": "animals_wild",
+    "ja": "鴨"
+  },
+  {
+    "id": "viper",
+    "en": "viper",
+    "grc": "ἔχιδνης",
+    "zh": "虺",
+    "cat": "animals_wild",
+    "ja": "蝮"
+  },
+  {
+    "id": "tortoise",
+    "en": "tortoise",
+    "grc": "χελώνης",
+    "zh": "龜",
+    "cat": "animals_wild",
+    "ja": "龜"
+  },
+  {
+    "id": "frog",
+    "en": "frog",
+    "grc": "βατράχου",
+    "zh": "蛙",
+    "cat": "animals_wild",
+    "ja": "蛙"
+  },
+  {
+    "id": "scorpion",
+    "en": "scorpion",
+    "grc": "σκορπίου",
+    "zh": "蠍",
+    "cat": "animals_wild",
+    "ja": "蠍"
+  },
+  {
+    "id": "spider",
+    "en": "spider",
+    "grc": "ἀράχνης",
+    "zh": "蛛",
+    "cat": "animals_wild",
+    "ja": "蜘蛛"
+  },
+  {
+    "id": "wasp",
+    "en": "wasp",
+    "grc": "σφηκός",
+    "zh": "蠭",
+    "cat": "animals_wild",
+    "ja": "蜂"
+  },
+  {
+    "id": "ant",
+    "en": "ant",
+    "grc": "μύρμηκος",
+    "zh": "蟻",
+    "cat": "animals_wild",
+    "ja": "蟻"
+  },
+  {
+    "id": "fly",
+    "en": "fly",
+    "grc": "μυίας",
+    "zh": "蠅",
+    "cat": "animals_wild",
+    "ja": "蠅"
+  },
+  {
+    "id": "gnat",
+    "en": "gnat",
+    "grc": "κώνωπος",
+    "zh": "蚊",
+    "cat": "animals_wild",
+    "ja": "蚊"
+  },
+  {
+    "id": "locust",
+    "en": "locust",
+    "grc": "ἀκρίδος",
+    "zh": "蝗",
+    "cat": "animals_wild",
+    "ja": "蝗"
+  },
+  {
+    "id": "cicada",
+    "en": "cicada",
+    "grc": "τέττιγος",
+    "zh": "蟬",
+    "cat": "animals_wild",
+    "ja": "蟬"
+  },
+  {
+    "id": "moth",
+    "en": "moth",
+    "grc": "σητός",
+    "zh": "蟊",
+    "cat": "animals_wild",
+    "ja": "蛾"
+  },
+  {
+    "id": "worm",
+    "en": "worm",
+    "grc": "σκώληκος",
+    "zh": "螣",
+    "cat": "animals_wild",
+    "ja": "蟲"
+  },
+  {
+    "id": "snail",
+    "en": "snail",
+    "grc": "κοχλίου",
+    "zh": "蚡",
+    "cat": "animals_wild",
+    "ja": "蝸牛"
+  },
+  {
+    "id": "oyster",
+    "en": "oyster",
+    "grc": "ὀστρέου",
+    "zh": "蚌",
+    "cat": "animals_wild",
+    "ja": "牡蠣"
+  },
+  {
+    "id": "crab",
+    "en": "crab",
+    "grc": "καρκίνου",
+    "zh": "蟹",
+    "cat": "animals_wild",
+    "ja": "蟹"
+  },
+  {
+    "id": "octopus",
+    "en": "octopus",
+    "grc": "πολύποδος",
+    "zh": "蛸",
+    "cat": "animals_wild",
+    "ja": "蛸"
+  },
+  {
+    "id": "shark",
+    "en": "shark",
+    "grc": "καρχαρίου",
+    "zh": "魦",
+    "cat": "animals_wild",
+    "ja": "鮫"
+  },
+  {
+    "id": "whale",
+    "en": "whale",
+    "grc": "κήτους",
+    "zh": "鯨",
+    "cat": "animals_wild",
+    "ja": "鯨"
+  },
+  {
+    "id": "dolphin",
+    "en": "dolphin",
+    "grc": "δελφῖνος",
+    "zh": "鯪",
+    "cat": "animals_wild",
+    "ja": "海豚"
+  },
+  {
+    "id": "panther",
+    "en": "panther",
+    "grc": "πάνθηρος",
+    "zh": "麕",
+    "cat": "animals_wild",
+    "ja": "豹"
+  },
+  {
+    "id": "jackal",
+    "en": "jackal",
+    "grc": "θωός",
+    "zh": "狻",
+    "cat": "animals_wild",
+    "ja": "豺"
+  },
+  {
+    "id": "hyena",
+    "en": "hyena",
+    "grc": "ὑαίνης",
+    "zh": "猱",
+    "cat": "animals_wild",
+    "ja": "猱",
+    "ja_orig": "鬣狗"
+  },
+  {
+    "id": "badger",
+    "en": "badger",
+    "grc": "μέλης",
+    "zh": "獾",
+    "cat": "animals_wild",
+    "ja": "穴熊"
+  },
+  {
+    "id": "weasel",
+    "en": "weasel",
+    "grc": "γαλέης",
+    "zh": "鼬",
+    "cat": "animals_wild",
+    "ja": "鼬"
+  },
+  {
+    "id": "hedgehog",
+    "en": "hedgehog",
+    "grc": "ἐχίνου",
+    "zh": "蝟",
+    "cat": "animals_wild",
+    "ja": "蝟",
+    "ja_orig": "針鼠"
+  },
+  {
+    "id": "mole",
+    "en": "mole",
+    "grc": "ἀσπάλακος",
+    "zh": "鼴",
+    "cat": "animals_wild",
+    "ja": "鼴鼠"
+  },
+  {
+    "id": "lizard",
+    "en": "lizard",
+    "grc": "σαύρας",
+    "zh": "蜥",
+    "cat": "animals_wild",
+    "ja": "蜥蜴"
+  },
+  {
+    "id": "beaver",
+    "en": "beaver",
+    "grc": "κάστορος",
+    "zh": "鼲",
+    "cat": "animals_wild",
+    "ja": "海狸"
+  },
+  {
+    "id": "pelican",
+    "en": "pelican",
+    "grc": "πελεκᾶνος",
+    "zh": "鵜",
+    "cat": "animals_wild",
+    "ja": "鵜",
+    "ja_orig": "伽藍鳥"
+  },
+  {
+    "id": "partridge",
+    "en": "partridge",
+    "grc": "πέρδικος",
+    "zh": "鴣",
+    "cat": "animals_wild",
+    "ja": "鷓鴣"
+  },
+  {
+    "id": "quail",
+    "en": "quail",
+    "grc": "ὄρτυγος",
+    "zh": "鵪",
+    "cat": "animals_wild",
+    "ja": "鶉"
+  },
+  {
+    "id": "pheasant",
+    "en": "pheasant",
+    "grc": "φασιανοῦ",
+    "zh": "雉",
+    "cat": "animals_wild",
+    "ja": "雉"
+  },
+  {
+    "id": "magpie",
+    "en": "magpie",
+    "grc": "κίττης",
+    "zh": "鵲",
+    "cat": "animals_wild",
+    "ja": "鵲"
+  },
+  {
+    "id": "wheat",
+    "en": "wheat",
+    "grc": "πυροῦ",
+    "zh": "麥",
+    "cat": "plants_food",
+    "ja": "麥"
+  },
+  {
+    "id": "barley",
+    "en": "barley",
+    "grc": "κριθῆς",
+    "zh": "麰",
+    "cat": "plants_food",
+    "ja": "大麥"
+  },
+  {
+    "id": "millet",
+    "en": "millet",
+    "grc": "κεγχροῦ",
+    "zh": "稷",
+    "cat": "plants_food",
+    "ja": "粟"
+  },
+  {
+    "id": "rice",
+    "en": "rice",
+    "grc": "ὄρυζης",
+    "zh": "稻",
+    "cat": "plants_food",
+    "ja": "稻"
+  },
+  {
+    "id": "bean",
+    "en": "bean",
+    "grc": "κυάμου",
+    "zh": "菽",
+    "cat": "plants_food",
+    "ja": "豆"
+  },
+  {
+    "id": "lentil",
+    "en": "lentil",
+    "grc": "φακοῦ",
+    "zh": "菉",
+    "cat": "plants_food",
+    "ja": "平豆"
+  },
+  {
+    "id": "pea",
+    "en": "pea",
+    "grc": "πίσου",
+    "zh": "豌",
+    "cat": "plants_food",
+    "ja": "豌豆"
+  },
+  {
+    "id": "garlic",
+    "en": "garlic",
+    "grc": "σκορόδου",
+    "zh": "蒜",
+    "cat": "plants_food",
+    "ja": "蒜"
+  },
+  {
+    "id": "onion",
+    "en": "onion",
+    "grc": "κρομμύου",
+    "zh": "蔥",
+    "cat": "plants_food",
+    "ja": "蔥",
+    "ja_orig": "玉葱"
+  },
+  {
+    "id": "leek",
+    "en": "leek",
+    "grc": "πράσου",
+    "zh": "薤",
+    "cat": "plants_food",
+    "ja": "葱"
+  },
+  {
+    "id": "radish",
+    "en": "radish",
+    "grc": "ῥαφάνου",
+    "zh": "菔",
+    "cat": "plants_food",
+    "ja": "大根"
+  },
+  {
+    "id": "turnip",
+    "en": "turnip",
+    "grc": "γογγύλης",
+    "zh": "菁",
+    "cat": "plants_food",
+    "ja": "蕪"
+  },
+  {
+    "id": "gourd",
+    "en": "gourd",
+    "grc": "κολοκύνθης",
+    "zh": "瓠",
+    "cat": "plants_food",
+    "ja": "瓢"
+  },
+  {
+    "id": "melon",
+    "en": "melon",
+    "grc": "πέπωνος",
+    "zh": "瓜",
+    "cat": "plants_food",
+    "ja": "瓜"
+  },
+  {
+    "id": "cucumber",
+    "en": "cucumber",
+    "grc": "σικύου",
+    "zh": "瓞",
+    "cat": "plants_food",
+    "ja": "胡瓜"
+  },
+  {
+    "id": "apple",
+    "en": "apple",
+    "grc": "μήλου",
+    "zh": "柰",
+    "cat": "plants_food",
+    "ja": "林檎"
+  },
+  {
+    "id": "pear",
+    "en": "pear",
+    "grc": "ἀπίου",
+    "zh": "梨",
+    "cat": "plants_food",
+    "ja": "梨"
+  },
+  {
+    "id": "plum",
+    "en": "plum",
+    "grc": "κοκκυμήλου",
+    "zh": "李",
+    "cat": "plants_food",
+    "ja": "李"
+  },
+  {
+    "id": "peach",
+    "en": "peach",
+    "grc": "περσικοῦ",
+    "zh": "桃",
+    "cat": "plants_food",
+    "ja": "桃"
+  },
+  {
+    "id": "cherry",
+    "en": "cherry",
+    "grc": "κεράσου",
+    "zh": "櫻",
+    "cat": "plants_food",
+    "ja": "櫻"
+  },
+  {
+    "id": "fig",
+    "en": "fig",
+    "grc": "σύκου",
+    "zh": "樝",
+    "cat": "plants_food",
+    "ja": "無花果"
+  },
+  {
+    "id": "grape",
+    "en": "grape",
+    "grc": "σταφυλῆς",
+    "zh": "蒲",
+    "cat": "plants_food",
+    "ja": "葡萄"
+  },
+  {
+    "id": "olive",
+    "en": "olive",
+    "grc": "ἐλαίας",
+    "zh": "橄",
+    "cat": "plants_food",
+    "ja": "橄欖"
+  },
+  {
+    "id": "walnut",
+    "en": "walnut",
+    "grc": "κάρυος",
+    "zh": "核",
+    "cat": "plants_food",
+    "ja": "胡桃"
+  },
+  {
+    "id": "almond",
+    "en": "almond",
+    "grc": "ἀμυγδάλου",
+    "zh": "杏",
+    "cat": "plants_food",
+    "ja": "扁桃"
+  },
+  {
+    "id": "pine",
+    "en": "pine",
+    "grc": "πίτυος",
+    "zh": "松",
+    "cat": "plants_food",
+    "ja": "松"
+  },
+  {
+    "id": "oak",
+    "en": "oak",
+    "grc": "δρυός",
+    "zh": "櫟",
+    "cat": "plants_food",
+    "ja": "櫟"
+  },
+  {
+    "id": "willow",
+    "en": "willow",
+    "grc": "ἰτέας",
+    "zh": "柳",
+    "cat": "plants_food",
+    "ja": "柳"
+  },
+  {
+    "id": "cypress",
+    "en": "cypress",
+    "grc": "κυπαρίσσου",
+    "zh": "柏",
+    "cat": "plants_food",
+    "ja": "檜"
+  },
+  {
+    "id": "cedar",
+    "en": "cedar",
+    "grc": "κέδρου",
+    "zh": "楠",
+    "cat": "plants_food",
+    "ja": "杉"
+  },
+  {
+    "id": "bamboo",
+    "en": "bamboo",
+    "grc": "καλάμου",
+    "zh": "竹",
+    "cat": "plants_food",
+    "ja": "竹"
+  },
+  {
+    "id": "reed",
+    "en": "reed",
+    "grc": "δόνακος",
+    "zh": "葦",
+    "cat": "plants_food",
+    "ja": "葦"
+  },
+  {
+    "id": "lotus",
+    "en": "lotus",
+    "grc": "λωτοῦ",
+    "zh": "蓮",
+    "cat": "plants_food",
+    "ja": "蓮"
+  },
+  {
+    "id": "lily",
+    "en": "lily",
+    "grc": "κρίνου",
+    "zh": "萱",
+    "cat": "plants_food",
+    "ja": "百合"
+  },
+  {
+    "id": "rose",
+    "en": "rose",
+    "grc": "ῥόδου",
+    "zh": "薔",
+    "cat": "plants_food",
+    "ja": "薔薇"
+  },
+  {
+    "id": "iris",
+    "en": "iris",
+    "grc": "ἴριδος",
+    "zh": "蘭",
+    "cat": "plants_food",
+    "ja": "菖蒲"
+  },
+  {
+    "id": "moss",
+    "en": "moss",
+    "grc": "βρύου",
+    "zh": "苔",
+    "cat": "plants_food",
+    "ja": "苔"
+  },
+  {
+    "id": "fern",
+    "en": "fern",
+    "grc": "πτερίδος",
+    "zh": "蕨",
+    "cat": "plants_food",
+    "ja": "蕨"
+  },
+  {
+    "id": "ivy",
+    "en": "ivy",
+    "grc": "κιττοῦ",
+    "zh": "蔦",
+    "cat": "plants_food",
+    "ja": "蔦"
+  },
+  {
+    "id": "thorn",
+    "en": "thorn",
+    "grc": "ἀκάνθης",
+    "zh": "棘",
+    "cat": "plants_food",
+    "ja": "棘"
+  },
+  {
+    "id": "bark",
+    "en": "bark",
+    "grc": "φλοιοῦ",
+    "zh": "皮",
+    "cat": "plants_food",
+    "ja": "皮"
+  },
+  {
+    "id": "root",
+    "en": "root",
+    "grc": "ῥίζης",
+    "zh": "根",
+    "cat": "plants_food",
+    "ja": "根"
+  },
+  {
+    "id": "branch",
+    "en": "branch",
+    "grc": "κλάδου",
+    "zh": "枝",
+    "cat": "plants_food",
+    "ja": "枝"
+  },
+  {
+    "id": "leaf",
+    "en": "leaf",
+    "grc": "φύλλου",
+    "zh": "葉",
+    "cat": "plants_food",
+    "ja": "葉"
+  },
+  {
+    "id": "bud",
+    "en": "bud",
+    "grc": "κάλυκος",
+    "zh": "蓇",
+    "cat": "plants_food",
+    "ja": "蕾"
+  },
+  {
+    "id": "chaff",
+    "en": "chaff",
+    "grc": "ἀχύρου",
+    "zh": "糠",
+    "cat": "plants_food",
+    "ja": "糠"
+  },
+  {
+    "id": "straw",
+    "en": "straw",
+    "grc": "καλάμης",
+    "zh": "藁",
+    "cat": "plants_food",
+    "ja": "藁"
+  },
+  {
+    "id": "flour",
+    "en": "flour",
+    "grc": "ἀλεύρου",
+    "zh": "麪",
+    "cat": "plants_food",
+    "ja": "粉"
+  },
+  {
+    "id": "dough",
+    "en": "dough",
+    "grc": "μάζης",
+    "zh": "餳",
+    "cat": "plants_food",
+    "ja": "生地"
+  },
+  {
+    "id": "salt",
+    "en": "salt",
+    "grc": "ἁλός",
+    "zh": "鹽",
+    "cat": "plants_food",
+    "ja": "鹽"
+  },
+  {
+    "id": "oil",
+    "en": "oil",
+    "grc": "ἐλαίου",
+    "zh": "油",
+    "cat": "plants_food",
+    "ja": "油"
+  },
+  {
+    "id": "vinegar",
+    "en": "vinegar",
+    "grc": "ὄξους",
+    "zh": "醯",
+    "cat": "plants_food",
+    "ja": "酢"
+  },
+  {
+    "id": "milk",
+    "en": "milk",
+    "grc": "γάλακτος",
+    "zh": "乳",
+    "cat": "plants_food",
+    "ja": "乳"
+  },
+  {
+    "id": "butter",
+    "en": "butter",
+    "grc": "βουτύρου",
+    "zh": "酥",
+    "cat": "plants_food",
+    "ja": "酥"
+  },
+  {
+    "id": "cheese",
+    "en": "cheese",
+    "grc": "τυροῦ",
+    "zh": "酪",
+    "cat": "plants_food",
+    "ja": "酪"
+  },
+  {
+    "id": "egg",
+    "en": "egg",
+    "grc": "ῳοῦ",
+    "zh": "卵",
+    "cat": "plants_food",
+    "ja": "卵"
+  },
+  {
+    "id": "meat",
+    "en": "meat",
+    "grc": "κρέως",
+    "zh": "肉",
+    "cat": "plants_food",
+    "ja": "肉"
+  },
+  {
+    "id": "broth",
+    "en": "broth",
+    "grc": "ζωμοῦ",
+    "zh": "羹",
+    "cat": "plants_food",
+    "ja": "汁"
+  },
+  {
+    "id": "cake",
+    "en": "cake",
+    "grc": "πέμματος",
+    "zh": "餠",
+    "cat": "plants_food",
+    "ja": "餠"
+  },
+  {
+    "id": "porridge",
+    "en": "porridge",
+    "grc": "ἀλφίτου",
+    "zh": "糜",
+    "cat": "plants_food",
+    "ja": "粥"
+  },
+  {
+    "id": "tea",
+    "en": "tea",
+    "grc": "βοτάνης",
+    "zh": "茶",
+    "cat": "plants_food",
+    "ja": "茶"
+  },
+  {
+    "id": "ginger",
+    "en": "ginger",
+    "grc": "ζιγγίβερος",
+    "zh": "薑",
+    "cat": "plants_food",
+    "ja": "薑"
+  },
+  {
+    "id": "pepper",
+    "en": "pepper",
+    "grc": "πέπερος",
+    "zh": "椒",
+    "cat": "plants_food",
+    "ja": "椒"
+  },
+  {
+    "id": "hair",
+    "en": "hair",
+    "grc": "τρίχός",
+    "zh": "髮",
+    "cat": "body_medicine",
+    "ja": "髮"
+  },
+  {
+    "id": "beard",
+    "en": "beard",
+    "grc": "πώγωνος",
+    "zh": "須",
+    "cat": "body_medicine",
+    "ja": "鬚"
+  },
+  {
+    "id": "brow",
+    "en": "brow",
+    "grc": "ὀφρύος",
+    "zh": "顙",
+    "cat": "body_medicine",
+    "ja": "眉"
+  },
+  {
+    "id": "forehead",
+    "en": "forehead",
+    "grc": "μετώπου",
+    "zh": "顬",
+    "cat": "body_medicine",
+    "ja": "額"
+  },
+  {
+    "id": "eyelid",
+    "en": "eyelid",
+    "grc": "βλεφάρου",
+    "zh": "瞼",
+    "cat": "body_medicine",
+    "ja": "瞼"
+  },
+  {
+    "id": "cheek",
+    "en": "cheek",
+    "grc": "παρειᾶς",
+    "zh": "頰",
+    "cat": "body_medicine",
+    "ja": "頰"
+  },
+  {
+    "id": "nose",
+    "en": "nose",
+    "grc": "ῥινός",
+    "zh": "鼻",
+    "cat": "body_medicine",
+    "ja": "鼻"
+  },
+  {
+    "id": "nostril",
+    "en": "nostril",
+    "grc": "μυκτῆρος",
+    "zh": "鼽",
+    "cat": "body_medicine",
+    "ja": "鼻孔"
+  },
+  {
+    "id": "lip",
+    "en": "lip",
+    "grc": "χείλους",
+    "zh": "脣",
+    "cat": "body_medicine",
+    "ja": "脣"
+  },
+  {
+    "id": "tooth",
+    "en": "tooth",
+    "grc": "ὀδόντος",
+    "zh": "齒",
+    "cat": "body_medicine",
+    "ja": "齒"
+  },
+  {
+    "id": "tongue",
+    "en": "tongue",
+    "grc": "γλώττης",
+    "zh": "舌",
+    "cat": "body_medicine",
+    "ja": "舌"
+  },
+  {
+    "id": "chin",
+    "en": "chin",
+    "grc": "γένειος",
+    "zh": "頤",
+    "cat": "body_medicine",
+    "ja": "頤"
+  },
+  {
+    "id": "throat",
+    "en": "throat",
+    "grc": "λάρυγγος",
+    "zh": "喉",
+    "cat": "body_medicine",
+    "ja": "喉"
+  },
+  {
+    "id": "neck",
+    "en": "neck",
+    "grc": "αὐχένος",
+    "zh": "項",
+    "cat": "body_medicine",
+    "ja": "頸"
+  },
+  {
+    "id": "shoulder",
+    "en": "shoulder",
+    "grc": "ὤμου",
+    "zh": "肩",
+    "cat": "body_medicine",
+    "ja": "肩"
+  },
+  {
+    "id": "arm",
+    "en": "arm",
+    "grc": "βραχίονος",
+    "zh": "臂",
+    "cat": "body_medicine",
+    "ja": "腕"
+  },
+  {
+    "id": "elbow",
+    "en": "elbow",
+    "grc": "ἀγκῶνος",
+    "zh": "肘",
+    "cat": "body_medicine",
+    "ja": "肘"
+  },
+  {
+    "id": "palm",
+    "en": "palm",
+    "grc": "παλάμης",
+    "zh": "掌",
+    "cat": "body_medicine",
+    "ja": "掌"
+  },
+  {
+    "id": "finger",
+    "en": "finger",
+    "grc": "δακτύλου",
+    "zh": "指",
+    "cat": "body_medicine",
+    "ja": "指"
+  },
+  {
+    "id": "thumb",
+    "en": "thumb",
+    "grc": "ἀντίχειρος",
+    "zh": "拇",
+    "cat": "body_medicine",
+    "ja": "拇指"
+  },
+  {
+    "id": "nail",
+    "en": "nail",
+    "grc": "ὄνυχος",
+    "zh": "爪",
+    "cat": "body_medicine",
+    "ja": "爪"
+  },
+  {
+    "id": "chest",
+    "en": "chest",
+    "grc": "στέρνοῦ",
+    "zh": "胸",
+    "cat": "body_medicine",
+    "ja": "胸"
+  },
+  {
+    "id": "rib",
+    "en": "rib",
+    "grc": "πλευρᾶς",
+    "zh": "肋",
+    "cat": "body_medicine",
+    "ja": "肋"
+  },
+  {
+    "id": "belly",
+    "en": "belly",
+    "grc": "γαστρός",
+    "zh": "腹",
+    "cat": "body_medicine",
+    "ja": "腹"
+  },
+  {
+    "id": "navel",
+    "en": "navel",
+    "grc": "ὀμφαλοῦ",
+    "zh": "臍",
+    "cat": "body_medicine",
+    "ja": "臍"
+  },
+  {
+    "id": "waist",
+    "en": "waist",
+    "grc": "λαπάρος",
+    "zh": "腰",
+    "cat": "body_medicine",
+    "ja": "腰"
+  },
+  {
+    "id": "back",
+    "en": "back",
+    "grc": "νώτου",
+    "zh": "背",
+    "cat": "body_medicine",
+    "ja": "背"
+  },
+  {
+    "id": "spine",
+    "en": "spine",
+    "grc": "ῥάχεως",
+    "zh": "脊",
+    "cat": "body_medicine",
+    "ja": "脊"
+  },
+  {
+    "id": "hip",
+    "en": "hip",
+    "grc": "ἰσχίου",
+    "zh": "髖",
+    "cat": "body_medicine",
+    "ja": "髖"
+  },
+  {
+    "id": "thigh",
+    "en": "thigh",
+    "grc": "μηροῦ",
+    "zh": "股",
+    "cat": "body_medicine",
+    "ja": "股"
+  },
+  {
+    "id": "knee",
+    "en": "knee",
+    "grc": "γόνατος",
+    "zh": "膝",
+    "cat": "body_medicine",
+    "ja": "膝"
+  },
+  {
+    "id": "shin",
+    "en": "shin",
+    "grc": "κνήμης",
+    "zh": "脛",
+    "cat": "body_medicine",
+    "ja": "脛"
+  },
+  {
+    "id": "ankle",
+    "en": "ankle",
+    "grc": "σφυροῦ",
+    "zh": "踝",
+    "cat": "body_medicine",
+    "ja": "踝"
+  },
+  {
+    "id": "heel",
+    "en": "heel",
+    "grc": "πτέρνης",
+    "zh": "踵",
+    "cat": "body_medicine",
+    "ja": "踵"
+  },
+  {
+    "id": "foot",
+    "en": "foot",
+    "grc": "ποδός",
+    "zh": "足",
+    "cat": "body_medicine",
+    "ja": "足"
+  },
+  {
+    "id": "sole",
+    "en": "sole",
+    "grc": "πέλματος",
+    "zh": "蹠",
+    "cat": "body_medicine",
+    "ja": "蹠"
+  },
+  {
+    "id": "sinew",
+    "en": "sinew",
+    "grc": "νεύρου",
+    "zh": "筋",
+    "cat": "body_medicine",
+    "ja": "筋"
+  },
+  {
+    "id": "vein",
+    "en": "vein",
+    "grc": "φλεβός",
+    "zh": "脈",
+    "cat": "body_medicine",
+    "ja": "脈"
+  },
+  {
+    "id": "marrow",
+    "en": "marrow",
+    "grc": "μυελοῦ",
+    "zh": "髓",
+    "cat": "body_medicine",
+    "ja": "髓"
+  },
+  {
+    "id": "brain",
+    "en": "brain",
+    "grc": "ἐγκεφάλου",
+    "zh": "腦",
+    "cat": "body_medicine",
+    "ja": "腦"
+  },
+  {
+    "id": "lung",
+    "en": "lung",
+    "grc": "πνεύμονος",
+    "zh": "肺",
+    "cat": "body_medicine",
+    "ja": "肺"
+  },
+  {
+    "id": "liver",
+    "en": "liver",
+    "grc": "ἥπατος",
+    "zh": "肝",
+    "cat": "body_medicine",
+    "ja": "肝"
+  },
+  {
+    "id": "stomach",
+    "en": "stomach",
+    "grc": "στομάχου",
+    "zh": "胃",
+    "cat": "body_medicine",
+    "ja": "胃"
+  },
+  {
+    "id": "spleen",
+    "en": "spleen",
+    "grc": "σπληνός",
+    "zh": "脾",
+    "cat": "body_medicine",
+    "ja": "脾"
+  },
+  {
+    "id": "kidney",
+    "en": "kidney",
+    "grc": "νεφροῦ",
+    "zh": "腎",
+    "cat": "body_medicine",
+    "ja": "腎"
+  },
+  {
+    "id": "womb",
+    "en": "womb",
+    "grc": "μήτρας",
+    "zh": "胞",
+    "cat": "body_medicine",
+    "ja": "子宮"
+  },
+  {
+    "id": "skull",
+    "en": "skull",
+    "grc": "κρανίου",
+    "zh": "顱",
+    "cat": "body_medicine",
+    "ja": "頭蓋"
+  },
+  {
+    "id": "jaw",
+    "en": "jaw",
+    "grc": "γνάθου",
+    "zh": "頷",
+    "cat": "body_medicine",
+    "ja": "頷"
+  },
+  {
+    "id": "wing",
+    "en": "wing",
+    "grc": "πτέρυγος",
+    "zh": "翼",
+    "cat": "body_medicine",
+    "ja": "翼"
+  },
+  {
+    "id": "feather",
+    "en": "feather",
+    "grc": "πτεροῦ",
+    "zh": "羽",
+    "cat": "body_medicine",
+    "ja": "羽"
+  },
+  {
+    "id": "horn",
+    "en": "horn",
+    "grc": "κέρατος",
+    "zh": "角",
+    "cat": "body_medicine",
+    "ja": "角"
+  },
+  {
+    "id": "hoof",
+    "en": "hoof",
+    "grc": "ὀπλῆς",
+    "zh": "蹄",
+    "cat": "body_medicine",
+    "ja": "蹄"
+  },
+  {
+    "id": "tail",
+    "en": "tail",
+    "grc": "οὐρᾶς",
+    "zh": "尾",
+    "cat": "body_medicine",
+    "ja": "尾"
+  },
+  {
+    "id": "scale",
+    "en": "scale",
+    "grc": "λεπίδος",
+    "zh": "鱗",
+    "cat": "body_medicine",
+    "ja": "鱗"
+  },
+  {
+    "id": "tear",
+    "en": "tear",
+    "grc": "δάκρυος",
+    "zh": "淚",
+    "cat": "body_medicine",
+    "ja": "淚"
+  },
+  {
+    "id": "sweat",
+    "en": "sweat",
+    "grc": "ἱδρῶτος",
+    "zh": "汗",
+    "cat": "body_medicine",
+    "ja": "汗"
+  },
+  {
+    "id": "breath",
+    "en": "breath",
+    "grc": "πνεύματος",
+    "zh": "氣",
+    "cat": "body_medicine",
+    "ja": "氣"
+  },
+  {
+    "id": "comet",
+    "en": "comet",
+    "grc": "κομήτου",
+    "zh": "彗",
+    "cat": "nature_cosmos",
+    "ja": "彗星"
+  },
+  {
+    "id": "eclipse",
+    "en": "eclipse",
+    "grc": "ἐκλείψεως",
+    "zh": "蝕",
+    "cat": "nature_cosmos",
+    "ja": "蝕"
+  },
+  {
+    "id": "lightning",
+    "en": "lightning",
+    "grc": "ἀστραπῆς",
+    "zh": "電",
+    "cat": "nature_cosmos",
+    "ja": "電"
+  },
+  {
+    "id": "thunder",
+    "en": "thunder",
+    "grc": "βροντῆς",
+    "zh": "雷",
+    "cat": "nature_cosmos",
+    "ja": "雷"
+  },
+  {
+    "id": "hail",
+    "en": "hail",
+    "grc": "χαλάζης",
+    "zh": "雹",
+    "cat": "nature_cosmos",
+    "ja": "雹"
+  },
+  {
+    "id": "frost",
+    "en": "frost",
+    "grc": "πάχνης",
+    "zh": "霜",
+    "cat": "nature_cosmos",
+    "ja": "霜"
+  },
+  {
+    "id": "dew",
+    "en": "dew",
+    "grc": "δρόσου",
+    "zh": "露",
+    "cat": "nature_cosmos",
+    "ja": "露"
+  },
+  {
+    "id": "mist",
+    "en": "mist",
+    "grc": "ἀχλύος",
+    "zh": "靄",
+    "cat": "nature_cosmos",
+    "ja": "靄"
+  },
+  {
+    "id": "fog",
+    "en": "fog",
+    "grc": "ὁμίχλης",
+    "zh": "霧",
+    "cat": "nature_cosmos",
+    "ja": "霧"
+  },
+  {
+    "id": "breeze",
+    "en": "breeze",
+    "grc": "αὔρας",
+    "zh": "颸",
+    "cat": "nature_cosmos",
+    "ja": "微風"
+  },
+  {
+    "id": "flood",
+    "en": "flood",
+    "grc": "πλημμῦρος",
+    "zh": "氾",
+    "cat": "nature_cosmos",
+    "ja": "洪水"
+  },
+  {
+    "id": "drought",
+    "en": "drought",
+    "grc": "αὐχμοῦ",
+    "zh": "旱",
+    "cat": "nature_cosmos",
+    "ja": "旱"
+  },
+  {
+    "id": "earthquake",
+    "en": "earthquake",
+    "grc": "σεισμοῦ",
+    "zh": "震",
+    "cat": "nature_cosmos",
+    "ja": "地震"
+  },
+  {
+    "id": "springwater",
+    "en": "springwater",
+    "grc": "κρήνης",
+    "zh": "泉",
+    "cat": "nature_cosmos",
+    "ja": "泉"
+  },
+  {
+    "id": "well",
+    "en": "well",
+    "grc": "φρέατος",
+    "zh": "井",
+    "cat": "nature_cosmos",
+    "ja": "井"
+  },
+  {
+    "id": "brook",
+    "en": "brook",
+    "grc": "ῥυακίου",
+    "zh": "澗",
+    "cat": "nature_cosmos",
+    "ja": "小川"
+  },
+  {
+    "id": "stream",
+    "en": "stream",
+    "grc": "ποταμοῦ",
+    "zh": "流",
+    "cat": "nature_cosmos",
+    "ja": "流"
+  },
+  {
+    "id": "waterfall",
+    "en": "waterfall",
+    "grc": "καταρράκτου",
+    "zh": "瀑",
+    "cat": "nature_cosmos",
+    "ja": "瀧"
+  },
+  {
+    "id": "pond",
+    "en": "pond",
+    "grc": "λίμνης",
+    "zh": "池",
+    "cat": "nature_cosmos",
+    "ja": "池"
+  },
+  {
+    "id": "marsh",
+    "en": "marsh",
+    "grc": "ἕλους",
+    "zh": "沼",
+    "cat": "nature_cosmos",
+    "ja": "沼"
+  },
+  {
+    "id": "swamp",
+    "en": "swamp",
+    "grc": "βορβόρου",
+    "zh": "汙",
+    "cat": "nature_cosmos",
+    "ja": "澤"
+  },
+  {
+    "id": "island",
+    "en": "island",
+    "grc": "νήσου",
+    "zh": "島",
+    "cat": "nature_cosmos",
+    "ja": "島"
+  },
+  {
+    "id": "peninsula",
+    "en": "peninsula",
+    "grc": "ἀκρωτηρίου",
+    "zh": "岬",
+    "cat": "nature_cosmos",
+    "ja": "岬"
+  },
+  {
+    "id": "cape",
+    "en": "cape",
+    "grc": "ἀκτῆς",
+    "zh": "嵎",
+    "cat": "nature_cosmos",
+    "ja": "崎"
+  },
+  {
+    "id": "cliff",
+    "en": "cliff",
+    "grc": "κρημνοῦ",
+    "zh": "崖",
+    "cat": "nature_cosmos",
+    "ja": "崖"
+  },
+  {
+    "id": "cave",
+    "en": "cave",
+    "grc": "ἄντρου",
+    "zh": "穴",
+    "cat": "nature_cosmos",
+    "ja": "穴"
+  },
+  {
+    "id": "cavern",
+    "en": "cavern",
+    "grc": "σπηλαίου",
+    "zh": "窟",
+    "cat": "nature_cosmos",
+    "ja": "窟"
+  },
+  {
+    "id": "valley",
+    "en": "valley",
+    "grc": "ναπέους",
+    "zh": "谷",
+    "cat": "nature_cosmos",
+    "ja": "谷"
+  },
+  {
+    "id": "gorge",
+    "en": "gorge",
+    "grc": "φάραγγος",
+    "zh": "壑",
+    "cat": "nature_cosmos",
+    "ja": "峽谷"
+  },
+  {
+    "id": "plain",
+    "en": "plain",
+    "grc": "πεδίου",
+    "zh": "原",
+    "cat": "nature_cosmos",
+    "ja": "原"
+  },
+  {
+    "id": "meadow",
+    "en": "meadow",
+    "grc": "λειμῶνος",
+    "zh": "疇",
+    "cat": "nature_cosmos",
+    "ja": "草原"
+  },
+  {
+    "id": "steppe",
+    "en": "steppe",
+    "grc": "ἐσχατιᾶς",
+    "zh": "坰",
+    "cat": "nature_cosmos",
+    "ja": "荒野"
+  },
+  {
+    "id": "desert",
+    "en": "desert",
+    "grc": "ἐρήμου",
+    "zh": "沙漠",
+    "cat": "nature_cosmos",
+    "ja": "沙漠"
+  },
+  {
+    "id": "sand",
+    "en": "sand",
+    "grc": "ψάμμου",
+    "zh": "沙",
+    "cat": "nature_cosmos",
+    "ja": "砂"
+  },
+  {
+    "id": "mud",
+    "en": "mud",
+    "grc": "πηλοῦ",
+    "zh": "泥",
+    "cat": "nature_cosmos",
+    "ja": "泥"
+  },
+  {
+    "id": "clay",
+    "en": "clay",
+    "grc": "ἀργίλου",
+    "zh": "埴",
+    "cat": "nature_cosmos",
+    "ja": "埴"
+  },
+  {
+    "id": "gravel",
+    "en": "gravel",
+    "grc": "χαλίκων",
+    "zh": "礫",
+    "cat": "nature_cosmos",
+    "ja": "礫"
+  },
+  {
+    "id": "pebble",
+    "en": "pebble",
+    "grc": "ψήφου",
+    "zh": "珉",
+    "cat": "nature_cosmos",
+    "ja": "小石"
+  },
+  {
+    "id": "rock",
+    "en": "rock",
+    "grc": "πέτρας",
+    "zh": "巖",
+    "cat": "nature_cosmos",
+    "ja": "巖"
+  },
+  {
+    "id": "boulder",
+    "en": "boulder",
+    "grc": "λίθου",
+    "zh": "磊",
+    "cat": "nature_cosmos",
+    "ja": "巨石"
+  },
+  {
+    "id": "peak",
+    "en": "peak",
+    "grc": "κορυφῆς",
+    "zh": "峯",
+    "cat": "nature_cosmos",
+    "ja": "峯"
+  },
+  {
+    "id": "ridge",
+    "en": "ridge",
+    "grc": "λόφου",
+    "zh": "壟",
+    "cat": "nature_cosmos",
+    "ja": "尾根"
+  },
+  {
+    "id": "slope",
+    "en": "slope",
+    "grc": "κλιτύος",
+    "zh": "陂",
+    "cat": "nature_cosmos",
+    "ja": "坂"
+  },
+  {
+    "id": "bank",
+    "en": "bank",
+    "grc": "ὄχθης",
+    "zh": "涘",
+    "cat": "nature_cosmos",
+    "ja": "岸"
+  },
+  {
+    "id": "shore",
+    "en": "shore",
+    "grc": "ἠιόνος",
+    "zh": "壖",
+    "cat": "nature_cosmos",
+    "ja": "濱"
+  },
+  {
+    "id": "beach",
+    "en": "beach",
+    "grc": "ψαμάθου",
+    "zh": "汀",
+    "cat": "nature_cosmos",
+    "ja": "汀"
+  },
+  {
+    "id": "wave",
+    "en": "wave",
+    "grc": "κύματος",
+    "zh": "波",
+    "cat": "nature_cosmos",
+    "ja": "波"
+  },
+  {
+    "id": "tide",
+    "en": "tide",
+    "grc": "παλιρροίας",
+    "zh": "潮",
+    "cat": "nature_cosmos",
+    "ja": "潮"
+  },
+  {
+    "id": "foam",
+    "en": "foam",
+    "grc": "ἀφροῦ",
+    "zh": "沫",
+    "cat": "nature_cosmos",
+    "ja": "沫"
+  },
+  {
+    "id": "current",
+    "en": "current",
+    "grc": "ῥοῆς",
+    "zh": "泝",
+    "cat": "nature_cosmos",
+    "ja": "流"
+  },
+  {
+    "id": "whirlpool",
+    "en": "whirlpool",
+    "grc": "δίνης",
+    "zh": "漩",
+    "cat": "nature_cosmos",
+    "ja": "渦"
+  },
+  {
+    "id": "abyss",
+    "en": "abyss",
+    "grc": "ἀβύσσου",
+    "zh": "淵",
+    "cat": "nature_cosmos",
+    "ja": "淵"
+  },
+  {
+    "id": "horizon",
+    "en": "horizon",
+    "grc": "ὁρίζοντος",
+    "zh": "垠",
+    "cat": "nature_cosmos",
+    "ja": "涯"
+  },
+  {
+    "id": "dawn",
+    "en": "dawn",
+    "grc": "ἕω",
+    "zh": "曉",
+    "cat": "nature_cosmos",
+    "ja": "曉"
+  },
+  {
+    "id": "noon",
+    "en": "noon",
+    "grc": "μεσημβρίας",
+    "zh": "午",
+    "cat": "nature_cosmos",
+    "ja": "午"
+  },
+  {
+    "id": "dusk",
+    "en": "dusk",
+    "grc": "ἑσπέρας",
+    "zh": "昏",
+    "cat": "nature_cosmos",
+    "ja": "昏"
+  },
+  {
+    "id": "morning",
+    "en": "morning",
+    "grc": "πρωΐας",
+    "zh": "朝",
+    "cat": "nature_cosmos",
+    "ja": "朝"
+  },
+  {
+    "id": "evening",
+    "en": "evening",
+    "grc": "δειλῆς",
+    "zh": "夕",
+    "cat": "nature_cosmos",
+    "ja": "夕"
+  },
+  {
+    "id": "year",
+    "en": "year",
+    "grc": "ἔτους",
+    "zh": "年",
+    "cat": "nature_cosmos",
+    "ja": "年"
+  },
+  {
+    "id": "silver",
+    "en": "silver",
+    "grc": "ἀργύρου",
+    "zh": "銀",
+    "cat": "materials_crafts",
+    "ja": "銀"
+  },
+  {
+    "id": "bronze",
+    "en": "bronze",
+    "grc": "χαλκοῦ",
+    "zh": "銅",
+    "cat": "materials_crafts",
+    "ja": "青銅"
+  },
+  {
+    "id": "tin",
+    "en": "tin",
+    "grc": "κασσιτέρου",
+    "zh": "錫",
+    "cat": "materials_crafts",
+    "ja": "錫"
+  },
+  {
+    "id": "lead",
+    "en": "lead",
+    "grc": "μολύβδου",
+    "zh": "鉛",
+    "cat": "materials_crafts",
+    "ja": "鉛"
+  },
+  {
+    "id": "brass",
+    "en": "brass",
+    "grc": "ὀρειχάλκου",
+    "zh": "黃銅",
+    "cat": "materials_crafts",
+    "ja": "黃銅"
+  },
+  {
+    "id": "steel",
+    "en": "steel",
+    "grc": "στομώματος",
+    "zh": "鋼",
+    "cat": "materials_crafts",
+    "ja": "鋼"
+  },
+  {
+    "id": "jade",
+    "en": "jade",
+    "grc": "νεφρίτου",
+    "zh": "玉",
+    "cat": "materials_crafts",
+    "ja": "玉"
+  },
+  {
+    "id": "pearl",
+    "en": "pearl",
+    "grc": "μαργαρίτου",
+    "zh": "珠",
+    "cat": "materials_crafts",
+    "ja": "珠"
+  },
+  {
+    "id": "amber",
+    "en": "amber",
+    "grc": "ἤλεκτρου",
+    "zh": "琥珀",
+    "cat": "materials_crafts",
+    "ja": "琥珀"
+  },
+  {
+    "id": "coral",
+    "en": "coral",
+    "grc": "κοραλλίου",
+    "zh": "珊瑚",
+    "cat": "materials_crafts",
+    "ja": "珊瑚"
+  },
+  {
+    "id": "flint",
+    "en": "flint",
+    "grc": "πυρίτου",
+    "zh": "燧石",
+    "cat": "materials_crafts",
+    "ja": "燧石"
+  },
+  {
+    "id": "chalk",
+    "en": "chalk",
+    "grc": "κρητίδος",
+    "zh": "白土",
+    "cat": "materials_crafts",
+    "ja": "白土"
+  },
+  {
+    "id": "lime",
+    "en": "lime",
+    "grc": "τιτάνου",
+    "zh": "石灰",
+    "cat": "materials_crafts",
+    "ja": "石灰"
+  },
+  {
+    "id": "sulfur",
+    "en": "sulfur",
+    "grc": "θείου",
+    "zh": "硫",
+    "cat": "materials_crafts",
+    "ja": "硫黃"
+  },
+  {
+    "id": "coal",
+    "en": "coal",
+    "grc": "ἄνθρακος",
+    "zh": "石炭",
+    "cat": "materials_crafts",
+    "ja": "石炭"
+  },
+  {
+    "id": "ash",
+    "en": "ash",
+    "grc": "σποδοῦ",
+    "zh": "灰",
+    "cat": "materials_crafts",
+    "ja": "灰"
+  },
+  {
+    "id": "soot",
+    "en": "soot",
+    "grc": "ἀσβόλου",
+    "zh": "煤",
+    "cat": "materials_crafts",
+    "ja": "煤"
+  },
+  {
+    "id": "smoke",
+    "en": "smoke",
+    "grc": "καπνοῦ",
+    "zh": "煙",
+    "cat": "materials_crafts",
+    "ja": "煙"
+  },
+  {
+    "id": "ember",
+    "en": "ember",
+    "grc": "καύματος",
+    "zh": "餘燼",
+    "cat": "materials_crafts",
+    "ja": "餘燼"
+  },
+  {
+    "id": "wood",
+    "en": "wood",
+    "grc": "ξύλου",
+    "zh": "木",
+    "cat": "materials_crafts",
+    "ja": "木"
+  },
+  {
+    "id": "timber",
+    "en": "timber",
+    "grc": "δοκοῦ",
+    "zh": "材",
+    "cat": "materials_crafts",
+    "ja": "材"
+  },
+  {
+    "id": "plank",
+    "en": "plank",
+    "grc": "σανίδος",
+    "zh": "板",
+    "cat": "materials_crafts",
+    "ja": "板"
+  },
+  {
+    "id": "beam",
+    "en": "beam",
+    "grc": "ζυγοῦ",
+    "zh": "梁",
+    "cat": "materials_crafts",
+    "ja": "梁"
+  },
+  {
+    "id": "log",
+    "en": "log",
+    "grc": "κορμοῦ",
+    "zh": "枿",
+    "cat": "materials_crafts",
+    "ja": "丸太"
+  },
+  {
+    "id": "charcoal",
+    "en": "charcoal",
+    "grc": "ἀνθρακιᾶς",
+    "zh": "炭",
+    "cat": "materials_crafts",
+    "ja": "炭"
+  },
+  {
+    "id": "pitch",
+    "en": "pitch",
+    "grc": "πίττης",
+    "zh": "瀝青",
+    "cat": "materials_crafts",
+    "ja": "瀝青"
+  },
+  {
+    "id": "resin",
+    "en": "resin",
+    "grc": "ῥητίνης",
+    "zh": "樹脂",
+    "cat": "materials_crafts",
+    "ja": "樹脂"
+  },
+  {
+    "id": "glue",
+    "en": "glue",
+    "grc": "κόλλης",
+    "zh": "膠",
+    "cat": "materials_crafts",
+    "ja": "膠"
+  },
+  {
+    "id": "leather",
+    "en": "leather",
+    "grc": "βύρσης",
+    "zh": "革",
+    "cat": "materials_crafts",
+    "ja": "革"
+  },
+  {
+    "id": "fur",
+    "en": "fur",
+    "grc": "δορᾶς",
+    "zh": "裘",
+    "cat": "materials_crafts",
+    "ja": "毛皮"
+  },
+  {
+    "id": "wool",
+    "en": "wool",
+    "grc": "ἐρίου",
+    "zh": "毛",
+    "cat": "materials_crafts",
+    "ja": "毛"
+  },
+  {
+    "id": "silk",
+    "en": "silk",
+    "grc": "σηρικοῦ",
+    "zh": "絲",
+    "cat": "materials_crafts",
+    "ja": "絹"
+  },
+  {
+    "id": "linen",
+    "en": "linen",
+    "grc": "λίνου",
+    "zh": "麻",
+    "cat": "materials_crafts",
+    "ja": "麻"
+  },
+  {
+    "id": "cotton",
+    "en": "cotton",
+    "grc": "βυσσίνου",
+    "zh": "綿",
+    "cat": "materials_crafts",
+    "ja": "綿"
+  },
+  {
+    "id": "felt",
+    "en": "felt",
+    "grc": "πίλου",
+    "zh": "氈",
+    "cat": "materials_crafts",
+    "ja": "氈"
+  },
+  {
+    "id": "thread",
+    "en": "thread",
+    "grc": "νήματος",
+    "zh": "線",
+    "cat": "materials_crafts",
+    "ja": "絲"
+  },
+  {
+    "id": "yarn",
+    "en": "yarn",
+    "grc": "κλωστῆς",
+    "zh": "纊",
+    "cat": "materials_crafts",
+    "ja": "纊"
+  },
+  {
+    "id": "string",
+    "en": "string",
+    "grc": "σπάρτου",
+    "zh": "繩",
+    "cat": "materials_crafts",
+    "ja": "繩"
+  },
+  {
+    "id": "rope",
+    "en": "rope",
+    "grc": "κάλωος",
+    "zh": "索",
+    "cat": "materials_crafts",
+    "ja": "索"
+  },
+  {
+    "id": "cord",
+    "en": "cord",
+    "grc": "σχοινίου",
+    "zh": "絛",
+    "cat": "materials_crafts",
+    "ja": "紐"
+  },
+  {
+    "id": "knot",
+    "en": "knot",
+    "grc": "δεσμοῦ",
+    "zh": "結",
+    "cat": "materials_crafts",
+    "ja": "結"
+  },
+  {
+    "id": "net",
+    "en": "net",
+    "grc": "δίκτυος",
+    "zh": "網",
+    "cat": "materials_crafts",
+    "ja": "網"
+  },
+  {
+    "id": "cloth",
+    "en": "cloth",
+    "grc": "ὑφάσματος",
+    "zh": "布",
+    "cat": "materials_crafts",
+    "ja": "布"
+  },
+  {
+    "id": "loom",
+    "en": "loom",
+    "grc": "ἱστοῦ",
+    "zh": "機",
+    "cat": "materials_crafts",
+    "ja": "機"
+  },
+  {
+    "id": "spindle",
+    "en": "spindle",
+    "grc": "ἠλάκατος",
+    "zh": "紡錘",
+    "cat": "materials_crafts",
+    "ja": "紡錘"
+  },
+  {
+    "id": "needle",
+    "en": "needle",
+    "grc": "ῥαφίδος",
+    "zh": "針",
+    "cat": "materials_crafts",
+    "ja": "針"
+  },
+  {
+    "id": "awl",
+    "en": "awl",
+    "grc": "ὀπέως",
+    "zh": "錐",
+    "cat": "materials_crafts",
+    "ja": "錐"
+  },
+  {
+    "id": "hammer",
+    "en": "hammer",
+    "grc": "σφύρας",
+    "zh": "錘",
+    "cat": "materials_crafts",
+    "ja": "鎚"
+  },
+  {
+    "id": "anvil",
+    "en": "anvil",
+    "grc": "ἄκμονος",
+    "zh": "砧",
+    "cat": "materials_crafts",
+    "ja": "砧"
+  },
+  {
+    "id": "tongs",
+    "en": "tongs",
+    "grc": "πυράγρας",
+    "zh": "鉗",
+    "cat": "materials_crafts",
+    "ja": "鉗"
+  },
+  {
+    "id": "bellows",
+    "en": "bellows",
+    "grc": "φυσῆρος",
+    "zh": "鞴",
+    "cat": "materials_crafts",
+    "ja": "鞴"
+  },
+  {
+    "id": "chisel",
+    "en": "chisel",
+    "grc": "σμίλης",
+    "zh": "鑿",
+    "cat": "materials_crafts",
+    "ja": "鑿"
+  },
+  {
+    "id": "saw",
+    "en": "saw",
+    "grc": "πρίονος",
+    "zh": "鋸",
+    "cat": "materials_crafts",
+    "ja": "鋸"
+  },
+  {
+    "id": "axe",
+    "en": "axe",
+    "grc": "ἀξίνης",
+    "zh": "斧",
+    "cat": "materials_crafts",
+    "ja": "斧"
+  },
+  {
+    "id": "adze",
+    "en": "adze",
+    "grc": "σκεπάνου",
+    "zh": "錛",
+    "cat": "materials_crafts",
+    "ja": "釿"
+  },
+  {
+    "id": "wedge",
+    "en": "wedge",
+    "grc": "σφηνός",
+    "zh": "楔",
+    "cat": "materials_crafts",
+    "ja": "楔"
+  },
+  {
+    "id": "drill",
+    "en": "drill",
+    "grc": "τρυπάνου",
+    "zh": "鑽",
+    "cat": "materials_crafts",
+    "ja": "鑽"
+  },
+  {
+    "id": "roof",
+    "en": "roof",
+    "grc": "ὀρόφου",
+    "zh": "屋",
+    "cat": "home_vessels",
+    "ja": "屋根"
+  },
+  {
+    "id": "tile",
+    "en": "tile",
+    "grc": "κεράμου",
+    "zh": "瓦",
+    "cat": "home_vessels",
+    "ja": "瓦"
+  },
+  {
+    "id": "pillar",
+    "en": "pillar",
+    "grc": "κίονος",
+    "zh": "柱",
+    "cat": "home_vessels",
+    "ja": "柱"
+  },
+  {
+    "id": "threshold",
+    "en": "threshold",
+    "grc": "οὐδοῦ",
+    "zh": "閾",
+    "cat": "home_vessels",
+    "ja": "閾"
+  },
+  {
+    "id": "lintel",
+    "en": "lintel",
+    "grc": "ὑπερθύρου",
+    "zh": "楣",
+    "cat": "home_vessels",
+    "ja": "鴨居"
+  },
+  {
+    "id": "door",
+    "en": "door",
+    "grc": "θύρας",
+    "zh": "戶",
+    "cat": "home_vessels",
+    "ja": "戶"
+  },
+  {
+    "id": "hinge",
+    "en": "hinge",
+    "grc": "στρόφιγγος",
+    "zh": "樞",
+    "cat": "home_vessels",
+    "ja": "樞"
+  },
+  {
+    "id": "bolt",
+    "en": "bolt",
+    "grc": "ὀχέως",
+    "zh": "關",
+    "cat": "home_vessels",
+    "ja": "閂"
+  },
+  {
+    "id": "key",
+    "en": "key",
+    "grc": "κλειδός",
+    "zh": "鑰",
+    "cat": "home_vessels",
+    "ja": "鍵"
+  },
+  {
+    "id": "lock",
+    "en": "lock",
+    "grc": "κλείθρου",
+    "zh": "鎖",
+    "cat": "home_vessels",
+    "ja": "鎖"
+  },
+  {
+    "id": "window",
+    "en": "window",
+    "grc": "θυρίδος",
+    "zh": "牖",
+    "cat": "home_vessels",
+    "ja": "窓"
+  },
+  {
+    "id": "hearth",
+    "en": "hearth",
+    "grc": "ἐσχάρας",
+    "zh": "竈",
+    "cat": "home_vessels",
+    "ja": "竈"
+  },
+  {
+    "id": "oven",
+    "en": "oven",
+    "grc": "ἰπνοῦ",
+    "zh": "窯",
+    "cat": "home_vessels",
+    "ja": "窯"
+  },
+  {
+    "id": "courtyard",
+    "en": "courtyard",
+    "grc": "αὐλῆς",
+    "zh": "庭",
+    "cat": "home_vessels",
+    "ja": "庭"
+  },
+  {
+    "id": "porch",
+    "en": "porch",
+    "grc": "προδόμου",
+    "zh": "廊",
+    "cat": "home_vessels",
+    "ja": "廊"
+  },
+  {
+    "id": "garden",
+    "en": "garden",
+    "grc": "κήπου",
+    "zh": "園",
+    "cat": "home_vessels",
+    "ja": "園"
+  },
+  {
+    "id": "orchard",
+    "en": "orchard",
+    "grc": "ὀπωρῶνος",
+    "zh": "圃",
+    "cat": "home_vessels",
+    "ja": "圃",
+    "ja_orig": "果園"
+  },
+  {
+    "id": "barn",
+    "en": "barn",
+    "grc": "σιτογόμου",
+    "zh": "囷",
+    "cat": "home_vessels",
+    "ja": "納屋"
+  },
+  {
+    "id": "granary",
+    "en": "granary",
+    "grc": "ἀποθήκης",
+    "zh": "倉",
+    "cat": "home_vessels",
+    "ja": "倉"
+  },
+  {
+    "id": "stable",
+    "en": "stable",
+    "grc": "σταθμοῦ",
+    "zh": "廄",
+    "cat": "home_vessels",
+    "ja": "廄"
+  },
+  {
+    "id": "tower",
+    "en": "tower",
+    "grc": "πύργου",
+    "zh": "樓",
+    "cat": "home_vessels",
+    "ja": "樓"
+  },
+  {
+    "id": "moat",
+    "en": "moat",
+    "grc": "τάφρου",
+    "zh": "隍",
+    "cat": "home_vessels",
+    "ja": "堀"
+  },
+  {
+    "id": "trench",
+    "en": "trench",
+    "grc": "ὀρύγματος",
+    "zh": "壕",
+    "cat": "home_vessels",
+    "ja": "壕"
+  },
+  {
+    "id": "path",
+    "en": "path",
+    "grc": "ἀτραποῦ",
+    "zh": "徑",
+    "cat": "home_vessels",
+    "ja": "徑"
+  },
+  {
+    "id": "lane",
+    "en": "lane",
+    "grc": "ῥύμης",
+    "zh": "巷",
+    "cat": "home_vessels",
+    "ja": "巷"
+  },
+  {
+    "id": "square",
+    "en": "square",
+    "grc": "ἀγορᾶς",
+    "zh": "衢",
+    "cat": "home_vessels",
+    "ja": "廣場"
+  },
+  {
+    "id": "inn",
+    "en": "inn",
+    "grc": "πανδοχείου",
+    "zh": "舍",
+    "cat": "home_vessels",
+    "ja": "宿"
+  },
+  {
+    "id": "tavern",
+    "en": "tavern",
+    "grc": "καπηλείου",
+    "zh": "店",
+    "cat": "home_vessels",
+    "ja": "酒屋"
+  },
+  {
+    "id": "bath",
+    "en": "bath",
+    "grc": "βαλανείου",
+    "zh": "浴",
+    "cat": "home_vessels",
+    "ja": "湯"
+  },
+  {
+    "id": "tomb",
+    "en": "tomb",
+    "grc": "τάφου",
+    "zh": "墓",
+    "cat": "home_vessels",
+    "ja": "墓"
+  },
+  {
+    "id": "altar",
+    "en": "altar",
+    "grc": "βωμοῦ",
+    "zh": "壇",
+    "cat": "home_vessels",
+    "ja": "壇"
+  },
+  {
+    "id": "shrine",
+    "en": "shrine",
+    "grc": "ναοῦ",
+    "zh": "祠",
+    "cat": "home_vessels",
+    "ja": "社"
+  },
+  {
+    "id": "statue",
+    "en": "statue",
+    "grc": "ἀγάλματος",
+    "zh": "像",
+    "cat": "home_vessels",
+    "ja": "像"
+  },
+  {
+    "id": "banner",
+    "en": "banner",
+    "grc": "σημαίας",
+    "zh": "旗",
+    "cat": "home_vessels",
+    "ja": "旗"
+  },
+  {
+    "id": "tent",
+    "en": "tent",
+    "grc": "σκηνῆς",
+    "zh": "帳",
+    "cat": "home_vessels",
+    "ja": "幕"
+  },
+  {
+    "id": "bed",
+    "en": "bed",
+    "grc": "κλίνης",
+    "zh": "牀",
+    "cat": "home_vessels",
+    "ja": "床"
+  },
+  {
+    "id": "pillow",
+    "en": "pillow",
+    "grc": "προσκεφαλαίου",
+    "zh": "枕",
+    "cat": "home_vessels",
+    "ja": "枕"
+  },
+  {
+    "id": "mat",
+    "en": "mat",
+    "grc": "ψαθῆς",
+    "zh": "席",
+    "cat": "home_vessels",
+    "ja": "席"
+  },
+  {
+    "id": "blanket",
+    "en": "blanket",
+    "grc": "στρωμνῆς",
+    "zh": "被",
+    "cat": "home_vessels",
+    "ja": "衾"
+  },
+  {
+    "id": "table",
+    "en": "table",
+    "grc": "τραπέζης",
+    "zh": "案",
+    "cat": "home_vessels",
+    "ja": "案"
+  },
+  {
+    "id": "chair",
+    "en": "chair",
+    "grc": "θρόνου",
+    "zh": "椅",
+    "cat": "home_vessels",
+    "ja": "椅子"
+  },
+  {
+    "id": "stool",
+    "en": "stool",
+    "grc": "δίφρου",
+    "zh": "幾",
+    "cat": "home_vessels",
+    "ja": "床几"
+  },
+  {
+    "id": "bench",
+    "en": "bench",
+    "grc": "βάθρου",
+    "zh": "凳",
+    "cat": "home_vessels",
+    "ja": "腰掛"
+  },
+  {
+    "id": "box",
+    "en": "box",
+    "grc": "πυξίδος",
+    "zh": "匣",
+    "cat": "home_vessels",
+    "ja": "箱"
+  },
+  {
+    "id": "basket",
+    "en": "basket",
+    "grc": "κοφίνου",
+    "zh": "筐",
+    "cat": "home_vessels",
+    "ja": "籠"
+  },
+  {
+    "id": "sack",
+    "en": "sack",
+    "grc": "θυλάκου",
+    "zh": "囊",
+    "cat": "home_vessels",
+    "ja": "袋"
+  },
+  {
+    "id": "jar",
+    "en": "jar",
+    "grc": "πίθου",
+    "zh": "甕",
+    "cat": "home_vessels",
+    "ja": "甕"
+  },
+  {
+    "id": "jug",
+    "en": "jug",
+    "grc": "κάλπιδος",
+    "zh": "壺",
+    "cat": "home_vessels",
+    "ja": "壺"
+  },
+  {
+    "id": "pitcher",
+    "en": "pitcher",
+    "grc": "προχόης",
+    "zh": "巵",
+    "cat": "home_vessels",
+    "ja": "水注"
+  },
+  {
+    "id": "pot",
+    "en": "pot",
+    "grc": "χύτρας",
+    "zh": "缶",
+    "cat": "home_vessels",
+    "ja": "鍋"
+  },
+  {
+    "id": "cauldron",
+    "en": "cauldron",
+    "grc": "λέβητος",
+    "zh": "鼎",
+    "cat": "home_vessels",
+    "ja": "釜"
+  },
+  {
+    "id": "pan",
+    "en": "pan",
+    "grc": "τηγάνου",
+    "zh": "鬲",
+    "cat": "home_vessels",
+    "ja": "平鍋"
+  },
+  {
+    "id": "bowl",
+    "en": "bowl",
+    "grc": "φιάλης",
+    "zh": "缽",
+    "cat": "home_vessels",
+    "ja": "椀"
+  },
+  {
+    "id": "cup",
+    "en": "cup",
+    "grc": "κύλικος",
+    "zh": "杯",
+    "cat": "home_vessels",
+    "ja": "杯"
+  },
+  {
+    "id": "spoon",
+    "en": "spoon",
+    "grc": "μύστρου",
+    "zh": "匙",
+    "cat": "home_vessels",
+    "ja": "匙"
+  },
+  {
+    "id": "basin",
+    "en": "basin",
+    "grc": "λουτῆρος",
+    "zh": "盆",
+    "cat": "home_vessels",
+    "ja": "盥"
+  },
+  {
+    "id": "oar",
+    "en": "oar",
+    "grc": "κώπης",
+    "zh": "楫",
+    "cat": "war_ship_trade",
+    "ja": "櫂"
+  },
+  {
+    "id": "rudder",
+    "en": "rudder",
+    "grc": "πηδαλίου",
+    "zh": "柁",
+    "cat": "war_ship_trade",
+    "ja": "舵"
+  },
+  {
+    "id": "sail",
+    "en": "sail",
+    "grc": "ἱστίου",
+    "zh": "帆",
+    "cat": "war_ship_trade",
+    "ja": "帆"
+  },
+  {
+    "id": "anchor",
+    "en": "anchor",
+    "grc": "ἀγκύρας",
+    "zh": "錨",
+    "cat": "war_ship_trade",
+    "ja": "錨"
+  },
+  {
+    "id": "keel",
+    "en": "keel",
+    "grc": "τρόπιος",
+    "zh": "舳",
+    "cat": "war_ship_trade",
+    "ja": "龍骨"
+  },
+  {
+    "id": "prow",
+    "en": "prow",
+    "grc": "πρῴρας",
+    "zh": "艪",
+    "cat": "war_ship_trade",
+    "ja": "舳"
+  },
+  {
+    "id": "stern",
+    "en": "stern",
+    "grc": "πρύμνης",
+    "zh": "艉",
+    "cat": "war_ship_trade",
+    "ja": "艫"
+  },
+  {
+    "id": "hull",
+    "en": "hull",
+    "grc": "σκάφους",
+    "zh": "船",
+    "cat": "war_ship_trade",
+    "ja": "船"
+  },
+  {
+    "id": "raft",
+    "en": "raft",
+    "grc": "σχεδίας",
+    "zh": "筏",
+    "cat": "war_ship_trade",
+    "ja": "筏"
+  },
+  {
+    "id": "ferry",
+    "en": "ferry",
+    "grc": "πορθμείου",
+    "zh": "渡",
+    "cat": "war_ship_trade",
+    "ja": "渡"
+  },
+  {
+    "id": "barge",
+    "en": "barge",
+    "grc": "βάριδος",
+    "zh": "舲",
+    "cat": "war_ship_trade",
+    "ja": "荷船"
+  },
+  {
+    "id": "fleet",
+    "en": "fleet",
+    "grc": "στόλου",
+    "zh": "艦",
+    "cat": "war_ship_trade",
+    "ja": "水軍"
+  },
+  {
+    "id": "voyage",
+    "en": "voyage",
+    "grc": "πλοῦ",
+    "zh": "航",
+    "cat": "war_ship_trade",
+    "ja": "航海"
+  },
+  {
+    "id": "cart",
+    "en": "cart",
+    "grc": "ἀπήνης",
+    "zh": "車",
+    "cat": "war_ship_trade",
+    "ja": "車"
+  },
+  {
+    "id": "wagon",
+    "en": "wagon",
+    "grc": "ἁμάξης",
+    "zh": "輜",
+    "cat": "war_ship_trade",
+    "ja": "荷車"
+  },
+  {
+    "id": "chariot",
+    "en": "chariot",
+    "grc": "ἅρματος",
+    "zh": "輿",
+    "cat": "war_ship_trade",
+    "ja": "戰車"
+  },
+  {
+    "id": "rein",
+    "en": "rein",
+    "grc": "ἡνίας",
+    "zh": "轡",
+    "cat": "war_ship_trade",
+    "ja": "手綱"
+  },
+  {
+    "id": "bridle",
+    "en": "bridle",
+    "grc": "χαλινοῦ",
+    "zh": "勒",
+    "cat": "war_ship_trade",
+    "ja": "轡"
+  },
+  {
+    "id": "saddle",
+    "en": "saddle",
+    "grc": "ἐφιππίου",
+    "zh": "鞍",
+    "cat": "war_ship_trade",
+    "ja": "鞍"
+  },
+  {
+    "id": "whip",
+    "en": "whip",
+    "grc": "μάστιγος",
+    "zh": "鞭",
+    "cat": "war_ship_trade",
+    "ja": "鞭"
+  },
+  {
+    "id": "spur",
+    "en": "spur",
+    "grc": "κέντρου",
+    "zh": "鞔",
+    "cat": "war_ship_trade",
+    "ja": "拍車"
+  },
+  {
+    "id": "bow",
+    "en": "bow",
+    "grc": "τόξου",
+    "zh": "弓",
+    "cat": "war_ship_trade",
+    "ja": "弓"
+  },
+  {
+    "id": "arrow",
+    "en": "arrow",
+    "grc": "ὀϊστοῦ",
+    "zh": "矢",
+    "cat": "war_ship_trade",
+    "ja": "矢"
+  },
+  {
+    "id": "quiver",
+    "en": "quiver",
+    "grc": "φαρέτρας",
+    "zh": "箙",
+    "cat": "war_ship_trade",
+    "ja": "箙"
+  },
+  {
+    "id": "spear",
+    "en": "spear",
+    "grc": "δόρατος",
+    "zh": "矛",
+    "cat": "war_ship_trade",
+    "ja": "槍"
+  },
+  {
+    "id": "javelin",
+    "en": "javelin",
+    "grc": "ἀκοντίου",
+    "zh": "鏢",
+    "cat": "war_ship_trade",
+    "ja": "鏢",
+    "ja_orig": "投槍"
+  },
+  {
+    "id": "shield",
+    "en": "shield",
+    "grc": "ἀσπίδος",
+    "zh": "盾",
+    "cat": "war_ship_trade",
+    "ja": "盾"
+  },
+  {
+    "id": "helmet",
+    "en": "helmet",
+    "grc": "κόρυθος",
+    "zh": "冑",
+    "cat": "war_ship_trade",
+    "ja": "兜"
+  },
+  {
+    "id": "armor",
+    "en": "armor",
+    "grc": "θώρακος",
+    "zh": "甲",
+    "cat": "war_ship_trade",
+    "ja": "鎧"
+  },
+  {
+    "id": "sling",
+    "en": "sling",
+    "grc": "σφενδόνης",
+    "zh": "彈",
+    "cat": "war_ship_trade",
+    "ja": "彈"
+  },
+  {
+    "id": "catapult",
+    "en": "catapult",
+    "grc": "καταπέλτου",
+    "zh": "砲",
+    "cat": "war_ship_trade",
+    "ja": "砲"
+  },
+  {
+    "id": "siege",
+    "en": "siege",
+    "grc": "πολιορκίας",
+    "zh": "圍",
+    "cat": "war_ship_trade",
+    "ja": "圍"
+  },
+  {
+    "id": "camp",
+    "en": "camp",
+    "grc": "στρατοπέδου",
+    "zh": "營",
+    "cat": "war_ship_trade",
+    "ja": "營"
+  },
+  {
+    "id": "scout",
+    "en": "scout",
+    "grc": "κατόπτου",
+    "zh": "候",
+    "cat": "war_ship_trade",
+    "ja": "斥候"
+  },
+  {
+    "id": "guard",
+    "en": "guard",
+    "grc": "φύλακος",
+    "zh": "衛",
+    "cat": "war_ship_trade",
+    "ja": "衛兵"
+  },
+  {
+    "id": "sentinel",
+    "en": "sentinel",
+    "grc": "προφύλακος",
+    "zh": "哨",
+    "cat": "war_ship_trade",
+    "ja": "歩哨"
+  },
+  {
+    "id": "watchtower",
+    "en": "watchtower",
+    "grc": "φρυκτωρίας",
+    "zh": "臺",
+    "cat": "war_ship_trade",
+    "ja": "臺",
+    "ja_orig": "物見櫓"
+  },
+  {
+    "id": "general",
+    "en": "general",
+    "grc": "στρατηγοῦ",
+    "zh": "將",
+    "cat": "war_ship_trade",
+    "ja": "大將"
+  },
+  {
+    "id": "captain",
+    "en": "captain",
+    "grc": "λοχαγοῦ",
+    "zh": "帥",
+    "cat": "war_ship_trade",
+    "ja": "隊長"
+  },
+  {
+    "id": "soldier",
+    "en": "soldier",
+    "grc": "στρατιώτου",
+    "zh": "卒",
+    "cat": "war_ship_trade",
+    "ja": "卒"
+  },
+  {
+    "id": "archer",
+    "en": "archer",
+    "grc": "τοξότου",
+    "zh": "射",
+    "cat": "war_ship_trade",
+    "ja": "射手"
+  },
+  {
+    "id": "rider",
+    "en": "rider",
+    "grc": "ἱππέως",
+    "zh": "騎",
+    "cat": "war_ship_trade",
+    "ja": "騎"
+  },
+  {
+    "id": "herald",
+    "en": "herald",
+    "grc": "κήρυκος",
+    "zh": "傳",
+    "cat": "war_ship_trade",
+    "ja": "傳令"
+  },
+  {
+    "id": "envoy",
+    "en": "envoy",
+    "grc": "πρέσβεως",
+    "zh": "使",
+    "cat": "war_ship_trade",
+    "ja": "使者"
+  },
+  {
+    "id": "hostage",
+    "en": "hostage",
+    "grc": "ὁμήρου",
+    "zh": "質",
+    "cat": "war_ship_trade",
+    "ja": "人質"
+  },
+  {
+    "id": "captive",
+    "en": "captive",
+    "grc": "αἰχμαλώτου",
+    "zh": "虜",
+    "cat": "war_ship_trade",
+    "ja": "捕虜"
+  },
+  {
+    "id": "plunder",
+    "en": "plunder",
+    "grc": "λείας",
+    "zh": "掠",
+    "cat": "war_ship_trade",
+    "ja": "掠奪"
+  },
+  {
+    "id": "booty",
+    "en": "booty",
+    "grc": "λαφύρου",
+    "zh": "賍",
+    "cat": "war_ship_trade",
+    "ja": "賍",
+    "ja_orig": "戰利品"
+  },
+  {
+    "id": "ransom",
+    "en": "ransom",
+    "grc": "λύτρου",
+    "zh": "贖",
+    "cat": "war_ship_trade",
+    "ja": "贖金"
+  },
+  {
+    "id": "treaty",
+    "en": "treaty",
+    "grc": "σπονδῆς",
+    "zh": "盟",
+    "cat": "war_ship_trade",
+    "ja": "盟約"
+  },
+  {
+    "id": "truce",
+    "en": "truce",
+    "grc": "ἐκεχειρίας",
+    "zh": "休",
+    "cat": "war_ship_trade",
+    "ja": "休戰"
+  },
+  {
+    "id": "border",
+    "en": "border",
+    "grc": "ὅρου",
+    "zh": "疆",
+    "cat": "war_ship_trade",
+    "ja": "境"
+  },
+  {
+    "id": "province",
+    "en": "province",
+    "grc": "ἐπαρχίας",
+    "zh": "郡",
+    "cat": "war_ship_trade",
+    "ja": "國"
+  },
+  {
+    "id": "capital",
+    "en": "capital",
+    "grc": "μητροπόλεως",
+    "zh": "京",
+    "cat": "war_ship_trade",
+    "ja": "京"
+  },
+  {
+    "id": "village",
+    "en": "village",
+    "grc": "κώμης",
+    "zh": "鄉",
+    "cat": "war_ship_trade",
+    "ja": "村"
+  },
+  {
+    "id": "council",
+    "en": "council",
+    "grc": "βουλῆς",
+    "zh": "議",
+    "cat": "war_ship_trade",
+    "ja": "評議"
+  },
+  {
+    "id": "witness",
+    "en": "witness",
+    "grc": "μάρτυρος",
+    "zh": "證",
+    "cat": "war_ship_trade",
+    "ja": "證人"
+  },
+  {
+    "id": "daughter",
+    "en": "daughter",
+    "grc": "θυγατρός",
+    "zh": "女",
+    "cat": "kinship_roles",
+    "ja": "娘"
+  },
+  {
+    "id": "sister",
+    "en": "sister",
+    "grc": "ἀδελφῆς",
+    "zh": "姊",
+    "cat": "kinship_roles",
+    "ja": "姊"
+  },
+  {
+    "id": "grandfather",
+    "en": "grandfather",
+    "grc": "πάππου",
+    "zh": "祖",
+    "cat": "kinship_roles",
+    "ja": "祖父"
+  },
+  {
+    "id": "grandmother",
+    "en": "grandmother",
+    "grc": "τήθης",
+    "zh": "媼",
+    "cat": "kinship_roles",
+    "ja": "祖母"
+  },
+  {
+    "id": "grandson",
+    "en": "grandson",
+    "grc": "υἱωνοῦ",
+    "zh": "孫",
+    "cat": "kinship_roles",
+    "ja": "孫"
+  },
+  {
+    "id": "aunt",
+    "en": "aunt",
+    "grc": "θείης",
+    "zh": "姑",
+    "cat": "kinship_roles",
+    "ja": "姑"
+  },
+  {
+    "id": "nephew",
+    "en": "nephew",
+    "grc": "ἀδελφιδοῦ",
+    "zh": "姪",
+    "cat": "kinship_roles",
+    "ja": "甥"
+  },
+  {
+    "id": "niece",
+    "en": "niece",
+    "grc": "ἀδελφιδῆς",
+    "zh": "甥",
+    "cat": "kinship_roles",
+    "ja": "姪"
+  },
+  {
+    "id": "husband",
+    "en": "husband",
+    "grc": "πόσεως",
+    "zh": "夫",
+    "cat": "kinship_roles",
+    "ja": "夫"
+  },
+  {
+    "id": "bride",
+    "en": "bride",
+    "grc": "νύμφης",
+    "zh": "婦",
+    "cat": "kinship_roles",
+    "ja": "嫁"
+  },
+  {
+    "id": "groom",
+    "en": "groom",
+    "grc": "νυμφίου",
+    "zh": "婿",
+    "cat": "kinship_roles",
+    "ja": "婿"
+  },
+  {
+    "id": "widow",
+    "en": "widow",
+    "grc": "χήρας",
+    "zh": "寡",
+    "cat": "kinship_roles",
+    "ja": "寡婦"
+  },
+  {
+    "id": "orphan",
+    "en": "orphan",
+    "grc": "ὀρφανοῦ",
+    "zh": "孤",
+    "cat": "kinship_roles",
+    "ja": "孤兒"
+  },
+  {
+    "id": "twin",
+    "en": "twin",
+    "grc": "διδύμου",
+    "zh": "雙",
+    "cat": "kinship_roles",
+    "ja": "雙子"
+  },
+  {
+    "id": "infant",
+    "en": "infant",
+    "grc": "νηπίου",
+    "zh": "嬰",
+    "cat": "kinship_roles",
+    "ja": "嬰兒"
+  },
+  {
+    "id": "maiden",
+    "en": "maiden",
+    "grc": "κόρης",
+    "zh": "媛",
+    "cat": "kinship_roles",
+    "ja": "少女"
+  },
+  {
+    "id": "neighbor",
+    "en": "neighbor",
+    "grc": "γείτονος",
+    "zh": "鄰",
+    "cat": "kinship_roles",
+    "ja": "鄰"
+  },
+  {
+    "id": "host",
+    "en": "host",
+    "grc": "ξένου",
+    "zh": "主",
+    "cat": "kinship_roles",
+    "ja": "主人"
+  },
+  {
+    "id": "companion",
+    "en": "companion",
+    "grc": "ἑταίρου",
+    "zh": "伴",
+    "cat": "kinship_roles",
+    "ja": "伴"
+  },
+  {
+    "id": "comrade",
+    "en": "comrade",
+    "grc": "συντρόφου",
+    "zh": "朋",
+    "cat": "kinship_roles",
+    "ja": "朋"
+  },
+  {
+    "id": "rival",
+    "en": "rival",
+    "grc": "ἀντιπάλου",
+    "zh": "敵",
+    "cat": "kinship_roles",
+    "ja": "敵"
+  },
+  {
+    "id": "servant",
+    "en": "servant",
+    "grc": "θεράποντος",
+    "zh": "僕",
+    "cat": "kinship_roles",
+    "ja": "僕"
+  },
+  {
+    "id": "disciple",
+    "en": "disciple",
+    "grc": "ἀποστόλου",
+    "zh": "徒",
+    "cat": "kinship_roles",
+    "ja": "弟子"
+  },
+  {
+    "id": "scholar",
+    "en": "scholar",
+    "grc": "γραμματικοῦ",
+    "zh": "儒",
+    "cat": "kinship_roles",
+    "ja": "儒者"
+  },
+  {
+    "id": "sage",
+    "en": "sage",
+    "grc": "σοφοῦ",
+    "zh": "聖",
+    "cat": "kinship_roles",
+    "ja": "聖人"
+  },
+  {
+    "id": "poet",
+    "en": "poet",
+    "grc": "ποιητοῦ",
+    "zh": "詩",
+    "cat": "kinship_roles",
+    "ja": "詩人"
+  },
+  {
+    "id": "painter",
+    "en": "painter",
+    "grc": "ζωγράφου",
+    "zh": "畫",
+    "cat": "kinship_roles",
+    "ja": "畫師"
+  },
+  {
+    "id": "sculptor",
+    "en": "sculptor",
+    "grc": "γλύπτου",
+    "zh": "雕",
+    "cat": "kinship_roles",
+    "ja": "雕",
+    "ja_orig": "彫刻師"
+  },
+  {
+    "id": "potter",
+    "en": "potter",
+    "grc": "κεραμέως",
+    "zh": "陶",
+    "cat": "kinship_roles",
+    "ja": "陶工"
+  },
+  {
+    "id": "smith",
+    "en": "smith",
+    "grc": "χαλκέως",
+    "zh": "冶",
+    "cat": "kinship_roles",
+    "ja": "鍛冶"
+  },
+  {
+    "id": "carpenter",
+    "en": "carpenter",
+    "grc": "τέκτονος",
+    "zh": "匠",
+    "cat": "kinship_roles",
+    "ja": "大工"
+  },
+  {
+    "id": "weaver",
+    "en": "weaver",
+    "grc": "ὑφάντου",
+    "zh": "織",
+    "cat": "kinship_roles",
+    "ja": "織工"
+  },
+  {
+    "id": "tailor",
+    "en": "tailor",
+    "grc": "ῥαφέως",
+    "zh": "縫",
+    "cat": "kinship_roles",
+    "ja": "縫",
+    "ja_orig": "裁縫師"
+  },
+  {
+    "id": "dyer",
+    "en": "dyer",
+    "grc": "βαφέως",
+    "zh": "染",
+    "cat": "kinship_roles",
+    "ja": "染工"
+  },
+  {
+    "id": "tanner",
+    "en": "tanner",
+    "grc": "βυρσοδέψου",
+    "zh": "韋",
+    "cat": "kinship_roles",
+    "ja": "皮工"
+  },
+  {
+    "id": "butcher",
+    "en": "butcher",
+    "grc": "μαγείρου",
+    "zh": "屠",
+    "cat": "kinship_roles",
+    "ja": "屠者"
+  },
+  {
+    "id": "cook",
+    "en": "cook",
+    "grc": "ὀψοποιοῦ",
+    "zh": "廚",
+    "cat": "kinship_roles",
+    "ja": "廚子"
+  },
+  {
+    "id": "fisherman",
+    "en": "fisherman",
+    "grc": "ἁλιέως",
+    "zh": "漁",
+    "cat": "kinship_roles",
+    "ja": "漁師"
+  },
+  {
+    "id": "hunter",
+    "en": "hunter",
+    "grc": "θηρευτοῦ",
+    "zh": "獵",
+    "cat": "kinship_roles",
+    "ja": "獵師"
+  },
+  {
+    "id": "shepherd",
+    "en": "shepherd",
+    "grc": "ποιμένος",
+    "zh": "牧",
+    "cat": "kinship_roles",
+    "ja": "牧者"
+  },
+  {
+    "id": "miner",
+    "en": "miner",
+    "grc": "μεταλλέως",
+    "zh": "礦",
+    "cat": "kinship_roles",
+    "ja": "礦",
+    "ja_orig": "礦夫"
+  },
+  {
+    "id": "sailor",
+    "en": "sailor",
+    "grc": "ναύτου",
+    "zh": "舡",
+    "cat": "kinship_roles",
+    "ja": "水夫"
+  },
+  {
+    "id": "peddler",
+    "en": "peddler",
+    "grc": "καπήλου",
+    "zh": "賈",
+    "cat": "kinship_roles",
+    "ja": "商人"
+  },
+  {
+    "id": "priest",
+    "en": "priest",
+    "grc": "ἱερέως",
+    "zh": "祭",
+    "cat": "kinship_roles",
+    "ja": "神主"
+  },
+  {
+    "id": "monk",
+    "en": "monk",
+    "grc": "μοναχοῦ",
+    "zh": "僧",
+    "cat": "kinship_roles",
+    "ja": "僧"
+  },
+  {
+    "id": "hermit",
+    "en": "hermit",
+    "grc": "ἐρημίτου",
+    "zh": "隱",
+    "cat": "kinship_roles",
+    "ja": "隱者"
+  },
+  {
+    "id": "prophet",
+    "en": "prophet",
+    "grc": "προφήτου",
+    "zh": "巫",
+    "cat": "kinship_roles",
+    "ja": "預言者"
+  },
+  {
+    "id": "hope",
+    "en": "hope",
+    "grc": "ἐλπίδος",
+    "zh": "望",
+    "cat": "mind_virtue_social",
+    "ja": "望"
+  },
+  {
+    "id": "despair",
+    "en": "despair",
+    "grc": "ἀπελπισίας",
+    "zh": "絕",
+    "cat": "mind_virtue_social",
+    "ja": "絕望"
+  },
+  {
+    "id": "pity",
+    "en": "pity",
+    "grc": "ἐλέους",
+    "zh": "憐",
+    "cat": "mind_virtue_social",
+    "ja": "憐み"
+  },
+  {
+    "id": "envy",
+    "en": "envy",
+    "grc": "φθόνου",
+    "zh": "妒",
+    "cat": "mind_virtue_social",
+    "ja": "嫉妬"
+  },
+  {
+    "id": "jealousy",
+    "en": "jealousy",
+    "grc": "ζηλοτυπίας",
+    "zh": "嫉",
+    "cat": "mind_virtue_social",
+    "ja": "嫉み"
+  },
+  {
+    "id": "pride",
+    "en": "pride",
+    "grc": "ὑπερηφανίας",
+    "zh": "傲",
+    "cat": "mind_virtue_social",
+    "ja": "傲慢"
+  },
+  {
+    "id": "humility",
+    "en": "humility",
+    "grc": "ταπεινοφροσύνης",
+    "zh": "謙",
+    "cat": "mind_virtue_social",
+    "ja": "謙遜"
+  },
+  {
+    "id": "modesty",
+    "en": "modesty",
+    "grc": "αἰδοῦς",
+    "zh": "遜",
+    "cat": "mind_virtue_social",
+    "ja": "慎み"
+  },
+  {
+    "id": "greed",
+    "en": "greed",
+    "grc": "πλεονεξίας",
+    "zh": "貪",
+    "cat": "mind_virtue_social",
+    "ja": "貪欲"
+  },
+  {
+    "id": "avarice",
+    "en": "avarice",
+    "grc": "φιλαργυρίας",
+    "zh": "吝",
+    "cat": "mind_virtue_social",
+    "ja": "吝嗇"
+  },
+  {
+    "id": "lust",
+    "en": "lust",
+    "grc": "ἐπιθυμίας",
+    "zh": "淫",
+    "cat": "mind_virtue_social",
+    "ja": "淫欲"
+  },
+  {
+    "id": "gluttony",
+    "en": "gluttony",
+    "grc": "γαστριμαργίας",
+    "zh": "饕",
+    "cat": "mind_virtue_social",
+    "ja": "暴食"
+  },
+  {
+    "id": "sloth",
+    "en": "sloth",
+    "grc": "ἀκηδίας",
+    "zh": "惰",
+    "cat": "mind_virtue_social",
+    "ja": "怠惰"
+  },
+  {
+    "id": "patience",
+    "en": "patience",
+    "grc": "ὑπομονῆς",
+    "zh": "忍",
+    "cat": "mind_virtue_social",
+    "ja": "忍耐"
+  },
+  {
+    "id": "diligence",
+    "en": "diligence",
+    "grc": "σπουδῆς",
+    "zh": "勤",
+    "cat": "mind_virtue_social",
+    "ja": "勤勉"
+  },
+  {
+    "id": "zeal",
+    "en": "zeal",
+    "grc": "ζήλου",
+    "zh": "競",
+    "cat": "mind_virtue_social",
+    "ja": "熱心"
+  },
+  {
+    "id": "loyalty",
+    "en": "loyalty",
+    "grc": "πιστότητος",
+    "zh": "忠",
+    "cat": "mind_virtue_social",
+    "ja": "忠義"
+  },
+  {
+    "id": "fidelity",
+    "en": "fidelity",
+    "grc": "εὐνοίας",
+    "zh": "信",
+    "cat": "mind_virtue_social",
+    "ja": "信義"
+  },
+  {
+    "id": "piety",
+    "en": "piety",
+    "grc": "εὐσεβείας",
+    "zh": "孝",
+    "cat": "mind_virtue_social",
+    "ja": "孝"
+  },
+  {
+    "id": "reverence",
+    "en": "reverence",
+    "grc": "σεβασμοῦ",
+    "zh": "敬",
+    "cat": "mind_virtue_social",
+    "ja": "敬"
+  },
+  {
+    "id": "gratitude",
+    "en": "gratitude",
+    "grc": "χάριτος",
+    "zh": "恩",
+    "cat": "mind_virtue_social",
+    "ja": "感謝"
+  },
+  {
+    "id": "forgiveness",
+    "en": "forgiveness",
+    "grc": "συγγνώμης",
+    "zh": "恕",
+    "cat": "mind_virtue_social",
+    "ja": "容赦"
+  },
+  {
+    "id": "repentance",
+    "en": "repentance",
+    "grc": "μετανοίας",
+    "zh": "悔",
+    "cat": "mind_virtue_social",
+    "ja": "悔悟"
+  },
+  {
+    "id": "remorse",
+    "en": "remorse",
+    "grc": "μεταμέλειας",
+    "zh": "疚",
+    "cat": "mind_virtue_social",
+    "ja": "悔恨"
+  },
+  {
+    "id": "guilt",
+    "en": "guilt",
+    "grc": "αἰτίας",
+    "zh": "愆",
+    "cat": "mind_virtue_social",
+    "ja": "罪"
+  },
+  {
+    "id": "innocence",
+    "en": "innocence",
+    "grc": "ἀκακίας",
+    "zh": "純",
+    "cat": "mind_virtue_social",
+    "ja": "無罪"
+  },
+  {
+    "id": "glory",
+    "en": "glory",
+    "grc": "δόξης",
+    "zh": "榮",
+    "cat": "mind_virtue_social",
+    "ja": "榮譽"
+  },
+  {
+    "id": "disgrace",
+    "en": "disgrace",
+    "grc": "ἀτιμίας",
+    "zh": "辱",
+    "cat": "mind_virtue_social",
+    "ja": "恥辱"
+  },
+  {
+    "id": "scandal",
+    "en": "scandal",
+    "grc": "σκανδάλου",
+    "zh": "謗",
+    "cat": "mind_virtue_social",
+    "ja": "謗り"
+  },
+  {
+    "id": "rumor",
+    "en": "rumor",
+    "grc": "φήμης",
+    "zh": "謠",
+    "cat": "mind_virtue_social",
+    "ja": "噂"
+  },
+  {
+    "id": "slander",
+    "en": "slander",
+    "grc": "διαβολῆς",
+    "zh": "讒",
+    "cat": "mind_virtue_social",
+    "ja": "讒言"
+  },
+  {
+    "id": "flattery",
+    "en": "flattery",
+    "grc": "κολακείας",
+    "zh": "諂",
+    "cat": "mind_virtue_social",
+    "ja": "諂",
+    "ja_orig": "諂媚"
+  },
+  {
+    "id": "mockery",
+    "en": "mockery",
+    "grc": "χλευασμοῦ",
+    "zh": "嘲",
+    "cat": "mind_virtue_social",
+    "ja": "嘲笑"
+  },
+  {
+    "id": "scorn",
+    "en": "scorn",
+    "grc": "καταφρονήσεως",
+    "zh": "蔑",
+    "cat": "mind_virtue_social",
+    "ja": "輕蔑"
+  },
+  {
+    "id": "contempt",
+    "en": "contempt",
+    "grc": "περιφρονήσεως",
+    "zh": "鄙",
+    "cat": "mind_virtue_social",
+    "ja": "侮蔑"
+  },
+  {
+    "id": "trust",
+    "en": "trust",
+    "grc": "πίστεως",
+    "zh": "倚",
+    "cat": "mind_virtue_social",
+    "ja": "信賴"
+  },
+  {
+    "id": "suspicion",
+    "en": "suspicion",
+    "grc": "ὑποψίας",
+    "zh": "疑",
+    "cat": "mind_virtue_social",
+    "ja": "疑い"
+  },
+  {
+    "id": "doubt",
+    "en": "doubt",
+    "grc": "ἀμφιβολίας",
+    "zh": "惑",
+    "cat": "mind_virtue_social",
+    "ja": "疑惑"
+  },
+  {
+    "id": "certainty",
+    "en": "certainty",
+    "grc": "βεβαιότητος",
+    "zh": "確",
+    "cat": "mind_virtue_social",
+    "ja": "確實"
+  },
+  {
+    "id": "opinion",
+    "en": "opinion",
+    "grc": "γνώμης",
+    "zh": "見",
+    "cat": "mind_virtue_social",
+    "ja": "意見"
+  },
+  {
+    "id": "reason",
+    "en": "reason",
+    "grc": "λόγου",
+    "zh": "理",
+    "cat": "mind_virtue_social",
+    "ja": "道理"
+  },
+  {
+    "id": "wit",
+    "en": "wit",
+    "grc": "ἀγχινοίας",
+    "zh": "敏",
+    "cat": "mind_virtue_social",
+    "ja": "才知"
+  },
+  {
+    "id": "cunning",
+    "en": "cunning",
+    "grc": "πανουργίας",
+    "zh": "巧",
+    "cat": "mind_virtue_social",
+    "ja": "狡猾"
+  },
+  {
+    "id": "deceit",
+    "en": "deceit",
+    "grc": "δόλου",
+    "zh": "詐",
+    "cat": "mind_virtue_social",
+    "ja": "詐欺"
+  },
+  {
+    "id": "fraud",
+    "en": "fraud",
+    "grc": "ἀπάτης",
+    "zh": "欺",
+    "cat": "mind_virtue_social",
+    "ja": "欺瞞"
+  },
+  {
+    "id": "treason",
+    "en": "treason",
+    "grc": "προδοσίας",
+    "zh": "叛",
+    "cat": "mind_virtue_social",
+    "ja": "叛逆"
+  },
+  {
+    "id": "rebellion",
+    "en": "rebellion",
+    "grc": "στάσεως",
+    "zh": "亂",
+    "cat": "mind_virtue_social",
+    "ja": "反亂"
+  },
+  {
+    "id": "harmony",
+    "en": "harmony",
+    "grc": "ἁρμονίας",
+    "zh": "諧",
+    "cat": "mind_virtue_social",
+    "ja": "調和"
+  },
+  {
+    "id": "discord",
+    "en": "discord",
+    "grc": "διχονοίας",
+    "zh": "睽",
+    "cat": "mind_virtue_social",
+    "ja": "不和"
+  },
+  {
+    "id": "strife",
+    "en": "strife",
+    "grc": "ἔριδος",
+    "zh": "爭",
+    "cat": "mind_virtue_social",
+    "ja": "爭い"
+  },
+  {
+    "id": "quarrel",
+    "en": "quarrel",
+    "grc": "νείκους",
+    "zh": "鬥",
+    "cat": "mind_virtue_social",
+    "ja": "喧嘩"
+  },
+  {
+    "id": "revenge",
+    "en": "revenge",
+    "grc": "τιμωρίας",
+    "zh": "報",
+    "cat": "mind_virtue_social",
+    "ja": "復讐"
+  },
+  {
+    "id": "custom",
+    "en": "custom",
+    "grc": "ἔθους",
+    "zh": "俗",
+    "cat": "mind_virtue_social",
+    "ja": "風俗"
+  },
+  {
+    "id": "habit",
+    "en": "habit",
+    "grc": "ἕξεως",
+    "zh": "習",
+    "cat": "mind_virtue_social",
+    "ja": "習慣"
+  },
+  {
+    "id": "ritual",
+    "en": "ritual",
+    "grc": "ἱερουργίας",
+    "zh": "禮",
+    "cat": "mind_virtue_social",
+    "ja": "儀式"
+  },
+  {
+    "id": "banquet",
+    "en": "banquet",
+    "grc": "συμποσίου",
+    "zh": "宴",
+    "cat": "mind_virtue_social",
+    "ja": "宴會"
+  },
+  {
+    "id": "mourning",
+    "en": "mourning",
+    "grc": "πένθους",
+    "zh": "哀",
+    "cat": "mind_virtue_social",
+    "ja": "喪"
+  },
+  {
+    "id": "prayer",
+    "en": "prayer",
+    "grc": "εὐχῆς",
+    "zh": "禱",
+    "cat": "mind_virtue_social",
+    "ja": "祈り"
+  },
+  {
+    "id": "blessing",
+    "en": "blessing",
+    "grc": "εὐλογίας",
+    "zh": "福",
+    "cat": "mind_virtue_social",
+    "ja": "祝福"
+  },
+  {
+    "id": "curse",
+    "en": "curse",
+    "grc": "ἀρᾶς",
+    "zh": "咒",
+    "cat": "mind_virtue_social",
+    "ja": "呪い"
+  },
+  {
+    "id": "white",
+    "en": "white",
+    "grc": "λευκοῦ",
+    "zh": "白",
+    "cat": "qualities_actions",
+    "ja": "白"
+  },
+  {
+    "id": "black",
+    "en": "black",
+    "grc": "μέλανος",
+    "zh": "黑",
+    "cat": "qualities_actions",
+    "ja": "黑"
+  },
+  {
+    "id": "red",
+    "en": "red",
+    "grc": "ἐρυθροῦ",
+    "zh": "赤",
+    "cat": "qualities_actions",
+    "ja": "赤"
+  },
+  {
+    "id": "yellow",
+    "en": "yellow",
+    "grc": "ξανθοῦ",
+    "zh": "黃",
+    "cat": "qualities_actions",
+    "ja": "黃"
+  },
+  {
+    "id": "blue",
+    "en": "blue",
+    "grc": "κυανεοῦ",
+    "zh": "蒼",
+    "cat": "qualities_actions",
+    "ja": "青"
+  },
+  {
+    "id": "green",
+    "en": "green",
+    "grc": "χλωροῦ",
+    "zh": "綠",
+    "cat": "qualities_actions",
+    "ja": "綠"
+  },
+  {
+    "id": "gray",
+    "en": "gray",
+    "grc": "πολιοῦ",
+    "zh": "黖",
+    "cat": "qualities_actions",
+    "ja": "灰色"
+  },
+  {
+    "id": "crimson",
+    "en": "crimson",
+    "grc": "φοινικοῦ",
+    "zh": "丹",
+    "cat": "qualities_actions",
+    "ja": "紅"
+  },
+  {
+    "id": "purple",
+    "en": "purple",
+    "grc": "πορφυροῦ",
+    "zh": "紫",
+    "cat": "qualities_actions",
+    "ja": "紫"
+  },
+  {
+    "id": "pale",
+    "en": "pale",
+    "grc": "ὠχροῦ",
+    "zh": "慘",
+    "cat": "qualities_actions",
+    "ja": "蒼白"
+  },
+  {
+    "id": "bright",
+    "en": "bright",
+    "grc": "λαμπροῦ",
+    "zh": "明",
+    "cat": "qualities_actions",
+    "ja": "明"
+  },
+  {
+    "id": "clear",
+    "en": "clear",
+    "grc": "καθαροῦ",
+    "zh": "清",
+    "cat": "qualities_actions",
+    "ja": "清"
+  },
+  {
+    "id": "murky",
+    "en": "murky",
+    "grc": "θολεροῦ",
+    "zh": "濁",
+    "cat": "qualities_actions",
+    "ja": "濁"
+  },
+  {
+    "id": "clean",
+    "en": "clean",
+    "grc": "ἁγνοῦ",
+    "zh": "潔",
+    "cat": "qualities_actions",
+    "ja": "潔"
+  },
+  {
+    "id": "filthy",
+    "en": "filthy",
+    "grc": "ῥυπαροῦ",
+    "zh": "污",
+    "cat": "qualities_actions",
+    "ja": "汚"
+  },
+  {
+    "id": "foul",
+    "en": "foul",
+    "grc": "μοχθηροῦ",
+    "zh": "惡",
+    "cat": "qualities_actions",
+    "ja": "惡"
+  },
+  {
+    "id": "dry",
+    "en": "dry",
+    "grc": "ξηροῦ",
+    "zh": "乾",
+    "cat": "qualities_actions",
+    "ja": "乾"
+  },
+  {
+    "id": "wet",
+    "en": "wet",
+    "grc": "ὑγροῦ",
+    "zh": "濕",
+    "cat": "qualities_actions",
+    "ja": "濕"
+  },
+  {
+    "id": "hot",
+    "en": "hot",
+    "grc": "θερμοῦ",
+    "zh": "熱",
+    "cat": "qualities_actions",
+    "ja": "熱"
+  },
+  {
+    "id": "warm",
+    "en": "warm",
+    "grc": "χλιαροῦ",
+    "zh": "溫",
+    "cat": "qualities_actions",
+    "ja": "溫"
+  },
+  {
+    "id": "cool",
+    "en": "cool",
+    "grc": "ψυχροῦ",
+    "zh": "涼",
+    "cat": "qualities_actions",
+    "ja": "涼"
+  },
+  {
+    "id": "cold",
+    "en": "cold",
+    "grc": "κρυεροῦ",
+    "zh": "寒",
+    "cat": "qualities_actions",
+    "ja": "寒"
+  },
+  {
+    "id": "sharp",
+    "en": "sharp",
+    "grc": "ὀξέος",
+    "zh": "銳",
+    "cat": "qualities_actions",
+    "ja": "銳"
+  },
+  {
+    "id": "dull",
+    "en": "dull",
+    "grc": "ἀμβλέος",
+    "zh": "鈍",
+    "cat": "qualities_actions",
+    "ja": "鈍"
+  },
+  {
+    "id": "heavy",
+    "en": "heavy",
+    "grc": "βαρέος",
+    "zh": "重",
+    "cat": "qualities_actions",
+    "ja": "重"
+  },
+  {
+    "id": "light_weight",
+    "en": "light",
+    "grc": "κούφου",
+    "zh": "輕",
+    "cat": "qualities_actions",
+    "ja": "輕"
+  },
+  {
+    "id": "thick",
+    "en": "thick",
+    "grc": "παχέος",
+    "zh": "厚",
+    "cat": "qualities_actions",
+    "ja": "厚"
+  },
+  {
+    "id": "thin",
+    "en": "thin",
+    "grc": "λεπτοῦ",
+    "zh": "薄",
+    "cat": "qualities_actions",
+    "ja": "薄"
+  },
+  {
+    "id": "wide",
+    "en": "wide",
+    "grc": "εὐρέος",
+    "zh": "廣",
+    "cat": "qualities_actions",
+    "ja": "廣"
+  },
+  {
+    "id": "narrow",
+    "en": "narrow",
+    "grc": "στενοῦ",
+    "zh": "狹",
+    "cat": "qualities_actions",
+    "ja": "狹"
+  },
+  {
+    "id": "steep",
+    "en": "steep",
+    "grc": "ἀποτόμου",
+    "zh": "陡",
+    "cat": "qualities_actions",
+    "ja": "嶮"
+  },
+  {
+    "id": "flat",
+    "en": "flat",
+    "grc": "πλατέος",
+    "zh": "平",
+    "cat": "qualities_actions",
+    "ja": "平"
+  },
+  {
+    "id": "round",
+    "en": "round",
+    "grc": "στρογγύλου",
+    "zh": "圓",
+    "cat": "qualities_actions",
+    "ja": "圓"
+  },
+  {
+    "id": "straight",
+    "en": "straight",
+    "grc": "ὀρθοῦ",
+    "zh": "直",
+    "cat": "qualities_actions",
+    "ja": "直"
+  },
+  {
+    "id": "crooked",
+    "en": "crooked",
+    "grc": "σκολιοῦ",
+    "zh": "曲",
+    "cat": "qualities_actions",
+    "ja": "曲"
+  },
+  {
+    "id": "smooth",
+    "en": "smooth",
+    "grc": "λείου",
+    "zh": "滑",
+    "cat": "qualities_actions",
+    "ja": "滑"
+  },
+  {
+    "id": "rough",
+    "en": "rough",
+    "grc": "τραχέος",
+    "zh": "粗",
+    "cat": "qualities_actions",
+    "ja": "粗"
+  },
+  {
+    "id": "hard",
+    "en": "hard",
+    "grc": "σκληροῦ",
+    "zh": "硬",
+    "cat": "qualities_actions",
+    "ja": "硬"
+  },
+  {
+    "id": "soft",
+    "en": "soft",
+    "grc": "μαλακοῦ",
+    "zh": "軟",
+    "cat": "qualities_actions",
+    "ja": "軟"
+  },
+  {
+    "id": "brittle",
+    "en": "brittle",
+    "grc": "θραυστοῦ",
+    "zh": "脆",
+    "cat": "qualities_actions",
+    "ja": "脆"
+  },
+  {
+    "id": "tough",
+    "en": "tough",
+    "grc": "στερροῦ",
+    "zh": "韌",
+    "cat": "qualities_actions",
+    "ja": "靭"
+  },
+  {
+    "id": "full",
+    "en": "full",
+    "grc": "πλήρους",
+    "zh": "滿",
+    "cat": "qualities_actions",
+    "ja": "滿"
+  },
+  {
+    "id": "empty",
+    "en": "empty",
+    "grc": "κενοῦ",
+    "zh": "空",
+    "cat": "qualities_actions",
+    "ja": "空"
+  },
+  {
+    "id": "hollow",
+    "en": "hollow",
+    "grc": "κοίλου",
+    "zh": "虛",
+    "cat": "qualities_actions",
+    "ja": "虛"
+  },
+  {
+    "id": "solid",
+    "en": "solid",
+    "grc": "στερεοῦ",
+    "zh": "實",
+    "cat": "qualities_actions",
+    "ja": "實"
+  },
+  {
+    "id": "deep",
+    "en": "deep",
+    "grc": "βαθέος",
+    "zh": "深",
+    "cat": "qualities_actions",
+    "ja": "深"
+  },
+  {
+    "id": "shallow",
+    "en": "shallow",
+    "grc": "βραχέος",
+    "zh": "淺",
+    "cat": "qualities_actions",
+    "ja": "淺"
+  },
+  {
+    "id": "high",
+    "en": "high",
+    "grc": "ὑψηλοῦ",
+    "zh": "高",
+    "cat": "qualities_actions",
+    "ja": "高"
+  },
+  {
+    "id": "low",
+    "en": "low",
+    "grc": "ταπεινοῦ",
+    "zh": "低",
+    "cat": "qualities_actions",
+    "ja": "低"
+  },
+  {
+    "id": "long",
+    "en": "long",
+    "grc": "μακροῦ",
+    "zh": "長",
+    "cat": "qualities_actions",
+    "ja": "長"
+  },
+  {
+    "id": "slow",
+    "en": "slow",
+    "grc": "βραδέος",
+    "zh": "遲",
+    "cat": "qualities_actions",
+    "ja": "遲"
+  },
+  {
+    "id": "loud",
+    "en": "loud",
+    "grc": "μεγάλου",
+    "zh": "響",
+    "cat": "qualities_actions",
+    "ja": "響"
+  },
+  {
+    "id": "salty",
+    "en": "salty",
+    "grc": "ἁλμυροῦ",
+    "zh": "鹹",
+    "cat": "qualities_actions",
+    "ja": "鹹"
+  },
+  {
+    "id": "ripe",
+    "en": "ripe",
+    "grc": "πέπονος",
+    "zh": "熟",
+    "cat": "qualities_actions",
+    "ja": "熟"
+  },
+  {
+    "id": "new",
+    "en": "new",
+    "grc": "νέου",
+    "zh": "新",
+    "cat": "qualities_actions",
+    "ja": "新"
+  },
+  {
+    "id": "ancient",
+    "en": "ancient",
+    "grc": "παλαιοῦ",
+    "zh": "舊",
+    "cat": "qualities_actions",
+    "ja": "舊"
+  },
+  {
+    "id": "strong",
+    "en": "strong",
+    "grc": "ἰσχυροῦ",
+    "zh": "強",
+    "cat": "qualities_actions",
+    "ja": "強"
+  }
+]

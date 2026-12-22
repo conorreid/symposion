@@ -1,0 +1,338 @@
+[
+  {
+    "id": "water",
+    "en": "water",
+    "grc": "ὕδωρ",
+    "zh": "水",
+    "ja": "水"
+  },
+  {
+    "id": "fire",
+    "en": "fire",
+    "grc": "πῦρ",
+    "zh": "火",
+    "ja": "火"
+  },
+  {
+    "id": "stone",
+    "en": "stone",
+    "grc": "λίθος",
+    "zh": "石",
+    "ja": "石"
+  },
+  {
+    "id": "river",
+    "en": "river",
+    "grc": "ποταμός",
+    "zh": "河",
+    "ja": "川"
+  },
+  {
+    "id": "mountain",
+    "en": "mountain",
+    "grc": "ὄρος",
+    "zh": "山",
+    "ja": "山"
+  },
+  {
+    "id": "tree",
+    "en": "tree",
+    "grc": "δένδρον",
+    "zh": "樹",
+    "ja": "木"
+  },
+  {
+    "id": "wind",
+    "en": "wind",
+    "grc": "ἄνεμος",
+    "zh": "風",
+    "ja": "風"
+  },
+  {
+    "id": "bird",
+    "en": "bird",
+    "grc": "ὄρνις",
+    "zh": "鳥",
+    "ja": "鳥"
+  },
+  {
+    "id": "sun",
+    "en": "sun",
+    "grc": "ἥλιος",
+    "zh": "日",
+    "ja": "日"
+  },
+  {
+    "id": "moon",
+    "en": "moon",
+    "grc": "σελήνη",
+    "zh": "月",
+    "ja": "月"
+  },
+  {
+    "id": "night",
+    "en": "night",
+    "grc": "νύξ",
+    "zh": "夜",
+    "ja": "夜"
+  },
+  {
+    "id": "winter",
+    "en": "winter",
+    "grc": "χειμών",
+    "zh": "冬",
+    "ja": "冬"
+  },
+  {
+    "id": "bread",
+    "en": "bread",
+    "grc": "ἄρτος",
+    "zh": "飯",
+    "ja": "飯"
+  },
+  {
+    "id": "wine",
+    "en": "wine",
+    "grc": "οἶνος",
+    "zh": "酒",
+    "ja": "酒"
+  },
+  {
+    "id": "ship",
+    "en": "ship",
+    "grc": "ναῦς",
+    "zh": "舟",
+    "ja": "舟"
+  },
+  {
+    "id": "road",
+    "en": "road",
+    "grc": "ὁδός",
+    "zh": "道",
+    "ja": "道"
+  },
+  {
+    "id": "mirror",
+    "en": "mirror",
+    "grc": "κάτοπτρον",
+    "zh": "鏡",
+    "ja": "鏡"
+  },
+  {
+    "id": "song",
+    "en": "song",
+    "grc": "ᾠδή",
+    "zh": "歌",
+    "ja": "歌"
+  },
+  {
+    "id": "blood",
+    "en": "blood",
+    "grc": "αἷμα",
+    "zh": "血",
+    "ja": "血"
+  },
+  {
+    "id": "dust",
+    "en": "dust",
+    "grc": "κόνις",
+    "zh": "塵",
+    "ja": "塵"
+  },
+  {
+    "id": "shadow",
+    "en": "shadow",
+    "grc": "σκιά",
+    "zh": "影",
+    "ja": "影"
+  },
+  {
+    "id": "house",
+    "en": "house",
+    "grc": "οἶκος",
+    "zh": "室",
+    "ja": "家"
+  },
+  {
+    "id": "sword",
+    "en": "sword",
+    "grc": "ξίφος",
+    "zh": "劍",
+    "ja": "刀"
+  },
+  {
+    "id": "gold",
+    "en": "gold",
+    "grc": "χρυσός",
+    "zh": "金",
+    "ja": "金"
+  },
+  {
+    "id": "mother",
+    "en": "mother",
+    "grc": "μήτηρ",
+    "zh": "母",
+    "ja": "母"
+  },
+  {
+    "id": "child",
+    "en": "child",
+    "grc": "παῖς",
+    "zh": "子",
+    "ja": "子"
+  },
+  {
+    "id": "friend",
+    "en": "friend",
+    "grc": "φίλος",
+    "zh": "友",
+    "ja": "友"
+  },
+  {
+    "id": "stranger",
+    "en": "stranger",
+    "grc": "ξένος",
+    "zh": "客",
+    "ja": "客"
+  },
+  {
+    "id": "grief",
+    "en": "grief",
+    "grc": "λύπη",
+    "zh": "悲",
+    "ja": "悲しみ"
+  },
+  {
+    "id": "anger",
+    "en": "anger",
+    "grc": "ὀργή",
+    "zh": "怒",
+    "ja": "怒り"
+  },
+  {
+    "id": "fear",
+    "en": "fear",
+    "grc": "φόβος",
+    "zh": "懼",
+    "ja": "恐れ"
+  },
+  {
+    "id": "laughter",
+    "en": "laughter",
+    "grc": "γέλως",
+    "zh": "笑",
+    "ja": "笑い"
+  },
+  {
+    "id": "silence",
+    "en": "silence",
+    "grc": "σιωπή",
+    "zh": "默",
+    "ja": "靜けさ"
+  },
+  {
+    "id": "memory",
+    "en": "memory",
+    "grc": "μνήμη",
+    "zh": "憶",
+    "ja": "記憶"
+  },
+  {
+    "id": "sleep",
+    "en": "sleep",
+    "grc": "ὕπνος",
+    "zh": "眠",
+    "ja": "眠り"
+  },
+  {
+    "id": "hunger",
+    "en": "hunger",
+    "grc": "λιμός",
+    "zh": "飢",
+    "ja": "飢え"
+  },
+  {
+    "id": "justice",
+    "en": "justice",
+    "grc": "δικαιοσύνη",
+    "zh": "義",
+    "ja": "義"
+  },
+  {
+    "id": "law",
+    "en": "law",
+    "grc": "νόμος",
+    "zh": "法",
+    "ja": "法"
+  },
+  {
+    "id": "oath",
+    "en": "oath",
+    "grc": "ὅρκος",
+    "zh": "誓",
+    "ja": "誓い"
+  },
+  {
+    "id": "war",
+    "en": "war",
+    "grc": "πόλεμος",
+    "zh": "兵",
+    "ja": "戰"
+  },
+  {
+    "id": "king",
+    "en": "king",
+    "grc": "βασιλεύς",
+    "zh": "君",
+    "ja": "王"
+  },
+  {
+    "id": "death",
+    "en": "death",
+    "grc": "θάνατος",
+    "zh": "死",
+    "ja": "死"
+  },
+  {
+    "id": "virtue",
+    "en": "virtue",
+    "grc": "ἀρετή",
+    "zh": "德",
+    "ja": "德"
+  },
+  {
+    "id": "wisdom",
+    "en": "wisdom",
+    "grc": "σοφία",
+    "zh": "智",
+    "ja": "智慧"
+  },
+  {
+    "id": "courage",
+    "en": "courage",
+    "grc": "ἀνδρεία",
+    "zh": "勇",
+    "ja": "勇氣"
+  },
+  {
+    "id": "shame",
+    "en": "shame",
+    "grc": "αἰδώς",
+    "zh": "恥",
+    "ja": "恥"
+  },
+  {
+    "id": "mercy",
+    "en": "mercy",
+    "grc": "ἔλεος",
+    "zh": "仁",
+    "ja": "慈悲"
+  },
+  {
+    "id": "fate",
+    "en": "fate",
+    "grc": "τύχη",
+    "zh": "命",
+    "ja": "運命"
+  }
+]
