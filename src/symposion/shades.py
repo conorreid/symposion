@@ -29,7 +29,12 @@ SHARED_NEKYIA = Path(os.environ.get("NEKYIA_STORAGE", "/Volumes/shared_storage/n
 DEFAULT_MODELS = {
     "eidolon": str(SHARED_NEKYIA / "models" / "Eidolon-1B" / "grpo150"),
     "zhaohun": str(SHARED_NEKYIA / "models" / "Zhaohun-1.5B" / "grpo100"),
+    "mugen": str(SHARED_NEKYIA / "models" / "Mugen-1B-chat" / "grpo"),
 }
+
+_MUGEN_BANNED_RE = re.compile(
+    r"です。|ます。|でした|ました|でしょう|である。|ている。|ていた。|明治|大正|昭和|東京|憲法|民主|社会|哲学|科学|自動車|電気|鉄道|大学"
+)
 
 _GRC_THINK_RE = re.compile(r"^\s*<λογισμός>(.*?)</λογισμός>\s*(.*)$", re.S)
 _ZH_THINK_RE = re.compile(r"^\s*<思>(.*?)</思>\s*(.*)$", re.S)
@@ -68,10 +73,10 @@ class ShadeRuntime:
         adapter_path: Optional[str] = None,
         device: Optional[str] = None,
     ):
-        if shade not in ("eidolon", "zhaohun"):
+        if shade not in ("eidolon", "zhaohun", "mugen"):
             raise ValueError(f"Unsupported shade: {shade}")
         self.shade = shade
-        self.lang = "grc" if shade == "eidolon" else "zh"
+        self.lang = {"eidolon": "grc", "zhaohun": "zh", "mugen": "ja"}[shade]
         self.model_path = model_path or DEFAULT_MODELS[shade]
         self.adapter_path = adapter_path
         self.device = device or detect_device()
@@ -80,7 +85,7 @@ class ShadeRuntime:
         if self.device == "cuda":
             dtype = torch.bfloat16
         elif self.device == "mps":
-            dtype = torch.float16
+            dtype = torch.float32 if shade == "mugen" else torch.float16
         else:
             dtype = torch.float32
 
@@ -165,6 +170,8 @@ class ShadeRuntime:
 
         if self.shade == "eidolon":
             turn = self._respond_eidolon(history, use_rag, n_cand, max_new_tokens, temperature)
+        elif self.shade == "mugen":
+            turn = self._respond_mugen(history, n_cand=n_cand, max_new_tokens=max_new_tokens, temperature=temperature)
         else:
             turn = self._respond_zhaohun(history, use_rag, n_cand, max_new_tokens, temperature, force_chan=force_chan)
         turn.steering = active_before
@@ -350,5 +357,51 @@ class ShadeRuntime:
             thought=best[1],
             sources=srcs,
             voice="si",
+            prompt_used=prompt,
+        )
+
+    def _respond_mugen(
+        self,
+        history: list[dict[str, str]],
+        n_cand: int = 4,
+        max_new_tokens: int = 120,
+        temperature: float = 0.70,
+    ) -> ShadeTurn:
+        """Generate a protected Pre-Meiji Japanese Noh/Zen turn from Mugen-1B-chat (`Qwen3_5ForCausalLM`)."""
+        q = next((h["text"].strip() for h in reversed(history) if h.get("role") == "you"), "")
+        if q and not q.endswith("。"):
+            q += "。"
+        nl = self.tokenizer.encode("\n", add_special_tokens=False)[-1]
+        pad = self.tokenizer.pad_token_id if self.tokenizer.pad_token_id is not None else self.tokenizer.eos_token_id
+        prompt = f"<|doc|> lang=ja voice=noh_zen sub=zeami_16 id=shrine\n問ふ。{q}\n答ふ。"
+        ids = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=False).input_ids.to(self.device)
+        with torch.no_grad():
+            out = self.model.generate(
+                ids.repeat(n_cand, 1),
+                max_new_tokens=min(120, max_new_tokens),
+                do_sample=True,
+                temperature=min(0.72, temperature),
+                top_p=0.90,
+                repetition_penalty=1.22,
+                no_repeat_ngram_size=4,
+                eos_token_id=[nl, self.tokenizer.eos_token_id],
+                pad_token_id=pad,
+            )
+        best = None
+        for o in out:
+            raw = self.tokenizer.decode(o[ids.shape[1] :], skip_special_tokens=True).split("\n")[0].strip()
+            raw = re.sub(r"</?思>|</?典>", "", raw).strip()
+            pure = (not bool(_MUGEN_BANNED_RE.search(raw))) and (not bool(re.search(r"[A-Za-z0-9]", raw)))
+            score = (3.0 if pure else 0.0) + (1.0 if raw.endswith("。") else 0.0) + (1.0 if 16 <= len(raw) <= 95 else 0.3)
+            if best is None or score > best[0]:
+                best = (score, raw)
+        reply = best[1] if best else ""
+        return ShadeTurn(
+            shade="mugen",
+            lang="ja",
+            reply=reply,
+            thought="",
+            sources=["世阿彌十六部集 · 夢幻能"],
+            voice="noh_zen",
             prompt_used=prompt,
         )

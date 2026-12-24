@@ -589,6 +589,47 @@ class ShrineGuardian:
         if torch.backends.mps.is_available():
             torch.mps.empty_cache()
 
+        # Third Resident Voice: Mugen (夢幻, Pre-Meiji Japanese <=1867) listens to the night's
+        # Eidolon <-> Zhaohun dialogue and inscribes a closing Noh/Zen reflection into the session!
+        from symposion.shades import DEFAULT_MODELS as _SHADE_MODELS
+        mugen_dir = Path(_SHADE_MODELS["mugen"])
+        if mugen_dir.exists():
+            try:
+                t_m = time.time()
+                last_en = next((r.english_gloss for r in reversed(records) if r.speaker in ("eidolon", "zhaohun") and r.english_gloss), topic)
+                mugen_prompt_en = f"Topic: {topic} In response, a scholar just said: {last_en} Answer in one poetic Pre-Meiji reflection."
+                mugen_q_ja = med.en_to_period("ja", mugen_prompt_en)
+                mugen_rt = ShadeRuntime("mugen")
+                m_turn = mugen_rt.respond([{"role": "you", "text": mugen_q_ja}], use_rag=False, n_cand=4, max_new_tokens=110, temperature=0.70)
+                del mugen_rt
+                if torch.backends.mps.is_available():
+                    torch.mps.empty_cache()
+                m_en = med.to_english("ja", m_turn.reply) if m_turn.reply else ""
+                m_rec = {
+                    "session_id": sid,
+                    "turn_index": len(records),
+                    "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                    "speaker": "mugen",
+                    "lang": "ja",
+                    "text": m_turn.reply,
+                    "thought": "",
+                    "voice": m_turn.voice,
+                    "sources": m_turn.sources,
+                    "steering": {},
+                    "translated_for_partner": "",
+                    "partner_lang": "",
+                    "english_gloss": m_en,
+                    "thought_english": "",
+                    "purity_ok": bool(m_turn.reply),
+                    "purity_reasons": [],
+                    "elapsed_sec": round(time.time() - t_m, 2),
+                }
+                with sess_path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(m_rec, ensure_ascii=False) + "\n")
+                print(f"[Guardian] Mugen (夢幻 ≤1867) replied: {m_turn.reply} ({m_en[:80]})", flush=True)
+            except Exception as exc:
+                print(f"[Guardian] WARN: Mugen Shrine turn skipped ({exc})", flush=True)
+
         new_mem = scroll.distill_session(sess_path, med)
         if new_mem:
             print(f"[Guardian] Shrine Scroll inscribed: {new_mem.english_summary}", flush=True)

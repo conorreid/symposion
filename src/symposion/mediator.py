@@ -170,11 +170,21 @@ class Mediator:
             )
             raw = self._chat(system, english_text, temperature=0.25)
             return clean_zh("".join(line.strip() for line in raw.splitlines() if line.strip()))
+        if lang == "ja":
+            system = (
+                "Translate the English passage into concise, idiomatic Pre-Meiji Classical Japanese (pre-1867 bungo / Noh-Zen "
+                "dialogue register, kyūjitai kanji and historical kana). "
+                "Rules: ZERO modern polite forms (no です/ます/でした/ました/である/ている), ZERO post-1867 modern words, "
+                "ZERO English/Latin letters or digits, no speaker labels, single line ending with '。' (20-75 characters)."
+            )
+            raw = self._chat(system, english_text, temperature=0.25)
+            cleaned = "".join(line.strip() for line in raw.splitlines() if line.strip())
+            return cleaned if cleaned.endswith("。") else (cleaned + "。")
         raise ValueError(f"Unsupported lang: {lang}")
 
     def to_english(self, lang: str, text: str) -> str:
         """Plain, accurate English gloss for human observers (never fed to the models)."""
-        label = "Ancient Greek" if lang == "grc" else "Classical Chinese"
+        label = {"grc": "Ancient Greek", "zh": "Classical Chinese", "ja": "Pre-Meiji Classical Japanese"}.get(lang, lang)
         system = (
             f"Translate this {label} passage into clear, plain, faithful modern English. "
             "Preserve metaphors, hesitations, and rhythm without adding commentary or bullet points."
