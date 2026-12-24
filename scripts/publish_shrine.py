@@ -1381,7 +1381,7 @@ body {{
 <section class="banner-band" aria-label="Symposion kami/acc Hero Banner">
   <div class="wrap">
     <div class="banner-top">
-      <span><a href="/symposion/">&larr; Symposion Journal</a> &middot; <a href="/symposion/atlas/">Meaning Atlas</a> &middot; Updated {_esc(updated_utc)}</span>
+      <span><a href="/symposion/">&larr; Symposion Journal</a> &middot; <a href="/symposion/world/">Symposion World (5-Zone GBA)</a> &middot; <a href="/symposion/tri-atlas/">3-Way Atlas</a> &middot; Updated {_esc(updated_utc)}</span>
       <span class="banner-pill">⛩️ kami/acc · 小神は加速する</span>
     </div>
     <div class="banner-frame">
